@@ -1,0 +1,241 @@
+[
+  {
+    "id": "hm01",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "あさ", "display": "朝" },
+      { "kana": "かさ", "display": "傘" },
+      { "kana": "さか", "display": "坂" }
+    ]
+  },
+  {
+    "id": "hm02",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "あか", "display": "赤" },
+      { "kana": "はは", "display": "母" },
+      { "kana": "はだ", "display": "肌" }
+    ]
+  },
+  {
+    "id": "hm03",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "さが", "display": "佐賀" },
+      { "kana": "かが", "display": "加賀" },
+      { "kana": "あさだ", "display": "浅田" }
+    ]
+  },
+  {
+    "id": "hm04",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "はだか", "display": "裸" },
+      { "kana": "かさが", "display": "傘が" },
+      { "kana": "あさが", "display": "朝が" }
+    ]
+  },
+  {
+    "id": "hm05",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "かさだ", "display": "笠田" },
+      { "kana": "さかが", "display": "坂が" },
+      { "kana": "あさか", "display": "浅香" }
+    ]
+  },
+  {
+    "id": "hm06",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "あはは", "display": "あはは" },
+      { "kana": "ささ", "display": "笹" },
+      { "kana": "はかが", "display": "墓が" }
+    ]
+  },
+  {
+    "id": "hm07",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "だかが", "display": "高が" },
+      { "kana": "かだが", "display": "加太が" },
+      { "kana": "はさが", "display": "はさが" }
+    ]
+  },
+  {
+    "id": "hm08",
+    "difficulty": "home-mid",
+    "category": "中段のみ",
+    "chunks": [
+      { "kana": "あかさ", "display": "あかさ" },
+      { "kana": "さだ", "display": "佐田" },
+      { "kana": "はかだ", "display": "博多" }
+    ]
+  },
+  {
+    "id": "hu01",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "おはよう", "display": "おはよう" },
+      { "kana": "ありがとう", "display": "ありがとう" }
+    ]
+  },
+  {
+    "id": "hu02",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "きょうは", "display": "今日は" },
+      { "kana": "あした", "display": "明日" },
+      { "kana": "よかった", "display": "よかった" }
+    ]
+  },
+  {
+    "id": "hu03",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "ゆっくり", "display": "ゆっくり" },
+      { "kana": "あるく", "display": "歩く" },
+      { "kana": "とおい", "display": "遠い" }
+    ]
+  },
+  {
+    "id": "hu04",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "やさしい", "display": "優しい" },
+      { "kana": "うれしい", "display": "嬉しい" },
+      { "kana": "すきです", "display": "好きです" }
+    ]
+  },
+  {
+    "id": "hu05",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "しごとが", "display": "仕事が" },
+      { "kana": "はやく", "display": "早く" },
+      { "kana": "おわる", "display": "終わる" }
+    ]
+  },
+  {
+    "id": "hu06",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "きょうと", "display": "京都" },
+      { "kana": "おおさか", "display": "大阪" },
+      { "kana": "りょこう", "display": "旅行" }
+    ]
+  },
+  {
+    "id": "hu07",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "はるが", "display": "春が" },
+      { "kana": "あきが", "display": "秋が" },
+      { "kana": "ふゆが", "display": "冬が" }
+    ]
+  },
+  {
+    "id": "hu08",
+    "difficulty": "home-upper",
+    "category": "中段＋上段",
+    "chunks": [
+      { "kana": "せかいが", "display": "世界が" },
+      { "kana": "ひかる", "display": "光る" },
+      { "kana": "かがやく", "display": "輝く" }
+    ]
+  },
+  {
+    "id": "hl01",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "さかな", "display": "魚" },
+      { "kana": "はな", "display": "花" },
+      { "kana": "かな", "display": "仮名" }
+    ]
+  },
+  {
+    "id": "hl02",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "なかま", "display": "仲間" },
+      { "kana": "まんなか", "display": "真ん中" },
+      { "kana": "なかば", "display": "半ば" }
+    ]
+  },
+  {
+    "id": "hl03",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "かばん", "display": "鞄" },
+      { "kana": "ばなな", "display": "バナナ" },
+      { "kana": "まんが", "display": "漫画" }
+    ]
+  },
+  {
+    "id": "hl04",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "がまん", "display": "我慢" },
+      { "kana": "あんざん", "display": "暗算" },
+      { "kana": "さんかん", "display": "参観" }
+    ]
+  },
+  {
+    "id": "hl05",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "あさばん", "display": "朝晩" },
+      { "kana": "はんばん", "display": "半々" },
+      { "kana": "かさん", "display": "加算" }
+    ]
+  },
+  {
+    "id": "hl06",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "さかば", "display": "酒場" },
+      { "kana": "だんな", "display": "旦那" },
+      { "kana": "ながさ", "display": "長さ" }
+    ]
+  },
+  {
+    "id": "hl07",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "なま", "display": "生" },
+      { "kana": "はま", "display": "浜" },
+      { "kana": "かま", "display": "釜" }
+    ]
+  },
+  {
+    "id": "hl08",
+    "difficulty": "home-lower",
+    "category": "中段＋下段",
+    "chunks": [
+      { "kana": "さなか", "display": "最中" },
+      { "kana": "かん", "display": "缶" },
+      { "kana": "だん", "display": "段" }
+    ]
+  }
+]

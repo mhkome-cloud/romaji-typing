@@ -1,0 +1,20 @@
+[package]
+name = "romaji-typing"
+version = "0.4.0"
+description = "日常会話で変換の意識が身につくローマ字タイピングソフト"
+authors = ["user"]
+edition = "2021"
+
+[lib]
+name = "romaji_typing_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

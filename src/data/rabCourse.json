@@ -1,0 +1,408 @@
+[
+  {
+    "number": 1,
+    "id": "rab01",
+    "title": "あいうえおの場所",
+    "description": "基本の母音とローマ字入力",
+    "tip": "まずは「あ・い・う・え・お」の位置を覚えよう",
+    "phrases": [
+      {
+        "id": "r01-1",
+        "difficulty": "easy",
+        "category": "第01講・母音",
+        "chunks": [
+          { "kana": "あいうえお", "display": "あいうえお" }
+        ]
+      },
+      {
+        "id": "r01-2",
+        "difficulty": "easy",
+        "category": "第01講・母音",
+        "chunks": [
+          { "kana": "あおい", "display": "あおい" },
+          { "kana": "いえ", "display": "いえ" }
+        ]
+      },
+      {
+        "id": "r01-3",
+        "difficulty": "easy",
+        "category": "第01講・基本",
+        "chunks": [
+          { "kana": "うえ", "display": "うえ" },
+          { "kana": "おおい", "display": "おおい" },
+          { "kana": "あう", "display": "あう" }
+        ]
+      },
+      {
+        "id": "r01-4",
+        "difficulty": "easy",
+        "category": "第01講・基本",
+        "chunks": [
+          { "kana": "か", "display": "か" },
+          { "kana": "き", "display": "き" },
+          { "kana": "く", "display": "く" },
+          { "kana": "け", "display": "け" },
+          { "kana": "こ", "display": "こ" }
+        ]
+      },
+      {
+        "id": "r01-5",
+        "difficulty": "easy",
+        "category": "第01講・基本",
+        "chunks": [
+          { "kana": "えき", "display": "えき" },
+          { "kana": "いけ", "display": "いけ" },
+          { "kana": "こえ", "display": "こえ" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "id": "rab02",
+    "title": "拗音（ようおん）",
+    "description": "きゃ・しゃ・ちゃ・ふぁ など",
+    "tip": "小さな文字は L（または X）で打つ方法もあるで",
+    "phrases": [
+      {
+        "id": "r02-1",
+        "difficulty": "normal",
+        "category": "第02講・拗音",
+        "chunks": [
+          { "kana": "きゃく", "display": "きゃく" },
+          { "kana": "しゅみ", "display": "しゅみ" },
+          { "kana": "ちょこ", "display": "ちょこ" }
+        ]
+      },
+      {
+        "id": "r02-2",
+        "difficulty": "normal",
+        "category": "第02講・拗音",
+        "chunks": [
+          { "kana": "きょうと", "display": "きょうと" },
+          { "kana": "りょこう", "display": "りょこう" }
+        ]
+      },
+      {
+        "id": "r02-3",
+        "difficulty": "normal",
+        "category": "第02講・拗音",
+        "chunks": [
+          { "kana": "しゃしん", "display": "しゃしん" },
+          { "kana": "じゅんび", "display": "じゅんび" }
+        ]
+      },
+      {
+        "id": "r02-4",
+        "difficulty": "normal",
+        "category": "第02講・外来語",
+        "chunks": [
+          { "kana": "かふぇ", "display": "カフェ" },
+          { "kana": "ふぁいる", "display": "ファイル" }
+        ]
+      },
+      {
+        "id": "r02-5",
+        "difficulty": "normal",
+        "category": "第02講・外来語",
+        "chunks": [
+          { "kana": "てぃーたいむ", "display": "ティータイム" },
+          { "kana": "でぃーぶいでぃー", "display": "DVD" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "id": "rab03",
+    "title": "50音入力・基本",
+    "description": "あ行〜わ行をリズムよく",
+    "tip": "キーのどの辺りにあるか意識しながら打とう",
+    "phrases": [
+      {
+        "id": "r03-1",
+        "difficulty": "easy",
+        "category": "第03講・50音",
+        "chunks": [
+          { "kana": "さしすせそ", "display": "さしすせそ" },
+          { "kana": "たちつてと", "display": "たちつてと" }
+        ]
+      },
+      {
+        "id": "r03-2",
+        "difficulty": "easy",
+        "category": "第03講・50音",
+        "chunks": [
+          { "kana": "なにぬねの", "display": "なにぬねの" },
+          { "kana": "はひふへほ", "display": "はひふへほ" }
+        ]
+      },
+      {
+        "id": "r03-3",
+        "difficulty": "easy",
+        "category": "第03講・50音",
+        "chunks": [
+          { "kana": "まみむめも", "display": "まみむめも" },
+          { "kana": "やゆよ", "display": "やゆよ" }
+        ]
+      },
+      {
+        "id": "r03-4",
+        "difficulty": "easy",
+        "category": "第03講・50音",
+        "chunks": [
+          { "kana": "らりるれろ", "display": "らりるれろ" },
+          { "kana": "わをん", "display": "わをん" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "id": "rab04",
+    "title": "濁音・半濁音・拗音",
+    "description": "がぎぐげご・ぱぴぷぺぽ 等",
+    "tip": "使わないアルファベットの位置も覚えていこう",
+    "phrases": [
+      {
+        "id": "r04-1",
+        "difficulty": "normal",
+        "category": "第04講・濁音",
+        "chunks": [
+          { "kana": "がぎぐげご", "display": "がぎぐげご" },
+          { "kana": "ざじずぜぞ", "display": "ざじずぜぞ" }
+        ]
+      },
+      {
+        "id": "r04-2",
+        "difficulty": "normal",
+        "category": "第04講・濁音",
+        "chunks": [
+          { "kana": "だぢづでど", "display": "だぢづでど" },
+          { "kana": "ばびぶべぼ", "display": "ばびぶべぼ" }
+        ]
+      },
+      {
+        "id": "r04-3",
+        "difficulty": "normal",
+        "category": "第04講・半濁音",
+        "chunks": [
+          { "kana": "ぱぴぷぺぽ", "display": "ぱぴぷぺぽ" }
+        ]
+      },
+      {
+        "id": "r04-4",
+        "difficulty": "normal",
+        "category": "第04講・練習",
+        "chunks": [
+          { "kana": "でんわ", "display": "でんわ" },
+          { "kana": "ぱそこん", "display": "パソコン" },
+          { "kana": "がっこう", "display": "がっこう" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "id": "rab05",
+    "title": "ホームポジションと長音・ん",
+    "description": "ん（NN/XN）・句読点・長音（ー）",
+    "tip": "F と J の突起を触ってホームポジションに戻ろう",
+    "phrases": [
+      {
+        "id": "r05-1",
+        "difficulty": "normal",
+        "category": "第05講・ん",
+        "chunks": [
+          { "kana": "しんぶん、", "display": "新聞、" },
+          { "kana": "あんない、", "display": "案内、" },
+          { "kana": "れんあい。", "display": "恋愛。" }
+        ]
+      },
+      {
+        "id": "r05-2",
+        "difficulty": "normal",
+        "category": "第05講・長音",
+        "chunks": [
+          { "kana": "こーひー、", "display": "コーヒー、" },
+          { "kana": "らーめん、", "display": "ラーメン、" },
+          { "kana": "けーき。", "display": "ケーキ。" }
+        ]
+      },
+      {
+        "id": "r05-3",
+        "difficulty": "normal",
+        "category": "第05講・句読点",
+        "chunks": [
+          { "kana": "きょうは", "display": "今日は" },
+          { "kana": "いいてんき、", "display": "いい天気、" },
+          { "kana": "さんぽびより。", "display": "散歩日和。" }
+        ]
+      },
+      {
+        "id": "r05-4",
+        "difficulty": "normal",
+        "category": "第05講・長音",
+        "chunks": [
+          { "kana": "すーぱー", "display": "スーパー" },
+          { "kana": "で", "display": "で" },
+          { "kana": "ばたーを", "display": "バターを" },
+          { "kana": "かいます。", "display": "買います。" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "id": "rab06",
+    "title": "日本語変換とカタカナ",
+    "description": "未確定の下線を意識して変換",
+    "tip": "下線があるうちはまだ未確定。区切って Space で変換しよう",
+    "phrases": [
+      {
+        "id": "r06-1",
+        "difficulty": "normal",
+        "category": "第06講・変換",
+        "chunks": [
+          { "kana": "にほんご", "display": "日本語" },
+          { "kana": "にゅうりょくの", "display": "入力の" },
+          { "kana": "れんしゅうを", "display": "練習を" },
+          { "kana": "します。", "display": "します。" }
+        ]
+      },
+      {
+        "id": "r06-2",
+        "difficulty": "normal",
+        "category": "第06講・変換",
+        "chunks": [
+          { "kana": "あたらしい", "display": "新しい" },
+          { "kana": "かふぇ", "display": "カフェ" },
+          { "kana": "に", "display": "に" },
+          { "kana": "いきましょう。", "display": "行きましょう。" }
+        ]
+      },
+      {
+        "id": "r06-3",
+        "difficulty": "normal",
+        "category": "第06講・変換",
+        "chunks": [
+          { "kana": "めーる", "display": "メール" },
+          { "kana": "の", "display": "の" },
+          { "kana": "へんしんを", "display": "返信を" },
+          { "kana": "かくにんします。", "display": "確認します。" }
+        ]
+      },
+      {
+        "id": "r06-4",
+        "difficulty": "normal",
+        "category": "第06講・変換",
+        "chunks": [
+          { "kana": "しりょうを", "display": "資料を" },
+          { "kana": "ほぞんしてから", "display": "保存してから" },
+          { "kana": "とじます。", "display": "閉じます。" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "id": "rab07",
+    "title": "記号とファンクションキー",
+    "description": "？・！・カタカナ変換（F7等）",
+    "tip": "Shift を使う記号やカタカナ変換のタイミングを意識しよう",
+    "phrases": [
+      {
+        "id": "r07-1",
+        "difficulty": "hard",
+        "category": "第07講・記号",
+        "chunks": [
+          { "kana": "おげんきですか？", "display": "お元気ですか？" },
+          { "kana": "はい、", "display": "はい、" },
+          { "kana": "げんきです！", "display": "元気です！" }
+        ]
+      },
+      {
+        "id": "r07-2",
+        "difficulty": "hard",
+        "category": "第07講・カタカナ",
+        "chunks": [
+          { "kana": "すけじゅーる", "display": "スケジュール" },
+          { "kana": "を", "display": "を" },
+          { "kana": "みなおしましょう！", "display": "見直しましょう！" }
+        ]
+      },
+      {
+        "id": "r07-3",
+        "difficulty": "hard",
+        "category": "第07講・記号",
+        "chunks": [
+          { "kana": "あしたの", "display": "明日の" },
+          { "kana": "よていは", "display": "予定は" },
+          { "kana": "なんじですか？", "display": "何時ですか？" }
+        ]
+      },
+      {
+        "id": "r07-4",
+        "difficulty": "hard",
+        "category": "第07講・カタカナ",
+        "chunks": [
+          { "kana": "ぷりんたー", "display": "プリンター" },
+          { "kana": "は", "display": "は" },
+          { "kana": "うごきますか？", "display": "動きますか？" }
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "id": "rab08",
+    "title": "数字・総合実践",
+    "description": "数字・カタカナ・自己紹介の仕上げ",
+    "tip": "第01〜07講のまとめ！落ち着いて正確に打とう",
+    "phrases": [
+      {
+        "id": "r08-1",
+        "difficulty": "hard",
+        "category": "第08講・数字",
+        "chunks": [
+          { "kana": "かいぎは", "display": "会議は" },
+          { "kana": "ごぜん", "display": "午前" },
+          { "kana": "じゅう", "display": "10" },
+          { "kana": "じからです。", "display": "時からです。" }
+        ]
+      },
+      {
+        "id": "r08-2",
+        "difficulty": "hard",
+        "category": "第08講・数字",
+        "chunks": [
+          { "kana": "よ", "display": "4" },
+          { "kana": "にんで", "display": "人で" },
+          { "kana": "じゅうきゅう", "display": "19" },
+          { "kana": "じに", "display": "時に" },
+          { "kana": "よやくします。", "display": "予約します。" }
+        ]
+      },
+      {
+        "id": "r08-3",
+        "difficulty": "hard",
+        "category": "第08講・総合",
+        "chunks": [
+          { "kana": "しゅみは", "display": "趣味は" },
+          { "kana": "りょこうと", "display": "旅行と" },
+          { "kana": "しゃしんです。", "display": "写真です。" }
+        ]
+      },
+      {
+        "id": "r08-4",
+        "difficulty": "hard",
+        "category": "第08講・総合",
+        "chunks": [
+          { "kana": "これから", "display": "これから" },
+          { "kana": "よろしく", "display": "よろしく" },
+          { "kana": "おねがいします！", "display": "お願いします！" }
+        ]
+      }
+    ]
+  }
+]
