@@ -1731,7 +1731,7 @@ async function tryLoadExternalPhrases() {
   }
 }
 
-document.title = `かな変換タイピング v${pkg.version}`;
+document.title = `日本語入力マスター v${pkg.version}`;
 window.addEventListener("keydown", handleKeyDown);
 render();
 void tryLoadExternalPhrases();

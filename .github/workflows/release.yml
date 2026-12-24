@@ -31,7 +31,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: v__VERSION__
-          releaseName: "かな変換タイピング v__VERSION__"
+          releaseName: "日本語入力マスター v__VERSION__"
           releaseBody: "最新版のリリースです。アプリ起動時または設定画面から自動更新できます。"
           releaseDraft: false
           prerelease: false
