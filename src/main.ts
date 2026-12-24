@@ -2,7 +2,7 @@ import "./styles.css";
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { check } from "@tauri-apps/plugin-updater";
-import { relaunch } from "@tauri-apps/plugin-process";
+import { exit, relaunch } from "@tauri-apps/plugin-process";
 import pkg from "../package.json";
 import rawPhrases from "./data/phrases.json";
 import rawRabCourse from "./data/rabCourse.json";
@@ -60,7 +60,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
   convertMode: "space",
   backspaceMode: "once",
-  questionCount: 5,
+  questionCount: 10,
   timeLimitMinutes: 0,
   soundEnabled: true,
 };
@@ -112,11 +112,13 @@ function loadSettings(): GameSettings {
     const saved = localStorage.getItem(SETTINGS_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
+      const rawCount = parsed.questionCount ?? DEFAULT_SETTINGS.questionCount;
+      const validCount = [10, 15, 20].includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
       return {
         difficulty: parsed.difficulty ?? DEFAULT_SETTINGS.difficulty,
         convertMode: parsed.convertMode ?? DEFAULT_SETTINGS.convertMode,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
-        questionCount: parsed.questionCount ?? DEFAULT_SETTINGS.questionCount,
+        questionCount: validCount,
         timeLimitMinutes: parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
       };
@@ -212,8 +214,8 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
 }
 
 function getHomeLetterCount(): number {
-  if (settings.questionCount <= 5) return 20;
-  if (settings.questionCount <= 8) return 40;
+  if (settings.questionCount <= 10) return 20;
+  if (settings.questionCount <= 15) return 40;
   return 60;
 }
 
@@ -406,9 +408,21 @@ function getActiveBackspaceMode(): BackspaceMode {
   return usesUserSettings() ? settings.backspaceMode : "once";
 }
 
+function backspaceModeLabel(mode: BackspaceMode): string {
+  switch (mode) {
+    case "none":
+      return "なし";
+    case "once":
+      return "1回";
+    case "all":
+      return "回数分";
+  }
+}
+
 function isBackspaceRequired(): boolean {
   if (activeRabLesson) return getRabProfile(activeRabLesson.number).requireBackspace;
-  return usesUserSettings();
+  if (!usesUserSettings()) return false;
+  return settings.backspaceMode !== "none";
 }
 
 function setupCurrentPhrase() {
@@ -515,6 +529,14 @@ function triggerFlash(kind: "miss" | "convert" | "f7" | "f10") {
 let fullscreenActive = false;
 let updateStatus = "";
 let checkingUpdate = false;
+
+async function exitApp() {
+  try {
+    await exit(0);
+  } catch {
+    window.close();
+  }
+}
 
 async function checkForAppUpdate(manual: boolean) {
   if (checkingUpdate) return;
@@ -947,25 +969,64 @@ function escapeHtml(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
+function amountChipLabel(): string {
+  if (settings.timeLimitMinutes > 0) return `${settings.timeLimitMinutes}分間`;
+  return `${settings.questionCount}問`;
+}
+
+function cyclePracticeAmount() {
+  const presets: { count: number; minutes: 0 | 5 | 8 | 10 }[] = [
+    { count: 10, minutes: 0 },
+    { count: 15, minutes: 0 },
+    { count: 20, minutes: 0 },
+    { count: settings.questionCount, minutes: 5 },
+    { count: settings.questionCount, minutes: 8 },
+    { count: settings.questionCount, minutes: 10 },
+  ];
+  const currentIdx = presets.findIndex(
+    (p) =>
+      p.minutes === settings.timeLimitMinutes &&
+      (p.minutes > 0 || p.count === settings.questionCount)
+  );
+  const next = presets[(currentIdx + 1) % presets.length];
+  settings.timeLimitMinutes = next.minutes;
+  if (next.minutes === 0) settings.questionCount = next.count;
+  saveSettings();
+}
+
 function renderTitle() {
   app.innerHTML = `
     <div class="card title-card">
+      <div class="title-corner-actions">
+        <button
+          class="toggle-chip gear-icon-btn"
+          id="title-settings-btn"
+          title="設定"
+          aria-label="設定"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button
+          class="toggle-chip exit-chip-btn"
+          id="title-exit-btn"
+          title="アプリを終了"
+          aria-label="終了"
+        >
+          終了
+        </button>
+      </div>
+
       <div class="course-grid-4 title-course-grid">
         ${rabLessons
           .map((l) => {
             const numLabel = `第${String(l.number).padStart(2, "0")}講`;
-            const prof = getRabProfile(l.number);
-            const profTag =
-              prof.convertMode === "none"
-                ? "変換なし"
-                : prof.convertMode === "space"
-                  ? "Space"
-                  : "Space+Enter";
             return `
             <button class="course-item" data-title-rab="${l.number}">
               <div class="course-item-top">
                 <span class="course-num">${numLabel}</span>
-                <span class="course-prof">${profTag}</span>
               </div>
               <div class="course-title">${escapeHtml(l.title)}</div>
             </button>`;
@@ -973,37 +1034,84 @@ function renderTitle() {
           .join("")}
       </div>
 
-      <div class="title-mode-row">
+      <div class="title-mode-row title-mode-row-6">
         <button class="course-item title-quick-btn" data-quick="aiueo">
           <div class="course-title">あいうえお</div>
+        </button>
+        <button class="course-item title-quick-btn home-quick-btn" data-quick="home-mid">
+          <div class="course-title">中段のみ</div>
+        </button>
+        <button class="course-item title-quick-btn home-quick-btn" data-quick="home-upper">
+          <div class="course-title">中段＋上段</div>
+        </button>
+        <button class="course-item title-quick-btn home-quick-btn" data-quick="home-lower">
+          <div class="course-title">中段＋下段</div>
+        </button>
+        <button class="course-item title-quick-btn home-quick-btn" data-quick="home-all">
+          <div class="course-title">全キー</div>
         </button>
         <button class="course-item title-quick-btn" data-quick="word">
           <div class="course-title">単語</div>
         </button>
-        <button class="course-item title-quick-btn" data-quick="easy">
-          <div class="course-title">初級</div>
-        </button>
-        <button class="course-item title-quick-btn" data-quick="normal">
-          <div class="course-title">中級</div>
-        </button>
       </div>
 
-      <div class="title-bottom-row">
-        <button class="course-item title-quick-btn" data-quick="hard">
-          <div class="course-title">上級</div>
-        </button>
-        <button class="course-item title-quick-btn title-settings-tile" id="title-settings-btn">
-          <div class="course-title">設定</div>
-        </button>
+      <div class="title-settings-group">
+        <div class="title-mode-row title-mode-row-3">
+          <button class="course-item title-quick-btn" data-quick="easy">
+            <div class="course-title">初級</div>
+          </button>
+          <button class="course-item title-quick-btn" data-quick="normal">
+            <div class="course-title">中級</div>
+          </button>
+          <button class="course-item title-quick-btn" data-quick="hard">
+            <div class="course-title">上級</div>
+          </button>
+        </div>
+
+        <div class="title-bottom-row">
+          <button class="toggle-chip" id="title-convert-chip">
+            <span class="chip-label">変換</span>
+            <strong>${escapeHtml(modeLabel(settings.convertMode))}</strong>
+          </button>
+          <button class="toggle-chip" id="title-bs-chip">
+            <span class="chip-label">ミス時BS</span>
+            <strong>${escapeHtml(backspaceModeLabel(settings.backspaceMode))}</strong>
+          </button>
+          <button class="toggle-chip" id="title-amount-chip">
+            <span class="chip-label">練習量</span>
+            <strong>${escapeHtml(amountChipLabel())}</strong>
+          </button>
+        </div>
       </div>
 
       <div class="title-credit">© こうめいラボ</div>
     </div>
   `;
 
+  app.querySelector("#title-convert-chip")?.addEventListener("click", () => {
+    const order: ConvertMode[] = ["none", "space", "space-enter"];
+    const nextIdx = (order.indexOf(settings.convertMode) + 1) % order.length;
+    settings.convertMode = order[nextIdx];
+    saveSettings();
+    render();
+  });
+  app.querySelector("#title-bs-chip")?.addEventListener("click", () => {
+    const order: BackspaceMode[] = ["none", "once", "all"];
+    const nextIdx = (order.indexOf(settings.backspaceMode) + 1) % order.length;
+    settings.backspaceMode = order[nextIdx];
+    saveSettings();
+    render();
+  });
+  app.querySelector("#title-amount-chip")?.addEventListener("click", () => {
+    cyclePracticeAmount();
+    render();
+  });
   app.querySelector("#title-settings-btn")?.addEventListener("click", () => {
     screen = "settings";
     render();
+  });
+  app.querySelector("#title-exit-btn")?.addEventListener("click", () => {
+    void exitApp();
   });
   app.querySelectorAll<HTMLButtonElement>("[data-title-rab]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1076,174 +1184,56 @@ function renderCourse() {
 
 function renderSettings() {
   app.innerHTML = `
-    <div class="card">
+    <div class="card settings-card">
       <div class="header">
         <div class="title-wrap">
           <h1>設定</h1>
-          <p>プレイスタイルに合わせてモードや難易度を選べます</p>
+          <p>音声・表示・アップデートの管理</p>
         </div>
+        <span class="version-badge">v${escapeHtml(pkg.version)}</span>
       </div>
 
-      <div class="settings-grid">
-        <div class="setting-row">
-          <div class="setting-label">変換モード（文節での Space 変換は任意・句読点の前でも変換OK）</div>
-          <div class="segmented">
-            <button class="seg-btn ${settings.convertMode === "none" ? "active" : ""}" data-mode="none">
-              通常モード
-              <small>変換・確定なし</small>
-            </button>
-            <button class="seg-btn ${settings.convertMode === "space" ? "active" : ""}" data-mode="space">
-              Space 変換
-              <small>Space で変換／ひらがなは Enter</small>
-            </button>
-            <button class="seg-btn ${settings.convertMode === "space-enter" ? "active" : ""}" data-mode="space-enter">
-              Space + Enter 確定
-              <small>実際の IME に近い操作</small>
-            </button>
+      <div class="settings-list">
+        <label class="settings-item" for="toggle-sound">
+          <div class="settings-item-info">
+            <div class="settings-item-title">効果音</div>
+            <div class="settings-item-desc">打鍵音・変換音・確定音・演出音を鳴らします</div>
           </div>
-        </div>
-
-        <div class="setting-row">
-          <div class="setting-label">ホームポジション練習</div>
-          <div class="segmented segmented-4">
-            <button class="seg-btn ${settings.difficulty === "home-mid" ? "active" : ""}" data-diff="home-mid">
-              中段のみ
-              <small>ASDFGHJKL</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "home-upper" ? "active" : ""}" data-diff="home-upper">
-              中段＋上段
-              <small>＋QWERTYUIOP</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "home-lower" ? "active" : ""}" data-diff="home-lower">
-              中段＋下段
-              <small>＋ZXCVBNM</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "home-all" ? "active" : ""}" data-diff="home-all">
-              全部のキー
-              <small>全段ミックス</small>
-            </button>
-          </div>
-          <div class="setting-label" style="margin-top: 8px;">難易度（お題ジャンル）</div>
-          <div class="segmented segmented-4">
-            <button class="seg-btn ${settings.difficulty === "word" ? "active" : ""}" data-diff="word">
-              単語
-              <small>身近な短い単語</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "easy" ? "active" : ""}" data-diff="easy">
-              初級
-              <small>短いあいさつ</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "normal" ? "active" : ""}" data-diff="normal">
-              中級
-              <small>日常会話</small>
-            </button>
-            <button class="seg-btn ${settings.difficulty === "hard" ? "active" : ""}" data-diff="hard">
-              上級
-              <small>丁寧・長めの文章</small>
-            </button>
-          </div>
-        </div>
-
-        <div class="setting-row">
-          <div class="setting-label">${
-            isHomeMode(settings.difficulty)
-              ? "練習量（文字数指定 / 時間制限）"
-              : "練習量（問題数指定 / 時間制限）"
-          }</div>
-          <div class="segmented">
-            ${[
-              { n: 5, label: isHomeMode(settings.difficulty) ? "20 文字" : "5 問" },
-              { n: 8, label: isHomeMode(settings.difficulty) ? "40 文字" : "8 問" },
-              { n: 12, label: isHomeMode(settings.difficulty) ? "60 文字" : "12 問" },
-            ]
-              .map(
-                (item) => `
-              <button class="seg-btn ${settings.timeLimitMinutes === 0 && settings.questionCount === item.n ? "active" : ""}" data-count="${item.n}">
-                ${item.label}
-              </button>`
-              )
-              .join("")}
-            ${([5, 8, 10] as const)
-              .map(
-                (min) => `
-              <button class="seg-btn ${settings.timeLimitMinutes === min ? "active" : ""}" data-time="${min}">
-                ${min} 分間
-              </button>`
-              )
-              .join("")}
-          </div>
-        </div>
-
-        <div class="toggles">
-          <label class="toggle">
+          <span class="switch">
             <input type="checkbox" id="toggle-sound" ${settings.soundEnabled ? "checked" : ""} />
-            効果音
-          </label>
-          <label class="toggle">
-            <input type="checkbox" id="toggle-fullscreen" ${fullscreenActive ? "checked" : ""} />
-            フルスクリーン（F11）
-          </label>
-          <div class="bs-option">
-            <span class="setting-label" style="margin-right: 4px;">ミス時BS:</span>
-            <button class="mini-btn ${settings.backspaceMode === "once" ? "active" : ""}" data-bs="once">1回</button>
-            <button class="mini-btn ${settings.backspaceMode === "all" ? "active" : ""}" data-bs="all">回数分</button>
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
+        <label class="settings-item" for="toggle-fullscreen">
+          <div class="settings-item-info">
+            <div class="settings-item-title">フルスクリーン表示</div>
+            <div class="settings-item-desc">画面いっぱいに表示します（どの画面でも F11 キーで切替可能）</div>
           </div>
-        </div>
-        <div class="toggles" style="justify-content: flex-start;">
-          <button class="mini-btn" id="check-update-btn" ${checkingUpdate ? "disabled" : ""}>
-            アップデートを確認
+          <span class="switch">
+            <input type="checkbox" id="toggle-fullscreen" ${fullscreenActive ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
+        <div class="settings-item settings-item-update">
+          <div class="settings-item-info">
+            <div class="settings-item-title">オンラインアップデート</div>
+            <div class="settings-item-desc">
+              ${updateStatus ? escapeHtml(updateStatus) : `現在バージョン v${escapeHtml(pkg.version)}（GitHub Releases から最新を確認）`}
+            </div>
+          </div>
+          <button class="secondary-btn update-check-btn" id="check-update-btn" ${checkingUpdate ? "disabled" : ""}>
+            ${checkingUpdate ? "確認中..." : "更新を確認"}
           </button>
-          ${updateStatus ? `<span class="setting-label">${escapeHtml(updateStatus)}</span>` : ""}
         </div>
       </div>
 
-      <div class="result-actions">
-        <button class="secondary-btn" id="settings-back-btn">タイトルへ戻る</button>
-        <button class="primary-btn" id="start-btn">この設定でスタート</button>
+      <div class="result-actions" style="margin-top: 22px;">
+        <button class="primary-btn" id="settings-back-btn">タイトルへ戻る</button>
       </div>
     </div>
   `;
-
-  app.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.convertMode = btn.dataset.mode as ConvertMode;
-      saveSettings();
-      render();
-    });
-  });
-
-  app.querySelectorAll<HTMLButtonElement>("[data-diff]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.difficulty = btn.dataset.diff as Difficulty;
-      saveSettings();
-      render();
-    });
-  });
-
-  app.querySelectorAll<HTMLButtonElement>("[data-count]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.timeLimitMinutes = 0;
-      settings.questionCount = Number(btn.dataset.count);
-      saveSettings();
-      render();
-    });
-  });
-
-  app.querySelectorAll<HTMLButtonElement>("[data-time]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.timeLimitMinutes = Number(btn.dataset.time) as 5 | 8 | 10;
-      saveSettings();
-      render();
-    });
-  });
-
-  app.querySelectorAll<HTMLButtonElement>("[data-bs]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.backspaceMode = btn.dataset.bs as BackspaceMode;
-      saveSettings();
-      render();
-    });
-  });
 
   app.querySelector<HTMLInputElement>("#toggle-sound")?.addEventListener("change", (ev) => {
     settings.soundEnabled = (ev.target as HTMLInputElement).checked;
@@ -1263,7 +1253,6 @@ function renderSettings() {
     screen = "title";
     render();
   });
-  app.querySelector("#start-btn")?.addEventListener("click", () => startGame());
 }
 
 function buildActionHint(s: ImeSession): string {
@@ -1695,6 +1684,7 @@ function renderResult() {
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
         <button class="secondary-btn" id="back-btn">タイトルへ戻る</button>
+        <button class="secondary-btn exit-btn" id="result-exit-btn">終了</button>
       </div>
     </div>
   `;
@@ -1706,6 +1696,9 @@ function renderResult() {
   app.querySelector("#back-btn")?.addEventListener("click", () => {
     screen = "title";
     render();
+  });
+  app.querySelector("#result-exit-btn")?.addEventListener("click", () => {
+    void exitApp();
   });
 }
 

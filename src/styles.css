@@ -55,12 +55,35 @@ body {
 /* 新タイトル画面 */
 .title-card {
   position: relative;
-  padding: 28px 28px 42px;
+  padding: 60px 28px 42px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
+}
+
+.title-corner-actions {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.exit-chip-btn {
+  height: 42px;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.exit-chip-btn:hover,
+.exit-btn:hover {
+  color: #fecaca;
+  border-color: var(--danger);
+  background: rgba(248, 113, 113, 0.16);
 }
 
 .title-top-actions {
@@ -210,21 +233,97 @@ body {
   gap: 10px;
 }
 
+.title-mode-row-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.title-mode-row-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.title-mode-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.title-settings-group {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-quick-btn {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.home-quick-btn:hover {
+  border-color: var(--success);
+  background: rgba(52, 211, 153, 0.18);
+}
+
 .title-bottom-row {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 10px;
 }
 
-.title-settings-tile {
-  border-color: var(--border);
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
   background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.title-settings-tile:hover {
+.toggle-chip:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.toggle-chip .chip-label {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+}
+
+.toggle-chip strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.gear-icon-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.gear-icon-btn:hover {
+  color: var(--warning);
   border-color: var(--warning);
   background: rgba(251, 191, 36, 0.14);
+}
+
+.gear-icon-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.gear-icon-btn:hover svg {
+  transform: rotate(30deg);
 }
 
 .title-quick-btn {
@@ -371,6 +470,107 @@ body {
 }
 
 /* 設定グリッド */
+.settings-card {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.settings-item:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.settings-item-update {
+  cursor: default;
+}
+
+.settings-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-item-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.settings-item-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* トグルスイッチ */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.switch input:checked + .switch-slider {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: var(--accent);
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(22px);
+  background: var(--accent);
+}
+
+.update-check-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .settings-grid {
   display: grid;
   gap: 12px;
@@ -1144,4 +1344,8 @@ body {
 
 .result-actions .secondary-btn {
   flex: 1;
+}
+
+.result-actions .exit-btn {
+  flex: 0.6;
 }

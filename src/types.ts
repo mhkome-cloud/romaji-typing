@@ -35,10 +35,11 @@ export interface Phrase {
 
 /**
  * 文章入力ミス時の Backspace 要件
+ * - "none": Backspace 不要（そのまま打ち直しOK）
  * - "once": Backspace を1回押せば誤入力をまとめて消去
  * - "all": 誤入力した回数だけ Backspace を押して1文字ずつ消去
  */
-export type BackspaceMode = "once" | "all";
+export type BackspaceMode = "none" | "once" | "all";
 
 export interface GameSettings {
   difficulty: Difficulty;
