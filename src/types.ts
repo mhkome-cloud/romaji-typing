@@ -57,6 +57,14 @@ export interface GameSettings {
   showCourseMenu: boolean;
   /** 起動時にアップデートを自動確認するか */
   autoCheckUpdate: boolean;
+  /** タイトル画面放置時にデモを自動再生するか */
+  demoEnabled: boolean;
+  /** タイトル画面で何分放置後にデモを開始するか */
+  demoIdleMinutes: 1 | 2 | 3 | 5 | 10;
+  /** デモ入力速度（1=遅い 〜 5=超速） */
+  demoSpeed: 1 | 2 | 3 | 4 | 5;
+  /** デモのタイポ発生率（0 / 1 / 10 %） */
+  demoTypoRate: 0 | 1 | 10;
 }
 
 export interface GameStats {

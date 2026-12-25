@@ -80,6 +80,10 @@ const DEFAULT_SETTINGS: GameSettings = {
   soundEnabled: true,
   showCourseMenu: true,
   autoCheckUpdate: true,
+  demoEnabled: true,
+  demoIdleMinutes: 2,
+  demoSpeed: 3,
+  demoTypoRate: 1,
 };
 
 let settings: GameSettings = loadSettings();
@@ -104,6 +108,29 @@ let elapsedMs = 0;
 let feedbackMessage = "";
 let stageFlash: "" | "miss" | "convert" = "";
 let stats: GameStats = createEmptyStats();
+
+// デモ再生モード用
+let demoActive = false;
+let demoStartedAt = 0;
+let demoStepTimer: number | null = null;
+let demoPrevDifficulty: Difficulty = "easy";
+let demoLastMouseX: number | null = null;
+let demoLastMouseY: number | null = null;
+let idleTimer: number | null = null;
+
+const DEMO_SPEED_MS: Record<GameSettings["demoSpeed"], number> = {
+  1: 420,
+  2: 280,
+  3: 185,
+  4: 120,
+  5: 70,
+};
+
+const QWERTY_NEIGHBORS: Record<string, string> = {
+  q: "wa", w: "qesa", e: "wrds", r: "etfd", t: "rygf", y: "tuhg", u: "yijh", i: "uokj", o: "iplk", p: "ol",
+  a: "qwsz", s: "awedxz", d: "serfcx", f: "drtgvc", g: "ftyhbv", h: "gyujnb", j: "huikmn", k: "jiolm", l: "kop",
+  z: "asx", x: "zsdc", c: "xdfv", v: "cfgb", b: "vghn", n: "bhjm", m: "njk",
+};
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
@@ -146,6 +173,16 @@ function loadSettings(): GameSettings {
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
         showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
         autoCheckUpdate: parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate,
+        demoEnabled: parsed.demoEnabled ?? DEFAULT_SETTINGS.demoEnabled,
+        demoIdleMinutes: [1, 2, 3, 5, 10].includes(parsed.demoIdleMinutes)
+          ? parsed.demoIdleMinutes
+          : DEFAULT_SETTINGS.demoIdleMinutes,
+        demoSpeed: [1, 2, 3, 4, 5].includes(parsed.demoSpeed)
+          ? parsed.demoSpeed
+          : DEFAULT_SETTINGS.demoSpeed,
+        demoTypoRate: [0, 1, 10].includes(parsed.demoTypoRate)
+          ? parsed.demoTypoRate
+          : DEFAULT_SETTINGS.demoTypoRate,
       };
     }
   } catch {
@@ -329,7 +366,7 @@ function startRabLesson(lessonNumber: number) {
 }
 
 function isTimedMode(): boolean {
-  return !activeRabLesson && settings.timeLimitMinutes > 0;
+  return !activeRabLesson && !demoActive && settings.timeLimitMinutes > 0;
 }
 
 function getDisplayTimerText(): string {
@@ -357,6 +394,8 @@ function appendMoreHomeLettersIfNeeded() {
 }
 
 function startGame(overrideDiff?: Difficulty) {
+  stopDemoTimers();
+  demoActive = false;
   activeRabLesson = null;
   if (overrideDiff) {
     settings.difficulty = overrideDiff;
@@ -631,7 +670,226 @@ async function toggleFullscreen(forceState?: boolean) {
   if (cb) cb.checked = fullscreenActive;
 }
 
+function stopDemoTimers() {
+  if (demoStepTimer !== null) {
+    window.clearTimeout(demoStepTimer);
+    demoStepTimer = null;
+  }
+}
+
+function clearIdleTimer() {
+  if (idleTimer !== null) {
+    window.clearTimeout(idleTimer);
+    idleTimer = null;
+  }
+}
+
+function resetIdleTimer() {
+  clearIdleTimer();
+  if (screen === "title" && settings.demoEnabled && !demoActive) {
+    idleTimer = window.setTimeout(() => {
+      if (screen === "title" && settings.demoEnabled && !demoActive) {
+        startDemo();
+      }
+    }, settings.demoIdleMinutes * 60 * 1000);
+  }
+}
+
+function pickTypoChar(expected: string): string {
+  const lower = expected.toLowerCase();
+  const neighbors = QWERTY_NEIGHBORS[lower];
+  if (neighbors && neighbors.length > 0) {
+    return neighbors[Math.floor(Math.random() * neighbors.length)];
+  }
+  const fallback = "asdfghjkl".replace(lower, "");
+  return fallback[Math.floor(Math.random() * fallback.length)] || "x";
+}
+
+function advanceDemoPhrase() {
+  stats.phrasesCompleted += 1;
+  phraseIdx += 1;
+  sound.phraseClear();
+  const pool = getPoolForDifficulty("word");
+  if (phraseIdx >= queue.length - 1 && pool.length > 0) {
+    queue.push(...shuffle(pool));
+  }
+  setupCurrentPhrase();
+  render();
+}
+
+function scheduleDemoStep(delayMs: number) {
+  stopDemoTimers();
+  if (!demoActive || screen !== "play") return;
+  demoStepTimer = window.setTimeout(() => {
+    stepDemo();
+  }, Math.max(30, Math.round(delayMs)));
+}
+
+function stepDemo() {
+  if (!demoActive || screen !== "play" || !session) return;
+  const base = DEMO_SPEED_MS[settings.demoSpeed] ?? 185;
+  const jitter = () => base * (0.82 + Math.random() * 0.36);
+
+  // 1) 誤入力バッファがあれば Backspace で消去
+  if (wrongBuffer.length > 0) {
+    if (getActiveBackspaceMode() === "once") {
+      wrongBuffer = "";
+    } else {
+      wrongBuffer = wrongBuffer.slice(0, -1);
+    }
+    sound.keyTap();
+    feedbackMessage =
+      wrongBuffer.length > 0
+        ? `あと ${wrongBuffer.length} 回 Backspace で消してください`
+        : "";
+    render();
+    scheduleDemoStep(base * 0.9);
+    return;
+  }
+
+  // 2) 変換可能なら Space で変換
+  const activeMode = getActiveConvertMode();
+  if (activeMode !== "none" && session.canConvertNow()) {
+    session.convertBuffer();
+    stats.totalKeys += 1;
+    stats.correctKeys += 1;
+    stats.convertCount += 1;
+    sound.convert();
+    if (session.isPhraseComplete) {
+      advanceDemoPhrase();
+      scheduleDemoStep(Math.max(420, base * 3.2));
+      return;
+    }
+    feedbackMessage = activeMode === "space-enter" ? "変換完了！ Enter で確定" : "";
+    render();
+    triggerFlash("convert");
+    scheduleDemoStep(base * 1.3);
+    return;
+  }
+
+  // 3) Enter 確定が必要なら Enter
+  if (activeMode === "space-enter" && session.canCommitNow()) {
+    session.commitBuffer();
+    stats.totalKeys += 1;
+    stats.correctKeys += 1;
+    sound.confirm();
+    if (session.isPhraseComplete) {
+      advanceDemoPhrase();
+      scheduleDemoStep(Math.max(420, base * 3.2));
+      return;
+    }
+    feedbackMessage = "";
+    render();
+    scheduleDemoStep(base * 1.2);
+    return;
+  }
+
+  // 4) 次の1文字を入力（設定された確率でタイポを発生させる）
+  const nextChar = session.getNextExpectedChar();
+  if (!nextChar) return;
+
+  const shouldTypo =
+    settings.demoTypoRate > 0 && Math.random() * 100 < settings.demoTypoRate;
+
+  if (shouldTypo) {
+    const wrongChar = pickTypoChar(nextChar);
+    stats.totalKeys += 1;
+    stats.missKeys += 1;
+    stats.missedCharCounts[nextChar] = (stats.missedCharCounts[nextChar] ?? 0) + 1;
+    if (isBackspaceRequired()) {
+      wrongBuffer = wrongChar;
+      feedbackMessage = "Backspace で誤入力を消してから続けてください";
+    }
+    sound.miss();
+    render();
+    triggerFlash("miss");
+    scheduleDemoStep(base * 1.45);
+    return;
+  }
+
+  session.inputChar(nextChar);
+  stats.totalKeys += 1;
+  stats.correctKeys += 1;
+  missCountedAtPos = false;
+  feedbackMessage = "";
+  sound.keyTap();
+
+  if (session.isPhraseComplete) {
+    advanceDemoPhrase();
+    scheduleDemoStep(Math.max(420, base * 3.2));
+    return;
+  }
+
+  render();
+  scheduleDemoStep(jitter());
+}
+
+function startDemo() {
+  clearIdleTimer();
+  stopDemoTimers();
+  demoPrevDifficulty = settings.difficulty;
+  settings.difficulty = "word";
+  activeRabLesson = null;
+  demoActive = true;
+  demoStartedAt = performance.now();
+  demoLastMouseX = null;
+  demoLastMouseY = null;
+
+  stats = createEmptyStats();
+  feedbackMessage = "";
+  stageFlash = "";
+  sound.enabled = settings.soundEnabled;
+  sound.preload();
+
+  const pool = getPoolForDifficulty("word");
+  queue = pool.length > 0 ? shuffle(pool) : [];
+  phraseIdx = 0;
+  homeLetters = [];
+  homeIdx = 0;
+  setupCurrentPhrase();
+
+  screen = "play";
+  startTime = performance.now();
+  elapsedMs = 0;
+  if (timerId !== null) window.clearInterval(timerId);
+  timerId = window.setInterval(() => {
+    if (screen === "play" && demoActive) {
+      elapsedMs = performance.now() - startTime;
+      const timerEl = document.querySelector("#live-timer");
+      if (timerEl) timerEl.textContent = formatTime(elapsedMs);
+    }
+  }, 200);
+
+  render();
+  scheduleDemoStep(450);
+}
+
+function stopDemoAndReturnToTitle() {
+  if (!demoActive) return;
+  stopDemoTimers();
+  demoActive = false;
+  settings.difficulty = demoPrevDifficulty;
+  if (timerId !== null) {
+    window.clearInterval(timerId);
+    timerId = null;
+  }
+  screen = "title";
+  render();
+}
+
 function handleKeyDown(e: KeyboardEvent) {
+  if (demoActive) {
+    if (performance.now() - demoStartedAt >= 200) {
+      e.preventDefault();
+      stopDemoAndReturnToTitle();
+    }
+    return;
+  }
+
+  if (screen === "title") {
+    resetIdleTimer();
+  }
+
   if (e.key === "F11" || e.code === "F11") {
     e.preventDefault();
     void toggleFullscreen();
@@ -1315,6 +1573,60 @@ function renderSettings() {
           </span>
         </label>
 
+        <div class="settings-item settings-item-demo">
+          <div class="demo-settings-header">
+            <div class="settings-item-info">
+              <div class="settings-item-title">デモ再生（単語入力）</div>
+              <div class="settings-item-desc">タイトル画面を放置すると自動で単語入力デモを再生します（マウス・キー操作で終了）</div>
+            </div>
+            <div class="demo-settings-header-actions">
+              <button class="secondary-btn demo-play-btn" id="demo-play-now-btn">今すぐ再生</button>
+              <label class="switch" for="toggle-demo-enabled" title="デモ自動再生の ON/OFF">
+                <input type="checkbox" id="toggle-demo-enabled" ${settings.demoEnabled ? "checked" : ""} />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="demo-controls-grid">
+            <div class="demo-control-row">
+              <span class="demo-control-label">放置時間</span>
+              <div class="seg-group">
+                ${([1, 2, 3, 5, 10] as const)
+                  .map(
+                    (m) =>
+                      `<button class="seg-btn ${settings.demoIdleMinutes === m ? "active" : ""}" data-demo-idle="${m}">${m}分</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="demo-control-row">
+              <span class="demo-control-label">入力速度</span>
+              <div class="seg-group">
+                ${([1, 2, 3, 4, 5] as const)
+                  .map(
+                    (s) =>
+                      `<button class="seg-btn ${settings.demoSpeed === s ? "active" : ""}" data-demo-speed="${s}">${s}</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="demo-control-row">
+              <span class="demo-control-label">タイポ率</span>
+              <div class="seg-group">
+                ${([0, 1, 10] as const)
+                  .map(
+                    (r) =>
+                      `<button class="seg-btn ${settings.demoTypoRate === r ? "active" : ""}" data-demo-typo="${r}">${r}%</button>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="settings-item settings-item-update">
           <div class="settings-item-info">
             <div class="settings-item-title">オンラインアップデート</div>
@@ -1352,6 +1664,39 @@ function renderSettings() {
   app.querySelector<HTMLInputElement>("#toggle-auto-update")?.addEventListener("change", (ev) => {
     settings.autoCheckUpdate = (ev.target as HTMLInputElement).checked;
     saveSettings();
+  });
+
+  app.querySelector<HTMLInputElement>("#toggle-demo-enabled")?.addEventListener("change", (ev) => {
+    settings.demoEnabled = (ev.target as HTMLInputElement).checked;
+    saveSettings();
+  });
+
+  app.querySelector<HTMLButtonElement>("#demo-play-now-btn")?.addEventListener("click", () => {
+    startDemo();
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-demo-idle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      settings.demoIdleMinutes = Number(btn.dataset.demoIdle) as GameSettings["demoIdleMinutes"];
+      saveSettings();
+      render();
+    });
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-demo-speed]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      settings.demoSpeed = Number(btn.dataset.demoSpeed) as GameSettings["demoSpeed"];
+      saveSettings();
+      render();
+    });
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-demo-typo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      settings.demoTypoRate = Number(btn.dataset.demoTypo) as GameSettings["demoTypoRate"];
+      saveSettings();
+      render();
+    });
   });
 
   app.querySelector<HTMLButtonElement>("#check-update-btn")?.addEventListener("click", () => {
@@ -1553,14 +1898,22 @@ function renderPlay() {
     <div class="card">
       <div class="play-topbar">
         <div>
-          <span class="badge">${
-            activeRabLesson
-              ? `第${String(activeRabLesson.number).padStart(2, "0")}講・${escapeHtml(activeRabLesson.title)}`
-              : modeLabel(settings.convertMode)
+          <span class="badge ${demoActive ? "demo-badge" : ""}">${
+            demoActive
+              ? `DEMO 単語入力（速度 ${settings.demoSpeed} / タイポ ${settings.demoTypoRate}%）`
+              : activeRabLesson
+                ? `第${String(activeRabLesson.number).padStart(2, "0")}講・${escapeHtml(activeRabLesson.title)}`
+                : modeLabel(settings.convertMode)
           }</span>
         </div>
         <div class="stats-pills">
-          <span class="pill">${isTimedMode() ? `完了 <strong>${stats.phrasesCompleted} 問</strong>` : `進捗 <strong>${phraseIdx + 1} / ${queue.length}</strong>`}</span>
+          <span class="pill">${
+            demoActive
+              ? `完了 <strong>${stats.phrasesCompleted} 語</strong>`
+              : isTimedMode()
+                ? `完了 <strong>${stats.phrasesCompleted} 問</strong>`
+                : `進捗 <strong>${phraseIdx + 1} / ${queue.length}</strong>`
+          }</span>
           <span class="pill">正確率 <strong>${accuracy}%</strong></span>
           <span class="pill">${isTimedMode() ? "残り" : "時間"} <strong id="live-timer">${getDisplayTimerText()}</strong></span>
         </div>
@@ -1598,13 +1951,21 @@ function renderPlay() {
       )}
 
       <div class="play-footer">
-        <span>変換回数: ${stats.convertCount} 回 / 変換・確定ミス: ${stats.convertMisses + stats.enterMisses} 回 / 通常ミス: ${stats.missKeys} 回</span>
-        <button class="secondary-btn" id="quit-btn">Esc でタイトルへ</button>
+        <span>${
+          demoActive
+            ? "デモ再生中：マウス操作 または いずれかのキーでタイトルへ戻ります"
+            : `変換回数: ${stats.convertCount} 回 / 変換・確定ミス: ${stats.convertMisses + stats.enterMisses} 回 / 通常ミス: ${stats.missKeys} 回`
+        }</span>
+        <button class="secondary-btn" id="quit-btn">${demoActive ? "タイトルへ戻る" : "Esc でタイトルへ"}</button>
       </div>
     </div>
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    if (demoActive) {
+      stopDemoAndReturnToTitle();
+      return;
+    }
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
@@ -1746,11 +2107,16 @@ function renderResult() {
 }
 
 function render() {
-  if (screen === "title") renderTitle();
-  else if (screen === "course") renderCourse();
-  else if (screen === "settings") renderSettings();
-  else if (screen === "play") renderPlay();
-  else renderResult();
+  if (screen === "title") {
+    renderTitle();
+    resetIdleTimer();
+  } else {
+    clearIdleTimer();
+    if (screen === "course") renderCourse();
+    else if (screen === "settings") renderSettings();
+    else if (screen === "play") renderPlay();
+    else renderResult();
+  }
 }
 
 async function tryLoadExternalPhrases() {
@@ -1769,6 +2135,43 @@ async function tryLoadExternalPhrases() {
 
 document.title = `日本語入力マスター v${pkg.version}`;
 window.addEventListener("keydown", handleKeyDown);
+window.addEventListener("mousemove", (e) => {
+  if (demoActive) {
+    if (performance.now() - demoStartedAt < 400) {
+      demoLastMouseX = e.clientX;
+      demoLastMouseY = e.clientY;
+      return;
+    }
+    if (demoLastMouseX === null || demoLastMouseY === null) {
+      demoLastMouseX = e.clientX;
+      demoLastMouseY = e.clientY;
+      return;
+    }
+    if (Math.hypot(e.clientX - demoLastMouseX, e.clientY - demoLastMouseY) >= 4) {
+      stopDemoAndReturnToTitle();
+    }
+  } else if (screen === "title") {
+    resetIdleTimer();
+  }
+});
+window.addEventListener("mousedown", () => {
+  if (demoActive) {
+    if (performance.now() - demoStartedAt >= 300) {
+      stopDemoAndReturnToTitle();
+    }
+  } else if (screen === "title") {
+    resetIdleTimer();
+  }
+});
+window.addEventListener("wheel", () => {
+  if (demoActive) {
+    if (performance.now() - demoStartedAt >= 300) {
+      stopDemoAndReturnToTitle();
+    }
+  } else if (screen === "title") {
+    resetIdleTimer();
+  }
+});
 render();
 void tryLoadExternalPhrases();
 if (settings.autoCheckUpdate) {

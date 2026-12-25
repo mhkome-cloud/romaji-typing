@@ -557,22 +557,24 @@ body {
 
 /* 設定グリッド */
 .settings-card {
-  max-width: 680px;
+  max-width: 700px;
   margin: 0 auto;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
 }
 
 .settings-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .settings-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
+  gap: 14px;
+  padding: 12px 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--bg);
@@ -587,6 +589,98 @@ body {
 
 .settings-item-update {
   cursor: default;
+}
+
+.settings-item-demo {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  cursor: default;
+}
+
+.demo-settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-settings-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.demo-play-btn {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.demo-play-btn:hover {
+  border-color: var(--success);
+  background: rgba(52, 211, 153, 0.22);
+  color: #ecfdf5;
+}
+
+.demo-controls-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(42, 57, 84, 0.7);
+}
+
+.demo-control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-control-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 72px;
+}
+
+.seg-group {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.seg-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: var(--accent);
+  color: #e0f2fe;
+}
+
+.demo-badge {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #fde68a;
 }
 
 .settings-item-info {
