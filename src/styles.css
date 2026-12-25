@@ -1951,20 +1951,47 @@ body {
   position: relative;
   z-index: 3;
   text-align: center;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  padding: 8px 14px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  padding: 10px 16px;
   margin-bottom: 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--bg);
-  border: 1px dashed var(--border);
+  border: 1px solid var(--border);
 }
 
 .result-stepup-note.achieved {
-  color: var(--success);
-  border-color: var(--success);
-  background: var(--ime-converted-bg);
+  border-color: var(--warning);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+}
+
+.stepup-rainbow-text {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #f43f5e,
+    #f97316,
+    #eab308,
+    #10b981,
+    #0ea5e9,
+    #8b5cf6,
+    #ec4899,
+    #f43f5e
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowLeftToRight 3.6s linear infinite;
+}
+
+@keyframes rainbowLeftToRight {
+  0% {
+    background-position: 260% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .result-header {

@@ -370,11 +370,11 @@ function startRabLesson(lessonNumber: number) {
   setupCurrentPhrase();
 
   screen = "play";
-  startTime = performance.now();
+  startTime = 0;
   elapsedMs = 0;
   if (timerId !== null) window.clearInterval(timerId);
   timerId = window.setInterval(() => {
-    if (screen === "play") {
+    if (screen === "play" && startTime > 0) {
       elapsedMs = performance.now() - startTime;
       const timerEl = document.querySelector("#live-timer");
       if (timerEl) timerEl.textContent = formatTime(elapsedMs);
@@ -448,11 +448,11 @@ function startGame(overrideDiff?: Difficulty) {
   }
 
   screen = "play";
-  startTime = performance.now();
+  startTime = 0;
   elapsedMs = 0;
   if (timerId !== null) window.clearInterval(timerId);
   timerId = window.setInterval(() => {
-    if (screen === "play") {
+    if (screen === "play" && startTime > 0) {
       elapsedMs = performance.now() - startTime;
       if (isTimedMode() && elapsedMs >= settings.timeLimitMinutes * 60 * 1000) {
         finishGame();
@@ -557,7 +557,7 @@ function finishGame() {
     window.clearInterval(timerId);
     timerId = null;
   }
-  stats.elapsedMs = performance.now() - startTime;
+  stats.elapsedMs = startTime > 0 ? performance.now() - startTime : 0;
   elapsedMs = stats.elapsedMs;
   screen = "result";
 
@@ -1066,6 +1066,11 @@ function handleKeyDown(e: KeyboardEvent) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "Shift" || e.key === "CapsLock" || e.key === "Tab" || e.key === "Process") {
     return;
+  }
+
+  // 最初の入力キーが押されたタイミングから時間・KPMの計測を開始する
+  if (startTime === 0) {
+    startTime = performance.now();
   }
 
   // ホームポジション 1文字練習モード（変換・確定なし）
@@ -2219,9 +2224,8 @@ function renderPlay() {
 }
 
 function renderResult() {
-  const { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect } =
+  const { kpm, score, accuracyScore, speedScore, isNoMiss, isPerfect } =
     computeMetrics();
-  const todayStr = new Date().toLocaleDateString("ja-JP");
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
@@ -2298,25 +2302,6 @@ function renderResult() {
                     : `${modeLabel(settings.convertMode)} / ${queue.length} 問`
           } / タイム ${formatTime(stats.elapsedMs)}</p>
         </div>
-        <div class="result-wipe">
-          <div class="wipe-row"><span class="wipe-label">日付</span><span class="wipe-val">${escapeHtml(todayStr)}</span></div>
-          <div class="wipe-row"><span class="wipe-label">難易度</span><span class="wipe-val">${escapeHtml(
-            activeRabLesson
-              ? `第${String(activeRabLesson.number).padStart(2, "0")}講`
-              : difficultyLabel(settings.difficulty)
-          )}</span></div>
-          ${
-            isTimedMode()
-              ? `<div class="wipe-row"><span class="wipe-label">入力数</span><span class="wipe-val wipe-good">${stats.phrasesCompleted} ${
-                  isAiueoMode(settings.difficulty)
-                    ? "行"
-                    : isHomeMode(settings.difficulty)
-                      ? "文字"
-                      : "問"
-                }</span></div>`
-              : `<div class="wipe-row"><span class="wipe-label">正確性</span><span class="wipe-val wipe-good">${accuracy}%</span></div>`
-          }
-        </div>
       </div>
 
       <div class="result-score-hero ${gradeInfo.cls}">
@@ -2324,7 +2309,7 @@ function renderResult() {
           <div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>
           <div class="score-big-row">
             <span class="score-big-num ${isClearGoal ? "rainbow-score" : ""}">${score}</span>
-            <span class="score-big-unit">/ 100点</span>
+            <span class="score-big-unit">点</span>
           </div>
           ${isNoMiss ? `<div class="nomiss-chip">ノーミス達成！</div>` : ""}
         </div>
@@ -2332,8 +2317,7 @@ function renderResult() {
         <div class="score-breakdown">
           <div class="breakdown-item">
             <div class="breakdown-head">
-              <span class="breakdown-label">正確性スコア</span>
-              <span class="breakdown-val good"><strong>${accuracyScore}</strong> / 60 点 <small>（正確率 ${accuracy}%）</small></span>
+              <span class="breakdown-label">正確性</span>
             </div>
             <div class="breakdown-track">
               <div class="breakdown-fill fill-acc" style="width: ${accPct}%"></div>
@@ -2342,8 +2326,7 @@ function renderResult() {
 
           <div class="breakdown-item">
             <div class="breakdown-head">
-              <span class="breakdown-label">速さスコア</span>
-              <span class="breakdown-val accent"><strong>${speedScore}</strong> / 40 点 <small>（${kpm} / 基準 ${targetKpm} KPM）</small></span>
+              <span class="breakdown-label">速さ</span>
             </div>
             <div class="breakdown-track">
               <div class="breakdown-fill fill-spd" style="width: ${spdPct}%"></div>
@@ -2381,8 +2364,8 @@ function renderResult() {
         </div>
       </div>
 
-      <div class="result-stepup-note ${score >= 85 ? "achieved" : ""}">
-        ${score >= 85 ? "✨ 85点以上クリア！ " : ""}3回連続で85点以上達成なら次のレベルに挑戦しましょう
+      <div class="result-stepup-note ${isClearGoal ? "achieved" : ""}">
+        <span class="stepup-rainbow-text">${isClearGoal ? "✨ 85点以上クリア！ " : ""}3回連続で85点以上達成なら次のレベルに挑戦しましょう</span>
       </div>
 
       <div class="result-actions">
