@@ -9,15 +9,13 @@
       {
         "id": "r01-1",
         "difficulty": "easy",
-        "category": "第01講・母音",
-        "chunks": [
-          { "kana": "あいうえお", "display": "あいうえお" }
-        ]
+        "category": "基礎練習 01・母音",
+        "chunks": [{ "kana": "あいうえお", "display": "あいうえお" }]
       },
       {
         "id": "r01-2",
         "difficulty": "easy",
-        "category": "第01講・母音",
+        "category": "基礎練習 01・母音",
         "chunks": [
           { "kana": "あおい", "display": "あおい" },
           { "kana": "いえ", "display": "いえ" }
@@ -26,7 +24,7 @@
       {
         "id": "r01-3",
         "difficulty": "easy",
-        "category": "第01講・基本",
+        "category": "基礎練習 01・母音",
         "chunks": [
           { "kana": "うえ", "display": "うえ" },
           { "kana": "おおい", "display": "おおい" },
@@ -36,7 +34,27 @@
       {
         "id": "r01-4",
         "difficulty": "easy",
-        "category": "第01講・基本",
+        "category": "基礎練習 01・母音",
+        "chunks": [
+          { "kana": "あい", "display": "あい" },
+          { "kana": "うお", "display": "うお" },
+          { "kana": "え", "display": "え" }
+        ]
+      },
+      {
+        "id": "r01-5",
+        "difficulty": "easy",
+        "category": "基礎練習 01・母音",
+        "chunks": [
+          { "kana": "おい", "display": "おい" },
+          { "kana": "いう", "display": "いう" },
+          { "kana": "あおい", "display": "あおい" }
+        ]
+      },
+      {
+        "id": "r01-6",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
         "chunks": [
           { "kana": "か", "display": "か" },
           { "kana": "き", "display": "き" },
@@ -46,12 +64,86 @@
         ]
       },
       {
-        "id": "r01-5",
+        "id": "r01-7",
         "difficulty": "easy",
-        "category": "第01講・基本",
+        "category": "基礎練習 01・か行",
         "chunks": [
           { "kana": "えき", "display": "えき" },
           { "kana": "いけ", "display": "いけ" },
+          { "kana": "こえ", "display": "こえ" }
+        ]
+      },
+      {
+        "id": "r01-8",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
+        "chunks": [
+          { "kana": "かお", "display": "かお" },
+          { "kana": "かき", "display": "かき" },
+          { "kana": "くき", "display": "くき" }
+        ]
+      },
+      {
+        "id": "r01-9",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
+        "chunks": [
+          { "kana": "あか", "display": "あか" },
+          { "kana": "あき", "display": "あき" },
+          { "kana": "おか", "display": "おか" }
+        ]
+      },
+      {
+        "id": "r01-10",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
+        "chunks": [
+          { "kana": "きく", "display": "きく" },
+          { "kana": "かく", "display": "かく" },
+          { "kana": "おく", "display": "おく" }
+        ]
+      },
+      {
+        "id": "r01-11",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
+        "chunks": [
+          { "kana": "いか", "display": "いか" },
+          { "kana": "こい", "display": "こい" },
+          { "kana": "けい", "display": "けい" }
+        ]
+      },
+      {
+        "id": "r01-12",
+        "difficulty": "easy",
+        "category": "基礎練習 01・か行",
+        "chunks": [{ "kana": "かきくけこ", "display": "かきくけこ" }]
+      },
+      {
+        "id": "r01-13",
+        "difficulty": "easy",
+        "category": "基礎練習 01・まとめ",
+        "chunks": [
+          { "kana": "あかい", "display": "あかい" },
+          { "kana": "かお", "display": "かお" }
+        ]
+      },
+      {
+        "id": "r01-14",
+        "difficulty": "easy",
+        "category": "基礎練習 01・まとめ",
+        "chunks": [
+          { "kana": "おおきい", "display": "おおきい" },
+          { "kana": "いけ", "display": "いけ" }
+        ]
+      },
+      {
+        "id": "r01-15",
+        "difficulty": "easy",
+        "category": "基礎練習 01・まとめ",
+        "chunks": [
+          { "kana": "あおい", "display": "あおい" },
+          { "kana": "えき", "display": "えき" },
           { "kana": "こえ", "display": "こえ" }
         ]
       }
@@ -67,7 +159,7 @@
       {
         "id": "r02-1",
         "difficulty": "normal",
-        "category": "第02講・拗音",
+        "category": "基礎練習 02・拗音",
         "chunks": [
           { "kana": "きゃく", "display": "きゃく" },
           { "kana": "しゅみ", "display": "しゅみ" },
@@ -77,7 +169,7 @@
       {
         "id": "r02-2",
         "difficulty": "normal",
-        "category": "第02講・拗音",
+        "category": "基礎練習 02・拗音",
         "chunks": [
           { "kana": "きょうと", "display": "きょうと" },
           { "kana": "りょこう", "display": "りょこう" }
@@ -86,7 +178,7 @@
       {
         "id": "r02-3",
         "difficulty": "normal",
-        "category": "第02講・拗音",
+        "category": "基礎練習 02・拗音",
         "chunks": [
           { "kana": "しゃしん", "display": "しゃしん" },
           { "kana": "じゅんび", "display": "じゅんび" }
@@ -95,18 +187,108 @@
       {
         "id": "r02-4",
         "difficulty": "normal",
-        "category": "第02講・外来語",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "きゃべつ", "display": "きゃべつ" },
+          { "kana": "きゅうり", "display": "きゅうり" }
+        ]
+      },
+      {
+        "id": "r02-5",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "しゅくだい", "display": "しゅくだい" },
+          { "kana": "しょくじ", "display": "しょくじ" }
+        ]
+      },
+      {
+        "id": "r02-6",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "ちゃいろ", "display": "ちゃいろ" },
+          { "kana": "ちゅうしゃ", "display": "ちゅうしゃ" }
+        ]
+      },
+      {
+        "id": "r02-7",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "ひゃく", "display": "ひゃく" },
+          { "kana": "びょういん", "display": "びょういん" }
+        ]
+      },
+      {
+        "id": "r02-8",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "みゃく", "display": "みゃく" },
+          { "kana": "りょうり", "display": "りょうり" }
+        ]
+      },
+      {
+        "id": "r02-9",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "ぎゅうにゅう", "display": "ぎゅうにゅう" },
+          { "kana": "ぎょうざ", "display": "ぎょうざ" }
+        ]
+      },
+      {
+        "id": "r02-10",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "じゅうしょ", "display": "じゅうしょ" },
+          { "kana": "じょうず", "display": "じょうず" }
+        ]
+      },
+      {
+        "id": "r02-11",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "びょうき", "display": "びょうき" },
+          { "kana": "ぴょん", "display": "ぴょん" }
+        ]
+      },
+      {
+        "id": "r02-12",
+        "difficulty": "normal",
+        "category": "基礎練習 02・拗音",
+        "chunks": [
+          { "kana": "にゅうがく", "display": "にゅうがく" },
+          { "kana": "にゅーす", "display": "ニュース" }
+        ]
+      },
+      {
+        "id": "r02-13",
+        "difficulty": "normal",
+        "category": "基礎練習 02・外来語",
         "chunks": [
           { "kana": "かふぇ", "display": "カフェ" },
           { "kana": "ふぁいる", "display": "ファイル" }
         ]
       },
       {
-        "id": "r02-5",
+        "id": "r02-14",
         "difficulty": "normal",
-        "category": "第02講・外来語",
+        "category": "基礎練習 02・外来語",
         "chunks": [
           { "kana": "てぃーたいむ", "display": "ティータイム" },
+          { "kana": "ふぉーく", "display": "フォーク" }
+        ]
+      },
+      {
+        "id": "r02-15",
+        "difficulty": "normal",
+        "category": "基礎練習 02・外来語",
+        "chunks": [
+          { "kana": "ぱーてぃー", "display": "パーティー" },
           { "kana": "でぃーぶいでぃー", "display": "DVD" }
         ]
       }
@@ -122,37 +304,146 @@
       {
         "id": "r03-1",
         "difficulty": "easy",
-        "category": "第03講・50音",
+        "category": "基礎練習 03・50音",
+        "chunks": [
+          { "kana": "あいうえお", "display": "あいうえお" },
+          { "kana": "かきくけこ", "display": "かきくけこ" }
+        ]
+      },
+      {
+        "id": "r03-2",
+        "difficulty": "easy",
+        "category": "基礎練習 03・50音",
         "chunks": [
           { "kana": "さしすせそ", "display": "さしすせそ" },
           { "kana": "たちつてと", "display": "たちつてと" }
         ]
       },
       {
-        "id": "r03-2",
+        "id": "r03-3",
         "difficulty": "easy",
-        "category": "第03講・50音",
+        "category": "基礎練習 03・50音",
         "chunks": [
           { "kana": "なにぬねの", "display": "なにぬねの" },
           { "kana": "はひふへほ", "display": "はひふへほ" }
         ]
       },
       {
-        "id": "r03-3",
+        "id": "r03-4",
         "difficulty": "easy",
-        "category": "第03講・50音",
+        "category": "基礎練習 03・50音",
         "chunks": [
           { "kana": "まみむめも", "display": "まみむめも" },
           { "kana": "やゆよ", "display": "やゆよ" }
         ]
       },
       {
-        "id": "r03-4",
+        "id": "r03-5",
         "difficulty": "easy",
-        "category": "第03講・50音",
+        "category": "基礎練習 03・50音",
         "chunks": [
           { "kana": "らりるれろ", "display": "らりるれろ" },
           { "kana": "わをん", "display": "わをん" }
+        ]
+      },
+      {
+        "id": "r03-6",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "あさ", "display": "あさ" },
+          { "kana": "すし", "display": "すし" },
+          { "kana": "そら", "display": "そら" }
+        ]
+      },
+      {
+        "id": "r03-7",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "たけ", "display": "たけ" },
+          { "kana": "つき", "display": "つき" },
+          { "kana": "てら", "display": "てら" }
+        ]
+      },
+      {
+        "id": "r03-8",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "なつ", "display": "なつ" },
+          { "kana": "にく", "display": "にく" },
+          { "kana": "ねこ", "display": "ねこ" }
+        ]
+      },
+      {
+        "id": "r03-9",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "はな", "display": "はな" },
+          { "kana": "ひと", "display": "ひと" },
+          { "kana": "ほし", "display": "ほし" }
+        ]
+      },
+      {
+        "id": "r03-10",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "まち", "display": "まち" },
+          { "kana": "みち", "display": "みち" },
+          { "kana": "もり", "display": "もり" }
+        ]
+      },
+      {
+        "id": "r03-11",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "やま", "display": "やま" },
+          { "kana": "ゆき", "display": "ゆき" },
+          { "kana": "よる", "display": "よる" }
+        ]
+      },
+      {
+        "id": "r03-12",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "らく", "display": "らく" },
+          { "kana": "りす", "display": "りす" },
+          { "kana": "るす", "display": "るす" }
+        ]
+      },
+      {
+        "id": "r03-13",
+        "difficulty": "easy",
+        "category": "基礎練習 03・単語",
+        "chunks": [
+          { "kana": "わに", "display": "わに" },
+          { "kana": "かわ", "display": "かわ" },
+          { "kana": "ほん", "display": "ほん" }
+        ]
+      },
+      {
+        "id": "r03-14",
+        "difficulty": "easy",
+        "category": "基礎練習 03・まとめ",
+        "chunks": [
+          { "kana": "さくら", "display": "さくら" },
+          { "kana": "たぬき", "display": "たぬき" },
+          { "kana": "とけい", "display": "とけい" }
+        ]
+      },
+      {
+        "id": "r03-15",
+        "difficulty": "easy",
+        "category": "基礎練習 03・まとめ",
+        "chunks": [
+          { "kana": "ひまわり", "display": "ひまわり" },
+          { "kana": "あさがお", "display": "あさがお" },
+          { "kana": "くつした", "display": "くつした" }
         ]
       }
     ]
@@ -167,7 +458,7 @@
       {
         "id": "r04-1",
         "difficulty": "normal",
-        "category": "第04講・濁音",
+        "category": "基礎練習 04・濁音",
         "chunks": [
           { "kana": "がぎぐげご", "display": "がぎぐげご" },
           { "kana": "ざじずぜぞ", "display": "ざじずぜぞ" }
@@ -176,7 +467,7 @@
       {
         "id": "r04-2",
         "difficulty": "normal",
-        "category": "第04講・濁音",
+        "category": "基礎練習 04・濁音",
         "chunks": [
           { "kana": "だぢづでど", "display": "だぢづでど" },
           { "kana": "ばびぶべぼ", "display": "ばびぶべぼ" }
@@ -185,19 +476,127 @@
       {
         "id": "r04-3",
         "difficulty": "normal",
-        "category": "第04講・半濁音",
-        "chunks": [
-          { "kana": "ぱぴぷぺぽ", "display": "ぱぴぷぺぽ" }
-        ]
+        "category": "基礎練習 04・半濁音",
+        "chunks": [{ "kana": "ぱぴぷぺぽ", "display": "ぱぴぷぺぽ" }]
       },
       {
         "id": "r04-4",
         "difficulty": "normal",
-        "category": "第04講・練習",
+        "category": "基礎練習 04・濁音",
+        "chunks": [
+          { "kana": "かぎ", "display": "かぎ" },
+          { "kana": "めがね", "display": "めがね" },
+          { "kana": "たまご", "display": "たまご" }
+        ]
+      },
+      {
+        "id": "r04-5",
+        "difficulty": "normal",
+        "category": "基礎練習 04・濁音",
+        "chunks": [
+          { "kana": "かぜ", "display": "かぜ" },
+          { "kana": "みず", "display": "みず" },
+          { "kana": "ちず", "display": "ちず" }
+        ]
+      },
+      {
+        "id": "r04-6",
+        "difficulty": "normal",
+        "category": "基礎練習 04・濁音",
+        "chunks": [
+          { "kana": "まど", "display": "まど" },
+          { "kana": "てがみ", "display": "てがみ" },
+          { "kana": "からだ", "display": "からだ" }
+        ]
+      },
+      {
+        "id": "r04-7",
+        "difficulty": "normal",
+        "category": "基礎練習 04・濁音",
+        "chunks": [
+          { "kana": "かばん", "display": "かばん" },
+          { "kana": "えび", "display": "えび" },
+          { "kana": "なべ", "display": "なべ" }
+        ]
+      },
+      {
+        "id": "r04-8",
+        "difficulty": "normal",
+        "category": "基礎練習 04・半濁音",
+        "chunks": [
+          { "kana": "ぱん", "display": "ぱん" },
+          { "kana": "えんぴつ", "display": "えんぴつ" },
+          { "kana": "たんぽぽ", "display": "たんぽぽ" }
+        ]
+      },
+      {
+        "id": "r04-9",
+        "difficulty": "normal",
+        "category": "基礎練習 04・練習",
         "chunks": [
           { "kana": "でんわ", "display": "でんわ" },
           { "kana": "ぱそこん", "display": "パソコン" },
           { "kana": "がっこう", "display": "がっこう" }
+        ]
+      },
+      {
+        "id": "r04-10",
+        "difficulty": "normal",
+        "category": "基礎練習 04・練習",
+        "chunks": [
+          { "kana": "りんご", "display": "りんご" },
+          { "kana": "ぶどう", "display": "ぶどう" },
+          { "kana": "ばなな", "display": "バナナ" }
+        ]
+      },
+      {
+        "id": "r04-11",
+        "difficulty": "normal",
+        "category": "基礎練習 04・練習",
+        "chunks": [
+          { "kana": "ざっし", "display": "ざっし" },
+          { "kana": "じしょ", "display": "じしょ" },
+          { "kana": "ずぼん", "display": "ずぼん" }
+        ]
+      },
+      {
+        "id": "r04-12",
+        "difficulty": "normal",
+        "category": "基礎練習 04・練習",
+        "chunks": [
+          { "kana": "だいがく", "display": "だいがく" },
+          { "kana": "どうぶつ", "display": "どうぶつ" },
+          { "kana": "でぐち", "display": "でぐち" }
+        ]
+      },
+      {
+        "id": "r04-13",
+        "difficulty": "normal",
+        "category": "基礎練習 04・練習",
+        "chunks": [
+          { "kana": "びじゅつ", "display": "びじゅつ" },
+          { "kana": "べんとう", "display": "べんとう" },
+          { "kana": "ぼうし", "display": "ぼうし" }
+        ]
+      },
+      {
+        "id": "r04-14",
+        "difficulty": "normal",
+        "category": "基礎練習 04・半濁音",
+        "chunks": [
+          { "kana": "ぴあの", "display": "ピアノ" },
+          { "kana": "ぽすと", "display": "ポスト" },
+          { "kana": "ぷーる", "display": "プール" }
+        ]
+      },
+      {
+        "id": "r04-15",
+        "difficulty": "normal",
+        "category": "基礎練習 04・まとめ",
+        "chunks": [
+          { "kana": "たんじょうび", "display": "たんじょうび" },
+          { "kana": "ぎんこう", "display": "ぎんこう" },
+          { "kana": "でんしゃ", "display": "でんしゃ" }
         ]
       }
     ]
@@ -212,7 +611,7 @@
       {
         "id": "r05-1",
         "difficulty": "normal",
-        "category": "第05講・ん",
+        "category": "基礎練習 05・ん",
         "chunks": [
           { "kana": "しんぶん、", "display": "新聞、" },
           { "kana": "あんない、", "display": "案内、" },
@@ -222,7 +621,7 @@
       {
         "id": "r05-2",
         "difficulty": "normal",
-        "category": "第05講・長音",
+        "category": "基礎練習 05・長音",
         "chunks": [
           { "kana": "こーひー、", "display": "コーヒー、" },
           { "kana": "らーめん、", "display": "ラーメン、" },
@@ -232,7 +631,7 @@
       {
         "id": "r05-3",
         "difficulty": "normal",
-        "category": "第05講・句読点",
+        "category": "基礎練習 05・句読点",
         "chunks": [
           { "kana": "きょうは", "display": "今日は" },
           { "kana": "いいてんき、", "display": "いい天気、" },
@@ -242,12 +641,124 @@
       {
         "id": "r05-4",
         "difficulty": "normal",
-        "category": "第05講・長音",
+        "category": "基礎練習 05・長音",
         "chunks": [
           { "kana": "すーぱー", "display": "スーパー" },
           { "kana": "で", "display": "で" },
           { "kana": "ばたーを", "display": "バターを" },
           { "kana": "かいます。", "display": "買います。" }
+        ]
+      },
+      {
+        "id": "r05-5",
+        "difficulty": "normal",
+        "category": "基礎練習 05・ん",
+        "chunks": [
+          { "kana": "かんじ、", "display": "漢字、" },
+          { "kana": "てんき、", "display": "天気、" },
+          { "kana": "げんき。", "display": "元気。" }
+        ]
+      },
+      {
+        "id": "r05-6",
+        "difficulty": "normal",
+        "category": "基礎練習 05・ん",
+        "chunks": [
+          { "kana": "せんせい、", "display": "先生、" },
+          { "kana": "うんてん、", "display": "運転、" },
+          { "kana": "あんしん。", "display": "安心。" }
+        ]
+      },
+      {
+        "id": "r05-7",
+        "difficulty": "normal",
+        "category": "基礎練習 05・長音",
+        "chunks": [
+          { "kana": "のーと、", "display": "ノート、" },
+          { "kana": "ぺーじ、", "display": "ページ、" },
+          { "kana": "かーど。", "display": "カード。" }
+        ]
+      },
+      {
+        "id": "r05-8",
+        "difficulty": "normal",
+        "category": "基礎練習 05・長音",
+        "chunks": [
+          { "kana": "てーぶる、", "display": "テーブル、" },
+          { "kana": "かーてん、", "display": "カーテン、" },
+          { "kana": "そふぁー。", "display": "ソファー。" }
+        ]
+      },
+      {
+        "id": "r05-9",
+        "difficulty": "normal",
+        "category": "基礎練習 05・長音",
+        "chunks": [
+          { "kana": "ちーず、", "display": "チーズ、" },
+          { "kana": "かれー、", "display": "カレー、" },
+          { "kana": "すーぷ。", "display": "スープ。" }
+        ]
+      },
+      {
+        "id": "r05-10",
+        "difficulty": "normal",
+        "category": "基礎練習 05・ん",
+        "chunks": [
+          { "kana": "にほん、", "display": "日本、" },
+          { "kana": "おんせん、", "display": "温泉、" },
+          { "kana": "まんかい。", "display": "満開。" }
+        ]
+      },
+      {
+        "id": "r05-11",
+        "difficulty": "normal",
+        "category": "基礎練習 05・実践",
+        "chunks": [
+          { "kana": "ぱそこん", "display": "パソコン" },
+          { "kana": "で", "display": "で" },
+          { "kana": "めーるを", "display": "メールを" },
+          { "kana": "おくります。", "display": "送ります。" }
+        ]
+      },
+      {
+        "id": "r05-12",
+        "difficulty": "normal",
+        "category": "基礎練習 05・実践",
+        "chunks": [
+          { "kana": "こうえん", "display": "公園" },
+          { "kana": "で", "display": "で" },
+          { "kana": "らんにんぐを", "display": "ランニングを" },
+          { "kana": "します。", "display": "します。" }
+        ]
+      },
+      {
+        "id": "r05-13",
+        "difficulty": "normal",
+        "category": "基礎練習 05・実践",
+        "chunks": [
+          { "kana": "あさごはんに", "display": "朝ごはんに" },
+          { "kana": "とーすとと", "display": "トーストと" },
+          { "kana": "こーひー。", "display": "コーヒー。" }
+        ]
+      },
+      {
+        "id": "r05-14",
+        "difficulty": "normal",
+        "category": "基礎練習 05・実践",
+        "chunks": [
+          { "kana": "ほーむ", "display": "ホーム" },
+          { "kana": "ぽじしょんを", "display": "ポジションを" },
+          { "kana": "いしきします。", "display": "意識します。" }
+        ]
+      },
+      {
+        "id": "r05-15",
+        "difficulty": "normal",
+        "category": "基礎練習 05・まとめ",
+        "chunks": [
+          { "kana": "あんぜんな", "display": "安全な" },
+          { "kana": "うんてんを", "display": "運転を" },
+          { "kana": "こころがけます。", "display": "心がけます。" }
         ]
       }
     ]
