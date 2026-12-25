@@ -1569,7 +1569,7 @@ function renderTitle() {
         </div>
 
         <div class="title-settings-group">
-          <div class="title-block-label">目指せタッチタイピングへの道</div>
+          <div class="title-block-label">タッチタイピングへの道</div>
           ${basicsRowHtml}
           ${sentenceRowHtml}
           ${optionChipsHtml}
@@ -1593,7 +1593,7 @@ function renderTitle() {
         </div>
 
         <div class="title-settings-group">
-          <div class="title-block-label">目指せタッチタイピングへの道</div>
+          <div class="title-block-label">タッチタイピングへの道</div>
           ${basicsRowHtml}
           ${sentenceRowHtml}
           ${optionChipsHtml}
