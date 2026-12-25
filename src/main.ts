@@ -2213,7 +2213,7 @@ function renderEditor() {
                   </div>`
                     )
                     .join("")
-                : `<div class="editor-empty-hint">上の入力欄から「よみがな」と「表示」を追加してください。</div>`
+                : `<div class="editor-empty-hint">上の入力欄から追加するか、<br>.csv / .txt / .json ファイルをここへドラッグ＆ドロップしてください。</div>`
             }
           </div>
 
@@ -2915,8 +2915,96 @@ async function tryLoadExternalWordSets() {
   }
 }
 
+async function handleEditorDroppedFiles(paths: string[]) {
+  const validFiles: ExternalWordSetFile[] = [];
+  for (const p of paths) {
+    try {
+      const file = await invoke<ExternalWordSetFile>("read_wordset_file", { path: p });
+      validFiles.push(file);
+    } catch {
+      // 非対応ファイルはスキップ
+    }
+  }
+  if (validFiles.length === 0) {
+    editorStatus = "対応形式（.csv / .txt / .json）のファイルをドロップしてください。";
+    render();
+    return;
+  }
+
+  if (validFiles.length === 1) {
+    const f = validFiles[0];
+    const parsed = parseExternalWordSetFile(f);
+    if (parsed.length === 0) {
+      editorStatus = `「${f.name}」から有効な単語を読み込めませんでした。`;
+      render();
+      return;
+    }
+    editorSelectedName = "";
+    editorSetName = f.name;
+    editorEntries = parsed.map((p) => ({
+      kana: p.chunks.map((c) => c.kana).join(""),
+      display: p.chunks.map((c) => c.display).join(""),
+    }));
+    editorStatus = `「${f.name}」を読み込みました（${editorEntries.length}問）。確認して保存を押してください。`;
+    render();
+    return;
+  }
+
+  // 複数ファイルの場合はまとめて wordsets へ保存
+  let savedCount = 0;
+  let lastSaved = "";
+  for (const f of validFiles) {
+    const parsed = parseExternalWordSetFile(f);
+    if (parsed.length === 0) continue;
+    const csv =
+      parsed
+        .map(
+          (p) =>
+            `${p.chunks.map((c) => c.kana).join("")},${p.chunks.map((c) => c.display).join("")}`
+        )
+        .join("\n") + "\n";
+    try {
+      await invoke<string>("save_external_wordset", { name: f.name, content: csv });
+      savedCount += 1;
+      lastSaved = f.name;
+    } catch {
+      // ignore individual error
+    }
+  }
+  await tryLoadExternalWordSets();
+  if (savedCount > 0) {
+    openEditorScreen(lastSaved);
+    editorStatus = `${savedCount}件のファイルを wordsets へ追加しました！`;
+    render();
+  } else {
+    editorStatus = "有効な単語データを読み込めませんでした。";
+    render();
+  }
+}
+
+async function setupEditorDragDrop() {
+  try {
+    const win = getCurrentWindow();
+    await win.onDragDropEvent((event) => {
+      if (screen !== "editor") return;
+      const card = document.querySelector(".editor-card");
+      if (event.payload.type === "over" || event.payload.type === "enter") {
+        card?.classList.add("drop-active");
+      } else if (event.payload.type === "leave") {
+        card?.classList.remove("drop-active");
+      } else if (event.payload.type === "drop") {
+        card?.classList.remove("drop-active");
+        void handleEditorDroppedFiles(event.payload.paths);
+      }
+    });
+  } catch {
+    // ブラウザ実行時は無視
+  }
+}
+
 async function initApp() {
   await tryLoadExternalWordSets();
+  void setupEditorDragDrop();
   try {
     launchedAsEditor = await invoke<boolean>("is_editor_launch");
   } catch {

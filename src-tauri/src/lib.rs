@@ -102,6 +102,30 @@ fn save_external_wordset(name: String, content: String) -> Result<String, String
 }
 
 #[tauri::command]
+fn read_wordset_file(path: String) -> Result<ExternalWordSetFile, String> {
+    let p = PathBuf::from(&path);
+    if !p.is_file() {
+        return Err("ファイルが見つかりませんでした".to_string());
+    }
+    let ext = p
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|s| s.to_lowercase())
+        .unwrap_or_default();
+    if ext != "csv" && ext != "txt" && ext != "json" {
+        return Err("対応形式は .csv / .txt / .json のみです".to_string());
+    }
+    let name = p
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or_default()
+        .to_string();
+    let content =
+        fs::read_to_string(&p).map_err(|e| format!("ファイルの読み込みに失敗しました: {e}"))?;
+    Ok(ExternalWordSetFile { name, ext, content })
+}
+
+#[tauri::command]
 fn delete_external_wordset(name: String) -> Result<(), String> {
     let safe_name = sanitize_wordset_name(&name)?;
     let dir = wordsets_dir().ok_or_else(|| "フォルダを取得できませんでした".to_string())?;
@@ -124,6 +148,7 @@ pub fn run() {
             get_wordsets_dir,
             load_external_wordsets,
             save_external_wordset,
+            read_wordset_file,
             delete_external_wordset
         ])
         .run(tauri::generate_context!())

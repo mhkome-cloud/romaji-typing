@@ -1134,6 +1134,12 @@ body {
 .editor-card {
   max-width: 820px;
   margin: 0 auto;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.editor-card.drop-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ime-bg), var(--card-shadow);
 }
 
 .editor-top-actions {
