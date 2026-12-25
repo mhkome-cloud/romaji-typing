@@ -626,55 +626,18 @@ body {
   color: #ecfdf5;
 }
 
-.demo-controls-grid {
+.demo-chip-row {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
   padding-top: 8px;
   border-top: 1px solid rgba(42, 57, 84, 0.7);
 }
 
-.demo-control-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.demo-control-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  min-width: 72px;
-}
-
-.seg-group {
-  display: inline-flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.seg-btn {
-  padding: 5px 11px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.14s ease;
-}
-
-.seg-btn:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.seg-btn.active {
-  background: rgba(56, 189, 248, 0.22);
-  border-color: var(--accent);
-  color: #e0f2fe;
+.demo-chip-row .toggle-chip {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 8px 12px;
 }
 
 .demo-badge {
@@ -682,18 +645,19 @@ body {
   border-color: rgba(251, 191, 36, 0.55);
   color: #fde68a;
   letter-spacing: 0.14em;
-  animation: demoPulse 2.2s ease-in-out infinite;
+  animation: demoPulse 2.4s ease-in-out infinite;
+  will-change: opacity, box-shadow;
 }
 
 @keyframes demoPulse {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 10px rgba(251, 191, 36, 0.32);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.36);
   }
   50% {
-    opacity: 0.48;
-    box-shadow: 0 0 2px rgba(251, 191, 36, 0.08);
+    opacity: 0.42;
+    box-shadow: 0 0 2px rgba(251, 191, 36, 0.06);
   }
 }
 

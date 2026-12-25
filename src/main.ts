@@ -114,6 +114,7 @@ let stats: GameStats = createEmptyStats();
 let demoActive = false;
 let demoStartedAt = 0;
 let demoStepTimer: number | null = null;
+let demoExtraMissRemaining = 0;
 let demoPrevDifficulty: Difficulty = "easy";
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
@@ -750,14 +751,63 @@ function demoKeyDelay(speed: GameSettings["demoSpeed"], base: number): number {
   return delay;
 }
 
+function demoSpeedLabel(speed: GameSettings["demoSpeed"]): string {
+  switch (speed) {
+    case 1:
+      return "1（ゆっくり）";
+    case 2:
+      return "2（ややゆっくり）";
+    case 3:
+      return "3（ふつう）";
+    case 4:
+      return "4（はやい）";
+    case 5:
+      return "5（超高速）";
+  }
+}
+
+function rollDemoExtraMisses(speed: GameSettings["demoSpeed"]): number {
+  switch (speed) {
+    case 1:
+      return Math.random() < 0.3 ? 1 : 0;
+    case 2:
+      return Math.random() < 0.65 ? 1 : 0;
+    case 3:
+      return 1 + Math.floor(Math.random() * 2); // 1〜2文字追加
+    case 4:
+      return 1 + Math.floor(Math.random() * 3); // 1〜3文字追加
+    case 5:
+      return 2 + Math.floor(Math.random() * 3); // 2〜4文字追加
+  }
+}
+
 function stepDemo() {
   if (!demoActive || screen !== "play" || !session) return;
   const speed = settings.demoSpeed;
   const base = DEMO_SPEED_MS[speed] ?? 185;
   const jitter = () => demoKeyDelay(speed, base);
 
-  // 1) 誤入力バッファがあれば Backspace で消去
+  // 1) 誤入力バッファがある場合
   if (wrongBuffer.length > 0) {
+    // ミス時BSが「回数分」かつ勢いで連続ミスが残っている場合は、そのまま続けて誤入力を積む
+    if (demoExtraMissRemaining > 0 && getActiveBackspaceMode() === "all") {
+      const nextHint = session.getNextExpectedChar() || "a";
+      wrongBuffer += pickTypoChar(nextHint);
+      demoExtraMissRemaining -= 1;
+      sound.miss();
+      feedbackMessage = "誤入力があります。Backspace で消してから続けてください";
+      render();
+      triggerFlash("miss");
+      if (demoExtraMissRemaining > 0) {
+        // 勢いで打ち続けてしまうテンポ
+        scheduleDemoStep(base * (0.75 + Math.random() * 0.3));
+      } else {
+        // 連続ミスに気づいて一拍置いてから Backspace 修正へ
+        scheduleDemoStep(Math.max(400, base * 2.4) + Math.random() * 200);
+      }
+      return;
+    }
+
     if (getActiveBackspaceMode() === "once") {
       wrongBuffer = "";
     } else {
@@ -769,7 +819,7 @@ function stepDemo() {
         ? `あと ${wrongBuffer.length} 回 Backspace で消してください`
         : "";
     render();
-    scheduleDemoStep(base * 0.9);
+    scheduleDemoStep(Math.max(75, base * 0.85));
     return;
   }
 
@@ -825,12 +875,24 @@ function stepDemo() {
     if (isBackspaceRequired()) {
       wrongBuffer = wrongChar;
       feedbackMessage = "Backspace で誤入力を消してから続けてください";
+      if (getActiveBackspaceMode() === "all") {
+        demoExtraMissRemaining = rollDemoExtraMisses(speed);
+      } else {
+        demoExtraMissRemaining = 0;
+      }
+    } else {
+      demoExtraMissRemaining = 0;
     }
     sound.miss();
     render();
     triggerFlash("miss");
-    // タイポ後は「あっ」と気づいてから修正するまでの自然な間を空ける
-    scheduleDemoStep(Math.max(400, base * 2.4) + Math.random() * 200);
+    if (demoExtraMissRemaining > 0) {
+      // 高速入力の勢いで次の誤打鍵が続く
+      scheduleDemoStep(base * (0.75 + Math.random() * 0.3));
+    } else {
+      // タイポ後は「あっ」と気づいてから修正するまでの自然な間を空ける
+      scheduleDemoStep(Math.max(400, base * 2.4) + Math.random() * 200);
+    }
     return;
   }
 
@@ -858,6 +920,7 @@ function startDemo() {
   settings.difficulty = "word";
   activeRabLesson = null;
   demoActive = true;
+  demoExtraMissRemaining = 0;
   demoStartedAt = performance.now();
   demoLastMouseX = null;
   demoLastMouseY = null;
@@ -895,6 +958,7 @@ function stopDemoAndReturnToTitle() {
   if (!demoActive) return;
   stopDemoTimers();
   demoActive = false;
+  demoExtraMissRemaining = 0;
   settings.difficulty = demoPrevDifficulty;
   if (timerId !== null) {
     window.clearInterval(timerId);
@@ -1615,42 +1679,19 @@ function renderSettings() {
             </div>
           </div>
 
-          <div class="demo-controls-grid">
-            <div class="demo-control-row">
-              <span class="demo-control-label">放置時間</span>
-              <div class="seg-group">
-                ${([1, 2, 3, 5, 10] as const)
-                  .map(
-                    (m) =>
-                      `<button class="seg-btn ${settings.demoIdleMinutes === m ? "active" : ""}" data-demo-idle="${m}">${m}分</button>`
-                  )
-                  .join("")}
-              </div>
-            </div>
-
-            <div class="demo-control-row">
-              <span class="demo-control-label">入力速度</span>
-              <div class="seg-group">
-                ${([1, 2, 3, 4, 5] as const)
-                  .map(
-                    (s) =>
-                      `<button class="seg-btn ${settings.demoSpeed === s ? "active" : ""}" data-demo-speed="${s}">${s}</button>`
-                  )
-                  .join("")}
-              </div>
-            </div>
-
-            <div class="demo-control-row">
-              <span class="demo-control-label">タイポ率</span>
-              <div class="seg-group">
-                ${([0, 1, 10] as const)
-                  .map(
-                    (r) =>
-                      `<button class="seg-btn ${settings.demoTypoRate === r ? "active" : ""}" data-demo-typo="${r}">${r}%</button>`
-                  )
-                  .join("")}
-              </div>
-            </div>
+          <div class="demo-chip-row">
+            <button class="toggle-chip" id="demo-idle-chip">
+              <span class="chip-label">放置時間</span>
+              <strong>${settings.demoIdleMinutes}分</strong>
+            </button>
+            <button class="toggle-chip" id="demo-speed-chip">
+              <span class="chip-label">入力速度</span>
+              <strong>${escapeHtml(demoSpeedLabel(settings.demoSpeed))}</strong>
+            </button>
+            <button class="toggle-chip" id="demo-typo-chip">
+              <span class="chip-label">ミス率</span>
+              <strong>${settings.demoTypoRate}%</strong>
+            </button>
           </div>
         </div>
 
@@ -1702,28 +1743,28 @@ function renderSettings() {
     startDemo();
   });
 
-  app.querySelectorAll<HTMLButtonElement>("[data-demo-idle]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.demoIdleMinutes = Number(btn.dataset.demoIdle) as GameSettings["demoIdleMinutes"];
-      saveSettings();
-      render();
-    });
+  app.querySelector<HTMLButtonElement>("#demo-idle-chip")?.addEventListener("click", () => {
+    const order: GameSettings["demoIdleMinutes"][] = [1, 2, 3, 5, 10];
+    const nextIdx = (order.indexOf(settings.demoIdleMinutes) + 1) % order.length;
+    settings.demoIdleMinutes = order[nextIdx];
+    saveSettings();
+    render();
   });
 
-  app.querySelectorAll<HTMLButtonElement>("[data-demo-speed]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.demoSpeed = Number(btn.dataset.demoSpeed) as GameSettings["demoSpeed"];
-      saveSettings();
-      render();
-    });
+  app.querySelector<HTMLButtonElement>("#demo-speed-chip")?.addEventListener("click", () => {
+    const order: GameSettings["demoSpeed"][] = [1, 2, 3, 4, 5];
+    const nextIdx = (order.indexOf(settings.demoSpeed) + 1) % order.length;
+    settings.demoSpeed = order[nextIdx];
+    saveSettings();
+    render();
   });
 
-  app.querySelectorAll<HTMLButtonElement>("[data-demo-typo]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      settings.demoTypoRate = Number(btn.dataset.demoTypo) as GameSettings["demoTypoRate"];
-      saveSettings();
-      render();
-    });
+  app.querySelector<HTMLButtonElement>("#demo-typo-chip")?.addEventListener("click", () => {
+    const order: GameSettings["demoTypoRate"][] = [0, 1, 10];
+    const nextIdx = (order.indexOf(settings.demoTypoRate) + 1) % order.length;
+    settings.demoTypoRate = order[nextIdx];
+    saveSettings();
+    render();
   });
 
   app.querySelector<HTMLButtonElement>("#check-update-btn")?.addEventListener("click", () => {
@@ -1925,7 +1966,11 @@ function renderPlay() {
     <div class="card">
       <div class="play-topbar">
         <div>
-          <span class="badge ${demoActive ? "demo-badge" : ""}">${
+          <span class="badge ${demoActive ? "demo-badge" : ""}"${
+            demoActive
+              ? ` style="animation-delay: -${Math.round((performance.now() - demoStartedAt) % 2400)}ms"`
+              : ""
+          }>${
             demoActive
               ? "DEMO"
               : activeRabLesson
