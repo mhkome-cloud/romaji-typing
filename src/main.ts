@@ -2224,7 +2224,7 @@ function renderPlay() {
 }
 
 function renderResult() {
-  const { kpm, score, accuracyScore, speedScore, isNoMiss, isPerfect } =
+  const { kpm, accuracy, score, accuracyScore, speedScore, isNoMiss, isPerfect } =
     computeMetrics();
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
@@ -2311,13 +2311,13 @@ function renderResult() {
             <span class="score-big-num ${isClearGoal ? "rainbow-score" : ""}">${score}</span>
             <span class="score-big-unit">点</span>
           </div>
-          ${isNoMiss ? `<div class="nomiss-chip">ノーミス達成！</div>` : ""}
         </div>
 
         <div class="score-breakdown">
           <div class="breakdown-item">
             <div class="breakdown-head">
               <span class="breakdown-label">正確性</span>
+              <span class="breakdown-val good"><strong>${accuracy}%</strong></span>
             </div>
             <div class="breakdown-track">
               <div class="breakdown-fill fill-acc" style="width: ${accPct}%"></div>
@@ -2327,6 +2327,7 @@ function renderResult() {
           <div class="breakdown-item">
             <div class="breakdown-head">
               <span class="breakdown-label">速さ</span>
+              <span class="breakdown-val accent"><strong>${spdPct}%</strong></span>
             </div>
             <div class="breakdown-track">
               <div class="breakdown-fill fill-spd" style="width: ${spdPct}%"></div>

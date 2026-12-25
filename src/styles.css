@@ -1813,7 +1813,7 @@ body {
     #ec4899,
     #f43f5e
   );
-  background-size: 260% 100%;
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1823,10 +1823,10 @@ body {
 
 @keyframes rainbowScoreFlow {
   0% {
-    background-position: 0% 50%;
+    background-position: 200% 50%;
   }
   100% {
-    background-position: 260% 50%;
+    background-position: 0% 50%;
   }
 }
 
@@ -1978,7 +1978,7 @@ body {
     #ec4899,
     #f43f5e
   );
-  background-size: 260% 100%;
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1987,7 +1987,7 @@ body {
 
 @keyframes rainbowLeftToRight {
   0% {
-    background-position: 260% 50%;
+    background-position: 200% 50%;
   }
   100% {
     background-position: 0% 50%;
