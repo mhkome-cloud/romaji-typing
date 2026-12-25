@@ -545,13 +545,17 @@ function finishGame() {
   stats.elapsedMs = performance.now() - startTime;
   elapsedMs = stats.elapsedMs;
   screen = "result";
-  sound.finish();
 
   if (activeRabLesson) {
     markRabCleared(activeRabLesson.number);
   }
 
-  const { kpm, accuracy, score } = computeMetrics();
+  const { kpm, accuracy, score, isPerfect } = computeMetrics();
+  if (isPerfect || score >= 95) {
+    sound.perfect();
+  } else {
+    sound.finish();
+  }
   saveHighScore({
     score,
     kpm,
@@ -565,6 +569,27 @@ function finishGame() {
   render();
 }
 
+function getSpeedTargetKpm(): number {
+  if (activeRabLesson) return 60;
+  switch (settings.difficulty) {
+    case "home-mid":
+    case "home-upper":
+    case "home-lower":
+    case "home-all":
+    case "aiueo":
+    case "sokuon":
+    case "katakana-choon":
+    case "word":
+    case "easy":
+      return 80;
+    case "normal":
+      return 220;
+    case "hard":
+      // 上級: 時間制限なし（問題数モード）は上限目安 300 KPM、時間制限ありは 260 KPM
+      return isTimedMode() ? 260 : 300;
+  }
+}
+
 function computeMetrics() {
   const minutes = Math.max(stats.elapsedMs / 60000, 1 / 60);
   const kpm = Math.round(stats.correctKeys / minutes);
@@ -572,9 +597,18 @@ function computeMetrics() {
     stats.totalKeys > 0
       ? Math.round((stats.correctKeys / stats.totalKeys) * 1000) / 10
       : 100;
-  const penalty = stats.missKeys * 15 + stats.convertMisses * 25 + stats.enterMisses * 20;
-  const score = Math.max(0, Math.round(kpm * (accuracy / 100) * 10 - penalty));
-  return { kpm, accuracy, score };
+  const targetKpm = getSpeedTargetKpm();
+  const accuracyScore = Math.round((accuracy / 100) * 60);
+  const speedRatio = Math.min(1, kpm / targetKpm);
+  const speedScore = Math.round(speedRatio * 40);
+  const score = Math.min(100, accuracyScore + speedScore);
+  const isNoMiss =
+    stats.totalKeys > 0 &&
+    stats.missKeys === 0 &&
+    stats.convertMisses === 0 &&
+    stats.enterMisses === 0;
+  const isPerfect = score === 100 || (isNoMiss && score >= 95);
+  return { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect };
 }
 
 function triggerFlash(kind: "miss" | "convert" | "f7" | "f10") {
@@ -2133,15 +2167,65 @@ function renderPlay() {
 }
 
 function renderResult() {
-  const { kpm, accuracy, score } = computeMetrics();
-  const highScores = loadHighScores();
+  const { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect } =
+    computeMetrics();
   const todayStr = new Date().toLocaleDateString("ja-JP");
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
 
+  const gradeInfo = isPerfect
+    ? {
+        rank: "PERFECT!",
+        cls: "rank-perfect",
+        msg: "すばらしい！正確さも速さも完璧です！ぜひ次のステップへ挑戦しましょう！",
+      }
+    : score >= 90
+      ? {
+          rank: "EXCELLENT!",
+          cls: "rank-excellent",
+          msg: "とても上手に打てました！この調子で記録を積み重ねて次のレベルを目指しましょう！",
+        }
+      : score >= 80
+        ? {
+            rank: "GREAT!",
+            cls: "rank-great",
+            msg: "安定して入力できています！3回連続でクリアできたら次のレベルに挑戦してみましょう！",
+          }
+        : score >= 65
+          ? {
+              rank: "GOOD!",
+              cls: "rank-good",
+              msg: "順調に成長しています！まずはミスを減らすと正確性スコア（最大60点）が大きく伸びます。",
+            }
+          : {
+              rank: "NICE TRY!",
+              cls: "rank-try",
+              msg: "焦らず1文字ずつ丁寧に打つのが上達の近道です。もう一度チャレンジしてみましょう！",
+            };
+
+  const celebrate = isPerfect || score >= 90 || isNoMiss;
+  const confettiColors = ["#f472b6", "#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb923c"];
+  const confettiHtml = celebrate
+    ? `<div class="confetti-layer" aria-hidden="true">${Array.from({ length: 28 })
+        .map((_, i) => {
+          const left = ((i * 37) % 96) + 2;
+          const delay = ((i * 130) % 1100) / 1000;
+          const duration = 2.0 + ((i * 7) % 12) * 0.12;
+          const color = confettiColors[i % confettiColors.length];
+          const rot = (i * 47) % 360;
+          return `<span class="confetti-piece" style="left:${left}%;background:${color};animation-delay:${delay}s;animation-duration:${duration}s;--rot:${rot}deg"></span>`;
+        })
+        .join("")}</div>`
+    : "";
+
+  const accPct = Math.min(100, Math.round((accuracyScore / 60) * 100));
+  const spdPct = Math.min(100, Math.round((speedScore / 40) * 100));
+
   app.innerHTML = `
-    <div class="card">
+    <div class="card result-card ${celebrate ? "result-celebrate" : ""}">
+      ${confettiHtml}
+
       <div class="header result-header">
         <div class="title-wrap">
           <h1>結果発表</h1>
@@ -2182,65 +2266,67 @@ function renderResult() {
         </div>
       </div>
 
-      <div class="result-grid">
-        <div class="metric-card">
-          <div class="metric-label">スコア</div>
-          <div class="metric-value">${score}</div>
+      <div class="result-score-hero ${gradeInfo.cls}">
+        <div class="score-dial-box">
+          <div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>
+          <div class="score-big-row">
+            <span class="score-big-num">${score}</span>
+            <span class="score-big-unit">/ 100点</span>
+          </div>
+          ${isNoMiss ? `<div class="nomiss-chip">ノーミス達成！</div>` : ""}
         </div>
-        <div class="metric-card">
-          <div class="metric-label">速さ（KPM）</div>
-          <div class="metric-value">${kpm}</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">正確率</div>
-          <div class="metric-value good">${accuracy}%</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">変換 / 確定ミス</div>
-          <div class="metric-value warn">${stats.convertMisses + stats.enterMisses} 回</div>
+
+        <div class="score-breakdown">
+          <div class="breakdown-item">
+            <div class="breakdown-head">
+              <span class="breakdown-label">正確性スコア</span>
+              <span class="breakdown-val good"><strong>${accuracyScore}</strong> / 60 点 <small>（正確率 ${accuracy}%）</small></span>
+            </div>
+            <div class="breakdown-track">
+              <div class="breakdown-fill fill-acc" style="width: ${accPct}%"></div>
+            </div>
+          </div>
+
+          <div class="breakdown-item">
+            <div class="breakdown-head">
+              <span class="breakdown-label">速さスコア</span>
+              <span class="breakdown-val accent"><strong>${speedScore}</strong> / 40 点 <small>（${kpm} / 基準 ${targetKpm} KPM）</small></span>
+            </div>
+            <div class="breakdown-track">
+              <div class="breakdown-fill fill-spd" style="width: ${spdPct}%"></div>
+            </div>
+          </div>
+
+          <div class="score-guide-msg">${escapeHtml(gradeInfo.msg)}</div>
         </div>
       </div>
 
-      ${
-        topMissed.length > 0
-          ? `
-        <div class="sub-panel">
-          <h3>苦手キー（ミス回数）</h3>
-          <div class="missed-keys">
-            ${topMissed
-              .map(
-                ([ch, count]) => `<span class="missed-badge">${escapeHtml(ch.toUpperCase())} : ${count}</span>`
-              )
-              .join("")}
+      <div class="result-sub-grid">
+        <div class="sub-panel result-mini-panel">
+          <h3>入力詳細</h3>
+          <div class="result-detail-pills">
+            <span class="pill">速さ <strong>${kpm} KPM</strong></span>
+            <span class="pill">通常ミス <strong>${stats.missKeys} 回</strong></span>
+            <span class="pill">変換・確定ミス <strong>${stats.convertMisses + stats.enterMisses} 回</strong></span>
           </div>
-        </div>`
-          : `
-        <div class="sub-panel">
-          <h3>苦手キー</h3>
-          <span style="color: var(--success); font-size: 0.9rem;">タイプミスはありませんでした！すばらしい！</span>
-        </div>`
-      }
+        </div>
 
-      ${
-        highScores.length > 0
-          ? `
-        <div class="sub-panel compact-panel">
-          <h3>ハイスコア（トップ 3）</h3>
-          <div class="history-list">
-            ${highScores
-              .slice(0, 3)
-              .map(
-                (h, i) => `
-              <div class="history-item">
-                <span>${i + 1}位：${h.score} pt（${difficultyLabel(h.difficulty)} / ${modeLabel(h.convertMode)}）</span>
-                <span>${h.kpm} KPM・${h.accuracy}%</span>
-              </div>`
-              )
-              .join("")}
-          </div>
-        </div>`
-          : ""
-      }
+        <div class="sub-panel result-mini-panel">
+          <h3>苦手キー</h3>
+          ${
+            topMissed.length > 0
+              ? `<div class="missed-keys">
+                  ${topMissed
+                    .map(
+                      ([ch, count]) =>
+                        `<span class="missed-badge">${escapeHtml(ch.toUpperCase())} : ${count}</span>`
+                    )
+                    .join("")}
+                </div>`
+              : `<span class="nomiss-text">タイプミスはありませんでした！すばらしい！</span>`
+          }
+        </div>
+      </div>
 
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>

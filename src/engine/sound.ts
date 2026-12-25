@@ -160,6 +160,13 @@ class SoundEffects {
       setTimeout(() => this.playTone(n, 0.18, "triangle", 0.09), idx * 90);
     });
   }
+
+  perfect() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+    notes.forEach((n, idx) => {
+      setTimeout(() => this.playTone(n, 0.24, "triangle", 0.1), idx * 75);
+    });
+  }
 }
 
 export const sound = new SoundEffects();
