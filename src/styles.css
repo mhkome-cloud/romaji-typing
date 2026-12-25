@@ -1696,8 +1696,8 @@ body {
   border-radius: 2px;
   opacity: 0;
   animation-name: confettiFall;
-  animation-timing-function: ease-in;
-  animation-fill-mode: forwards;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
 @keyframes confettiFall {
