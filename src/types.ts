@@ -55,6 +55,8 @@ export type ThemeId =
 export interface GameSettings {
   difficulty: Difficulty;
   convertMode: ConvertMode;
+  /** 変換せずに飛ばせる最大文節数（0 = 毎回変換、1〜3 = その文節数まで飛ばせる、99 = 無制限） */
+  maxConvertSkip: 0 | 1 | 2 | 3 | 99;
   backspaceMode: BackspaceMode;
   /** 単語モードで常用漢字セットを使うか */
   joyoWordMode: boolean;

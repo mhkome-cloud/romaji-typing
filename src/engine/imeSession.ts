@@ -78,14 +78,16 @@ export function expandChunksToSegments(chunks: PhraseChunk[]): Segment[] {
 export class ImeSession {
   readonly segments: Segment[];
   readonly convertMode: ConvertMode;
+  readonly maxConvertSkip: number;
   typingIndex = 0;
   matcher: RomajiMatcher | null = null;
   /** 隠し機能: 半角数字セグメントで数字キー直打ち中に入力済みの文字列 */
   digitTyped = "";
 
-  constructor(chunks: PhraseChunk[], convertMode: ConvertMode) {
+  constructor(chunks: PhraseChunk[], convertMode: ConvertMode, maxConvertSkip = 99) {
     this.segments = expandChunksToSegments(chunks);
     this.convertMode = convertMode;
+    this.maxConvertSkip = maxConvertSkip;
     if (this.segments.length > 0) {
       this.activateSegment(0);
     }
@@ -175,6 +177,16 @@ export class ImeSession {
     return this.isAtBoundary() && this.bufferNeedsConversion();
   }
 
+  /** 未変換の文節数（句読点除く）が飛ばし上限に達しており、次へ進む前に変換が必須か */
+  mustConvertBeforeNext(): boolean {
+    if (!this.canConvertNow()) return false;
+    if (this.maxConvertSkip >= 99) return false;
+    const unconvertedClauses = this.segments.filter(
+      (s) => s.state === "unconverted" && !s.isPunct
+    ).length;
+    return unconvertedClauses > this.maxConvertSkip;
+  }
+
   /** 今 Enter キーで確定できる状態か */
   canCommitNow(): boolean {
     if (this.convertMode === "none") return false;
@@ -203,6 +215,7 @@ export class ImeSession {
   /** 1文字入力する（半角数字セグメントは隠し機能として数字直打ちも受理） */
   inputChar(rawChar: string): "hit" | "miss" | "blocked" {
     if (this.allTyped || !this.matcher) return "blocked";
+    if (this.mustConvertBeforeNext()) return "blocked";
 
     const currentSeg = this.segments[this.typingIndex];
     const isDigitTarget = /^[0-9]+$/.test(currentSeg.display) && currentSeg.kana !== currentSeg.display;
@@ -279,6 +292,18 @@ export class ImeSession {
     for (const seg of this.segments) {
       if (seg.state === "unconverted") {
         seg.state = nextState;
+      }
+    }
+    return true;
+  }
+
+  /** ひらがなのみの未変換バッファで Space を押された場合、Enter 確定待ち状態へ移行する（ミス扱いにしない） */
+  convertHiraganaToAwaitingEnter(): boolean {
+    if (this.convertMode === "none") return false;
+    if (!this.isAtBoundary() || !this.bufferIsAllHiragana()) return false;
+    for (const seg of this.segments) {
+      if (seg.state === "unconverted") {
+        seg.state = "converted";
       }
     }
     return true;

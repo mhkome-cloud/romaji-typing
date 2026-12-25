@@ -74,6 +74,7 @@ type Screen = "title" | "course" | "settings" | "play" | "result";
 const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
   convertMode: "space",
+  maxConvertSkip: 99,
   backspaceMode: "once",
   joyoWordMode: false,
   questionCount: 10,
@@ -173,6 +174,9 @@ function loadSettings(): GameSettings {
       return {
         difficulty: parsed.difficulty ?? DEFAULT_SETTINGS.difficulty,
         convertMode: parsed.convertMode ?? DEFAULT_SETTINGS.convertMode,
+        maxConvertSkip: ([0, 1, 2, 3, 99] as const).includes(parsed.maxConvertSkip)
+          ? parsed.maxConvertSkip
+          : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
         joyoWordMode: parsed.joyoWordMode ?? DEFAULT_SETTINGS.joyoWordMode,
         questionCount: validCount,
@@ -508,9 +512,20 @@ function isBackspaceRequired(): boolean {
   return settings.backspaceMode !== "none";
 }
 
+function maxConvertSkipLabel(skip: GameSettings["maxConvertSkip"]): string {
+  if (skip >= 99) return "無制限";
+  if (skip === 0) return "0文節（毎回）";
+  return `${skip}文節`;
+}
+
+function getActiveMaxConvertSkip(): number {
+  if (activeRabLesson) return 99;
+  return usesUserSettings() ? settings.maxConvertSkip : 99;
+}
+
 function setupCurrentPhrase() {
   const phrase = queue[phraseIdx];
-  session = new ImeSession(phrase.chunks, getActiveConvertMode());
+  session = new ImeSession(phrase.chunks, getActiveConvertMode(), getActiveMaxConvertSkip());
   wrongBuffer = "";
   missCountedAtPos = false;
   feedbackMessage = "";
@@ -1221,9 +1236,12 @@ function handleKeyDown(e: KeyboardEvent) {
     }
 
     if (session.bufferIsAllHiragana() && session.isAtBoundary()) {
-      feedbackMessage = "ひらがなのままなので Enter で確定できます";
-      sound.miss();
-      triggerFlash("miss");
+      session.convertHiraganaToAwaitingEnter();
+      stats.totalKeys += 1;
+      stats.correctKeys += 1;
+      sound.convert();
+      triggerFlash("convert");
+      feedbackMessage = "そのまま Enter キーで確定しましょう";
       render();
       return;
     }
@@ -1279,6 +1297,17 @@ function handleKeyDown(e: KeyboardEvent) {
   // 3) 通常のローマ字入力
   if (e.key.length !== 1) return;
   e.preventDefault();
+
+  // 文節飛ばし上限に達していて、次に進む前に Space 変換が必要な場合
+  if (!session.allTyped && session.mustConvertBeforeNext()) {
+    stats.totalKeys += 1;
+    stats.convertMisses += 1;
+    feedbackMessage = "先に Space キーで変換してください！";
+    sound.miss();
+    triggerFlash("miss");
+    render();
+    return;
+  }
 
   // 文末まで打ち終えていて未変換 / 変換済みが残っている場合
   if (session.allTyped) {
@@ -1484,6 +1513,10 @@ function renderTitle() {
             <span class="chip-label">変換</span>
             <strong>${escapeHtml(modeLabel(settings.convertMode))}</strong>
           </button>
+          <button class="toggle-chip" id="title-skip-chip" title="変換せずに飛ばせる最大文節数">
+            <span class="chip-label">文節飛ばし</span>
+            <strong>${escapeHtml(maxConvertSkipLabel(settings.maxConvertSkip))}</strong>
+          </button>
           <button class="toggle-chip" id="title-bs-chip">
             <span class="chip-label">ミス時BS</span>
             <strong>${escapeHtml(backspaceModeLabel(settings.backspaceMode))}</strong>
@@ -1560,6 +1593,13 @@ function renderTitle() {
     const order: ConvertMode[] = ["none", "space", "space-enter"];
     const nextIdx = (order.indexOf(settings.convertMode) + 1) % order.length;
     settings.convertMode = order[nextIdx];
+    saveSettings();
+    render();
+  });
+  app.querySelector("#title-skip-chip")?.addEventListener("click", () => {
+    const order: GameSettings["maxConvertSkip"][] = [99, 0, 1, 2, 3];
+    const nextIdx = (order.indexOf(settings.maxConvertSkip) + 1) % order.length;
+    settings.maxConvertSkip = order[nextIdx];
     saveSettings();
     render();
   });
@@ -1917,6 +1957,10 @@ function buildActionHint(s: ImeSession): string {
     }
   }
 
+  if (s.mustConvertBeforeNext()) {
+    return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || "ここで Space を押して変換してください！")}</span>`;
+  }
+
   if (s.canConvertNow()) {
     const suffix = s.isBeforePunctuation()
       ? "句読点の前で変換できます（そのまま打ってもOK）"
@@ -2129,7 +2173,7 @@ function renderPlay() {
       </div>
 
       ${renderKeyboard(
-        wrongBuffer.length > 0
+        wrongBuffer.length > 0 || session.mustConvertBeforeNext()
           ? []
           : session.getNextExpectedChar()
             ? [session.getNextExpectedChar()]
