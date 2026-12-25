@@ -35,3 +35,40 @@ jobs:
           releaseBody: "最新版のリリースです。アプリ起動時または設定画面から自動更新できます。"
           releaseDraft: false
           prerelease: false
+
+      - name: Generate and upload latest.json for Japanese productName
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart("v")
+          $sigFile = Get-ChildItem "src-tauri/target/release/bundle/nsis/*-setup.exe.sig" | Select-Object -First 1
+          if (-not $sigFile) {
+            throw "NSIS .sig file not found"
+          }
+          $sig = (Get-Content -Raw $sigFile.FullName).Trim()
+
+          # GitHub Releases strips non-ASCII Japanese characters from asset filenames,
+          # so query the actual uploaded asset URL directly from the release.
+          $assetsJson = gh release view $tag --json assets | ConvertFrom-Json
+          $nsisAsset = $assetsJson.assets | Where-Object { $_.name -like "*-setup.exe" } | Select-Object -First 1
+          if (-not $nsisAsset) {
+            throw "Uploaded NSIS setup.exe asset not found on release $tag"
+          }
+
+          $latest = [ordered]@{
+            version  = $version
+            notes    = "最新版のリリースです。アプリ起動時または設定画面から自動更新できます。"
+            pub_date = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+            platforms = [ordered]@{
+              "windows-x86_64" = [ordered]@{
+                signature = $sig
+                url       = $nsisAsset.url
+              }
+            }
+          }
+
+          $jsonPath = Join-Path $env:RUNNER_TEMP "latest.json"
+          $latest | ConvertTo-Json -Depth 4 | Set-Content -Path $jsonPath -Encoding utf8NoBOM
+          gh release upload $tag $jsonPath --clobber
