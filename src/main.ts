@@ -2276,7 +2276,15 @@ function renderResult() {
         .join("")}</div>`
     : "";
 
-  const fireworksHtml = isPerfect
+  const showFireworks =
+    isPerfect &&
+    !activeRabLesson &&
+    (settings.difficulty === "word" ||
+      settings.difficulty === "easy" ||
+      settings.difficulty === "normal" ||
+      settings.difficulty === "hard");
+
+  const fireworksHtml = showFireworks
     ? `<div class="fireworks-layer" aria-hidden="true">${[
         { x: 14, y: 20, color: "#f43f5e", delay: 0 },
         { x: 86, y: 18, color: "#38bdf8", delay: 0.55 },
