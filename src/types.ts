@@ -1,6 +1,5 @@
 export type Difficulty =
   | "word"
-  | "nandoku"
   | "sokuon"
   | "katakana-choon"
   | "easy"
@@ -12,7 +11,7 @@ export type Difficulty =
   | "home-lower"
   | "home-all";
 
-export type NandokuFilter = "all" | "place" | "surname";
+export type WordSet = "basic" | "joyo" | "nandoku-all" | "nandoku-place" | "nandoku-surname";
 
 /**
  * 変換モード
@@ -61,10 +60,8 @@ export interface GameSettings {
   /** 変換せずに飛ばせる最大文節数（0 = 毎回変換、1〜3 = その文節数まで飛ばせる、99 = 無制限） */
   maxConvertSkip: 0 | 1 | 2 | 3 | 99;
   backspaceMode: BackspaceMode;
-  /** 単語モードで常用漢字セットを使うか */
-  joyoWordMode: boolean;
-  /** 難読漢字モードの出題対象（all=地名・苗字 / place=難読地名 / surname=難読苗字） */
-  nandokuFilter: NandokuFilter;
+  /** 単語モードの出題セット（基本 / 常用漢字 / 難読各種） */
+  wordSet: WordSet;
   questionCount: number;
   /** 時間制限モード（0 = 問題数指定、0.5 = 30秒[開発版のみ]、5 / 8 / 10 = 分） */
   timeLimitMinutes: 0 | 0.5 | 5 | 8 | 10;

@@ -19,10 +19,10 @@ import type {
   GameSettings,
   GameStats,
   HighScoreEntry,
-  NandokuFilter,
   Phrase,
   RabLesson,
   ThemeId,
+  WordSet,
 } from "./types";
 
 let phrases: Phrase[] = rawPhrases as Phrase[];
@@ -79,8 +79,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   convertMode: "space",
   maxConvertSkip: 99,
   backspaceMode: "once",
-  joyoWordMode: false,
-  nandokuFilter: "all",
+  wordSet: "basic",
   questionCount: 10,
   timeLimitMinutes: 0,
   soundEnabled: true,
@@ -192,10 +191,13 @@ function loadSettings(): GameSettings {
           ? parsed.maxConvertSkip
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
-        joyoWordMode: parsed.joyoWordMode ?? DEFAULT_SETTINGS.joyoWordMode,
-        nandokuFilter: (["all", "place", "surname"] as const).includes(parsed.nandokuFilter)
-          ? parsed.nandokuFilter
-          : DEFAULT_SETTINGS.nandokuFilter,
+        wordSet: (["basic", "joyo", "nandoku-all", "nandoku-place", "nandoku-surname"] as const).includes(
+          parsed.wordSet
+        )
+          ? parsed.wordSet
+          : parsed.joyoWordMode
+            ? "joyo"
+            : DEFAULT_SETTINGS.wordSet,
         questionCount: validCount,
         timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
@@ -277,25 +279,25 @@ function modeLabel(mode: ConvertMode): string {
   }
 }
 
-function nandokuFilterLabel(filter: NandokuFilter): string {
-  switch (filter) {
-    case "all":
-      return "地名・苗字";
-    case "place":
-      return "難読地名";
-    case "surname":
-      return "難読苗字";
+function wordSetLabel(set: WordSet): string {
+  switch (set) {
+    case "basic":
+      return "基本";
+    case "joyo":
+      return "常用漢字";
+    case "nandoku-all":
+      return "難読（地名・苗字）";
+    case "nandoku-place":
+      return "難読（地名）";
+    case "nandoku-surname":
+      return "難読（苗字）";
   }
 }
 
 function difficultyLabel(diff: Difficulty): string {
   switch (diff) {
     case "word":
-      return settings.joyoWordMode ? "単語・常用漢字" : "単語";
-    case "nandoku":
-      return settings.nandokuFilter === "all"
-        ? "難読漢字"
-        : `難読漢字・${nandokuFilterLabel(settings.nandokuFilter)}`;
+      return settings.wordSet === "basic" ? "単語" : `単語・${wordSetLabel(settings.wordSet)}`;
     case "sokuon":
       return "促音";
     case "katakana-choon":
@@ -329,17 +331,19 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
   if (diff === "katakana-choon") {
     return katakanaChoonPhrases;
   }
-  if (diff === "word" && settings.joyoWordMode) {
-    return joyoWords;
-  }
-  if (diff === "nandoku") {
-    if (settings.nandokuFilter === "place") {
+  if (diff === "word") {
+    if (settings.wordSet === "joyo") {
+      return joyoWords;
+    }
+    if (settings.wordSet === "nandoku-all") {
+      return nandokuWords;
+    }
+    if (settings.wordSet === "nandoku-place") {
       return nandokuWords.filter((p) => p.category === "難読地名");
     }
-    if (settings.nandokuFilter === "surname") {
+    if (settings.wordSet === "nandoku-surname") {
       return nandokuWords.filter((p) => p.category === "難読苗字");
     }
-    return nandokuWords;
   }
   const list = phrases.filter((p) => p.difficulty === diff);
   if (diff === "easy" || diff === "word") {
@@ -651,7 +655,6 @@ function getSpeedTargetKpm(): number {
     case "sokuon":
     case "katakana-choon":
     case "word":
-    case "nandoku":
     case "easy":
       return 80;
     case "normal":
@@ -1472,7 +1475,32 @@ function amountChipLabel(): string {
   return `${settings.questionCount}問`;
 }
 
-function cyclePracticeAmount() {
+function cycleValue<T>(order: readonly T[], current: T, delta: 1 | -1): T {
+  const idx = order.indexOf(current);
+  const safeIdx = idx >= 0 ? idx : 0;
+  return order[(safeIdx + delta + order.length) % order.length];
+}
+
+function bindCycleControl(el: Element | null, onStep: (delta: 1 | -1) => void) {
+  if (!el) return;
+  el.addEventListener("click", () => onStep(1));
+  el.addEventListener("contextmenu", (ev) => {
+    ev.preventDefault();
+    onStep(-1);
+  });
+  el.addEventListener(
+    "wheel",
+    (ev) => {
+      const we = ev as WheelEvent;
+      if (we.deltaY === 0) return;
+      ev.preventDefault();
+      onStep(we.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false }
+  );
+}
+
+function cyclePracticeAmount(delta: 1 | -1 = 1) {
   const presets: { count: number; minutes: GameSettings["timeLimitMinutes"] }[] = IS_DEV_BUILD
     ? [
         { count: 1, minutes: 0 },
@@ -1500,7 +1528,8 @@ function cyclePracticeAmount() {
       p.minutes === settings.timeLimitMinutes &&
       (p.minutes > 0 || p.count === settings.questionCount)
   );
-  const next = presets[(currentIdx + 1) % presets.length];
+  const safeIdx = currentIdx >= 0 ? currentIdx : 0;
+  const next = presets[(safeIdx + delta + presets.length) % presets.length];
   settings.timeLimitMinutes = next.minutes;
   if (next.minutes === 0) settings.questionCount = next.count;
   saveSettings();
@@ -1549,7 +1578,7 @@ function renderTitle() {
       </div>`;
 
   const basicsRowHtml = `
-      <div class="title-mode-row title-mode-row-5">
+      <div class="title-mode-row">
         <button class="course-item title-quick-btn" data-quick="aiueo">
           <div class="course-title">あいうえお</div>
         </button>
@@ -1564,23 +1593,11 @@ function renderTitle() {
             <div class="course-title">単語</div>
           </button>
           <button
-            class="word-joyo-pill ${settings.joyoWordMode ? "active" : ""}"
-            id="title-joyo-toggle"
-            data-tooltip="単語モードの出題を常用漢字に切り替えます"
+            class="word-joyo-pill ${settings.wordSet !== "basic" ? "active" : ""}"
+            id="title-wordset-toggle"
+            data-tooltip="単語の出題セットを基本・常用漢字・難読漢字から切り替えます。スクロールや右クリックで戻せます。"
           >
-            ${settings.joyoWordMode ? "常用漢字 ON" : "常用漢字 OFF"}
-          </button>
-        </div>
-        <div class="word-tile">
-          <button class="course-item title-quick-btn word-main-btn" data-quick="nandoku">
-            <div class="course-title">難読漢字</div>
-          </button>
-          <button
-            class="word-joyo-pill ${settings.nandokuFilter !== "all" ? "active" : ""}"
-            id="title-nandoku-toggle"
-            data-tooltip="難読漢字の出題を地名・苗字・両方から切り替えます"
-          >
-            ${escapeHtml(nandokuFilterLabel(settings.nandokuFilter))}
+            ${escapeHtml(wordSetLabel(settings.wordSet))}
           </button>
         </div>
       </div>`;
@@ -1698,29 +1715,23 @@ function renderTitle() {
     `;
   }
 
-  app.querySelector("#title-convert-chip")?.addEventListener("click", () => {
-    const order: ConvertMode[] = ["none", "space", "space-enter"];
-    const nextIdx = (order.indexOf(settings.convertMode) + 1) % order.length;
-    settings.convertMode = order[nextIdx];
+  bindCycleControl(app.querySelector("#title-convert-chip"), (delta) => {
+    settings.convertMode = cycleValue(["none", "space", "space-enter"] as const, settings.convertMode, delta);
     saveSettings();
     render();
   });
-  app.querySelector("#title-skip-chip")?.addEventListener("click", () => {
-    const order: GameSettings["maxConvertSkip"][] = [99, 0, 1, 2, 3];
-    const nextIdx = (order.indexOf(settings.maxConvertSkip) + 1) % order.length;
-    settings.maxConvertSkip = order[nextIdx];
+  bindCycleControl(app.querySelector("#title-skip-chip"), (delta) => {
+    settings.maxConvertSkip = cycleValue([99, 0, 1, 2, 3] as const, settings.maxConvertSkip, delta);
     saveSettings();
     render();
   });
-  app.querySelector("#title-bs-chip")?.addEventListener("click", () => {
-    const order: BackspaceMode[] = ["none", "once", "all"];
-    const nextIdx = (order.indexOf(settings.backspaceMode) + 1) % order.length;
-    settings.backspaceMode = order[nextIdx];
+  bindCycleControl(app.querySelector("#title-bs-chip"), (delta) => {
+    settings.backspaceMode = cycleValue(["none", "once", "all"] as const, settings.backspaceMode, delta);
     saveSettings();
     render();
   });
-  app.querySelector("#title-amount-chip")?.addEventListener("click", () => {
-    cyclePracticeAmount();
+  bindCycleControl(app.querySelector("#title-amount-chip"), (delta) => {
+    cyclePracticeAmount(delta);
     render();
   });
   app.querySelector("#title-settings-btn")?.addEventListener("click", () => {
@@ -1735,15 +1746,12 @@ function renderTitle() {
       startRabLesson(Number(btn.dataset.titleRab));
     });
   });
-  app.querySelector("#title-joyo-toggle")?.addEventListener("click", () => {
-    settings.joyoWordMode = !settings.joyoWordMode;
-    saveSettings();
-    render();
-  });
-  app.querySelector("#title-nandoku-toggle")?.addEventListener("click", () => {
-    const order: NandokuFilter[] = ["all", "place", "surname"];
-    const nextIdx = (order.indexOf(settings.nandokuFilter) + 1) % order.length;
-    settings.nandokuFilter = order[nextIdx];
+  bindCycleControl(app.querySelector("#title-wordset-toggle"), (delta) => {
+    settings.wordSet = cycleValue(
+      ["basic", "joyo", "nandoku-all", "nandoku-place", "nandoku-surname"] as const,
+      settings.wordSet,
+      delta
+    );
     saveSettings();
     render();
   });
@@ -2002,10 +2010,12 @@ function renderSettings() {
     void toggleFullscreen((ev.target as HTMLInputElement).checked);
   });
 
-  app.querySelector<HTMLButtonElement>("#theme-cycle-btn")?.addEventListener("click", () => {
-    const order: ThemeId[] = ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"];
-    const nextIdx = (order.indexOf(settings.theme) + 1) % order.length;
-    settings.theme = order[nextIdx];
+  bindCycleControl(app.querySelector("#theme-cycle-btn"), (delta) => {
+    settings.theme = cycleValue(
+      ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const,
+      settings.theme,
+      delta
+    );
     saveSettings();
     render();
   });
@@ -2037,26 +2047,20 @@ function renderSettings() {
     startDemo(true);
   });
 
-  app.querySelector<HTMLButtonElement>("#demo-idle-chip")?.addEventListener("click", () => {
-    const order: GameSettings["demoIdleMinutes"][] = [1, 2, 3, 5, 10];
-    const nextIdx = (order.indexOf(settings.demoIdleMinutes) + 1) % order.length;
-    settings.demoIdleMinutes = order[nextIdx];
+  bindCycleControl(app.querySelector("#demo-idle-chip"), (delta) => {
+    settings.demoIdleMinutes = cycleValue([1, 2, 3, 5, 10] as const, settings.demoIdleMinutes, delta);
     saveSettings();
     render();
   });
 
-  app.querySelector<HTMLButtonElement>("#demo-speed-chip")?.addEventListener("click", () => {
-    const order: GameSettings["demoSpeed"][] = [1, 2, 3, 4, 5];
-    const nextIdx = (order.indexOf(settings.demoSpeed) + 1) % order.length;
-    settings.demoSpeed = order[nextIdx];
+  bindCycleControl(app.querySelector("#demo-speed-chip"), (delta) => {
+    settings.demoSpeed = cycleValue([1, 2, 3, 4, 5] as const, settings.demoSpeed, delta);
     saveSettings();
     render();
   });
 
-  app.querySelector<HTMLButtonElement>("#demo-typo-chip")?.addEventListener("click", () => {
-    const order: GameSettings["demoTypoRate"][] = [0, 1, 10];
-    const nextIdx = (order.indexOf(settings.demoTypoRate) + 1) % order.length;
-    settings.demoTypoRate = order[nextIdx];
+  bindCycleControl(app.querySelector("#demo-typo-chip"), (delta) => {
+    settings.demoTypoRate = cycleValue([0, 1, 10] as const, settings.demoTypoRate, delta);
     saveSettings();
     render();
   });
@@ -2414,7 +2418,6 @@ function renderResult() {
     isPerfect &&
     !activeRabLesson &&
     (settings.difficulty === "word" ||
-      settings.difficulty === "nandoku" ||
       settings.difficulty === "easy" ||
       settings.difficulty === "normal" ||
       settings.difficulty === "hard");
