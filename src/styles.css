@@ -616,13 +616,26 @@ body {
 
 .title-settings-group {
   width: 100%;
-  padding: 9px 10px 10px;
+  padding: 11px 12px 12px;
   border-radius: 13px;
   border: 1px solid var(--group-border);
   background: var(--group-bg);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 10px;
+}
+
+.title-main-modes-row {
+  align-items: stretch;
+}
+
+.title-main-modes-row > .title-quick-btn {
+  min-height: 64px;
+  font-size: 1.04rem;
+}
+
+.title-main-modes-row .word-tile {
+  min-height: 64px;
 }
 
 .home-quick-btn {
