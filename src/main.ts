@@ -600,8 +600,8 @@ function getSpeedTargetKpm(): number {
     case "normal":
       return 220;
     case "hard":
-      // 上級: 時間制限なし（問題数モード）は上限目安 300 KPM、時間制限ありは 260 KPM
-      return isTimedMode() ? 260 : 300;
+      // 上級: 時間制限ありは上限目安 300 KPM、時間制限なし（問題数モード）は 260 KPM
+      return isTimedMode() ? 300 : 260;
   }
 }
 
