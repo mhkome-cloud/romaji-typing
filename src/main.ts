@@ -1545,24 +1545,31 @@ function renderTitle() {
       <div class="card title-card">
         ${cornerActionsHtml}
 
-        <div class="course-grid-4 title-course-grid">
-          ${rabLessons
-            .map((l) => {
-              const numLabel = `第${String(l.number).padStart(2, "0")}講`;
-              return `
-              <button class="course-item" data-title-rab="${l.number}">
-                <div class="course-item-top">
-                  <span class="course-num">${numLabel}</span>
-                </div>
-                <div class="course-title">${escapeHtml(l.title)}</div>
-              </button>`;
-            })
-            .join("")}
+        <div class="title-block title-block-course">
+          <div class="title-block-label">基礎練習</div>
+          <div class="course-grid-4 title-course-grid">
+            ${rabLessons
+              .map((l) => {
+                const numLabel = String(l.number).padStart(2, "0");
+                return `
+                <button class="course-item" data-title-rab="${l.number}">
+                  <div class="course-item-top">
+                    <span class="course-num">${numLabel}</span>
+                  </div>
+                  <div class="course-title">${escapeHtml(l.title)}</div>
+                </button>`;
+              })
+              .join("")}
+          </div>
         </div>
 
-        ${homeRowHtml}
+        <div class="title-block title-block-home">
+          <div class="title-block-label">ホームポジション練習</div>
+          ${homeRowHtml}
+        </div>
 
         <div class="title-settings-group">
+          <div class="title-block-label">目指せブラインドタッチ</div>
           ${basicsRowHtml}
           ${sentenceRowHtml}
           ${optionChipsHtml}
@@ -1580,20 +1587,15 @@ function renderTitle() {
           <h1 class="title-simple-heading">日本語入力マスター</h1>
         </div>
 
-        <div class="title-section">
-          <div class="title-section-label">ホームポジション</div>
+        <div class="title-block title-block-home">
+          <div class="title-block-label">ホームポジション練習</div>
           ${homeRowHtml}
         </div>
 
         <div class="title-settings-group">
-          <div class="title-section">
-            <div class="title-section-label">基礎練習</div>
-            ${basicsRowHtml}
-          </div>
-          <div class="title-section">
-            <div class="title-section-label">文章入力</div>
-            ${sentenceRowHtml}
-          </div>
+          <div class="title-block-label">目指せブラインドタッチ</div>
+          ${basicsRowHtml}
+          ${sentenceRowHtml}
           ${optionChipsHtml}
         </div>
 

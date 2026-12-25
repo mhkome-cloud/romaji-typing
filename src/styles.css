@@ -335,12 +335,48 @@ body {
 /* 新タイトル画面 */
 .title-card {
   position: relative;
-  padding: 54px 26px 36px;
+  padding: 48px 24px 32px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
+}
+
+.title-block {
+  width: 100%;
+  padding: 10px 12px 11px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title-block-home {
+  border-color: var(--home-border);
+}
+
+.title-block-label {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding-left: 2px;
+}
+
+.title-settings-group .title-block-label {
+  color: var(--accent);
+}
+
+.title-block-home .title-block-label {
+  color: var(--success);
+}
+
+.title-course-grid .course-item {
+  padding: 9px 12px;
 }
 
 .title-corner-actions {
@@ -579,13 +615,13 @@ body {
 
 .title-settings-group {
   width: 100%;
-  padding: 14px;
+  padding: 11px 12px 12px;
   border-radius: 14px;
   border: 1px solid var(--group-border);
   background: var(--group-bg);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .home-quick-btn {
