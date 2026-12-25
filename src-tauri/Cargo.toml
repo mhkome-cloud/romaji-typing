@@ -1,6 +1,6 @@
 [package]
 name = "romaji-typing"
-version = "0.4.2"
+version = "0.4.3"
 description = "日常会話で変換の意識が身につくローマ字タイピングソフト"
 authors = ["user"]
 edition = "2021"

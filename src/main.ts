@@ -6,6 +6,9 @@ import { exit, relaunch } from "@tauri-apps/plugin-process";
 import pkg from "../package.json";
 import rawPhrases from "./data/phrases.json";
 import rawRabCourse from "./data/rabCourse.json";
+import rawSokuonPhrases from "./data/sokuonPhrases.json";
+import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
+import rawJoyoWords from "./data/joyoWords.json";
 import { ImeSession } from "./engine/imeSession";
 import { RomajiMatcher } from "./engine/romaji";
 import { sound } from "./engine/sound";
@@ -22,6 +25,9 @@ import type {
 
 let phrases: Phrase[] = rawPhrases as Phrase[];
 const rabLessons: RabLesson[] = rawRabCourse as RabLesson[];
+const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
+const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
+const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const RAB_PROGRESS_KEY = "romaji_typing_rab_cleared_v1";
 
 const HOME_KEY_SETS: Record<string, string> = {
@@ -60,6 +66,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
   convertMode: "space",
   backspaceMode: "once",
+  joyoWordMode: false,
   questionCount: 10,
   timeLimitMinutes: 0,
   soundEnabled: true,
@@ -118,6 +125,7 @@ function loadSettings(): GameSettings {
         difficulty: parsed.difficulty ?? DEFAULT_SETTINGS.difficulty,
         convertMode: parsed.convertMode ?? DEFAULT_SETTINGS.convertMode,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
+        joyoWordMode: parsed.joyoWordMode ?? DEFAULT_SETTINGS.joyoWordMode,
         questionCount: validCount,
         timeLimitMinutes: parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
@@ -181,7 +189,11 @@ function modeLabel(mode: ConvertMode): string {
 function difficultyLabel(diff: Difficulty): string {
   switch (diff) {
     case "word":
-      return "単語（基本）";
+      return settings.joyoWordMode ? "単語（常用漢字）" : "単語（基本）";
+    case "sokuon":
+      return "促音練習";
+    case "katakana-choon":
+      return "カタカナ長音";
     case "easy":
       return "初級（あいさつ）";
     case "normal":
@@ -202,6 +214,15 @@ function difficultyLabel(diff: Difficulty): string {
 }
 
 function getPoolForDifficulty(diff: Difficulty): Phrase[] {
+  if (diff === "sokuon") {
+    return sokuonPhrases;
+  }
+  if (diff === "katakana-choon") {
+    return katakanaChoonPhrases;
+  }
+  if (diff === "word" && settings.joyoWordMode) {
+    return joyoWords;
+  }
   const list = phrases.filter((p) => p.difficulty === diff);
   if (diff === "easy" || diff === "word") {
     // 単語・初級は伸ばし棒（ー）やカタカナ表記を含まないお題のみに限定
@@ -1034,10 +1055,7 @@ function renderTitle() {
           .join("")}
       </div>
 
-      <div class="title-mode-row title-mode-row-6">
-        <button class="course-item title-quick-btn" data-quick="aiueo">
-          <div class="course-title">あいうえお</div>
-        </button>
+      <div class="title-mode-row">
         <button class="course-item title-quick-btn home-quick-btn" data-quick="home-mid">
           <div class="course-title">中段のみ</div>
         </button>
@@ -1050,9 +1068,30 @@ function renderTitle() {
         <button class="course-item title-quick-btn home-quick-btn" data-quick="home-all">
           <div class="course-title">全キー</div>
         </button>
-        <button class="course-item title-quick-btn" data-quick="word">
-          <div class="course-title">単語</div>
+      </div>
+
+      <div class="title-mode-row">
+        <button class="course-item title-quick-btn" data-quick="aiueo">
+          <div class="course-title">あいうえお</div>
         </button>
+        <button class="course-item title-quick-btn" data-quick="sokuon">
+          <div class="course-title">促音</div>
+        </button>
+        <button class="course-item title-quick-btn" data-quick="katakana-choon">
+          <div class="course-title">カタカナ長音</div>
+        </button>
+        <div class="word-tile">
+          <button class="course-item title-quick-btn word-main-btn" data-quick="word">
+            <div class="course-title">単語</div>
+          </button>
+          <button
+            class="word-joyo-pill ${settings.joyoWordMode ? "active" : ""}"
+            id="title-joyo-toggle"
+            title="単語モードの常用漢字切替"
+          >
+            ${settings.joyoWordMode ? "常用漢字 ON" : "常用漢字 OFF"}
+          </button>
+        </div>
       </div>
 
       <div class="title-settings-group">
@@ -1117,6 +1156,11 @@ function renderTitle() {
     btn.addEventListener("click", () => {
       startRabLesson(Number(btn.dataset.titleRab));
     });
+  });
+  app.querySelector("#title-joyo-toggle")?.addEventListener("click", () => {
+    settings.joyoWordMode = !settings.joyoWordMode;
+    saveSettings();
+    render();
   });
   app.querySelectorAll<HTMLButtonElement>("[data-quick]").forEach((btn) => {
     btn.addEventListener("click", () => {

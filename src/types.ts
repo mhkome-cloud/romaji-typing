@@ -1,5 +1,7 @@
 export type Difficulty =
   | "word"
+  | "sokuon"
+  | "katakana-choon"
   | "easy"
   | "normal"
   | "hard"
@@ -45,6 +47,8 @@ export interface GameSettings {
   difficulty: Difficulty;
   convertMode: ConvertMode;
   backspaceMode: BackspaceMode;
+  /** 単語モードで常用漢字セットを使うか */
+  joyoWordMode: boolean;
   questionCount: number;
   /** 時間制限モード（0 = 問題数指定、5 / 8 / 10 = 分） */
   timeLimitMinutes: 0 | 5 | 8 | 10;
