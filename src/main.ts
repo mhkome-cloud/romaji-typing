@@ -2308,7 +2308,7 @@ function renderResult() {
     : "";
 
   const now = new Date();
-  const todayStr = `${now.getMonth() + 1}月${now.getDate()}日 ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
   const modeSummary = activeRabLesson
     ? `第${String(activeRabLesson.number).padStart(2, "0")}講：${activeRabLesson.title}`
     : difficultyLabel(settings.difficulty);
