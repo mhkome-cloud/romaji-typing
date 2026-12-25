@@ -2401,9 +2401,13 @@ function renderResult() {
         </div>
       </div>
 
-      <div class="result-stepup-note ${isClearGoal ? "achieved" : ""}">
-        <span class="stepup-rainbow-text">${isClearGoal ? "✨ 85点以上クリア！ " : ""}3回連続で85点以上達成なら次のレベルに挑戦しましょう</span>
-      </div>
+      ${
+        isClearGoal
+          ? `<div class="result-stepup-note achieved">
+        <span class="stepup-rainbow-text">✨ 85点以上クリア！ 3回連続で85点以上達成なら次のレベルに挑戦しましょう</span>
+      </div>`
+          : ""
+      }
 
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
