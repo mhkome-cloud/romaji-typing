@@ -638,6 +638,13 @@ body {
   min-height: 64px;
 }
 
+.mode-subdesc {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
 .home-quick-btn {
   border-color: var(--home-border);
   background: var(--home-bg);

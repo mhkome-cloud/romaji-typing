@@ -1647,11 +1647,12 @@ function renderTitle() {
         <div class="word-tile">
           <button class="course-item title-quick-btn word-main-btn" data-quick="word">
             <div class="course-title">単語</div>
+            <div class="mode-subdesc">選んだ単語セットを練習</div>
           </button>
           <div
-            class="word-stepper ${settings.wordSet !== "basic" ? "active" : ""}"
+            class="word-stepper"
             id="title-wordset-stepper"
-            data-tooltip="左右の三角ボタンまたはスクロールで単語の出題セットを切り替えます。"
+            data-tooltip="右クリックとスクロールで切り替えできます"
           >
             <button class="stepper-arrow" id="wordset-prev" type="button" aria-label="前の単語セット">◀</button>
             <span class="stepper-label" id="wordset-label">${escapeHtml(wordSetLabel(settings.wordSet))}</span>
@@ -1660,12 +1661,15 @@ function renderTitle() {
         </div>
         <button class="course-item title-quick-btn" data-quick="easy">
           <div class="course-title">初級</div>
+          <div class="mode-subdesc">短いあいさつ文</div>
         </button>
         <button class="course-item title-quick-btn" data-quick="normal">
           <div class="course-title">中級</div>
+          <div class="mode-subdesc">ふだんの日常会話</div>
         </button>
         <button class="course-item title-quick-btn" data-quick="hard">
           <div class="course-title">上級</div>
+          <div class="mode-subdesc">丁寧な文章・敬語</div>
         </button>
       </div>`;
 
