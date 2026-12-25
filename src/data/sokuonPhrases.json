@@ -1,38 +1,2202 @@
 [
-  { "id": "s01", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "がっこう", "display": "学校" }] },
-  { "id": "s02", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "ゆっくり", "display": "ゆっくり" }] },
-  { "id": "s03", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "びっくり", "display": "びっくり" }] },
-  { "id": "s04", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "しっかり", "display": "しっかり" }] },
-  { "id": "s05", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "さっき", "display": "さっき" }] },
-  { "id": "s06", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "はっきり", "display": "はっきり" }] },
-  { "id": "s07", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "にっき", "display": "日記" }] },
-  { "id": "s08", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "せっけん", "display": "石鹸" }] },
-  { "id": "s09", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "けっこん", "display": "結婚" }] },
-  { "id": "s10", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "ざっし", "display": "雑誌" }] },
-  { "id": "s11", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "いっしょ", "display": "一緒" }] },
-  { "id": "s12", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "まっすぐ", "display": "まっすぐ" }] },
-  { "id": "s13", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "きっさてん", "display": "喫茶店" }] },
-  { "id": "s14", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "いっしゅうかん", "display": "一週間" }] },
-  { "id": "s15", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "ぜっさん", "display": "絶賛" }] },
-  { "id": "s16", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "ひっし", "display": "必死" }] },
-  { "id": "s17", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "けっせき", "display": "欠席" }] },
-  { "id": "s18", "difficulty": "sokuon", "category": "促音・さ行", "chunks": [{ "kana": "あっさり", "display": "あっさり" }] },
-  { "id": "s19", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "きって", "display": "切手" }] },
-  { "id": "s20", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "ちょっと", "display": "ちょっと" }] },
-  { "id": "s21", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "まって", "display": "待って" }] },
-  { "id": "s22", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "もっと", "display": "もっと" }] },
-  { "id": "s23", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "ずっと", "display": "ずっと" }] },
-  { "id": "s24", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "ぴったり", "display": "ぴったり" }] },
-  { "id": "s25", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "まっちゃ", "display": "抹茶" }] },
-  { "id": "s26", "difficulty": "sokuon", "category": "促音・か行", "chunks": [{ "kana": "けっか", "display": "結果" }] },
-  { "id": "s27", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "ぜったい", "display": "絶対" }] },
-  { "id": "s28", "difficulty": "sokuon", "category": "促音・た行", "chunks": [{ "kana": "いったい", "display": "一体" }] },
-  { "id": "s29", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "きっぷ", "display": "切符" }] },
-  { "id": "s30", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "いっぱい", "display": "一杯" }] },
-  { "id": "s31", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "やっぱり", "display": "やっぱり" }] },
-  { "id": "s32", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "さっぱり", "display": "さっぱり" }] },
-  { "id": "s33", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "りっぱ", "display": "立派" }] },
-  { "id": "s34", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "はっぱ", "display": "葉っぱ" }] },
-  { "id": "s35", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "しっぱい", "display": "失敗" }] },
-  { "id": "s36", "difficulty": "sokuon", "category": "促音・ぱ行", "chunks": [{ "kana": "しゅっぱつ", "display": "出発" }] }
+  {
+    "id": "s01",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "がっこう",
+        "display": "学校"
+      }
+    ]
+  },
+  {
+    "id": "s02",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "ゆっくり",
+        "display": "ゆっくり"
+      }
+    ]
+  },
+  {
+    "id": "s03",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "びっくり",
+        "display": "びっくり"
+      }
+    ]
+  },
+  {
+    "id": "s04",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "しっかり",
+        "display": "しっかり"
+      }
+    ]
+  },
+  {
+    "id": "s05",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "さっき",
+        "display": "さっき"
+      }
+    ]
+  },
+  {
+    "id": "s06",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "はっきり",
+        "display": "はっきり"
+      }
+    ]
+  },
+  {
+    "id": "s07",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "にっき",
+        "display": "日記"
+      }
+    ]
+  },
+  {
+    "id": "s08",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "せっけん",
+        "display": "石鹸"
+      }
+    ]
+  },
+  {
+    "id": "s09",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "けっこん",
+        "display": "結婚"
+      }
+    ]
+  },
+  {
+    "id": "s10",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "ざっし",
+        "display": "雑誌"
+      }
+    ]
+  },
+  {
+    "id": "s11",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "いっしょ",
+        "display": "一緒"
+      }
+    ]
+  },
+  {
+    "id": "s12",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "まっすぐ",
+        "display": "まっすぐ"
+      }
+    ]
+  },
+  {
+    "id": "s13",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "きっさてん",
+        "display": "喫茶店"
+      }
+    ]
+  },
+  {
+    "id": "s14",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "いっしゅうかん",
+        "display": "一週間"
+      }
+    ]
+  },
+  {
+    "id": "s15",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "ぜっさん",
+        "display": "絶賛"
+      }
+    ]
+  },
+  {
+    "id": "s16",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "ひっし",
+        "display": "必死"
+      }
+    ]
+  },
+  {
+    "id": "s17",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "けっせき",
+        "display": "欠席"
+      }
+    ]
+  },
+  {
+    "id": "s18",
+    "difficulty": "sokuon",
+    "category": "促音・さ行",
+    "chunks": [
+      {
+        "kana": "あっさり",
+        "display": "あっさり"
+      }
+    ]
+  },
+  {
+    "id": "s19",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "きって",
+        "display": "切手"
+      }
+    ]
+  },
+  {
+    "id": "s20",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "ちょっと",
+        "display": "ちょっと"
+      }
+    ]
+  },
+  {
+    "id": "s21",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "まって",
+        "display": "待って"
+      }
+    ]
+  },
+  {
+    "id": "s22",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "もっと",
+        "display": "もっと"
+      }
+    ]
+  },
+  {
+    "id": "s23",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "ずっと",
+        "display": "ずっと"
+      }
+    ]
+  },
+  {
+    "id": "s24",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "ぴったり",
+        "display": "ぴったり"
+      }
+    ]
+  },
+  {
+    "id": "s25",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "まっちゃ",
+        "display": "抹茶"
+      }
+    ]
+  },
+  {
+    "id": "s26",
+    "difficulty": "sokuon",
+    "category": "促音・か行",
+    "chunks": [
+      {
+        "kana": "けっか",
+        "display": "結果"
+      }
+    ]
+  },
+  {
+    "id": "s27",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "ぜったい",
+        "display": "絶対"
+      }
+    ]
+  },
+  {
+    "id": "s28",
+    "difficulty": "sokuon",
+    "category": "促音・た行",
+    "chunks": [
+      {
+        "kana": "いったい",
+        "display": "一体"
+      }
+    ]
+  },
+  {
+    "id": "s29",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "きっぷ",
+        "display": "切符"
+      }
+    ]
+  },
+  {
+    "id": "s30",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "いっぱい",
+        "display": "一杯"
+      }
+    ]
+  },
+  {
+    "id": "s31",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "やっぱり",
+        "display": "やっぱり"
+      }
+    ]
+  },
+  {
+    "id": "s32",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "さっぱり",
+        "display": "さっぱり"
+      }
+    ]
+  },
+  {
+    "id": "s33",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "りっぱ",
+        "display": "立派"
+      }
+    ]
+  },
+  {
+    "id": "s34",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "はっぱ",
+        "display": "葉っぱ"
+      }
+    ]
+  },
+  {
+    "id": "s35",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "しっぱい",
+        "display": "失敗"
+      }
+    ]
+  },
+  {
+    "id": "s36",
+    "difficulty": "sokuon",
+    "category": "促音・ぱ行",
+    "chunks": [
+      {
+        "kana": "しゅっぱつ",
+        "display": "出発"
+      }
+    ]
+  },
+  {
+    "id": "sk37",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けってい",
+        "display": "決定"
+      }
+    ]
+  },
+  {
+    "id": "sk38",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しゅっせき",
+        "display": "出席"
+      }
+    ]
+  },
+  {
+    "id": "sk39",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しゅっしん",
+        "display": "出身"
+      }
+    ]
+  },
+  {
+    "id": "sk40",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しゅっきん",
+        "display": "出勤"
+      }
+    ]
+  },
+  {
+    "id": "sk41",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しゅっちょう",
+        "display": "出張"
+      }
+    ]
+  },
+  {
+    "id": "sk42",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しゅっぱん",
+        "display": "出版"
+      }
+    ]
+  },
+  {
+    "id": "sk43",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はっぴょう",
+        "display": "発表"
+      }
+    ]
+  },
+  {
+    "id": "sk44",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はっけん",
+        "display": "発見"
+      }
+    ]
+  },
+  {
+    "id": "sk45",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はったつ",
+        "display": "発達"
+      }
+    ]
+  },
+  {
+    "id": "sk46",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はってん",
+        "display": "発展"
+      }
+    ]
+  },
+  {
+    "id": "sk47",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はっしゃ",
+        "display": "発車"
+      }
+    ]
+  },
+  {
+    "id": "sk48",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はっそう",
+        "display": "発送"
+      }
+    ]
+  },
+  {
+    "id": "sk49",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "はっせい",
+        "display": "発生"
+      }
+    ]
+  },
+  {
+    "id": "sk50",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっさい",
+        "display": "実際"
+      }
+    ]
+  },
+  {
+    "id": "sk51",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっし",
+        "display": "実施"
+      }
+    ]
+  },
+  {
+    "id": "sk52",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっせき",
+        "display": "実績"
+      }
+    ]
+  },
+  {
+    "id": "sk53",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっけん",
+        "display": "実験"
+      }
+    ]
+  },
+  {
+    "id": "sk54",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっしゅう",
+        "display": "実習"
+      }
+    ]
+  },
+  {
+    "id": "sk55",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっかん",
+        "display": "実感"
+      }
+    ]
+  },
+  {
+    "id": "sk56",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっこう",
+        "display": "実行"
+      }
+    ]
+  },
+  {
+    "id": "sk57",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっしょう",
+        "display": "一生"
+      }
+    ]
+  },
+  {
+    "id": "sk58",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっしゅん",
+        "display": "一瞬"
+      }
+    ]
+  },
+  {
+    "id": "sk59",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっかい",
+        "display": "一回"
+      }
+    ]
+  },
+  {
+    "id": "sk60",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっこ",
+        "display": "一個"
+      }
+    ]
+  },
+  {
+    "id": "sk61",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっさつ",
+        "display": "一冊"
+      }
+    ]
+  },
+  {
+    "id": "sk62",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっぽん",
+        "display": "一本"
+      }
+    ]
+  },
+  {
+    "id": "sk63",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっぱい",
+        "display": "いっぱい"
+      }
+    ]
+  },
+  {
+    "id": "sk64",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっさい",
+        "display": "一切"
+      }
+    ]
+  },
+  {
+    "id": "sk65",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっち",
+        "display": "一致"
+      }
+    ]
+  },
+  {
+    "id": "sk66",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いってい",
+        "display": "一定"
+      }
+    ]
+  },
+  {
+    "id": "sk67",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっき",
+        "display": "一気"
+      }
+    ]
+  },
+  {
+    "id": "sk68",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっけん",
+        "display": "一見"
+      }
+    ]
+  },
+  {
+    "id": "sk69",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "いっそう",
+        "display": "一層"
+      }
+    ]
+  },
+  {
+    "id": "sk70",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっきょく",
+        "display": "積極"
+      }
+    ]
+  },
+  {
+    "id": "sk71",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっきん",
+        "display": "接近"
+      }
+    ]
+  },
+  {
+    "id": "sk72",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっけい",
+        "display": "設計"
+      }
+    ]
+  },
+  {
+    "id": "sk73",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっち",
+        "display": "設置"
+      }
+    ]
+  },
+  {
+    "id": "sk74",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せってい",
+        "display": "設定"
+      }
+    ]
+  },
+  {
+    "id": "sk75",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっかち",
+        "display": "せっかち"
+      }
+    ]
+  },
+  {
+    "id": "sk76",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっかく",
+        "display": "せっかく"
+      }
+    ]
+  },
+  {
+    "id": "sk77",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっとく",
+        "display": "説得"
+      }
+    ]
+  },
+  {
+    "id": "sk78",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "たっせい",
+        "display": "達成"
+      }
+    ]
+  },
+  {
+    "id": "sk79",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "なっとく",
+        "display": "納得"
+      }
+    ]
+  },
+  {
+    "id": "sk80",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "なっとう",
+        "display": "納豆"
+      }
+    ]
+  },
+  {
+    "id": "sk81",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ねっと",
+        "display": "ネット"
+      }
+    ]
+  },
+  {
+    "id": "sk82",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ねっしん",
+        "display": "熱心"
+      }
+    ]
+  },
+  {
+    "id": "sk83",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ねっちゅう",
+        "display": "熱中"
+      }
+    ]
+  },
+  {
+    "id": "sk84",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まったく",
+        "display": "全く"
+      }
+    ]
+  },
+  {
+    "id": "sk85",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっしろ",
+        "display": "真っ白"
+      }
+    ]
+  },
+  {
+    "id": "sk86",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっくろ",
+        "display": "真っ黒"
+      }
+    ]
+  },
+  {
+    "id": "sk87",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっか",
+        "display": "真っ赤"
+      }
+    ]
+  },
+  {
+    "id": "sk88",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっさお",
+        "display": "真っ青"
+      }
+    ]
+  },
+  {
+    "id": "sk89",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きっちん",
+        "display": "キッチン"
+      }
+    ]
+  },
+  {
+    "id": "sk90",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きっと",
+        "display": "きっと"
+      }
+    ]
+  },
+  {
+    "id": "sk91",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "すっきり",
+        "display": "すっきり"
+      }
+    ]
+  },
+  {
+    "id": "sk92",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "にっこり",
+        "display": "にっこり"
+      }
+    ]
+  },
+  {
+    "id": "sk93",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "うっかり",
+        "display": "うっかり"
+      }
+    ]
+  },
+  {
+    "id": "sk94",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "すっかり",
+        "display": "すっかり"
+      }
+    ]
+  },
+  {
+    "id": "sk95",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "そっくり",
+        "display": "そっくり"
+      }
+    ]
+  },
+  {
+    "id": "sk96",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぐっすり",
+        "display": "ぐっすり"
+      }
+    ]
+  },
+  {
+    "id": "sk97",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっそり",
+        "display": "こっそり"
+      }
+    ]
+  },
+  {
+    "id": "sk98",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "どっさり",
+        "display": "どっさり"
+      }
+    ]
+  },
+  {
+    "id": "sk99",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "たっぷり",
+        "display": "たっぷり"
+      }
+    ]
+  },
+  {
+    "id": "sk100",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぎっしり",
+        "display": "ぎっしり"
+      }
+    ]
+  },
+  {
+    "id": "sk101",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "びっしり",
+        "display": "びっしり"
+      }
+    ]
+  },
+  {
+    "id": "sk102",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "やっぱりね",
+        "display": "やっぱりね"
+      }
+    ]
+  },
+  {
+    "id": "sk103",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きっとね",
+        "display": "きっとね"
+      }
+    ]
+  },
+  {
+    "id": "sk104",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "そっと",
+        "display": "そっと"
+      }
+    ]
+  },
+  {
+    "id": "sk105",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ほっと",
+        "display": "ほっと"
+      }
+    ]
+  },
+  {
+    "id": "sk106",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "さっと",
+        "display": "さっと"
+      }
+    ]
+  },
+  {
+    "id": "sk107",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぱっと",
+        "display": "ぱっと"
+      }
+    ]
+  },
+  {
+    "id": "sk108",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じっと",
+        "display": "じっと"
+      }
+    ]
+  },
+  {
+    "id": "sk109",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぎゅっと",
+        "display": "ぎゅっと"
+      }
+    ]
+  },
+  {
+    "id": "sk110",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ふっと",
+        "display": "ふっと"
+      }
+    ]
+  },
+  {
+    "id": "sk111",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぽっと",
+        "display": "ぽっと"
+      }
+    ]
+  },
+  {
+    "id": "sk112",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぴたっと",
+        "display": "ぴたっと"
+      }
+    ]
+  },
+  {
+    "id": "sk113",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ばっちり",
+        "display": "ばっちり"
+      }
+    ]
+  },
+  {
+    "id": "sk114",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きっちり",
+        "display": "きっちり"
+      }
+    ]
+  },
+  {
+    "id": "sk115",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "みっちり",
+        "display": "みっちり"
+      }
+    ]
+  },
+  {
+    "id": "sk116",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっちり",
+        "display": "がっちり"
+      }
+    ]
+  },
+  {
+    "id": "sk117",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "どっしり",
+        "display": "どっしり"
+      }
+    ]
+  },
+  {
+    "id": "sk118",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しっとり",
+        "display": "しっとり"
+      }
+    ]
+  },
+  {
+    "id": "sk119",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "うっとり",
+        "display": "うっとり"
+      }
+    ]
+  },
+  {
+    "id": "sk120",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まったり",
+        "display": "まったり"
+      }
+    ]
+  },
+  {
+    "id": "sk121",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ゆったり",
+        "display": "ゆったり"
+      }
+    ]
+  },
+  {
+    "id": "sk122",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっくり",
+        "display": "こっくり"
+      }
+    ]
+  },
+  {
+    "id": "sk123",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっぷ",
+        "display": "コップ"
+      }
+    ]
+  },
+  {
+    "id": "sk124",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっぷ",
+        "display": "カップ"
+      }
+    ]
+  },
+  {
+    "id": "sk125",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ちっぷ",
+        "display": "チップ"
+      }
+    ]
+  },
+  {
+    "id": "sk126",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "とっぷ",
+        "display": "トップ"
+      }
+    ]
+  },
+  {
+    "id": "sk127",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっぷ",
+        "display": "マップ"
+      }
+    ]
+  },
+  {
+    "id": "sk128",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぽっぷ",
+        "display": "ポップ"
+      }
+    ]
+  },
+  {
+    "id": "sk129",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "しょっぷ",
+        "display": "ショップ"
+      }
+    ]
+  },
+  {
+    "id": "sk130",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "すとっぷ",
+        "display": "ストップ"
+      }
+    ]
+  },
+  {
+    "id": "sk131",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "すてっぷ",
+        "display": "ステップ"
+      }
+    ]
+  },
+  {
+    "id": "sk132",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くりっぷ",
+        "display": "クリップ"
+      }
+    ]
+  },
+  {
+    "id": "sk133",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ばっぐ",
+        "display": "バッグ"
+      }
+    ]
+  },
+  {
+    "id": "sk134",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "べっど",
+        "display": "ベッド"
+      }
+    ]
+  },
+  {
+    "id": "sk135",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぺっと",
+        "display": "ペット"
+      }
+    ]
+  },
+  {
+    "id": "sk136",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "せっと",
+        "display": "セット"
+      }
+    ]
+  },
+  {
+    "id": "sk137",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっと",
+        "display": "カット"
+      }
+    ]
+  },
+  {
+    "id": "sk138",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ひっと",
+        "display": "ヒット"
+      }
+    ]
+  },
+  {
+    "id": "sk139",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ほっとこーひー",
+        "display": "ホットコーヒー"
+      }
+    ]
+  },
+  {
+    "id": "sk140",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぽけっと",
+        "display": "ポケット"
+      }
+    ]
+  },
+  {
+    "id": "sk141",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ろけっと",
+        "display": "ロケット"
+      }
+    ]
+  },
+  {
+    "id": "sk142",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "じゃけっと",
+        "display": "ジャケット"
+      }
+    ]
+  },
+  {
+    "id": "sk143",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ちけっと",
+        "display": "チケット"
+      }
+    ]
+  },
+  {
+    "id": "sk144",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ばすけっと",
+        "display": "バスケット"
+      }
+    ]
+  },
+  {
+    "id": "sk145",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "らけっと",
+        "display": "ラケット"
+      }
+    ]
+  },
+  {
+    "id": "sk146",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "そけっと",
+        "display": "ソケット"
+      }
+    ]
+  },
+  {
+    "id": "sk147",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ろぼっと",
+        "display": "ロボット"
+      }
+    ]
+  },
+  {
+    "id": "sk148",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きゅっと",
+        "display": "きゅっと"
+      }
+    ]
+  },
+  {
+    "id": "sk149",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くっきー",
+        "display": "クッキー"
+      }
+    ]
+  },
+  {
+    "id": "sk150",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ほっけー",
+        "display": "ホッケー"
+      }
+    ]
+  },
+  {
+    "id": "sk151",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "らっきー",
+        "display": "ラッキー"
+      }
+    ]
+  },
+  {
+    "id": "sk152",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ばってりー",
+        "display": "バッテリー"
+      }
+    ]
+  },
+  {
+    "id": "sk153",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "めっせーじ",
+        "display": "メッセージ"
+      }
+    ]
+  },
+  {
+    "id": "sk154",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "まっさーじ",
+        "display": "マッサージ"
+      }
+    ]
+  },
+  {
+    "id": "sk155",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぱっけーじ",
+        "display": "パッケージ"
+      }
+    ]
+  },
+  {
+    "id": "sk156",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "れっすん",
+        "display": "レッスン"
+      }
+    ]
+  },
+  {
+    "id": "sk157",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっしゅく",
+        "display": "圧縮"
+      }
+    ]
+  },
+  {
+    "id": "sk158",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっとう",
+        "display": "圧倒"
+      }
+    ]
+  },
+  {
+    "id": "sk159",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっせん",
+        "display": "斡旋"
+      }
+    ]
+  },
+  {
+    "id": "sk160",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっぱれ",
+        "display": "あっぱれ"
+      }
+    ]
+  },
+  {
+    "id": "sk161",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっぷる",
+        "display": "アップル"
+      }
+    ]
+  },
+  {
+    "id": "sk162",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "あっぷ",
+        "display": "アップ"
+      }
+    ]
+  },
+  {
+    "id": "sk163",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "おっと",
+        "display": "夫"
+      }
+    ]
+  },
+  {
+    "id": "sk164",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "おっくう",
+        "display": "億劫"
+      }
+    ]
+  },
+  {
+    "id": "sk165",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっぱ",
+        "display": "かっぱ"
+      }
+    ]
+  },
+  {
+    "id": "sk166",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっぱつ",
+        "display": "活発"
+      }
+    ]
+  },
+  {
+    "id": "sk167",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっき",
+        "display": "活気"
+      }
+    ]
+  },
+  {
+    "id": "sk168",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっこ",
+        "display": "括弧"
+      }
+    ]
+  },
+  {
+    "id": "sk169",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "かっこいい",
+        "display": "かっこいい"
+      }
+    ]
+  },
+  {
+    "id": "sk170",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっしょう",
+        "display": "合唱"
+      }
+    ]
+  },
+  {
+    "id": "sk171",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっそう",
+        "display": "合奏"
+      }
+    ]
+  },
+  {
+    "id": "sk172",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっしゅく",
+        "display": "合宿"
+      }
+    ]
+  },
+  {
+    "id": "sk173",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっち",
+        "display": "合致"
+      }
+    ]
+  },
+  {
+    "id": "sk174",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっき",
+        "display": "楽器"
+      }
+    ]
+  },
+  {
+    "id": "sk175",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっきゅう",
+        "display": "学級"
+      }
+    ]
+  },
+  {
+    "id": "sk176",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっか",
+        "display": "学科"
+      }
+    ]
+  },
+  {
+    "id": "sk177",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっかい",
+        "display": "学会"
+      }
+    ]
+  },
+  {
+    "id": "sk178",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "がっかり",
+        "display": "がっかり"
+      }
+    ]
+  },
+  {
+    "id": "sk179",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "きっすい",
+        "display": "生粋"
+      }
+    ]
+  },
+  {
+    "id": "sk180",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "ぎっちょ",
+        "display": "ぎっちょ"
+      }
+    ]
+  },
+  {
+    "id": "sk181",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くっきょう",
+        "display": "屈強"
+      }
+    ]
+  },
+  {
+    "id": "sk182",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くっさく",
+        "display": "掘削"
+      }
+    ]
+  },
+  {
+    "id": "sk183",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くっせつ",
+        "display": "屈折"
+      }
+    ]
+  },
+  {
+    "id": "sk184",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "くっしん",
+        "display": "屈伸"
+      }
+    ]
+  },
+  {
+    "id": "sk185",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっさく",
+        "display": "傑作"
+      }
+    ]
+  },
+  {
+    "id": "sk186",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっさん",
+        "display": "決算"
+      }
+    ]
+  },
+  {
+    "id": "sk187",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっしん",
+        "display": "決心"
+      }
+    ]
+  },
+  {
+    "id": "sk188",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっしょう",
+        "display": "決勝"
+      }
+    ]
+  },
+  {
+    "id": "sk189",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっしょく",
+        "display": "血色"
+      }
+    ]
+  },
+  {
+    "id": "sk190",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっせつ",
+        "display": "結節"
+      }
+    ]
+  },
+  {
+    "id": "sk191",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっそう",
+        "display": "血相"
+      }
+    ]
+  },
+  {
+    "id": "sk192",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "けっとう",
+        "display": "血統"
+      }
+    ]
+  },
+  {
+    "id": "sk193",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "げっかん",
+        "display": "月刊"
+      }
+    ]
+  },
+  {
+    "id": "sk194",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "げっきゅう",
+        "display": "月給"
+      }
+    ]
+  },
+  {
+    "id": "sk195",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "げっこう",
+        "display": "月光"
+      }
+    ]
+  },
+  {
+    "id": "sk196",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっか",
+        "display": "国家"
+      }
+    ]
+  },
+  {
+    "id": "sk197",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっかい",
+        "display": "国会"
+      }
+    ]
+  },
+  {
+    "id": "sk198",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっき",
+        "display": "国旗"
+      }
+    ]
+  },
+  {
+    "id": "sk199",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっきょう",
+        "display": "国境"
+      }
+    ]
+  },
+  {
+    "id": "sk200",
+    "difficulty": "sokuon",
+    "category": "促音",
+    "chunks": [
+      {
+        "kana": "こっかく",
+        "display": "骨格"
+      }
+    ]
+  }
 ]

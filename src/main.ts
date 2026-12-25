@@ -10,6 +10,8 @@ import rawSokuonPhrases from "./data/sokuonPhrases.json";
 import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
 import rawJoyoWords from "./data/joyoWords.json";
 import rawNandokuWords from "./data/nandokuWords.json";
+import rawDakuonWords from "./data/dakuonWords.json";
+import rawYouonWords from "./data/youonWords.json";
 import { ImeSession } from "./engine/imeSession";
 import { sound } from "./engine/sound";
 import type {
@@ -31,6 +33,8 @@ const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const nandokuWords: Phrase[] = rawNandokuWords as Phrase[];
+const dakuonWords: Phrase[] = rawDakuonWords as Phrase[];
+const youonWords: Phrase[] = rawYouonWords as Phrase[];
 
 interface ExternalWordSetFile {
   name: string;
@@ -86,7 +90,7 @@ const AIUEO_PHRASES: Phrase[] = AIUEO_ROWS.map((row, idx) => ({
 }));
 
 function isAiueoMode(diff: Difficulty): boolean {
-  return diff === "aiueo";
+  return diff === "aiueo" || (diff === "word" && settings.wordSet === "aiueo");
 }
 const HIGHSCORE_KEY = "romaji_typing_highscores_v1";
 const SETTINGS_KEY = "romaji_typing_settings_v1";
@@ -211,7 +215,9 @@ function loadSettings(): GameSettings {
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
         wordSet:
-          (["basic", "joyo", "nandoku"] as const).includes(parsed.wordSet) ||
+          (["aiueo", "dakuon", "youon", "sokuon", "katakana-choon", "basic", "joyo", "nandoku"] as const).includes(
+            parsed.wordSet
+          ) ||
           (typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("ext:"))
             ? parsed.wordSet
             : typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("nandoku")
@@ -303,6 +309,11 @@ function modeLabel(mode: ConvertMode): string {
 function getAvailableWordSets(): WordSet[] {
   return [
     "basic",
+    "aiueo",
+    "dakuon",
+    "youon",
+    "sokuon",
+    "katakana-choon",
     "joyo",
     "nandoku",
     ...externalWordSets.map((s) => `ext:${s.name}` as WordSet),
@@ -311,6 +322,16 @@ function getAvailableWordSets(): WordSet[] {
 
 function wordSetLabel(set: WordSet): string {
   switch (set) {
+    case "aiueo":
+      return "あいうえお";
+    case "dakuon":
+      return "濁音・半濁音";
+    case "youon":
+      return "拗音";
+    case "sokuon":
+      return "促音";
+    case "katakana-choon":
+      return "カタカナ長音";
     case "basic":
       return "基本";
     case "joyo":
@@ -360,6 +381,21 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
     return katakanaChoonPhrases;
   }
   if (diff === "word") {
+    if (settings.wordSet === "aiueo") {
+      return AIUEO_PHRASES;
+    }
+    if (settings.wordSet === "dakuon") {
+      return dakuonWords;
+    }
+    if (settings.wordSet === "youon") {
+      return youonWords;
+    }
+    if (settings.wordSet === "sokuon") {
+      return sokuonPhrases;
+    }
+    if (settings.wordSet === "katakana-choon") {
+      return katakanaChoonPhrases;
+    }
     if (settings.wordSet === "joyo") {
       return joyoWords;
     }
@@ -1606,43 +1642,36 @@ function renderTitle() {
         </button>
       </div>`;
 
-  const basicsRowHtml = `
-      <div class="title-mode-row">
-        <button class="course-item title-quick-btn" data-quick="aiueo">
-          <div class="course-title">あいうえお</div>
-        </button>
-        <button class="course-item title-quick-btn" data-quick="sokuon">
-          <div class="course-title">促音</div>
-        </button>
-        <button class="course-item title-quick-btn" data-quick="katakana-choon">
-          <div class="course-title">カタカナ長音</div>
-        </button>
+  const mainModesRowHtml = `
+      <div class="title-mode-row title-main-modes-row">
         <div class="word-tile">
           <button class="course-item title-quick-btn word-main-btn" data-quick="word">
             <div class="course-title">単語</div>
+            <div class="mode-subdesc">選んだ単語セットを練習</div>
           </button>
-          <button
-            class="word-joyo-pill ${settings.wordSet !== "basic" ? "active" : ""}"
-            id="title-wordset-toggle"
-            data-tooltip="単語の出題セットを基本・常用漢字・難読漢字から切り替えます。スクロールや右クリックで戻せます。"
+          <div
+            class="word-stepper"
+            id="title-wordset-stepper"
+            data-tooltip="右クリックとスクロールで切り替えできます"
           >
-            ${escapeHtml(wordSetLabel(settings.wordSet))}
-          </button>
+            <button class="stepper-arrow" id="wordset-prev" type="button" aria-label="前の単語セット">◀</button>
+            <span class="stepper-label" id="wordset-label">${escapeHtml(wordSetLabel(settings.wordSet))}</span>
+            <button class="stepper-arrow" id="wordset-next" type="button" aria-label="次の単語セット">▶</button>
+          </div>
         </div>
+        <button class="course-item title-quick-btn" data-quick="easy">
+          <div class="course-title">初級</div>
+          <div class="mode-subdesc">短いあいさつ文</div>
+        </button>
+        <button class="course-item title-quick-btn" data-quick="normal">
+          <div class="course-title">中級</div>
+          <div class="mode-subdesc">ふだんの日常会話</div>
+        </button>
+        <button class="course-item title-quick-btn" data-quick="hard">
+          <div class="course-title">上級</div>
+          <div class="mode-subdesc">丁寧な文章・敬語</div>
+        </button>
       </div>`;
-
-  const sentenceRowHtml = `
-        <div class="title-mode-row title-mode-row-3">
-          <button class="course-item title-quick-btn" data-quick="easy">
-            <div class="course-title">初級</div>
-          </button>
-          <button class="course-item title-quick-btn" data-quick="normal">
-            <div class="course-title">中級</div>
-          </button>
-          <button class="course-item title-quick-btn" data-quick="hard">
-            <div class="course-title">上級</div>
-          </button>
-        </div>`;
 
   const optionChipsHtml = `
         <div class="title-bottom-row">
@@ -1710,8 +1739,7 @@ function renderTitle() {
 
         <div class="title-settings-group">
           <div class="title-block-label">タッチタイピングへの道</div>
-          ${basicsRowHtml}
-          ${sentenceRowHtml}
+          ${mainModesRowHtml}
           ${optionChipsHtml}
         </div>
 
@@ -1734,8 +1762,7 @@ function renderTitle() {
 
         <div class="title-settings-group">
           <div class="title-block-label">タッチタイピングへの道</div>
-          ${basicsRowHtml}
-          ${sentenceRowHtml}
+          ${mainModesRowHtml}
           ${optionChipsHtml}
         </div>
 
@@ -1775,11 +1802,37 @@ function renderTitle() {
       startRabLesson(Number(btn.dataset.titleRab));
     });
   });
-  bindCycleControl(app.querySelector("#title-wordset-toggle"), (delta) => {
+  const stepWordSet = (delta: 1 | -1) => {
     settings.wordSet = cycleValue(getAvailableWordSets(), settings.wordSet, delta);
     saveSettings();
     render();
+  };
+  app.querySelector("#wordset-prev")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepWordSet(-1);
   });
+  app.querySelector("#wordset-next")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepWordSet(1);
+  });
+  app.querySelector("#wordset-label")?.addEventListener("click", () => {
+    stepWordSet(1);
+  });
+  const stepperEl = app.querySelector("#title-wordset-stepper");
+  stepperEl?.addEventListener("contextmenu", (ev) => {
+    ev.preventDefault();
+    stepWordSet(-1);
+  });
+  stepperEl?.addEventListener(
+    "wheel",
+    (ev) => {
+      const we = ev as WheelEvent;
+      if (we.deltaY === 0) return;
+      ev.preventDefault();
+      stepWordSet(we.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false }
+  );
   app.querySelectorAll<HTMLButtonElement>("[data-quick]").forEach((btn) => {
     btn.addEventListener("click", () => {
       startGame(btn.dataset.quick as Difficulty);
@@ -2688,10 +2741,15 @@ function renderResult() {
         .join("")}</div>`
     : "";
 
+  const isFireworkWordSet =
+    settings.difficulty === "word" &&
+    settings.wordSet !== "aiueo" &&
+    settings.wordSet !== "sokuon" &&
+    settings.wordSet !== "katakana-choon";
   const showFireworks =
     isPerfect &&
     !activeRabLesson &&
-    (settings.difficulty === "word" ||
+    (isFireworkWordSet ||
       settings.difficulty === "easy" ||
       settings.difficulty === "normal" ||
       settings.difficulty === "hard");

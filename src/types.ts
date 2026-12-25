@@ -11,7 +11,16 @@ export type Difficulty =
   | "home-lower"
   | "home-all";
 
-export type WordSet = "basic" | "joyo" | "nandoku" | `ext:${string}`;
+export type WordSet =
+  | "aiueo"
+  | "dakuon"
+  | "youon"
+  | "sokuon"
+  | "katakana-choon"
+  | "basic"
+  | "joyo"
+  | "nandoku"
+  | `ext:${string}`;
 
 /**
  * 変換モード

@@ -616,13 +616,33 @@ body {
 
 .title-settings-group {
   width: 100%;
-  padding: 9px 10px 10px;
+  padding: 11px 12px 12px;
   border-radius: 13px;
   border: 1px solid var(--group-border);
   background: var(--group-bg);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 10px;
+}
+
+.title-main-modes-row {
+  align-items: stretch;
+}
+
+.title-main-modes-row > .title-quick-btn {
+  min-height: 64px;
+  font-size: 1.04rem;
+}
+
+.title-main-modes-row .word-tile {
+  min-height: 64px;
+}
+
+.mode-subdesc {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.25;
 }
 
 .home-quick-btn {
@@ -667,6 +687,65 @@ body {
   background: rgba(251, 191, 36, 0.2);
   border-color: var(--warning);
   color: var(--joyo-active-text);
+}
+
+/* 単語セット切替スライダー（左右三角ボタン付き） */
+.word-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 2px 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.word-stepper:hover {
+  border-color: var(--accent);
+}
+
+.word-stepper.active {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: var(--warning);
+  color: var(--joyo-active-text);
+}
+
+.stepper-arrow {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.62rem;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: background 0.12s ease, opacity 0.12s ease, transform 0.1s ease;
+}
+
+.stepper-arrow:hover {
+  opacity: 1;
+  background: var(--ime-bg);
+  color: var(--accent);
+}
+
+.stepper-arrow:active {
+  transform: scale(0.9);
+}
+
+.stepper-label {
+  flex: 1;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  padding: 2px 2px;
 }
 
 .title-bottom-row {
