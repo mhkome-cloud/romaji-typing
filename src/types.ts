@@ -50,8 +50,8 @@ export interface GameSettings {
   /** 単語モードで常用漢字セットを使うか */
   joyoWordMode: boolean;
   questionCount: number;
-  /** 時間制限モード（0 = 問題数指定、5 / 8 / 10 = 分） */
-  timeLimitMinutes: 0 | 5 | 8 | 10;
+  /** 時間制限モード（0 = 問題数指定、0.5 = 30秒[開発版のみ]、5 / 8 / 10 = 分） */
+  timeLimitMinutes: 0 | 0.5 | 5 | 8 | 10;
   soundEnabled: boolean;
   /** タイトル画面に第01講〜第08講を表示するか */
   showCourseMenu: boolean;

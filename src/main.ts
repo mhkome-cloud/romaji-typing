@@ -29,6 +29,8 @@ const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const RAB_PROGRESS_KEY = "romaji_typing_rab_cleared_v1";
+// GitHub Actions の正式リリースビルド時のみ VITE_RELEASE_BUILD="true" になり開発用プリセットを除外する
+const IS_DEV_BUILD = import.meta.env.VITE_RELEASE_BUILD !== "true";
 
 const HOME_KEY_SETS: Record<string, string> = {
   "home-mid": "asdfghjkl",
@@ -122,14 +124,22 @@ function loadSettings(): GameSettings {
     if (saved) {
       const parsed = JSON.parse(saved);
       const rawCount = parsed.questionCount ?? DEFAULT_SETTINGS.questionCount;
-      const validCount = [10, 15, 20].includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
+      const allowedCounts = IS_DEV_BUILD ? [1, 10, 15, 20] : [10, 15, 20];
+      const validCount = allowedCounts.includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
+      const rawMinutes = parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes;
+      const allowedMinutes: GameSettings["timeLimitMinutes"][] = IS_DEV_BUILD
+        ? [0, 0.5, 5, 8, 10]
+        : [0, 5, 8, 10];
+      const validMinutes = allowedMinutes.includes(rawMinutes)
+        ? (rawMinutes as GameSettings["timeLimitMinutes"])
+        : DEFAULT_SETTINGS.timeLimitMinutes;
       return {
         difficulty: parsed.difficulty ?? DEFAULT_SETTINGS.difficulty,
         convertMode: parsed.convertMode ?? DEFAULT_SETTINGS.convertMode,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
         joyoWordMode: parsed.joyoWordMode ?? DEFAULT_SETTINGS.joyoWordMode,
         questionCount: validCount,
-        timeLimitMinutes: parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes,
+        timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
         showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
         autoCheckUpdate: parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate,
@@ -239,6 +249,7 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
 }
 
 function getHomeLetterCount(): number {
+  if (settings.questionCount <= 1) return 1;
   if (settings.questionCount <= 10) return 20;
   if (settings.questionCount <= 15) return 40;
   return 60;
@@ -994,20 +1005,36 @@ function escapeHtml(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
+function formatTimeLimitLabel(minutes: number): string {
+  if (minutes < 1) return `${Math.round(minutes * 60)}秒`;
+  return `${minutes}分間`;
+}
+
 function amountChipLabel(): string {
-  if (settings.timeLimitMinutes > 0) return `${settings.timeLimitMinutes}分間`;
+  if (settings.timeLimitMinutes > 0) return formatTimeLimitLabel(settings.timeLimitMinutes);
   return `${settings.questionCount}問`;
 }
 
 function cyclePracticeAmount() {
-  const presets: { count: number; minutes: 0 | 5 | 8 | 10 }[] = [
-    { count: 10, minutes: 0 },
-    { count: 15, minutes: 0 },
-    { count: 20, minutes: 0 },
-    { count: settings.questionCount, minutes: 5 },
-    { count: settings.questionCount, minutes: 8 },
-    { count: settings.questionCount, minutes: 10 },
-  ];
+  const presets: { count: number; minutes: GameSettings["timeLimitMinutes"] }[] = IS_DEV_BUILD
+    ? [
+        { count: 1, minutes: 0 },
+        { count: 10, minutes: 0 },
+        { count: 15, minutes: 0 },
+        { count: 20, minutes: 0 },
+        { count: settings.questionCount, minutes: 0.5 },
+        { count: settings.questionCount, minutes: 5 },
+        { count: settings.questionCount, minutes: 8 },
+        { count: settings.questionCount, minutes: 10 },
+      ]
+    : [
+        { count: 10, minutes: 0 },
+        { count: 15, minutes: 0 },
+        { count: 20, minutes: 0 },
+        { count: settings.questionCount, minutes: 5 },
+        { count: settings.questionCount, minutes: 8 },
+        { count: settings.questionCount, minutes: 10 },
+      ];
   const currentIdx = presets.findIndex(
     (p) =>
       p.minutes === settings.timeLimitMinutes &&
@@ -1713,7 +1740,7 @@ function renderResult() {
                       : isHomeMode(settings.difficulty)
                         ? "1文字練習"
                         : modeLabel(settings.convertMode)
-                  } / ${settings.timeLimitMinutes} 分間モード`
+                  } / ${formatTimeLimitLabel(settings.timeLimitMinutes)}モード`
                 : isAiueoMode(settings.difficulty)
                   ? `あいうえお入力 / 全 ${AIUEO_ROWS.length} 行`
                   : isHomeMode(settings.difficulty)
