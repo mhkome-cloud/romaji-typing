@@ -335,23 +335,23 @@ body {
 /* 新タイトル画面 */
 .title-card {
   position: relative;
-  padding: 48px 24px 32px;
+  padding: 48px 20px 26px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .title-block {
   width: 100%;
-  padding: 10px 12px 11px;
-  border-radius: 14px;
+  padding: 8px 10px 9px;
+  border-radius: 13px;
   border: 1px solid var(--border);
   background: var(--bg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .title-block-home {
@@ -360,7 +360,7 @@ body {
 
 .title-block-label {
   text-align: left;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--text-muted);
@@ -376,21 +376,22 @@ body {
 }
 
 .title-course-grid .course-item {
-  padding: 9px 12px;
+  padding: 7px 10px;
 }
 
 .title-corner-actions {
   position: absolute;
-  top: 14px;
+  top: 9px;
   right: 16px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .exit-chip-btn {
-  height: 42px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 11px;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
 }
@@ -615,13 +616,13 @@ body {
 
 .title-settings-group {
   width: 100%;
-  padding: 11px 12px 12px;
-  border-radius: 14px;
+  padding: 9px 10px 10px;
+  border-radius: 13px;
   border: 1px solid var(--group-border);
   background: var(--group-bg);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
 }
 
 .home-quick-btn {
@@ -707,8 +708,8 @@ body {
 }
 
 .gear-icon-btn {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   justify-content: center;
   color: var(--text-muted);
@@ -732,7 +733,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 12px 10px;
+  padding: 9px 10px;
   border-color: var(--quick-border);
   background: var(--quick-bg);
 }

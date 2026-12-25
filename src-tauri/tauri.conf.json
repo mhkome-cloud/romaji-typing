@@ -14,9 +14,9 @@
       {
         "title": "日本語入力マスター v0.4.5",
         "width": 960,
-        "height": 720,
+        "height": 640,
         "minWidth": 960,
-        "minHeight": 720,
+        "minHeight": 640,
         "resizable": true
       }
     ],
