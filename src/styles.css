@@ -681,6 +681,20 @@ body {
   background: rgba(251, 191, 36, 0.16);
   border-color: rgba(251, 191, 36, 0.55);
   color: #fde68a;
+  letter-spacing: 0.14em;
+  animation: demoPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes demoPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.32);
+  }
+  50% {
+    opacity: 0.48;
+    box-shadow: 0 0 2px rgba(251, 191, 36, 0.08);
+  }
 }
 
 .settings-item-info {

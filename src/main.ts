@@ -107,6 +107,7 @@ let timerId: number | null = null;
 let elapsedMs = 0;
 let feedbackMessage = "";
 let stageFlash: "" | "miss" | "convert" = "";
+let stageFlashTimer: number | null = null;
 let stats: GameStats = createEmptyStats();
 
 // デモ再生モード用
@@ -588,8 +589,14 @@ function triggerFlash(kind: "miss" | "convert" | "f7" | "f10") {
       window.setTimeout(() => burst.remove(), 950);
     }
 
-    window.setTimeout(() => {
-      stageEl.classList.remove("flash-miss", "flash-convert", "flash-f7", "flash-f10");
+    if (stageFlashTimer !== null) {
+      window.clearTimeout(stageFlashTimer);
+    }
+    stageFlashTimer = window.setTimeout(() => {
+      stageFlash = "";
+      stageFlashTimer = null;
+      const currentStage = document.querySelector(".stage");
+      currentStage?.classList.remove("flash-miss", "flash-convert", "flash-f7", "flash-f10");
     }, isSpecial ? 850 : 180);
   }
 }
@@ -725,10 +732,29 @@ function scheduleDemoStep(delayMs: number) {
   }, Math.max(30, Math.round(delayMs)));
 }
 
+function demoKeyDelay(speed: GameSettings["demoSpeed"], base: number): number {
+  // 速度が低いほど打鍵間隔のばらつきを大きくする（初心者らしい迷い・間を再現）
+  const ranges: Record<GameSettings["demoSpeed"], [number, number]> = {
+    1: [0.55, 1.75],
+    2: [0.65, 1.55],
+    3: [0.75, 1.35],
+    4: [0.84, 1.22],
+    5: [0.9, 1.12],
+  };
+  const [minMul, maxMul] = ranges[speed] ?? [0.75, 1.35];
+  let delay = base * (minMul + Math.random() * (maxMul - minMul));
+  // 低速時はときどきキーを探すような小さな間を入れる
+  if (speed <= 2 && Math.random() < 0.12) {
+    delay += base * (0.35 + Math.random() * 0.4);
+  }
+  return delay;
+}
+
 function stepDemo() {
   if (!demoActive || screen !== "play" || !session) return;
-  const base = DEMO_SPEED_MS[settings.demoSpeed] ?? 185;
-  const jitter = () => base * (0.82 + Math.random() * 0.36);
+  const speed = settings.demoSpeed;
+  const base = DEMO_SPEED_MS[speed] ?? 185;
+  const jitter = () => demoKeyDelay(speed, base);
 
   // 1) 誤入力バッファがあれば Backspace で消去
   if (wrongBuffer.length > 0) {
@@ -803,7 +829,8 @@ function stepDemo() {
     sound.miss();
     render();
     triggerFlash("miss");
-    scheduleDemoStep(base * 1.45);
+    // タイポ後は「あっ」と気づいてから修正するまでの自然な間を空ける
+    scheduleDemoStep(Math.max(400, base * 2.4) + Math.random() * 200);
     return;
   }
 
@@ -1900,7 +1927,7 @@ function renderPlay() {
         <div>
           <span class="badge ${demoActive ? "demo-badge" : ""}">${
             demoActive
-              ? `DEMO 単語入力（速度 ${settings.demoSpeed} / タイポ ${settings.demoTypoRate}%）`
+              ? "DEMO"
               : activeRabLesson
                 ? `第${String(activeRabLesson.number).padStart(2, "0")}講・${escapeHtml(activeRabLesson.title)}`
                 : modeLabel(settings.convertMode)
