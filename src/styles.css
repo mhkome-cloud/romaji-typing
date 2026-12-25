@@ -907,6 +907,21 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
+.play-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-opt {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
 /* 設定グリッド */
 .settings-card {
   max-width: 700px;

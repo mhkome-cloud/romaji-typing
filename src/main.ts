@@ -2452,7 +2452,6 @@ function renderHomePlay() {
       </div>
 
       <div class="stage ${stageFlash === "miss" ? "flash-miss" : ""}">
-        <span class="category-tag">ホームポジション練習</span>
         <div class="home-letter-row">
           <span class="home-letter-prev">${prevLetters.map((c) => escapeHtml(c.toUpperCase())).join(" ")}</span>
           <span class="home-letter-current">${escapeHtml(current.toUpperCase())}</span>
@@ -2480,6 +2479,25 @@ function renderHomePlay() {
     screen = "title";
     render();
   });
+}
+
+function buildPlayOptionBadgesHtml(): string {
+  if (demoActive || isHomeMode(settings.difficulty)) return "";
+  const items: string[] = [];
+  const activeConvert = getActiveConvertMode();
+  if (activeConvert !== "none") {
+    items.push(modeLabel(activeConvert));
+    const activeSkip = getActiveMaxConvertSkip();
+    if (activeSkip < 99) {
+      items.push(`文節飛ばし:${maxConvertSkipLabel(activeSkip as GameSettings["maxConvertSkip"])}`);
+    }
+  }
+  if (isBackspaceRequired()) {
+    items.push(`ミス時BS:${backspaceModeLabel(getActiveBackspaceMode())}`);
+  }
+  return items
+    .map((label) => `<span class="badge badge-opt">${escapeHtml(label)}</span>`)
+    .join("");
 }
 
 function renderPlay() {
@@ -2525,7 +2543,7 @@ function renderPlay() {
   app.innerHTML = `
     <div class="card">
       <div class="play-topbar">
-        <div>
+        <div class="play-badges">
           <span class="badge ${demoActive ? "demo-badge" : ""}"${
             demoActive
               ? ` style="animation-delay: -${Math.round((performance.now() - demoStartedAt) % 2400)}ms"`
@@ -2535,8 +2553,9 @@ function renderPlay() {
               ? "DEMO"
               : activeRabLesson
                 ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${escapeHtml(activeRabLesson.title)}`
-                : modeLabel(settings.convertMode)
+                : escapeHtml(difficultyLabel(settings.difficulty))
           }</span>
+          ${buildPlayOptionBadgesHtml()}
         </div>
         <div class="stats-pills">
           <span class="pill">${
@@ -2556,7 +2575,6 @@ function renderPlay() {
       </div>
 
       <div class="stage ${stageFlash === "miss" ? "flash-miss" : stageFlash === "convert" ? "flash-convert" : ""}">
-        <span class="category-tag">${escapeHtml(phrase.category)}</span>
         <div class="original-sentence">${escapeHtml(fullSentence)}</div>
         <div class="chunks-display">${segmentsHtml}</div>
         <div class="romaji-line">
