@@ -101,6 +101,58 @@ body {
   width: 100%;
 }
 
+/* 第01〜08講 非表示版（シンプルタイトル画面） */
+.title-card-simple {
+  padding: 28px 30px 44px;
+  gap: 16px;
+}
+
+.title-simple-hero {
+  width: 100%;
+  padding-top: 6px;
+  padding-bottom: 2px;
+  text-align: center;
+}
+
+.title-simple-heading {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #f8fafc 0%, #7dd3fc 55%, #6ee7b7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.title-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.title-section-label {
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding-left: 4px;
+}
+
+.title-card-simple .title-quick-btn {
+  padding: 15px 12px;
+}
+
+.title-card-simple .word-main-btn {
+  padding: 10px 12px;
+}
+
+.title-card-simple .title-settings-group {
+  padding: 16px;
+  gap: 14px;
+}
+
 .title-credit {
   position: absolute;
   right: 20px;

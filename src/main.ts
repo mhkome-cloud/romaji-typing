@@ -70,6 +70,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   questionCount: 10,
   timeLimitMinutes: 0,
   soundEnabled: true,
+  showCourseMenu: true,
 };
 
 let settings: GameSettings = loadSettings();
@@ -129,6 +130,7 @@ function loadSettings(): GameSettings {
         questionCount: validCount,
         timeLimitMinutes: parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
+        showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
       };
     }
   } catch {
@@ -1016,8 +1018,9 @@ function cyclePracticeAmount() {
 }
 
 function renderTitle() {
-  app.innerHTML = `
-    <div class="card title-card">
+  const showCourse = settings.showCourseMenu;
+
+  const cornerActionsHtml = `
       <div class="title-corner-actions">
         <button
           class="toggle-chip gear-icon-btn"
@@ -1038,23 +1041,9 @@ function renderTitle() {
         >
           終了
         </button>
-      </div>
+      </div>`;
 
-      <div class="course-grid-4 title-course-grid">
-        ${rabLessons
-          .map((l) => {
-            const numLabel = `第${String(l.number).padStart(2, "0")}講`;
-            return `
-            <button class="course-item" data-title-rab="${l.number}">
-              <div class="course-item-top">
-                <span class="course-num">${numLabel}</span>
-              </div>
-              <div class="course-title">${escapeHtml(l.title)}</div>
-            </button>`;
-          })
-          .join("")}
-      </div>
-
+  const homeRowHtml = `
       <div class="title-mode-row">
         <button class="course-item title-quick-btn home-quick-btn" data-quick="home-mid">
           <div class="course-title">中段のみ</div>
@@ -1068,8 +1057,9 @@ function renderTitle() {
         <button class="course-item title-quick-btn home-quick-btn" data-quick="home-all">
           <div class="course-title">全キー</div>
         </button>
-      </div>
+      </div>`;
 
+  const basicsRowHtml = `
       <div class="title-mode-row">
         <button class="course-item title-quick-btn" data-quick="aiueo">
           <div class="course-title">あいうえお</div>
@@ -1092,8 +1082,9 @@ function renderTitle() {
             ${settings.joyoWordMode ? "常用漢字 ON" : "常用漢字 OFF"}
           </button>
         </div>
-      </div>
+      </div>`;
 
+  const sentenceGroupHtml = `
       <div class="title-settings-group">
         <div class="title-mode-row title-mode-row-3">
           <button class="course-item title-quick-btn" data-quick="easy">
@@ -1121,11 +1112,63 @@ function renderTitle() {
             <strong>${escapeHtml(amountChipLabel())}</strong>
           </button>
         </div>
-      </div>
+      </div>`;
 
-      <div class="title-credit">© こうめいラボ</div>
-    </div>
-  `;
+  if (showCourse) {
+    app.innerHTML = `
+      <div class="card title-card">
+        ${cornerActionsHtml}
+
+        <div class="course-grid-4 title-course-grid">
+          ${rabLessons
+            .map((l) => {
+              const numLabel = `第${String(l.number).padStart(2, "0")}講`;
+              return `
+              <button class="course-item" data-title-rab="${l.number}">
+                <div class="course-item-top">
+                  <span class="course-num">${numLabel}</span>
+                </div>
+                <div class="course-title">${escapeHtml(l.title)}</div>
+              </button>`;
+            })
+            .join("")}
+        </div>
+
+        ${homeRowHtml}
+        ${basicsRowHtml}
+        ${sentenceGroupHtml}
+
+        <div class="title-credit">© KOME Lab.</div>
+      </div>
+    `;
+  } else {
+    app.innerHTML = `
+      <div class="card title-card title-card-simple">
+        ${cornerActionsHtml}
+
+        <div class="title-simple-hero">
+          <h1 class="title-simple-heading">日本語入力マスター</h1>
+        </div>
+
+        <div class="title-section">
+          <div class="title-section-label">ホームポジション</div>
+          ${homeRowHtml}
+        </div>
+
+        <div class="title-section">
+          <div class="title-section-label">基礎練習</div>
+          ${basicsRowHtml}
+        </div>
+
+        <div class="title-section">
+          <div class="title-section-label">文章入力</div>
+          ${sentenceGroupHtml}
+        </div>
+
+        <div class="title-credit">© KOME Lab.</div>
+      </div>
+    `;
+  }
 
   app.querySelector("#title-convert-chip")?.addEventListener("click", () => {
     const order: ConvertMode[] = ["none", "space", "space-enter"];
@@ -1260,6 +1303,17 @@ function renderSettings() {
           </span>
         </label>
 
+        <label class="settings-item" for="toggle-course-menu">
+          <div class="settings-item-info">
+            <div class="settings-item-title">講座メニュー表示（第01講〜第08講）</div>
+            <div class="settings-item-desc">OFF にするとタイトル画面から第01講〜第08講を隠し、シンプル版メニューに切り替えます</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-course-menu" ${settings.showCourseMenu ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
         <div class="settings-item settings-item-update">
           <div class="settings-item-info">
             <div class="settings-item-title">オンラインアップデート</div>
@@ -1287,6 +1341,11 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-fullscreen")?.addEventListener("change", (ev) => {
     void toggleFullscreen((ev.target as HTMLInputElement).checked);
+  });
+
+  app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
+    settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
+    saveSettings();
   });
 
   app.querySelector<HTMLButtonElement>("#check-update-btn")?.addEventListener("click", () => {
