@@ -191,13 +191,13 @@ function loadSettings(): GameSettings {
           ? parsed.maxConvertSkip
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
-        wordSet: (["basic", "joyo", "nandoku-all", "nandoku-place", "nandoku-surname"] as const).includes(
-          parsed.wordSet
-        )
+        wordSet: (["basic", "joyo", "nandoku"] as const).includes(parsed.wordSet)
           ? parsed.wordSet
-          : parsed.joyoWordMode
-            ? "joyo"
-            : DEFAULT_SETTINGS.wordSet,
+          : typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("nandoku")
+            ? "nandoku"
+            : parsed.joyoWordMode
+              ? "joyo"
+              : DEFAULT_SETTINGS.wordSet,
         questionCount: validCount,
         timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
@@ -285,12 +285,8 @@ function wordSetLabel(set: WordSet): string {
       return "基本";
     case "joyo":
       return "常用漢字";
-    case "nandoku-all":
-      return "難読（地名・苗字）";
-    case "nandoku-place":
-      return "難読（地名）";
-    case "nandoku-surname":
-      return "難読（苗字）";
+    case "nandoku":
+      return "難読漢字";
   }
 }
 
@@ -335,14 +331,8 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
     if (settings.wordSet === "joyo") {
       return joyoWords;
     }
-    if (settings.wordSet === "nandoku-all") {
+    if (settings.wordSet === "nandoku") {
       return nandokuWords;
-    }
-    if (settings.wordSet === "nandoku-place") {
-      return nandokuWords.filter((p) => p.category === "難読地名");
-    }
-    if (settings.wordSet === "nandoku-surname") {
-      return nandokuWords.filter((p) => p.category === "難読苗字");
     }
   }
   const list = phrases.filter((p) => p.difficulty === diff);
@@ -1747,11 +1737,7 @@ function renderTitle() {
     });
   });
   bindCycleControl(app.querySelector("#title-wordset-toggle"), (delta) => {
-    settings.wordSet = cycleValue(
-      ["basic", "joyo", "nandoku-all", "nandoku-place", "nandoku-surname"] as const,
-      settings.wordSet,
-      delta
-    );
+    settings.wordSet = cycleValue(["basic", "joyo", "nandoku"] as const, settings.wordSet, delta);
     saveSettings();
     render();
   });
