@@ -262,27 +262,27 @@ function modeLabel(mode: ConvertMode): string {
 function difficultyLabel(diff: Difficulty): string {
   switch (diff) {
     case "word":
-      return settings.joyoWordMode ? "単語（常用漢字）" : "単語（基本）";
+      return settings.joyoWordMode ? "単語・常用漢字" : "単語";
     case "sokuon":
-      return "促音練習";
+      return "促音";
     case "katakana-choon":
       return "カタカナ長音";
     case "easy":
-      return "初級（あいさつ）";
+      return "初級";
     case "normal":
-      return "中級（日常会話）";
+      return "中級";
     case "hard":
-      return "上級（丁寧表現）";
+      return "上級";
     case "aiueo":
-      return "あいうえお入力（五十音）";
+      return "あいうえお";
     case "home-mid":
-      return "ホーム練習（中段のみ）";
+      return "ホームポジション練習・中段のみ";
     case "home-upper":
-      return "ホーム練習（中段＋上段）";
+      return "ホームポジション練習・中段＋上段";
     case "home-lower":
-      return "ホーム練習（中段＋下段）";
+      return "ホームポジション練習・中段＋下段";
     case "home-all":
-      return "ホーム練習（全部のキー）";
+      return "ホームポジション練習・全キー";
   }
 }
 
@@ -311,10 +311,7 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
 }
 
 function getHomeLetterCount(): number {
-  if (settings.questionCount <= 1) return 1;
-  if (settings.questionCount <= 10) return 20;
-  if (settings.questionCount <= 15) return 40;
-  return 60;
+  return 50;
 }
 
 function generateHomeLetters(diff: Difficulty, count: number): string[] {
@@ -385,7 +382,12 @@ function startRabLesson(lessonNumber: number) {
 }
 
 function isTimedMode(): boolean {
-  return !activeRabLesson && !demoActive && settings.timeLimitMinutes > 0;
+  return (
+    !activeRabLesson &&
+    !demoActive &&
+    !isHomeMode(settings.difficulty) &&
+    settings.timeLimitMinutes > 0
+  );
 }
 
 function getDisplayTimerText(): string {
@@ -429,8 +431,7 @@ function startGame(overrideDiff?: Difficulty) {
   if (isHomeMode(settings.difficulty)) {
     queue = [];
     session = null;
-    const initCount = settings.timeLimitMinutes > 0 ? 40 : getHomeLetterCount();
-    homeLetters = generateHomeLetters(settings.difficulty, initCount);
+    homeLetters = generateHomeLetters(settings.difficulty, getHomeLetterCount());
     homeIdx = 0;
   } else {
     const pool = getPoolForDifficulty(settings.difficulty);
@@ -514,7 +515,7 @@ function isBackspaceRequired(): boolean {
 
 function maxConvertSkipLabel(skip: GameSettings["maxConvertSkip"]): string {
   if (skip >= 99) return "無制限";
-  if (skip === 0) return "0文節（毎回）";
+  if (skip === 0) return "毎回";
   return `${skip}文節`;
 }
 
@@ -1777,7 +1778,7 @@ function renderSettings() {
         <label class="settings-item" for="toggle-fullscreen">
           <div class="settings-item-info">
             <div class="settings-item-title">フルスクリーン表示</div>
-            <div class="settings-item-desc">画面いっぱいに表示します（どの画面でも F11 キーで切替可能）</div>
+            <div class="settings-item-desc">画面いっぱいに表示します。F11 キーでもいつでも切り替えられます。</div>
           </div>
           <span class="switch">
             <input type="checkbox" id="toggle-fullscreen" ${fullscreenActive ? "checked" : ""} />
@@ -1791,8 +1792,8 @@ function renderSettings() {
             <div class="settings-item-desc ${themeChanged ? "theme-restart-note" : ""}">
               ${
                 themeChanged
-                  ? `次回アプリ再起動後に「${escapeHtml(selectedTheme.label)}」へ反映されます`
-                  : "画面の配色を変更します（アプリ再起動後に反映）"
+                  ? `次回アプリ再起動後に「${escapeHtml(selectedTheme.label)}」へ反映されます。`
+                  : "画面の配色を変更します。新しい配色はアプリの再起動後に反映されます。"
               }
             </div>
           </div>
@@ -1810,8 +1811,8 @@ function renderSettings() {
 
         <label class="settings-item" for="toggle-course-menu">
           <div class="settings-item-info">
-            <div class="settings-item-title">講座メニュー表示（第01講〜第08講）</div>
-            <div class="settings-item-desc">OFF にするとタイトル画面から第01講〜第08講を隠し、シンプル版メニューに切り替えます</div>
+            <div class="settings-item-title">基礎練習メニュー表示</div>
+            <div class="settings-item-desc">OFF にするとタイトル画面から 01〜08 の基礎練習を隠し、シンプル版メニューに切り替えます。</div>
           </div>
           <span class="switch">
             <input type="checkbox" id="toggle-course-menu" ${settings.showCourseMenu ? "checked" : ""} />
@@ -1822,7 +1823,7 @@ function renderSettings() {
         <label class="settings-item" for="toggle-auto-update">
           <div class="settings-item-info">
             <div class="settings-item-title">起動時の自動アップデート確認</div>
-            <div class="settings-item-desc">OFF にすると起動時の更新チェックをスキップします（下のボタンから手動確認は可能）</div>
+            <div class="settings-item-desc">OFF にすると起動時の更新チェックを行いません。下のボタンから手動で確認できます。</div>
           </div>
           <span class="switch">
             <input type="checkbox" id="toggle-auto-update" ${settings.autoCheckUpdate ? "checked" : ""} />
@@ -1833,8 +1834,8 @@ function renderSettings() {
         <div class="settings-item settings-item-demo">
           <div class="demo-settings-header">
             <div class="settings-item-info">
-              <div class="settings-item-title">デモ再生（単語入力）</div>
-              <div class="settings-item-desc">タイトル画面を放置すると自動で単語入力デモを再生します（マウス・キー操作で終了）</div>
+              <div class="settings-item-title">単語入力デモ再生</div>
+              <div class="settings-item-desc">タイトル画面を放置すると自動でデモを再生します。マウスやキー操作で終了します。</div>
             </div>
             <div class="demo-settings-header-actions">
               <button class="secondary-btn demo-play-btn" id="demo-play-now-btn">今すぐ再生</button>
@@ -1865,7 +1866,7 @@ function renderSettings() {
           <div class="settings-item-info">
             <div class="settings-item-title">オンラインアップデート</div>
             <div class="settings-item-desc">
-              ${updateStatus ? escapeHtml(updateStatus) : `現在バージョン v${escapeHtml(pkg.version)}（GitHub Releases から最新を確認）`}
+              ${updateStatus ? escapeHtml(updateStatus) : `現在のバージョンは v${escapeHtml(pkg.version)} です。最新版の有無を確認できます。`}
             </div>
           </div>
           <button class="secondary-btn update-check-btn" id="check-update-btn" ${checkingUpdate ? "disabled" : ""}>
@@ -1958,17 +1959,17 @@ function buildActionHint(s: ImeSession): string {
 
   if (s.hasConverted()) {
     const defaultMsg = s.allTyped
-      ? "最後に Enter キーで確定！"
-      : "Enter で確定（そのまま続けて打っても自動確定OK）";
+      ? "最後に Enter キーで確定しましょう！"
+      : "Enter で確定できます。そのまま続けて入力しても大丈夫です。";
     return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || defaultMsg)}</span>`;
   }
 
   if (s.allTyped) {
     if (s.bufferNeedsConversion()) {
-      return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || "最後に Space でまとめて変換！")}</span>`;
+      return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || "最後に Space でまとめて変換しましょう！")}</span>`;
     }
     if (s.bufferIsAllHiragana()) {
-      return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || "ひらがなのままなので Enter で確定！")}</span>`;
+      return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || "ひらがなのままなので Enter で確定しましょう！")}</span>`;
     }
   }
 
@@ -1978,15 +1979,15 @@ function buildActionHint(s: ImeSession): string {
 
   if (s.canConvertNow()) {
     const suffix = s.isBeforePunctuation()
-      ? "句読点の前で変換できます（そのまま打ってもOK）"
-      : "今 Space で変換できます（続けて打ってもOK）";
+      ? "句読点の前で変換できます。そのまま続けて入力しても大丈夫です。"
+      : "今 Space で変換できます。そのまま続けて入力しても大丈夫です。";
     return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || suffix)}</span>`;
   }
 
   if (s.canCommitNow()) {
     const suffix = s.isBeforePunctuation()
-      ? "ひらがなのままなので句読点の前で Enter 確定できます（続けてもOK）"
-      : "ひらがなのままなので Enter で確定できます（続けてもOK）";
+      ? "ひらがなのままなので句読点の前で Enter で確定できます。続けて入力しても大丈夫です。"
+      : "ひらがなのままなので Enter で確定できます。続けて入力しても大丈夫です。";
     return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || suffix)}</span>`;
   }
 
@@ -1996,8 +1997,8 @@ function buildActionHint(s: ImeSession): string {
 
   return `<span class="hint-text-muted">${
     getActiveConvertMode() === "none"
-      ? "そのままローマ字で入力してください（IME はオフ推奨）"
-      : "そのまま続けて打つか、好きな区切り・句読点の前で Space 変換できます"
+      ? "日本語入力をオフにして、そのままローマ字で入力してください。"
+      : "そのまま続けて打つか、好きな区切りや句読点の前で Space 変換できます。"
   }</span>`;
 }
 
@@ -2072,7 +2073,7 @@ function renderHomePlay() {
       </div>
 
       <div class="stage ${stageFlash === "miss" ? "flash-miss" : ""}">
-        <span class="category-tag">1文字練習（変換なし）</span>
+        <span class="category-tag">ホームポジション練習</span>
         <div class="home-letter-row">
           <span class="home-letter-prev">${prevLetters.map((c) => escapeHtml(c.toUpperCase())).join(" ")}</span>
           <span class="home-letter-current">${escapeHtml(current.toUpperCase())}</span>
@@ -2152,7 +2153,7 @@ function renderPlay() {
             demoActive
               ? "DEMO"
               : activeRabLesson
-                ? `第${String(activeRabLesson.number).padStart(2, "0")}講・${escapeHtml(activeRabLesson.title)}`
+                ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${escapeHtml(activeRabLesson.title)}`
                 : modeLabel(settings.convertMode)
           }</span>
         </div>
@@ -2254,7 +2255,7 @@ function renderResult() {
           ? {
               rank: "GOOD!",
               cls: "rank-good",
-              msg: "順調に成長しています！まずはミスを減らすと正確性スコア（最大60点）が大きく伸びます。",
+              msg: "順調に成長しています！まずはミスを減らして正確に打つとスコアが大きく伸びます。",
             }
           : {
               rank: "NICE TRY!",
@@ -2312,7 +2313,7 @@ function renderResult() {
   const now = new Date();
   const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
   const modeSummary = activeRabLesson
-    ? `第${String(activeRabLesson.number).padStart(2, "0")}講：${activeRabLesson.title}`
+    ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${activeRabLesson.title}`
     : difficultyLabel(settings.difficulty);
 
   const accPct = Math.min(100, Math.round((accuracyScore / 60) * 100));
