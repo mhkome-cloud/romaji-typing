@@ -13,6 +13,8 @@ export type Difficulty =
 
 export type WordSet =
   | "aiueo"
+  | "dakuon"
+  | "youon"
   | "sokuon"
   | "katakana-choon"
   | "basic"

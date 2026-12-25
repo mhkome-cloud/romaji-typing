@@ -10,6 +10,8 @@ import rawSokuonPhrases from "./data/sokuonPhrases.json";
 import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
 import rawJoyoWords from "./data/joyoWords.json";
 import rawNandokuWords from "./data/nandokuWords.json";
+import rawDakuonWords from "./data/dakuonWords.json";
+import rawYouonWords from "./data/youonWords.json";
 import { ImeSession } from "./engine/imeSession";
 import { sound } from "./engine/sound";
 import type {
@@ -31,6 +33,8 @@ const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const nandokuWords: Phrase[] = rawNandokuWords as Phrase[];
+const dakuonWords: Phrase[] = rawDakuonWords as Phrase[];
+const youonWords: Phrase[] = rawYouonWords as Phrase[];
 
 interface ExternalWordSetFile {
   name: string;
@@ -211,7 +215,7 @@ function loadSettings(): GameSettings {
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
         wordSet:
-          (["aiueo", "sokuon", "katakana-choon", "basic", "joyo", "nandoku"] as const).includes(
+          (["aiueo", "dakuon", "youon", "sokuon", "katakana-choon", "basic", "joyo", "nandoku"] as const).includes(
             parsed.wordSet
           ) ||
           (typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("ext:"))
@@ -306,6 +310,8 @@ function getAvailableWordSets(): WordSet[] {
   return [
     "basic",
     "aiueo",
+    "dakuon",
+    "youon",
     "sokuon",
     "katakana-choon",
     "joyo",
@@ -318,6 +324,10 @@ function wordSetLabel(set: WordSet): string {
   switch (set) {
     case "aiueo":
       return "あいうえお";
+    case "dakuon":
+      return "濁音・半濁音";
+    case "youon":
+      return "拗音";
     case "sokuon":
       return "促音";
     case "katakana-choon":
@@ -373,6 +383,12 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
   if (diff === "word") {
     if (settings.wordSet === "aiueo") {
       return AIUEO_PHRASES;
+    }
+    if (settings.wordSet === "dakuon") {
+      return dakuonWords;
+    }
+    if (settings.wordSet === "youon") {
+      return youonWords;
     }
     if (settings.wordSet === "sokuon") {
       return sokuonPhrases;
@@ -1632,13 +1648,15 @@ function renderTitle() {
           <button class="course-item title-quick-btn word-main-btn" data-quick="word">
             <div class="course-title">単語</div>
           </button>
-          <button
-            class="word-joyo-pill ${settings.wordSet !== "basic" ? "active" : ""}"
-            id="title-wordset-toggle"
-            data-tooltip="単語の出題セットを基本・あいうえお・促音・カタカナ長音・常用漢字・難読漢字などから切り替えます。スクロールや右クリックで戻せます。"
+          <div
+            class="word-stepper ${settings.wordSet !== "basic" ? "active" : ""}"
+            id="title-wordset-stepper"
+            data-tooltip="左右の三角ボタンまたはスクロールで単語の出題セットを切り替えます。"
           >
-            ${escapeHtml(wordSetLabel(settings.wordSet))}
-          </button>
+            <button class="stepper-arrow" id="wordset-prev" type="button" aria-label="前の単語セット">◀</button>
+            <span class="stepper-label" id="wordset-label">${escapeHtml(wordSetLabel(settings.wordSet))}</span>
+            <button class="stepper-arrow" id="wordset-next" type="button" aria-label="次の単語セット">▶</button>
+          </div>
         </div>
         <button class="course-item title-quick-btn" data-quick="easy">
           <div class="course-title">初級</div>
@@ -1780,11 +1798,37 @@ function renderTitle() {
       startRabLesson(Number(btn.dataset.titleRab));
     });
   });
-  bindCycleControl(app.querySelector("#title-wordset-toggle"), (delta) => {
+  const stepWordSet = (delta: 1 | -1) => {
     settings.wordSet = cycleValue(getAvailableWordSets(), settings.wordSet, delta);
     saveSettings();
     render();
+  };
+  app.querySelector("#wordset-prev")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepWordSet(-1);
   });
+  app.querySelector("#wordset-next")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepWordSet(1);
+  });
+  app.querySelector("#wordset-label")?.addEventListener("click", () => {
+    stepWordSet(1);
+  });
+  const stepperEl = app.querySelector("#title-wordset-stepper");
+  stepperEl?.addEventListener("contextmenu", (ev) => {
+    ev.preventDefault();
+    stepWordSet(-1);
+  });
+  stepperEl?.addEventListener(
+    "wheel",
+    (ev) => {
+      const we = ev as WheelEvent;
+      if (we.deltaY === 0) return;
+      ev.preventDefault();
+      stepWordSet(we.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false }
+  );
   app.querySelectorAll<HTMLButtonElement>("[data-quick]").forEach((btn) => {
     btn.addEventListener("click", () => {
       startGame(btn.dataset.quick as Difficulty);

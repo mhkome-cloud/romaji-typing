@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "yo1",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゃく",
+        "display": "客"
+      }
+    ]
+  },
+  {
+    "id": "yo2",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゃべつ",
+        "display": "キャベツ"
+      }
+    ]
+  },
+  {
+    "id": "yo3",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゃんぷ",
+        "display": "キャンプ"
+      }
+    ]
+  },
+  {
+    "id": "yo4",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゃらくたー",
+        "display": "キャラクター"
+      }
+    ]
+  },
+  {
+    "id": "yo5",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゃりあ",
+        "display": "キャリア"
+      }
+    ]
+  },
+  {
+    "id": "yo6",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうり",
+        "display": "きゅうり"
+      }
+    ]
+  },
+  {
+    "id": "yo7",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうけい",
+        "display": "休憩"
+      }
+    ]
+  },
+  {
+    "id": "yo8",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうきゅうしゃ",
+        "display": "救急車"
+      }
+    ]
+  },
+  {
+    "id": "yo9",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうじつ",
+        "display": "休日"
+      }
+    ]
+  },
+  {
+    "id": "yo10",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうに",
+        "display": "急に"
+      }
+    ]
+  },
+  {
+    "id": "yo11",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうしゅう",
+        "display": "九州"
+      }
+    ]
+  },
+  {
+    "id": "yo12",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きゅうりょう",
+        "display": "給料"
+      }
+    ]
+  },
+  {
+    "id": "yo13",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "やきゅう",
+        "display": "野球"
+      }
+    ]
+  },
+  {
+    "id": "yo14",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちきゅう",
+        "display": "地球"
+      }
+    ]
+  },
+  {
+    "id": "yo15",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "けんきゅう",
+        "display": "研究"
+      }
+    ]
+  },
+  {
+    "id": "yo16",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょう",
+        "display": "今日"
+      }
+    ]
+  },
+  {
+    "id": "yo17",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうと",
+        "display": "京都"
+      }
+    ]
+  },
+  {
+    "id": "yo18",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうしつ",
+        "display": "教室"
+      }
+    ]
+  },
+  {
+    "id": "yo19",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうかしょ",
+        "display": "教科書"
+      }
+    ]
+  },
+  {
+    "id": "yo20",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうみ",
+        "display": "興味"
+      }
+    ]
+  },
+  {
+    "id": "yo21",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうりょく",
+        "display": "協力"
+      }
+    ]
+  },
+  {
+    "id": "yo22",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうつう",
+        "display": "共通"
+      }
+    ]
+  },
+  {
+    "id": "yo23",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうそう",
+        "display": "競争"
+      }
+    ]
+  },
+  {
+    "id": "yo24",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうかい",
+        "display": "教会"
+      }
+    ]
+  },
+  {
+    "id": "yo25",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょうだい",
+        "display": "兄弟"
+      }
+    ]
+  },
+  {
+    "id": "yo26",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "とうきょう",
+        "display": "東京"
+      }
+    ]
+  },
+  {
+    "id": "yo27",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょねん",
+        "display": "去年"
+      }
+    ]
+  },
+  {
+    "id": "yo28",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょか",
+        "display": "許可"
+      }
+    ]
+  },
+  {
+    "id": "yo29",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょり",
+        "display": "距離"
+      }
+    ]
+  },
+  {
+    "id": "yo30",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きょく",
+        "display": "曲"
+      }
+    ]
+  },
+  {
+    "id": "yo31",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃしん",
+        "display": "写真"
+      }
+    ]
+  },
+  {
+    "id": "yo32",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃかい",
+        "display": "社会"
+      }
+    ]
+  },
+  {
+    "id": "yo33",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃちょう",
+        "display": "社長"
+      }
+    ]
+  },
+  {
+    "id": "yo34",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃいん",
+        "display": "社員"
+      }
+    ]
+  },
+  {
+    "id": "yo35",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃつ",
+        "display": "シャツ"
+      }
+    ]
+  },
+  {
+    "id": "yo36",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃわー",
+        "display": "シャワー"
+      }
+    ]
+  },
+  {
+    "id": "yo37",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃべる",
+        "display": "しゃべる"
+      }
+    ]
+  },
+  {
+    "id": "yo38",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゃぼんだま",
+        "display": "シャボン玉"
+      }
+    ]
+  },
+  {
+    "id": "yo39",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "かいしゃ",
+        "display": "会社"
+      }
+    ]
+  },
+  {
+    "id": "yo40",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "でんしゃ",
+        "display": "電車"
+      }
+    ]
+  },
+  {
+    "id": "yo41",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "じてんしゃ",
+        "display": "自転車"
+      }
+    ]
+  },
+  {
+    "id": "yo42",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "じどうしゃ",
+        "display": "自動車"
+      }
+    ]
+  },
+  {
+    "id": "yo43",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "かんしゃ",
+        "display": "感謝"
+      }
+    ]
+  },
+  {
+    "id": "yo44",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "いしゃ",
+        "display": "医者"
+      }
+    ]
+  },
+  {
+    "id": "yo45",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "はっしゃ",
+        "display": "発車"
+      }
+    ]
+  },
+  {
+    "id": "yo46",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅみ",
+        "display": "趣味"
+      }
+    ]
+  },
+  {
+    "id": "yo47",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅくだい",
+        "display": "宿題"
+      }
+    ]
+  },
+  {
+    "id": "yo48",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅっぱつ",
+        "display": "出発"
+      }
+    ]
+  },
+  {
+    "id": "yo49",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅるい",
+        "display": "種類"
+      }
+    ]
+  },
+  {
+    "id": "yo50",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅだん",
+        "display": "手段"
+      }
+    ]
+  },
+  {
+    "id": "yo51",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅじゅつ",
+        "display": "手術"
+      }
+    ]
+  },
+  {
+    "id": "yo52",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅと",
+        "display": "首都"
+      }
+    ]
+  },
+  {
+    "id": "yo53",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅふ",
+        "display": "主婦"
+      }
+    ]
+  },
+  {
+    "id": "yo54",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅっしん",
+        "display": "出身"
+      }
+    ]
+  },
+  {
+    "id": "yo55",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅっせき",
+        "display": "出席"
+      }
+    ]
+  },
+  {
+    "id": "yo56",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうまつ",
+        "display": "週末"
+      }
+    ]
+  },
+  {
+    "id": "yo57",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "こんしゅう",
+        "display": "今週"
+      }
+    ]
+  },
+  {
+    "id": "yo58",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "らいしゅう",
+        "display": "来週"
+      }
+    ]
+  },
+  {
+    "id": "yo59",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "せんしゅう",
+        "display": "先週"
+      }
+    ]
+  },
+  {
+    "id": "yo60",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "れんしゅう",
+        "display": "練習"
+      }
+    ]
+  },
+  {
+    "id": "yo61",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうかん",
+        "display": "習慣"
+      }
+    ]
+  },
+  {
+    "id": "yo62",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうり",
+        "display": "修理"
+      }
+    ]
+  },
+  {
+    "id": "yo63",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうりょう",
+        "display": "終了"
+      }
+    ]
+  },
+  {
+    "id": "yo64",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうにゅう",
+        "display": "収入"
+      }
+    ]
+  },
+  {
+    "id": "yo65",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しゅうちゅう",
+        "display": "集中"
+      }
+    ]
+  },
+  {
+    "id": "yo66",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょくじ",
+        "display": "食事"
+      }
+    ]
+  },
+  {
+    "id": "yo67",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょくどう",
+        "display": "食堂"
+      }
+    ]
+  },
+  {
+    "id": "yo68",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょくぶつ",
+        "display": "植物"
+      }
+    ]
+  },
+  {
+    "id": "yo69",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょくひん",
+        "display": "食品"
+      }
+    ]
+  },
+  {
+    "id": "yo70",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょくば",
+        "display": "職場"
+      }
+    ]
+  },
+  {
+    "id": "yo71",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうゆ",
+        "display": "醤油"
+      }
+    ]
+  },
+  {
+    "id": "yo72",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうが",
+        "display": "生姜"
+      }
+    ]
+  },
+  {
+    "id": "yo73",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうがつ",
+        "display": "正月"
+      }
+    ]
+  },
+  {
+    "id": "yo74",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうがっこう",
+        "display": "小学校"
+      }
+    ]
+  },
+  {
+    "id": "yo75",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうかい",
+        "display": "紹介"
+      }
+    ]
+  },
+  {
+    "id": "yo76",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうさい",
+        "display": "詳細"
+      }
+    ]
+  },
+  {
+    "id": "yo77",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうらい",
+        "display": "将来"
+      }
+    ]
+  },
+  {
+    "id": "yo78",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうばい",
+        "display": "商売"
+      }
+    ]
+  },
+  {
+    "id": "yo79",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうひん",
+        "display": "商品"
+      }
+    ]
+  },
+  {
+    "id": "yo80",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうめい",
+        "display": "証明"
+      }
+    ]
+  },
+  {
+    "id": "yo81",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "いっしょ",
+        "display": "一緒"
+      }
+    ]
+  },
+  {
+    "id": "yo82",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ばしょ",
+        "display": "場所"
+      }
+    ]
+  },
+  {
+    "id": "yo83",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "じしょ",
+        "display": "辞書"
+      }
+    ]
+  },
+  {
+    "id": "yo84",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "としょかん",
+        "display": "図書館"
+      }
+    ]
+  },
+  {
+    "id": "yo85",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぶんしょう",
+        "display": "文章"
+      }
+    ]
+  },
+  {
+    "id": "yo86",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "おちゃ",
+        "display": "お茶"
+      }
+    ]
+  },
+  {
+    "id": "yo87",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゃいろ",
+        "display": "茶色"
+      }
+    ]
+  },
+  {
+    "id": "yo88",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゃわん",
+        "display": "茶碗"
+      }
+    ]
+  },
+  {
+    "id": "yo89",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "こうちゃ",
+        "display": "紅茶"
+      }
+    ]
+  },
+  {
+    "id": "yo90",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょくちゃ",
+        "display": "緑茶"
+      }
+    ]
+  },
+  {
+    "id": "yo91",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "まっちゃ",
+        "display": "抹茶"
+      }
+    ]
+  },
+  {
+    "id": "yo92",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゃいむ",
+        "display": "チャイム"
+      }
+    ]
+  },
+  {
+    "id": "yo93",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゃんす",
+        "display": "チャンス"
+      }
+    ]
+  },
+  {
+    "id": "yo94",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゃんねる",
+        "display": "チャンネル"
+      }
+    ]
+  },
+  {
+    "id": "yo95",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "おもちゃ",
+        "display": "おもちゃ"
+      }
+    ]
+  },
+  {
+    "id": "yo96",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうい",
+        "display": "注意"
+      }
+    ]
+  },
+  {
+    "id": "yo97",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうしゃ",
+        "display": "駐車"
+      }
+    ]
+  },
+  {
+    "id": "yo98",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうもん",
+        "display": "注文"
+      }
+    ]
+  },
+  {
+    "id": "yo99",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうしん",
+        "display": "中心"
+      }
+    ]
+  },
+  {
+    "id": "yo100",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうごく",
+        "display": "中国"
+      }
+    ]
+  },
+  {
+    "id": "yo101",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうがっこう",
+        "display": "中学校"
+      }
+    ]
+  },
+  {
+    "id": "yo102",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうし",
+        "display": "中止"
+      }
+    ]
+  },
+  {
+    "id": "yo103",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうもく",
+        "display": "注目"
+      }
+    ]
+  },
+  {
+    "id": "yo104",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうおう",
+        "display": "中央"
+      }
+    ]
+  },
+  {
+    "id": "yo105",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "うちゅう",
+        "display": "宇宙"
+      }
+    ]
+  },
+  {
+    "id": "yo106",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "むちゅう",
+        "display": "夢中"
+      }
+    ]
+  },
+  {
+    "id": "yo107",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "とちゅう",
+        "display": "途中"
+      }
+    ]
+  },
+  {
+    "id": "yo108",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅーりっぷ",
+        "display": "チューリップ"
+      }
+    ]
+  },
+  {
+    "id": "yo109",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょこ",
+        "display": "チョコ"
+      }
+    ]
+  },
+  {
+    "id": "yo110",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょこれーと",
+        "display": "チョコレート"
+      }
+    ]
+  },
+  {
+    "id": "yo111",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょっと",
+        "display": "ちょっと"
+      }
+    ]
+  },
+  {
+    "id": "yo112",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうど",
+        "display": "ちょうど"
+      }
+    ]
+  },
+  {
+    "id": "yo113",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうさ",
+        "display": "調査"
+      }
+    ]
+  },
+  {
+    "id": "yo114",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうせい",
+        "display": "調整"
+      }
+    ]
+  },
+  {
+    "id": "yo115",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうせん",
+        "display": "挑戦"
+      }
+    ]
+  },
+  {
+    "id": "yo116",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうし",
+        "display": "調子"
+      }
+    ]
+  },
+  {
+    "id": "yo117",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょうしょく",
+        "display": "朝食"
+      }
+    ]
+  },
+  {
+    "id": "yo118",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "てちょう",
+        "display": "手帳"
+      }
+    ]
+  },
+  {
+    "id": "yo119",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょきん",
+        "display": "貯金"
+      }
+    ]
+  },
+  {
+    "id": "yo120",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちょくせつ",
+        "display": "直接"
+      }
+    ]
+  },
+  {
+    "id": "yo121",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "こんにゃく",
+        "display": "こんにゃく"
+      }
+    ]
+  },
+  {
+    "id": "yo122",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "はんにゃ",
+        "display": "般若"
+      }
+    ]
+  },
+  {
+    "id": "yo123",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅうがく",
+        "display": "入学"
+      }
+    ]
+  },
+  {
+    "id": "yo124",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅういん",
+        "display": "入院"
+      }
+    ]
+  },
+  {
+    "id": "yo125",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅうりょく",
+        "display": "入力"
+      }
+    ]
+  },
+  {
+    "id": "yo126",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅうじょう",
+        "display": "入場"
+      }
+    ]
+  },
+  {
+    "id": "yo127",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅうかい",
+        "display": "入会"
+      }
+    ]
+  },
+  {
+    "id": "yo128",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゅうにゅう",
+        "display": "牛乳"
+      }
+    ]
+  },
+  {
+    "id": "yo129",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "とうにゅう",
+        "display": "豆乳"
+      }
+    ]
+  },
+  {
+    "id": "yo130",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にゅーす",
+        "display": "ニュース"
+      }
+    ]
+  },
+  {
+    "id": "yo131",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "めにゅー",
+        "display": "メニュー"
+      }
+    ]
+  },
+  {
+    "id": "yo132",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きにゅう",
+        "display": "記入"
+      }
+    ]
+  },
+  {
+    "id": "yo133",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "こうにゅう",
+        "display": "購入"
+      }
+    ]
+  },
+  {
+    "id": "yo134",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にょうぼう",
+        "display": "女房"
+      }
+    ]
+  },
+  {
+    "id": "yo135",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "にょきっと",
+        "display": "にょきっと"
+      }
+    ]
+  },
+  {
+    "id": "yo136",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひゃく",
+        "display": "百"
+      }
+    ]
+  },
+  {
+    "id": "yo137",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひゃくえん",
+        "display": "百円"
+      }
+    ]
+  },
+  {
+    "id": "yo138",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひゃっかてん",
+        "display": "百貨店"
+      }
+    ]
+  },
+  {
+    "id": "yo139",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひゅうが",
+        "display": "日向"
+      }
+    ]
+  },
+  {
+    "id": "yo140",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょう",
+        "display": "表"
+      }
+    ]
+  },
+  {
+    "id": "yo141",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうか",
+        "display": "評価"
+      }
+    ]
+  },
+  {
+    "id": "yo142",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうげん",
+        "display": "表現"
+      }
+    ]
+  },
+  {
+    "id": "yo143",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうじ",
+        "display": "表示"
+      }
+    ]
+  },
+  {
+    "id": "yo144",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうじょう",
+        "display": "表情"
+      }
+    ]
+  },
+  {
+    "id": "yo145",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうばん",
+        "display": "評判"
+      }
+    ]
+  },
+  {
+    "id": "yo146",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうし",
+        "display": "表紙"
+      }
+    ]
+  },
+  {
+    "id": "yo147",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ひょうざん",
+        "display": "氷山"
+      }
+    ]
+  },
+  {
+    "id": "yo148",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "とうひょう",
+        "display": "投票"
+      }
+    ]
+  },
+  {
+    "id": "yo149",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "はっぴょう",
+        "display": "発表"
+      }
+    ]
+  },
+  {
+    "id": "yo150",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "もくひょう",
+        "display": "目標"
+      }
+    ]
+  },
+  {
+    "id": "yo151",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みゃく",
+        "display": "脈"
+      }
+    ]
+  },
+  {
+    "id": "yo152",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "さんみゃく",
+        "display": "山脈"
+      }
+    ]
+  },
+  {
+    "id": "yo153",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みゅーじっく",
+        "display": "ミュージック"
+      }
+    ]
+  },
+  {
+    "id": "yo154",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みゅーじあむ",
+        "display": "ミュージアム"
+      }
+    ]
+  },
+  {
+    "id": "yo155",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みょうじ",
+        "display": "苗字"
+      }
+    ]
+  },
+  {
+    "id": "yo156",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みょうにち",
+        "display": "明日"
+      }
+    ]
+  },
+  {
+    "id": "yo157",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "みょうが",
+        "display": "みょうが"
+      }
+    ]
+  },
+  {
+    "id": "yo158",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "じゅみょう",
+        "display": "寿命"
+      }
+    ]
+  },
+  {
+    "id": "yo159",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "きみょう",
+        "display": "奇妙"
+      }
+    ]
+  },
+  {
+    "id": "yo160",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぜつみょう",
+        "display": "絶妙"
+      }
+    ]
+  },
+  {
+    "id": "yo161",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゃくご",
+        "display": "略語"
+      }
+    ]
+  },
+  {
+    "id": "yo162",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうりゃく",
+        "display": "省略"
+      }
+    ]
+  },
+  {
+    "id": "yo163",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "せんりゃく",
+        "display": "戦略"
+      }
+    ]
+  },
+  {
+    "id": "yo164",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゅう",
+        "display": "龍"
+      }
+    ]
+  },
+  {
+    "id": "yo165",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゅうこう",
+        "display": "流行"
+      }
+    ]
+  },
+  {
+    "id": "yo166",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゅうがく",
+        "display": "留学"
+      }
+    ]
+  },
+  {
+    "id": "yo167",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゅうつう",
+        "display": "流通"
+      }
+    ]
+  },
+  {
+    "id": "yo168",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "こうりゅう",
+        "display": "交流"
+      }
+    ]
+  },
+  {
+    "id": "yo169",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちゅうりゅう",
+        "display": "中流"
+      }
+    ]
+  },
+  {
+    "id": "yo170",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りゅっく",
+        "display": "リュック"
+      }
+    ]
+  },
+  {
+    "id": "yo171",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょこう",
+        "display": "旅行"
+      }
+    ]
+  },
+  {
+    "id": "yo172",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょうり",
+        "display": "料理"
+      }
+    ]
+  },
+  {
+    "id": "yo173",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょうほう",
+        "display": "両方"
+      }
+    ]
+  },
+  {
+    "id": "yo174",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょうしん",
+        "display": "両親"
+      }
+    ]
+  },
+  {
+    "id": "yo175",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょうきん",
+        "display": "料金"
+      }
+    ]
+  },
+  {
+    "id": "yo176",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょうかい",
+        "display": "了解"
+      }
+    ]
+  },
+  {
+    "id": "yo177",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "りょかん",
+        "display": "旅館"
+      }
+    ]
+  },
+  {
+    "id": "yo178",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しりょう",
+        "display": "資料"
+      }
+    ]
+  },
+  {
+    "id": "yo179",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "いりょう",
+        "display": "医療"
+      }
+    ]
+  },
+  {
+    "id": "yo180",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "むりょう",
+        "display": "無料"
+      }
+    ]
+  },
+  {
+    "id": "yo181",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ゆうりょう",
+        "display": "有料"
+      }
+    ]
+  },
+  {
+    "id": "yo182",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ざいりょう",
+        "display": "材料"
+      }
+    ]
+  },
+  {
+    "id": "yo183",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "のうりょく",
+        "display": "能力"
+      }
+    ]
+  },
+  {
+    "id": "yo184",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "どりょく",
+        "display": "努力"
+      }
+    ]
+  },
+  {
+    "id": "yo185",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ちりょう",
+        "display": "治療"
+      }
+    ]
+  },
+  {
+    "id": "yo186",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゃく",
+        "display": "逆"
+      }
+    ]
+  },
+  {
+    "id": "yo187",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゃくてん",
+        "display": "逆転"
+      }
+    ]
+  },
+  {
+    "id": "yo188",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゃらりー",
+        "display": "ギャラリー"
+      }
+    ]
+  },
+  {
+    "id": "yo189",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゅうにく",
+        "display": "牛肉"
+      }
+    ]
+  },
+  {
+    "id": "yo190",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎゅうどん",
+        "display": "牛丼"
+      }
+    ]
+  },
+  {
+    "id": "yo191",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎょうざ",
+        "display": "餃子"
+      }
+    ]
+  },
+  {
+    "id": "yo192",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎょうれつ",
+        "display": "行列"
+      }
+    ]
+  },
+  {
+    "id": "yo193",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "ぎょうむ",
+        "display": "業務"
+      }
+    ]
+  },
+  {
+    "id": "yo194",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "えいぎょう",
+        "display": "営業"
+      }
+    ]
+  },
+  {
+    "id": "yo195",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "さぎょう",
+        "display": "作業"
+      }
+    ]
+  },
+  {
+    "id": "yo196",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "じゅぎょう",
+        "display": "授業"
+      }
+    ]
+  },
+  {
+    "id": "yo197",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "そつぎょう",
+        "display": "卒業"
+      }
+    ]
+  },
+  {
+    "id": "yo198",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "さんぎょう",
+        "display": "産業"
+      }
+    ]
+  },
+  {
+    "id": "yo199",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "のうぎょう",
+        "display": "農業"
+      }
+    ]
+  },
+  {
+    "id": "yo200",
+    "difficulty": "word",
+    "category": "拗音",
+    "chunks": [
+      {
+        "kana": "しょうぎょう",
+        "display": "商業"
+      }
+    ]
+  }
+]

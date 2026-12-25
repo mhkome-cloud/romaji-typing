@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "dk1",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かぎ",
+        "display": "鍵"
+      }
+    ]
+  },
+  {
+    "id": "dk2",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "めがね",
+        "display": "眼鏡"
+      }
+    ]
+  },
+  {
+    "id": "dk3",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "たまご",
+        "display": "卵"
+      }
+    ]
+  },
+  {
+    "id": "dk4",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "りんご",
+        "display": "りんご"
+      }
+    ]
+  },
+  {
+    "id": "dk5",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "いちご",
+        "display": "いちご"
+      }
+    ]
+  },
+  {
+    "id": "dk6",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "てがみ",
+        "display": "手紙"
+      }
+    ]
+  },
+  {
+    "id": "dk7",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かがみ",
+        "display": "鏡"
+      }
+    ]
+  },
+  {
+    "id": "dk8",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えがお",
+        "display": "笑顔"
+      }
+    ]
+  },
+  {
+    "id": "dk9",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "あさがお",
+        "display": "朝顔"
+      }
+    ]
+  },
+  {
+    "id": "dk10",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "おにぎり",
+        "display": "おにぎり"
+      }
+    ]
+  },
+  {
+    "id": "dk11",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぎんこう",
+        "display": "銀行"
+      }
+    ]
+  },
+  {
+    "id": "dk12",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "がっこう",
+        "display": "学校"
+      }
+    ]
+  },
+  {
+    "id": "dk13",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいがく",
+        "display": "大学"
+      }
+    ]
+  },
+  {
+    "id": "dk14",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えいが",
+        "display": "映画"
+      }
+    ]
+  },
+  {
+    "id": "dk15",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "おんがく",
+        "display": "音楽"
+      }
+    ]
+  },
+  {
+    "id": "dk16",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "にほんご",
+        "display": "日本語"
+      }
+    ]
+  },
+  {
+    "id": "dk17",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えいご",
+        "display": "英語"
+      }
+    ]
+  },
+  {
+    "id": "dk18",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "こくご",
+        "display": "国語"
+      }
+    ]
+  },
+  {
+    "id": "dk19",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "げんき",
+        "display": "元気"
+      }
+    ]
+  },
+  {
+    "id": "dk20",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "げんかん",
+        "display": "玄関"
+      }
+    ]
+  },
+  {
+    "id": "dk21",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ごぜん",
+        "display": "午前"
+      }
+    ]
+  },
+  {
+    "id": "dk22",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ごご",
+        "display": "午後"
+      }
+    ]
+  },
+  {
+    "id": "dk23",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ごはん",
+        "display": "ご飯"
+      }
+    ]
+  },
+  {
+    "id": "dk24",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "あさごはん",
+        "display": "朝ごはん"
+      }
+    ]
+  },
+  {
+    "id": "dk25",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ひるごはん",
+        "display": "昼ごはん"
+      }
+    ]
+  },
+  {
+    "id": "dk26",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばんごはん",
+        "display": "晩ごはん"
+      }
+    ]
+  },
+  {
+    "id": "dk27",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "たまねぎ",
+        "display": "玉ねぎ"
+      }
+    ]
+  },
+  {
+    "id": "dk28",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ねぎ",
+        "display": "ねぎ"
+      }
+    ]
+  },
+  {
+    "id": "dk29",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ごぼう",
+        "display": "ごぼう"
+      }
+    ]
+  },
+  {
+    "id": "dk30",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じゃがいも",
+        "display": "じゃがいも"
+      }
+    ]
+  },
+  {
+    "id": "dk31",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "しょうが",
+        "display": "生姜"
+      }
+    ]
+  },
+  {
+    "id": "dk32",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "まぐろ",
+        "display": "まぐろ"
+      }
+    ]
+  },
+  {
+    "id": "dk33",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "うなぎ",
+        "display": "うなぎ"
+      }
+    ]
+  },
+  {
+    "id": "dk34",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ふぐ",
+        "display": "ふぐ"
+      }
+    ]
+  },
+  {
+    "id": "dk35",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "うさぎ",
+        "display": "うさぎ"
+      }
+    ]
+  },
+  {
+    "id": "dk36",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "とかげ",
+        "display": "とかげ"
+      }
+    ]
+  },
+  {
+    "id": "dk37",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "もぐら",
+        "display": "もぐら"
+      }
+    ]
+  },
+  {
+    "id": "dk38",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "くぎ",
+        "display": "釘"
+      }
+    ]
+  },
+  {
+    "id": "dk39",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どうぐ",
+        "display": "道具"
+      }
+    ]
+  },
+  {
+    "id": "dk40",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かぐ",
+        "display": "家具"
+      }
+    ]
+  },
+  {
+    "id": "dk41",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぐあい",
+        "display": "具合"
+      }
+    ]
+  },
+  {
+    "id": "dk42",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぎもん",
+        "display": "疑問"
+      }
+    ]
+  },
+  {
+    "id": "dk43",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぎょうじ",
+        "display": "行事"
+      }
+    ]
+  },
+  {
+    "id": "dk44",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "がいしゅつ",
+        "display": "外出"
+      }
+    ]
+  },
+  {
+    "id": "dk45",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "がいこく",
+        "display": "外国"
+      }
+    ]
+  },
+  {
+    "id": "dk46",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "がめん",
+        "display": "画面"
+      }
+    ]
+  },
+  {
+    "id": "dk47",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "がぞう",
+        "display": "画像"
+      }
+    ]
+  },
+  {
+    "id": "dk48",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぐんて",
+        "display": "軍手"
+      }
+    ]
+  },
+  {
+    "id": "dk49",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かぜ",
+        "display": "風"
+      }
+    ]
+  },
+  {
+    "id": "dk50",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "みず",
+        "display": "水"
+      }
+    ]
+  },
+  {
+    "id": "dk51",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ちず",
+        "display": "地図"
+      }
+    ]
+  },
+  {
+    "id": "dk52",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かぞく",
+        "display": "家族"
+      }
+    ]
+  },
+  {
+    "id": "dk53",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "おなじ",
+        "display": "同じ"
+      }
+    ]
+  },
+  {
+    "id": "dk54",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じかん",
+        "display": "時間"
+      }
+    ]
+  },
+  {
+    "id": "dk55",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じてんしゃ",
+        "display": "自転車"
+      }
+    ]
+  },
+  {
+    "id": "dk56",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じどうしゃ",
+        "display": "自動車"
+      }
+    ]
+  },
+  {
+    "id": "dk57",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じしん",
+        "display": "地震"
+      }
+    ]
+  },
+  {
+    "id": "dk58",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じぶん",
+        "display": "自分"
+      }
+    ]
+  },
+  {
+    "id": "dk59",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じしょ",
+        "display": "辞書"
+      }
+    ]
+  },
+  {
+    "id": "dk60",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じむしょ",
+        "display": "事務所"
+      }
+    ]
+  },
+  {
+    "id": "dk61",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じゅうしょ",
+        "display": "住所"
+      }
+    ]
+  },
+  {
+    "id": "dk62",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じょうず",
+        "display": "上手"
+      }
+    ]
+  },
+  {
+    "id": "dk63",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "じゅんび",
+        "display": "準備"
+      }
+    ]
+  },
+  {
+    "id": "dk64",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ざっし",
+        "display": "雑誌"
+      }
+    ]
+  },
+  {
+    "id": "dk65",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ざぶとん",
+        "display": "座布団"
+      }
+    ]
+  },
+  {
+    "id": "dk66",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ざいりょう",
+        "display": "材料"
+      }
+    ]
+  },
+  {
+    "id": "dk67",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ざんぎょう",
+        "display": "残業"
+      }
+    ]
+  },
+  {
+    "id": "dk68",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぜんぶ",
+        "display": "全部"
+      }
+    ]
+  },
+  {
+    "id": "dk69",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぜんこく",
+        "display": "全国"
+      }
+    ]
+  },
+  {
+    "id": "dk70",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぜんたい",
+        "display": "全体"
+      }
+    ]
+  },
+  {
+    "id": "dk71",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぞう",
+        "display": "象"
+      }
+    ]
+  },
+  {
+    "id": "dk72",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぞうきん",
+        "display": "雑巾"
+      }
+    ]
+  },
+  {
+    "id": "dk73",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぞうり",
+        "display": "草履"
+      }
+    ]
+  },
+  {
+    "id": "dk74",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ずぼん",
+        "display": "ズボン"
+      }
+    ]
+  },
+  {
+    "id": "dk75",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ずかん",
+        "display": "図鑑"
+      }
+    ]
+  },
+  {
+    "id": "dk76",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ずっと",
+        "display": "ずっと"
+      }
+    ]
+  },
+  {
+    "id": "dk77",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "すず",
+        "display": "鈴"
+      }
+    ]
+  },
+  {
+    "id": "dk78",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "すずめ",
+        "display": "すずめ"
+      }
+    ]
+  },
+  {
+    "id": "dk79",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ねずみ",
+        "display": "ねずみ"
+      }
+    ]
+  },
+  {
+    "id": "dk80",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "みずうみ",
+        "display": "湖"
+      }
+    ]
+  },
+  {
+    "id": "dk81",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆず",
+        "display": "ゆず"
+      }
+    ]
+  },
+  {
+    "id": "dk82",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "あんず",
+        "display": "あんず"
+      }
+    ]
+  },
+  {
+    "id": "dk83",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいず",
+        "display": "大豆"
+      }
+    ]
+  },
+  {
+    "id": "dk84",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "あずき",
+        "display": "小豆"
+      }
+    ]
+  },
+  {
+    "id": "dk85",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ちーず",
+        "display": "チーズ"
+      }
+    ]
+  },
+  {
+    "id": "dk86",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "さーびす",
+        "display": "サービス"
+      }
+    ]
+  },
+  {
+    "id": "dk87",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "もじ",
+        "display": "文字"
+      }
+    ]
+  },
+  {
+    "id": "dk88",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かんじ",
+        "display": "漢字"
+      }
+    ]
+  },
+  {
+    "id": "dk89",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "すうじ",
+        "display": "数字"
+      }
+    ]
+  },
+  {
+    "id": "dk90",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ろうじん",
+        "display": "老人"
+      }
+    ]
+  },
+  {
+    "id": "dk91",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "こじん",
+        "display": "個人"
+      }
+    ]
+  },
+  {
+    "id": "dk92",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "きじ",
+        "display": "記事"
+      }
+    ]
+  },
+  {
+    "id": "dk93",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かじ",
+        "display": "家事"
+      }
+    ]
+  },
+  {
+    "id": "dk94",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "そうじ",
+        "display": "掃除"
+      }
+    ]
+  },
+  {
+    "id": "dk95",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいじ",
+        "display": "大事"
+      }
+    ]
+  },
+  {
+    "id": "dk96",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "へんじ",
+        "display": "返事"
+      }
+    ]
+  },
+  {
+    "id": "dk97",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "おわび",
+        "display": "お詫び"
+      }
+    ]
+  },
+  {
+    "id": "dk98",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "しぜん",
+        "display": "自然"
+      }
+    ]
+  },
+  {
+    "id": "dk99",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "まど",
+        "display": "窓"
+      }
+    ]
+  },
+  {
+    "id": "dk100",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "からだ",
+        "display": "体"
+      }
+    ]
+  },
+  {
+    "id": "dk101",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "こども",
+        "display": "子ども"
+      }
+    ]
+  },
+  {
+    "id": "dk102",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ともだち",
+        "display": "友達"
+      }
+    ]
+  },
+  {
+    "id": "dk103",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "くだもの",
+        "display": "果物"
+      }
+    ]
+  },
+  {
+    "id": "dk104",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいこん",
+        "display": "大根"
+      }
+    ]
+  },
+  {
+    "id": "dk105",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいどころ",
+        "display": "台所"
+      }
+    ]
+  },
+  {
+    "id": "dk106",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だんぼう",
+        "display": "暖房"
+      }
+    ]
+  },
+  {
+    "id": "dk107",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "でんわ",
+        "display": "電話"
+      }
+    ]
+  },
+  {
+    "id": "dk108",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "でんしゃ",
+        "display": "電車"
+      }
+    ]
+  },
+  {
+    "id": "dk109",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "でんき",
+        "display": "電気"
+      }
+    ]
+  },
+  {
+    "id": "dk110",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "でんち",
+        "display": "電池"
+      }
+    ]
+  },
+  {
+    "id": "dk111",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "でぐち",
+        "display": "出口"
+      }
+    ]
+  },
+  {
+    "id": "dk112",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "いりぐち",
+        "display": "入口"
+      }
+    ]
+  },
+  {
+    "id": "dk113",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どうろ",
+        "display": "道路"
+      }
+    ]
+  },
+  {
+    "id": "dk114",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どうぶつ",
+        "display": "動物"
+      }
+    ]
+  },
+  {
+    "id": "dk115",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どうが",
+        "display": "動画"
+      }
+    ]
+  },
+  {
+    "id": "dk116",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どようび",
+        "display": "土曜日"
+      }
+    ]
+  },
+  {
+    "id": "dk117",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どあ",
+        "display": "ドア"
+      }
+    ]
+  },
+  {
+    "id": "dk118",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "どろ",
+        "display": "泥"
+      }
+    ]
+  },
+  {
+    "id": "dk119",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だれか",
+        "display": "誰か"
+      }
+    ]
+  },
+  {
+    "id": "dk120",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいたい",
+        "display": "だいたい"
+      }
+    ]
+  },
+  {
+    "id": "dk121",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だいじょうぶ",
+        "display": "大丈夫"
+      }
+    ]
+  },
+  {
+    "id": "dk122",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "だんだん",
+        "display": "だんだん"
+      }
+    ]
+  },
+  {
+    "id": "dk123",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "てぶくろ",
+        "display": "手袋"
+      }
+    ]
+  },
+  {
+    "id": "dk124",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "うで",
+        "display": "腕"
+      }
+    ]
+  },
+  {
+    "id": "dk125",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "うでどけい",
+        "display": "腕時計"
+      }
+    ]
+  },
+  {
+    "id": "dk126",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆでたまご",
+        "display": "ゆで卵"
+      }
+    ]
+  },
+  {
+    "id": "dk127",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ふで",
+        "display": "筆"
+      }
+    ]
+  },
+  {
+    "id": "dk128",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "そで",
+        "display": "袖"
+      }
+    ]
+  },
+  {
+    "id": "dk129",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えだ",
+        "display": "枝"
+      }
+    ]
+  },
+  {
+    "id": "dk130",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えだまめ",
+        "display": "枝豆"
+      }
+    ]
+  },
+  {
+    "id": "dk131",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "はだ",
+        "display": "肌"
+      }
+    ]
+  },
+  {
+    "id": "dk132",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "なみだ",
+        "display": "涙"
+      }
+    ]
+  },
+  {
+    "id": "dk133",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "よだれ",
+        "display": "よだれ"
+      }
+    ]
+  },
+  {
+    "id": "dk134",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "おだやか",
+        "display": "穏やか"
+      }
+    ]
+  },
+  {
+    "id": "dk135",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "すいどう",
+        "display": "水道"
+      }
+    ]
+  },
+  {
+    "id": "dk136",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "うんどう",
+        "display": "運動"
+      }
+    ]
+  },
+  {
+    "id": "dk137",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "きどう",
+        "display": "起動"
+      }
+    ]
+  },
+  {
+    "id": "dk138",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "しどう",
+        "display": "指導"
+      }
+    ]
+  },
+  {
+    "id": "dk139",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かいだん",
+        "display": "階段"
+      }
+    ]
+  },
+  {
+    "id": "dk140",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "こだま",
+        "display": "こだま"
+      }
+    ]
+  },
+  {
+    "id": "dk141",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ちぢむ",
+        "display": "縮む"
+      }
+    ]
+  },
+  {
+    "id": "dk142",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "つづく",
+        "display": "続く"
+      }
+    ]
+  },
+  {
+    "id": "dk143",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "みかづき",
+        "display": "三日月"
+      }
+    ]
+  },
+  {
+    "id": "dk144",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かたづけ",
+        "display": "片付け"
+      }
+    ]
+  },
+  {
+    "id": "dk145",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "きづく",
+        "display": "気づく"
+      }
+    ]
+  },
+  {
+    "id": "dk146",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "こづつみ",
+        "display": "小包"
+      }
+    ]
+  },
+  {
+    "id": "dk147",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "かばん",
+        "display": "鞄"
+      }
+    ]
+  },
+  {
+    "id": "dk148",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えび",
+        "display": "海老"
+      }
+    ]
+  },
+  {
+    "id": "dk149",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "なべ",
+        "display": "鍋"
+      }
+    ]
+  },
+  {
+    "id": "dk150",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶどう",
+        "display": "ぶどう"
+      }
+    ]
+  },
+  {
+    "id": "dk151",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばなな",
+        "display": "バナナ"
+      }
+    ]
+  },
+  {
+    "id": "dk152",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぼうし",
+        "display": "帽子"
+      }
+    ]
+  },
+  {
+    "id": "dk153",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "べんとう",
+        "display": "弁当"
+      }
+    ]
+  },
+  {
+    "id": "dk154",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "べんきょう",
+        "display": "勉強"
+      }
+    ]
+  },
+  {
+    "id": "dk155",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "べんり",
+        "display": "便利"
+      }
+    ]
+  },
+  {
+    "id": "dk156",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "びょういん",
+        "display": "病院"
+      }
+    ]
+  },
+  {
+    "id": "dk157",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "びじゅつ",
+        "display": "美術"
+      }
+    ]
+  },
+  {
+    "id": "dk158",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "びん",
+        "display": "瓶"
+      }
+    ]
+  },
+  {
+    "id": "dk159",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばんごう",
+        "display": "番号"
+      }
+    ]
+  },
+  {
+    "id": "dk160",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばんぐみ",
+        "display": "番組"
+      }
+    ]
+  },
+  {
+    "id": "dk161",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばしょ",
+        "display": "場所"
+      }
+    ]
+  },
+  {
+    "id": "dk162",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばす",
+        "display": "バス"
+      }
+    ]
+  },
+  {
+    "id": "dk163",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばたー",
+        "display": "バター"
+      }
+    ]
+  },
+  {
+    "id": "dk164",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばけつ",
+        "display": "バケツ"
+      }
+    ]
+  },
+  {
+    "id": "dk165",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばら",
+        "display": "バラ"
+      }
+    ]
+  },
+  {
+    "id": "dk166",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ばった",
+        "display": "バッタ"
+      }
+    ]
+  },
+  {
+    "id": "dk167",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶた",
+        "display": "豚"
+      }
+    ]
+  },
+  {
+    "id": "dk168",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶたにく",
+        "display": "豚肉"
+      }
+    ]
+  },
+  {
+    "id": "dk169",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶぶん",
+        "display": "部分"
+      }
+    ]
+  },
+  {
+    "id": "dk170",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶんか",
+        "display": "文化"
+      }
+    ]
+  },
+  {
+    "id": "dk171",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぶんしょう",
+        "display": "文章"
+      }
+    ]
+  },
+  {
+    "id": "dk172",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "しんぶん",
+        "display": "新聞"
+      }
+    ]
+  },
+  {
+    "id": "dk173",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆうびん",
+        "display": "郵便"
+      }
+    ]
+  },
+  {
+    "id": "dk174",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆうびんきょく",
+        "display": "郵便局"
+      }
+    ]
+  },
+  {
+    "id": "dk175",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "たんじょうび",
+        "display": "誕生日"
+      }
+    ]
+  },
+  {
+    "id": "dk176",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "はなび",
+        "display": "花火"
+      }
+    ]
+  },
+  {
+    "id": "dk177",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "たび",
+        "display": "旅"
+      }
+    ]
+  },
+  {
+    "id": "dk178",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆび",
+        "display": "指"
+      }
+    ]
+  },
+  {
+    "id": "dk179",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ゆびわ",
+        "display": "指輪"
+      }
+    ]
+  },
+  {
+    "id": "dk180",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "くび",
+        "display": "首"
+      }
+    ]
+  },
+  {
+    "id": "dk181",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "あそび",
+        "display": "遊び"
+      }
+    ]
+  },
+  {
+    "id": "dk182",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "たべもの",
+        "display": "食べ物"
+      }
+    ]
+  },
+  {
+    "id": "dk183",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "のびる",
+        "display": "伸びる"
+      }
+    ]
+  },
+  {
+    "id": "dk184",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "よぶ",
+        "display": "呼ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk185",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "とぶ",
+        "display": "飛ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk186",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "はこぶ",
+        "display": "運ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk187",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "えらぶ",
+        "display": "選ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk188",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ならぶ",
+        "display": "並ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk189",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "まなぶ",
+        "display": "学ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk190",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "むすぶ",
+        "display": "結ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk191",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "よろこぶ",
+        "display": "喜ぶ"
+      }
+    ]
+  },
+  {
+    "id": "dk192",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ことば",
+        "display": "言葉"
+      }
+    ]
+  },
+  {
+    "id": "dk193",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "そば",
+        "display": "そば"
+      }
+    ]
+  },
+  {
+    "id": "dk194",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "つばめ",
+        "display": "つばめ"
+      }
+    ]
+  },
+  {
+    "id": "dk195",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "すばらしい",
+        "display": "素晴らしい"
+      }
+    ]
+  },
+  {
+    "id": "dk196",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "さば",
+        "display": "さば"
+      }
+    ]
+  },
+  {
+    "id": "dk197",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぱん",
+        "display": "パン"
+      }
+    ]
+  },
+  {
+    "id": "dk198",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぱそこん",
+        "display": "パソコン"
+      }
+    ]
+  },
+  {
+    "id": "dk199",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぱじゃま",
+        "display": "パジャマ"
+      }
+    ]
+  },
+  {
+    "id": "dk200",
+    "difficulty": "word",
+    "category": "濁音・半濁音",
+    "chunks": [
+      {
+        "kana": "ぱすた",
+        "display": "パスタ"
+      }
+    ]
+  }
+]
