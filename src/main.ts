@@ -1645,9 +1645,12 @@ function renderTitle() {
   const mainModesRowHtml = `
       <div class="title-mode-row title-main-modes-row">
         <div class="word-tile">
-          <button class="course-item title-quick-btn word-main-btn" data-quick="word">
+          <button
+            class="course-item title-quick-btn word-main-btn"
+            data-quick="word"
+            data-tooltip="選んだ単語セットを練習"
+          >
             <div class="course-title">単語</div>
-            <div class="mode-subdesc">選んだ単語セットを練習</div>
           </button>
           <div
             class="word-stepper"
@@ -1659,17 +1662,26 @@ function renderTitle() {
             <button class="stepper-arrow" id="wordset-next" type="button" aria-label="次の単語セット">▶</button>
           </div>
         </div>
-        <button class="course-item title-quick-btn" data-quick="easy">
+        <button
+          class="course-item title-quick-btn"
+          data-quick="easy"
+          data-tooltip="短いあいさつ文"
+        >
           <div class="course-title">初級</div>
-          <div class="mode-subdesc">短いあいさつ文</div>
         </button>
-        <button class="course-item title-quick-btn" data-quick="normal">
+        <button
+          class="course-item title-quick-btn"
+          data-quick="normal"
+          data-tooltip="ふだんの日常会話"
+        >
           <div class="course-title">中級</div>
-          <div class="mode-subdesc">ふだんの日常会話</div>
         </button>
-        <button class="course-item title-quick-btn" data-quick="hard">
+        <button
+          class="course-item title-quick-btn"
+          data-quick="hard"
+          data-tooltip="丁寧な文章・敬語"
+        >
           <div class="course-title">上級</div>
-          <div class="mode-subdesc">丁寧な文章・敬語</div>
         </button>
       </div>`;
 
