@@ -10,7 +10,6 @@ import rawSokuonPhrases from "./data/sokuonPhrases.json";
 import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
 import rawJoyoWords from "./data/joyoWords.json";
 import { ImeSession } from "./engine/imeSession";
-import { RomajiMatcher } from "./engine/romaji";
 import { sound } from "./engine/sound";
 import type {
   BackspaceMode,
@@ -56,6 +55,13 @@ const AIUEO_ROWS: { label: string; kana: string }[] = [
   { label: "わ行", kana: "わをん" },
 ];
 
+const AIUEO_PHRASES: Phrase[] = AIUEO_ROWS.map((row, idx) => ({
+  id: `aiueo-${idx + 1}`,
+  difficulty: "aiueo",
+  category: `五十音（${row.label}）`,
+  chunks: [{ kana: row.kana, display: row.kana, convert: false }],
+}));
+
 function isAiueoMode(diff: Difficulty): boolean {
   return diff === "aiueo";
 }
@@ -90,9 +96,6 @@ let missCountedAtPos = false;
 // ホームポジション 1文字練習モード用
 let homeLetters: string[] = [];
 let homeIdx = 0;
-// あいうえお入力モード用
-let aiueoRowIdx = 0;
-let aiueoMatcher: RomajiMatcher | null = null;
 // RAB キーボード講座（第01〜08講）用
 let activeRabLesson: RabLesson | null = null;
 let startTime = 0;
@@ -228,6 +231,9 @@ function difficultyLabel(diff: Difficulty): string {
 }
 
 function getPoolForDifficulty(diff: Difficulty): Phrase[] {
+  if (diff === "aiueo") {
+    return AIUEO_PHRASES;
+  }
   if (diff === "sokuon") {
     return sokuonPhrases;
   }
@@ -305,7 +311,6 @@ function startRabLesson(lessonNumber: number) {
   phraseIdx = 0;
   homeLetters = [];
   homeIdx = 0;
-  aiueoMatcher = null;
   setupCurrentPhrase();
 
   screen = "play";
@@ -340,7 +345,7 @@ function appendMorePhrasesIfNeeded() {
   const pool = getPoolForDifficulty(settings.difficulty);
   if (pool.length === 0) return;
   if (phraseIdx >= queue.length - 1) {
-    queue.push(...shuffle(pool));
+    queue.push(...(isAiueoMode(settings.difficulty) ? pool : shuffle(pool)));
   }
 }
 
@@ -363,27 +368,19 @@ function startGame(overrideDiff?: Difficulty) {
   sound.enabled = settings.soundEnabled;
   sound.preload();
 
-  if (isAiueoMode(settings.difficulty)) {
+  if (isHomeMode(settings.difficulty)) {
     queue = [];
     session = null;
-    homeLetters = [];
-    homeIdx = 0;
-    aiueoRowIdx = 0;
-    aiueoMatcher = new RomajiMatcher(AIUEO_ROWS[0].kana);
-  } else if (isHomeMode(settings.difficulty)) {
-    queue = [];
-    session = null;
-    aiueoMatcher = null;
     const initCount = settings.timeLimitMinutes > 0 ? 40 : getHomeLetterCount();
     homeLetters = generateHomeLetters(settings.difficulty, initCount);
     homeIdx = 0;
   } else {
-    aiueoMatcher = null;
     const pool = getPoolForDifficulty(settings.difficulty);
     const picked: Phrase[] = [];
     const targetCount = settings.timeLimitMinutes > 0 ? Math.max(pool.length, 6) : settings.questionCount;
+    const ordered = isAiueoMode(settings.difficulty);
     while (picked.length < targetCount && pool.length > 0) {
-      picked.push(...shuffle(pool));
+      picked.push(...(ordered ? pool : shuffle(pool)));
     }
     queue = picked.slice(0, targetCount);
     phraseIdx = 0;
@@ -427,11 +424,7 @@ function getRabProfile(lessonNumber: number): {
 
 function usesUserSettings(): boolean {
   if (activeRabLesson) return false;
-  return (
-    settings.difficulty === "easy" ||
-    settings.difficulty === "normal" ||
-    settings.difficulty === "hard"
-  );
+  return !isHomeMode(settings.difficulty);
 }
 
 function getActiveConvertMode(): ConvertMode {
@@ -661,43 +654,6 @@ function handleKeyDown(e: KeyboardEvent) {
   // 修飾キーなどは無視
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "Shift" || e.key === "CapsLock" || e.key === "Tab" || e.key === "Process") {
-    return;
-  }
-
-  // あいうえお入力モード（五十音を行ごとにローマ字入力・変換なし）
-  if (isAiueoMode(settings.difficulty) && aiueoMatcher) {
-    if (e.key.length !== 1) return;
-    e.preventDefault();
-    const expected = aiueoMatcher.getNextExpectedChar();
-    const res = aiueoMatcher.inputChar(e.key);
-    stats.totalKeys += 1;
-
-    if (res === "hit") {
-      stats.correctKeys += 1;
-      sound.keyTap();
-      if (aiueoMatcher.isComplete) {
-        stats.phrasesCompleted += 1;
-        aiueoRowIdx += 1;
-        if (aiueoRowIdx >= AIUEO_ROWS.length) {
-          if (isTimedMode()) {
-            aiueoRowIdx = 0;
-          } else {
-            finishGame();
-            return;
-          }
-        }
-        sound.phraseClear();
-        aiueoMatcher = new RomajiMatcher(AIUEO_ROWS[aiueoRowIdx].kana);
-      }
-    } else {
-      stats.missKeys += 1;
-      if (expected) {
-        stats.missedCharCounts[expected] = (stats.missedCharCounts[expected] ?? 0) + 1;
-      }
-      sound.miss();
-      triggerFlash("miss");
-    }
-    render();
     return;
   }
 
@@ -1113,8 +1069,7 @@ function renderTitle() {
         </div>
       </div>`;
 
-  const sentenceGroupHtml = `
-      <div class="title-settings-group">
+  const sentenceRowHtml = `
         <div class="title-mode-row title-mode-row-3">
           <button class="course-item title-quick-btn" data-quick="easy">
             <div class="course-title">初級</div>
@@ -1125,8 +1080,9 @@ function renderTitle() {
           <button class="course-item title-quick-btn" data-quick="hard">
             <div class="course-title">上級</div>
           </button>
-        </div>
+        </div>`;
 
+  const optionChipsHtml = `
         <div class="title-bottom-row">
           <button class="toggle-chip" id="title-convert-chip">
             <span class="chip-label">変換</span>
@@ -1140,8 +1096,7 @@ function renderTitle() {
             <span class="chip-label">練習量</span>
             <strong>${escapeHtml(amountChipLabel())}</strong>
           </button>
-        </div>
-      </div>`;
+        </div>`;
 
   if (showCourse) {
     app.innerHTML = `
@@ -1164,8 +1119,12 @@ function renderTitle() {
         </div>
 
         ${homeRowHtml}
-        ${basicsRowHtml}
-        ${sentenceGroupHtml}
+
+        <div class="title-settings-group">
+          ${basicsRowHtml}
+          ${sentenceRowHtml}
+          ${optionChipsHtml}
+        </div>
 
         <div class="title-credit">© KOME Lab.</div>
       </div>
@@ -1184,14 +1143,16 @@ function renderTitle() {
           ${homeRowHtml}
         </div>
 
-        <div class="title-section">
-          <div class="title-section-label">基礎練習</div>
-          ${basicsRowHtml}
-        </div>
-
-        <div class="title-section">
-          <div class="title-section-label">文章入力</div>
-          ${sentenceGroupHtml}
+        <div class="title-settings-group">
+          <div class="title-section">
+            <div class="title-section-label">基礎練習</div>
+            ${basicsRowHtml}
+          </div>
+          <div class="title-section">
+            <div class="title-section-label">文章入力</div>
+            ${sentenceRowHtml}
+          </div>
+          ${optionChipsHtml}
         </div>
 
         <div class="title-credit">© KOME Lab.</div>
@@ -1550,71 +1511,7 @@ function renderHomePlay() {
   });
 }
 
-function renderAiueoPlay() {
-  if (!aiueoMatcher) return;
-  const row = AIUEO_ROWS[aiueoRowIdx];
-  const progress = Math.round((aiueoRowIdx / AIUEO_ROWS.length) * 100);
-  const { accuracy } = computeMetrics();
-  const typedKana = aiueoMatcher.getTypedKana();
-  const restKana = aiueoMatcher.getRemainingKana();
-  const typedRomaji = aiueoMatcher.getTypedRomaji();
-  const restRomaji = aiueoMatcher.getRemainingRomaji();
-  const nextChar = aiueoMatcher.getNextExpectedChar();
-
-  app.innerHTML = `
-    <div class="card">
-      <div class="play-topbar">
-        <div>
-          <span class="badge">あいうえお入力（${escapeHtml(row.label)}）</span>
-        </div>
-        <div class="stats-pills">
-          <span class="pill">進捗 <strong>${aiueoRowIdx + 1} / ${AIUEO_ROWS.length} 行</strong></span>
-          <span class="pill">正確率 <strong>${accuracy}%</strong></span>
-          <span class="pill">時間 <strong id="live-timer">${formatTime(elapsedMs)}</strong></span>
-        </div>
-      </div>
-
-      <div class="progress-track">
-        <div class="progress-fill" style="width: ${progress}%"></div>
-      </div>
-
-      <div class="stage ${stageFlash === "miss" ? "flash-miss" : ""}">
-        <span class="category-tag">五十音練習（変換なし）</span>
-        <div class="aiueo-row-display">
-          <span class="kana-typed">${escapeHtml(typedKana)}</span><span class="aiueo-rest">${escapeHtml(restKana)}</span>
-        </div>
-        <div class="romaji-line">
-          <span class="romaji-typed">${escapeHtml(typedRomaji)}</span><span class="romaji-rest">${escapeHtml(restRomaji)}</span>
-        </div>
-        <div class="action-hint">
-          <span class="hint-text-muted">五十音を順番にローマ字で入力してください（si/shi・ti/chi・tu/tsu など対応）</span>
-        </div>
-      </div>
-
-      ${renderKeyboard(nextChar ? [nextChar] : [])}
-
-      <div class="play-footer">
-        <span>ミス: ${stats.missKeys} 回</span>
-        <button class="secondary-btn" id="quit-btn">Esc でタイトルへ</button>
-      </div>
-    </div>
-  `;
-
-  app.querySelector("#quit-btn")?.addEventListener("click", () => {
-    if (timerId !== null) {
-      window.clearInterval(timerId);
-      timerId = null;
-    }
-    screen = "title";
-    render();
-  });
-}
-
 function renderPlay() {
-  if (!activeRabLesson && isAiueoMode(settings.difficulty)) {
-    renderAiueoPlay();
-    return;
-  }
   if (!activeRabLesson && isHomeMode(settings.difficulty)) {
     renderHomePlay();
     return;
@@ -1735,14 +1632,12 @@ function renderResult() {
               ? `第${String(activeRabLesson.number).padStart(2, "0")}講：${escapeHtml(activeRabLesson.title)} / ${queue.length} 問`
               : isTimedMode()
                 ? `${
-                    isAiueoMode(settings.difficulty)
-                      ? "あいうえお入力"
-                      : isHomeMode(settings.difficulty)
-                        ? "1文字練習"
-                        : modeLabel(settings.convertMode)
+                    isHomeMode(settings.difficulty)
+                      ? "1文字練習"
+                      : modeLabel(settings.convertMode)
                   } / ${formatTimeLimitLabel(settings.timeLimitMinutes)}モード`
                 : isAiueoMode(settings.difficulty)
-                  ? `あいうえお入力 / 全 ${AIUEO_ROWS.length} 行`
+                  ? `${modeLabel(settings.convertMode)} / ${queue.length} 行`
                   : isHomeMode(settings.difficulty)
                     ? `1文字練習 / ${homeLetters.length} 文字`
                     : `${modeLabel(settings.convertMode)} / ${queue.length} 問`
