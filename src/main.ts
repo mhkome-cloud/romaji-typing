@@ -1203,12 +1203,18 @@ function handleKeyDown(e: KeyboardEvent) {
     }
 
     if (session.hasConverted()) {
-      if (session.allTyped) {
+      // 変換済み（Enter 待ち）の状態で Space を2回連続で押したらアウト判定
+      if (session.allTyped || !session.hasUnconverted()) {
         stats.totalKeys += 1;
-        stats.enterMisses += 1;
+        if (session.allTyped) {
+          stats.enterMisses += 1;
+          feedbackMessage = "最後に Enter キーで確定しましょう";
+        } else {
+          stats.convertMisses += 1;
+          feedbackMessage = "Space の連続押しはNG！Enter で確定しましょう";
+        }
         sound.miss();
         triggerFlash("miss");
-        feedbackMessage = "最後に Enter キーで確定しましょう";
         render();
         return;
       }
