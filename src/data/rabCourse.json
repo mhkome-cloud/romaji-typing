@@ -773,7 +773,7 @@
       {
         "id": "r06-1",
         "difficulty": "normal",
-        "category": "第06講・変換",
+        "category": "基礎練習 06・変換",
         "chunks": [
           { "kana": "にほんご", "display": "日本語" },
           { "kana": "にゅうりょくの", "display": "入力の" },
@@ -784,7 +784,7 @@
       {
         "id": "r06-2",
         "difficulty": "normal",
-        "category": "第06講・変換",
+        "category": "基礎練習 06・変換",
         "chunks": [
           { "kana": "あたらしい", "display": "新しい" },
           { "kana": "かふぇ", "display": "カフェ" },
@@ -795,7 +795,7 @@
       {
         "id": "r06-3",
         "difficulty": "normal",
-        "category": "第06講・変換",
+        "category": "基礎練習 06・変換",
         "chunks": [
           { "kana": "めーる", "display": "メール" },
           { "kana": "の", "display": "の" },
@@ -806,11 +806,78 @@
       {
         "id": "r06-4",
         "difficulty": "normal",
-        "category": "第06講・変換",
+        "category": "基礎練習 06・変換",
         "chunks": [
           { "kana": "しりょうを", "display": "資料を" },
           { "kana": "ほぞんしてから", "display": "保存してから" },
           { "kana": "とじます。", "display": "閉じます。" }
+        ]
+      },
+      {
+        "id": "r06-5",
+        "difficulty": "normal",
+        "category": "基礎練習 06・カタカナ",
+        "chunks": [
+          { "kana": "ぱそこん", "display": "パソコン" },
+          { "kana": "の", "display": "の" },
+          { "kana": "がめんを", "display": "画面を" },
+          { "kana": "みます。", "display": "見ます。" }
+        ]
+      },
+      {
+        "id": "r06-6",
+        "difficulty": "normal",
+        "category": "基礎練習 06・カタカナ",
+        "chunks": [
+          { "kana": "すまほ", "display": "スマホ" },
+          { "kana": "で", "display": "で" },
+          { "kana": "てんきを", "display": "天気を" },
+          { "kana": "しらべます。", "display": "調べます。" }
+        ]
+      },
+      {
+        "id": "r06-7",
+        "difficulty": "normal",
+        "category": "基礎練習 06・変換",
+        "chunks": [
+          { "kana": "らいしゅうの", "display": "来週の" },
+          { "kana": "よていを", "display": "予定を" },
+          { "kana": "かれんだー", "display": "カレンダー" },
+          { "kana": "に", "display": "に" },
+          { "kana": "かきます。", "display": "書きます。" }
+        ]
+      },
+      {
+        "id": "r06-8",
+        "difficulty": "normal",
+        "category": "基礎練習 06・変換",
+        "chunks": [
+          { "kana": "おちゃと", "display": "お茶と" },
+          { "kana": "けーき", "display": "ケーキ" },
+          { "kana": "を", "display": "を" },
+          { "kana": "よういしました。", "display": "用意しました。" }
+        ]
+      },
+      {
+        "id": "r06-9",
+        "difficulty": "normal",
+        "category": "基礎練習 06・変換",
+        "chunks": [
+          { "kana": "しゃしんを", "display": "写真を" },
+          { "kana": "ふぉるだ", "display": "フォルダ" },
+          { "kana": "に", "display": "に" },
+          { "kana": "せいりします。", "display": "整理します。" }
+        ]
+      },
+      {
+        "id": "r06-10",
+        "difficulty": "normal",
+        "category": "基礎練習 06・まとめ",
+        "chunks": [
+          { "kana": "きょうの", "display": "今日の" },
+          { "kana": "にゅーす", "display": "ニュース" },
+          { "kana": "を", "display": "を" },
+          { "kana": "よみましょう。", "display": "読みましょう。" }
         ]
       }
     ]
@@ -825,7 +892,7 @@
       {
         "id": "r07-1",
         "difficulty": "hard",
-        "category": "第07講・記号",
+        "category": "基礎練習 07・記号",
         "chunks": [
           { "kana": "おげんきですか？", "display": "お元気ですか？" },
           { "kana": "はい、", "display": "はい、" },
@@ -835,7 +902,7 @@
       {
         "id": "r07-2",
         "difficulty": "hard",
-        "category": "第07講・カタカナ",
+        "category": "基礎練習 07・カタカナ",
         "chunks": [
           { "kana": "すけじゅーる", "display": "スケジュール" },
           { "kana": "を", "display": "を" },
@@ -845,7 +912,7 @@
       {
         "id": "r07-3",
         "difficulty": "hard",
-        "category": "第07講・記号",
+        "category": "基礎練習 07・記号",
         "chunks": [
           { "kana": "あしたの", "display": "明日の" },
           { "kana": "よていは", "display": "予定は" },
@@ -855,11 +922,70 @@
       {
         "id": "r07-4",
         "difficulty": "hard",
-        "category": "第07講・カタカナ",
+        "category": "基礎練習 07・カタカナ",
         "chunks": [
           { "kana": "ぷりんたー", "display": "プリンター" },
           { "kana": "は", "display": "は" },
           { "kana": "うごきますか？", "display": "動きますか？" }
+        ]
+      },
+      {
+        "id": "r07-5",
+        "difficulty": "hard",
+        "category": "基礎練習 07・記号",
+        "chunks": [
+          { "kana": "いまから", "display": "今から" },
+          { "kana": "きゅうけいに", "display": "休憩に" },
+          { "kana": "しませんか？", "display": "しませんか？" }
+        ]
+      },
+      {
+        "id": "r07-6",
+        "difficulty": "hard",
+        "category": "基礎練習 07・カタカナ",
+        "chunks": [
+          { "kana": "きーぼーど", "display": "キーボード" },
+          { "kana": "が", "display": "が" },
+          { "kana": "うちやすいですね！", "display": "打ちやすいですね！" }
+        ]
+      },
+      {
+        "id": "r07-7",
+        "difficulty": "hard",
+        "category": "基礎練習 07・カタカナ",
+        "chunks": [
+          { "kana": "ぱすわーど", "display": "パスワード" },
+          { "kana": "は", "display": "は" },
+          { "kana": "だいじょうぶですか？", "display": "大丈夫ですか？" }
+        ]
+      },
+      {
+        "id": "r07-8",
+        "difficulty": "hard",
+        "category": "基礎練習 07・記号",
+        "chunks": [
+          { "kana": "とても", "display": "とても" },
+          { "kana": "わかりやすかったです！", "display": "分かりやすかったです！" }
+        ]
+      },
+      {
+        "id": "r07-9",
+        "difficulty": "hard",
+        "category": "基礎練習 07・カタカナ",
+        "chunks": [
+          { "kana": "いんたーねっと", "display": "インターネット" },
+          { "kana": "に", "display": "に" },
+          { "kana": "つながりますか？", "display": "つながりますか？" }
+        ]
+      },
+      {
+        "id": "r07-10",
+        "difficulty": "hard",
+        "category": "基礎練習 07・まとめ",
+        "chunks": [
+          { "kana": "きょうも", "display": "今日も" },
+          { "kana": "たのしく", "display": "楽しく" },
+          { "kana": "れんしゅうしましょう！", "display": "練習しましょう！" }
         ]
       }
     ]
@@ -874,7 +1000,7 @@
       {
         "id": "r08-1",
         "difficulty": "hard",
-        "category": "第08講・数字",
+        "category": "基礎練習 08・数字",
         "chunks": [
           { "kana": "かいぎは", "display": "会議は" },
           { "kana": "ごぜん", "display": "午前" },
@@ -885,7 +1011,7 @@
       {
         "id": "r08-2",
         "difficulty": "hard",
-        "category": "第08講・数字",
+        "category": "基礎練習 08・数字",
         "chunks": [
           { "kana": "よ", "display": "4" },
           { "kana": "にんで", "display": "人で" },
@@ -897,7 +1023,30 @@
       {
         "id": "r08-3",
         "difficulty": "hard",
-        "category": "第08講・総合",
+        "category": "基礎練習 08・数字",
+        "chunks": [
+          { "kana": "じゅうご", "display": "15" },
+          { "kana": "ふんほど", "display": "分ほど" },
+          { "kana": "おまちください。", "display": "お待ちください。" }
+        ]
+      },
+      {
+        "id": "r08-4",
+        "difficulty": "hard",
+        "category": "基礎練習 08・数字",
+        "chunks": [
+          { "kana": "さん", "display": "3" },
+          { "kana": "かい", "display": "回" },
+          { "kana": "れんぞくで", "display": "連続で" },
+          { "kana": "はちじゅうご", "display": "85" },
+          { "kana": "てんを", "display": "点を" },
+          { "kana": "めざします！", "display": "目指します！" }
+        ]
+      },
+      {
+        "id": "r08-5",
+        "difficulty": "hard",
+        "category": "基礎練習 08・総合",
         "chunks": [
           { "kana": "しゅみは", "display": "趣味は" },
           { "kana": "りょこうと", "display": "旅行と" },
@@ -905,9 +1054,31 @@
         ]
       },
       {
-        "id": "r08-4",
+        "id": "r08-6",
         "difficulty": "hard",
-        "category": "第08講・総合",
+        "category": "基礎練習 08・総合",
+        "chunks": [
+          { "kana": "まいにち", "display": "毎日" },
+          { "kana": "すこしずつ", "display": "少しずつ" },
+          { "kana": "れんしゅうすると", "display": "練習すると" },
+          { "kana": "じょうたつします。", "display": "上達します。" }
+        ]
+      },
+      {
+        "id": "r08-7",
+        "difficulty": "hard",
+        "category": "基礎練習 08・総合",
+        "chunks": [
+          { "kana": "おつかれさまでした！", "display": "お疲れ様でした！" },
+          { "kana": "また", "display": "また" },
+          { "kana": "あしたも", "display": "明日も" },
+          { "kana": "がんばりましょう。", "display": "頑張りましょう。" }
+        ]
+      },
+      {
+        "id": "r08-8",
+        "difficulty": "hard",
+        "category": "基礎練習 08・総合",
         "chunks": [
           { "kana": "これから", "display": "これから" },
           { "kana": "よろしく", "display": "よろしく" },
