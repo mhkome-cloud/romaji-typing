@@ -9,6 +9,7 @@ import rawRabCourse from "./data/rabCourse.json";
 import rawSokuonPhrases from "./data/sokuonPhrases.json";
 import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
 import rawJoyoWords from "./data/joyoWords.json";
+import rawNandokuWords from "./data/nandokuWords.json";
 import { ImeSession } from "./engine/imeSession";
 import { sound } from "./engine/sound";
 import type {
@@ -18,6 +19,7 @@ import type {
   GameSettings,
   GameStats,
   HighScoreEntry,
+  NandokuFilter,
   Phrase,
   RabLesson,
   ThemeId,
@@ -28,6 +30,7 @@ const rabLessons: RabLesson[] = rawRabCourse as RabLesson[];
 const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
+const nandokuWords: Phrase[] = rawNandokuWords as Phrase[];
 const RAB_PROGRESS_KEY = "romaji_typing_rab_cleared_v1";
 // GitHub Actions の正式リリースビルド時のみ VITE_RELEASE_BUILD="true" になり開発用プリセットを除外する
 const IS_DEV_BUILD = import.meta.env.VITE_RELEASE_BUILD !== "true";
@@ -77,6 +80,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   maxConvertSkip: 99,
   backspaceMode: "once",
   joyoWordMode: false,
+  nandokuFilter: "all",
   questionCount: 10,
   timeLimitMinutes: 0,
   soundEnabled: true,
@@ -189,6 +193,9 @@ function loadSettings(): GameSettings {
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
         joyoWordMode: parsed.joyoWordMode ?? DEFAULT_SETTINGS.joyoWordMode,
+        nandokuFilter: (["all", "place", "surname"] as const).includes(parsed.nandokuFilter)
+          ? parsed.nandokuFilter
+          : DEFAULT_SETTINGS.nandokuFilter,
         questionCount: validCount,
         timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
@@ -270,10 +277,25 @@ function modeLabel(mode: ConvertMode): string {
   }
 }
 
+function nandokuFilterLabel(filter: NandokuFilter): string {
+  switch (filter) {
+    case "all":
+      return "地名・苗字";
+    case "place":
+      return "難読地名";
+    case "surname":
+      return "難読苗字";
+  }
+}
+
 function difficultyLabel(diff: Difficulty): string {
   switch (diff) {
     case "word":
       return settings.joyoWordMode ? "単語・常用漢字" : "単語";
+    case "nandoku":
+      return settings.nandokuFilter === "all"
+        ? "難読漢字"
+        : `難読漢字・${nandokuFilterLabel(settings.nandokuFilter)}`;
     case "sokuon":
       return "促音";
     case "katakana-choon":
@@ -309,6 +331,15 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
   }
   if (diff === "word" && settings.joyoWordMode) {
     return joyoWords;
+  }
+  if (diff === "nandoku") {
+    if (settings.nandokuFilter === "place") {
+      return nandokuWords.filter((p) => p.category === "難読地名");
+    }
+    if (settings.nandokuFilter === "surname") {
+      return nandokuWords.filter((p) => p.category === "難読苗字");
+    }
+    return nandokuWords;
   }
   const list = phrases.filter((p) => p.difficulty === diff);
   if (diff === "easy" || diff === "word") {
@@ -620,6 +651,7 @@ function getSpeedTargetKpm(): number {
     case "sokuon":
     case "katakana-choon":
     case "word":
+    case "nandoku":
     case "easy":
       return 80;
     case "normal":
@@ -1517,7 +1549,7 @@ function renderTitle() {
       </div>`;
 
   const basicsRowHtml = `
-      <div class="title-mode-row">
+      <div class="title-mode-row title-mode-row-5">
         <button class="course-item title-quick-btn" data-quick="aiueo">
           <div class="course-title">あいうえお</div>
         </button>
@@ -1537,6 +1569,18 @@ function renderTitle() {
             data-tooltip="単語モードの出題を常用漢字に切り替えます"
           >
             ${settings.joyoWordMode ? "常用漢字 ON" : "常用漢字 OFF"}
+          </button>
+        </div>
+        <div class="word-tile">
+          <button class="course-item title-quick-btn word-main-btn" data-quick="nandoku">
+            <div class="course-title">難読漢字</div>
+          </button>
+          <button
+            class="word-joyo-pill ${settings.nandokuFilter !== "all" ? "active" : ""}"
+            id="title-nandoku-toggle"
+            data-tooltip="難読漢字の出題を地名・苗字・両方から切り替えます"
+          >
+            ${escapeHtml(nandokuFilterLabel(settings.nandokuFilter))}
           </button>
         </div>
       </div>`;
@@ -1693,6 +1737,13 @@ function renderTitle() {
   });
   app.querySelector("#title-joyo-toggle")?.addEventListener("click", () => {
     settings.joyoWordMode = !settings.joyoWordMode;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#title-nandoku-toggle")?.addEventListener("click", () => {
+    const order: NandokuFilter[] = ["all", "place", "surname"];
+    const nextIdx = (order.indexOf(settings.nandokuFilter) + 1) % order.length;
+    settings.nandokuFilter = order[nextIdx];
     saveSettings();
     render();
   });
@@ -2363,6 +2414,7 @@ function renderResult() {
     isPerfect &&
     !activeRabLesson &&
     (settings.difficulty === "word" ||
+      settings.difficulty === "nandoku" ||
       settings.difficulty === "easy" ||
       settings.difficulty === "normal" ||
       settings.difficulty === "hard");

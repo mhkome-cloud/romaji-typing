@@ -1,5 +1,6 @@
 export type Difficulty =
   | "word"
+  | "nandoku"
   | "sokuon"
   | "katakana-choon"
   | "easy"
@@ -10,6 +11,8 @@ export type Difficulty =
   | "home-upper"
   | "home-lower"
   | "home-all";
+
+export type NandokuFilter = "all" | "place" | "surname";
 
 /**
  * 変換モード
@@ -60,6 +63,8 @@ export interface GameSettings {
   backspaceMode: BackspaceMode;
   /** 単語モードで常用漢字セットを使うか */
   joyoWordMode: boolean;
+  /** 難読漢字モードの出題対象（all=地名・苗字 / place=難読地名 / surname=難読苗字） */
+  nandokuFilter: NandokuFilter;
   questionCount: number;
   /** 時間制限モード（0 = 問題数指定、0.5 = 30秒[開発版のみ]、5 / 8 / 10 = 分） */
   timeLimitMinutes: 0 | 0.5 | 5 | 8 | 10;
