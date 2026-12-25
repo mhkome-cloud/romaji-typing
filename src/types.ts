@@ -66,6 +66,8 @@ export interface GameSettings {
   soundEnabled: boolean;
   /** タイトル画面に第01講〜第08講を表示するか */
   showCourseMenu: boolean;
+  /** 練習量オプションにエンドレスを表示するか */
+  endlessOptionEnabled: boolean;
   /** 起動時にアップデートを自動確認するか */
   autoCheckUpdate: boolean;
   /** タイトル画面放置時にデモを自動再生するか */

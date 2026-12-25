@@ -81,6 +81,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   timeLimitMinutes: 0,
   soundEnabled: true,
   showCourseMenu: true,
+  endlessOptionEnabled: true,
   autoCheckUpdate: true,
   demoEnabled: true,
   demoIdleMinutes: 2,
@@ -162,8 +163,16 @@ function loadSettings(): GameSettings {
     const saved = localStorage.getItem(SETTINGS_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
+      const endlessOptionEnabled =
+        parsed.endlessOptionEnabled ?? DEFAULT_SETTINGS.endlessOptionEnabled;
       const rawCount = parsed.questionCount ?? DEFAULT_SETTINGS.questionCount;
-      const allowedCounts = IS_DEV_BUILD ? [0, 1, 10, 15, 20] : [0, 10, 15, 20];
+      const allowedCounts = IS_DEV_BUILD
+        ? endlessOptionEnabled
+          ? [0, 1, 10, 15, 20]
+          : [1, 10, 15, 20]
+        : endlessOptionEnabled
+          ? [0, 10, 15, 20]
+          : [10, 15, 20];
       const validCount = allowedCounts.includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
       const rawMinutes = parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes;
       const allowedMinutes: GameSettings["timeLimitMinutes"][] = IS_DEV_BUILD
@@ -184,6 +193,7 @@ function loadSettings(): GameSettings {
         timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
         showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
+        endlessOptionEnabled,
         autoCheckUpdate: parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate,
         demoEnabled: parsed.demoEnabled ?? DEFAULT_SETTINGS.demoEnabled,
         demoIdleMinutes: [1, 2, 3, 5, 10].includes(parsed.demoIdleMinutes)
@@ -1441,7 +1451,6 @@ function cyclePracticeAmount() {
         { count: settings.questionCount, minutes: 5 },
         { count: settings.questionCount, minutes: 8 },
         { count: settings.questionCount, minutes: 10 },
-        { count: 0, minutes: 0 },
       ]
     : [
         { count: 10, minutes: 0 },
@@ -1450,8 +1459,10 @@ function cyclePracticeAmount() {
         { count: settings.questionCount, minutes: 5 },
         { count: settings.questionCount, minutes: 8 },
         { count: settings.questionCount, minutes: 10 },
-        { count: 0, minutes: 0 },
       ];
+  if (settings.endlessOptionEnabled) {
+    presets.push({ count: 0, minutes: 0 });
+  }
   const currentIdx = presets.findIndex(
     (p) =>
       p.minutes === settings.timeLimitMinutes &&
@@ -1858,6 +1869,17 @@ function renderSettings() {
           </span>
         </label>
 
+        <label class="settings-item" for="toggle-endless-option">
+          <div class="settings-item-info">
+            <div class="settings-item-title">エンドレスモード表示</div>
+            <div class="settings-item-desc">ON にするとタイトル画面の練習量でエンドレスを選べるようになります。</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-endless-option" ${settings.endlessOptionEnabled ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
         <label class="settings-item" for="toggle-auto-update">
           <div class="settings-item-info">
             <div class="settings-item-title">起動時の自動アップデート確認</div>
@@ -1939,6 +1961,14 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
     settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
+    saveSettings();
+  });
+
+  app.querySelector<HTMLInputElement>("#toggle-endless-option")?.addEventListener("change", (ev) => {
+    settings.endlessOptionEnabled = (ev.target as HTMLInputElement).checked;
+    if (!settings.endlessOptionEnabled && settings.questionCount === 0) {
+      settings.questionCount = DEFAULT_SETTINGS.questionCount;
+    }
     saveSettings();
   });
 
