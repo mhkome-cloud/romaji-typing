@@ -1801,11 +1801,33 @@ body {
   letter-spacing: -0.02em;
 }
 
-.result-score-hero.rank-perfect .score-big-num {
-  background: linear-gradient(90deg, #eab308, #f97316, #ec4899);
+.score-big-num.rainbow-score {
+  background: linear-gradient(
+    90deg,
+    #f43f5e,
+    #f97316,
+    #eab308,
+    #10b981,
+    #0ea5e9,
+    #8b5cf6,
+    #ec4899,
+    #f43f5e
+  );
+  background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: rainbowScoreFlow 3.2s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.38));
+}
+
+@keyframes rainbowScoreFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 260% 50%;
+  }
 }
 
 .score-big-unit {

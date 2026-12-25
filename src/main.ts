@@ -2204,7 +2204,8 @@ function renderResult() {
               msg: "焦らず1文字ずつ丁寧に打つのが上達の近道です。もう一度チャレンジしてみましょう！",
             };
 
-  const celebrate = isPerfect || score >= 90 || isNoMiss;
+  const isClearGoal = score >= 85;
+  const celebrate = isPerfect || isClearGoal || isNoMiss;
   const confettiColors = ["#f472b6", "#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb923c"];
   const confettiHtml = celebrate
     ? `<div class="confetti-layer" aria-hidden="true">${Array.from({ length: 28 })
@@ -2270,7 +2271,7 @@ function renderResult() {
         <div class="score-dial-box">
           <div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>
           <div class="score-big-row">
-            <span class="score-big-num">${score}</span>
+            <span class="score-big-num ${isClearGoal ? "rainbow-score" : ""}">${score}</span>
             <span class="score-big-unit">/ 100点</span>
           </div>
           ${isNoMiss ? `<div class="nomiss-chip">ノーミス達成！</div>` : ""}
