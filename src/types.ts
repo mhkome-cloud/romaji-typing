@@ -43,7 +43,14 @@ export interface Phrase {
  */
 export type BackspaceMode = "none" | "once" | "all";
 
-export type ThemeId = "natural" | "dark" | "pastel" | "monotone";
+export type ThemeId =
+  | "natural"
+  | "dark"
+  | "pastel"
+  | "sakura"
+  | "summer"
+  | "autumn"
+  | "snow";
 
 export interface GameSettings {
   difficulty: Difficulty;

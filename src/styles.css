@@ -126,8 +126,134 @@
   --demo-badge-text: #b45309;
 }
 
-/* 洗練されたモノトーン */
-:root[data-theme="monotone"] {
+/* パステルピンク基調のサクラ */
+:root[data-theme="sakura"] {
+  --page-bg: linear-gradient(135deg, #fff1f5 0%, #fce7f3 55%, #ffe4ec 100%);
+  --bg: #fff5f8;
+  --bg-soft: #fce7f3;
+  --card: #fffcfd;
+  --border: #f9a8d4;
+  --text: #4a1d32;
+  --text-muted: #8b4a66;
+  --accent: #ec4899;
+  --accent-strong: #db2777;
+  --primary-end: #f472b6;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --ime-bg: rgba(236, 72, 153, 0.13);
+  --ime-converted-bg: rgba(22, 163, 74, 0.13);
+  --card-shadow: 0 18px 44px rgba(219, 39, 119, 0.14);
+  --heading-gradient: linear-gradient(90deg, #db2777 0%, #f472b6 60%, #fb7185 100%);
+  --group-bg: rgba(252, 231, 243, 0.6);
+  --group-border: rgba(236, 72, 153, 0.42);
+  --quick-bg: rgba(244, 114, 182, 0.09);
+  --quick-border: rgba(236, 72, 153, 0.32);
+  --quick-hover: rgba(244, 114, 182, 0.2);
+  --home-bg: rgba(134, 239, 172, 0.2);
+  --home-border: rgba(22, 163, 74, 0.32);
+  --home-hover: rgba(134, 239, 172, 0.34);
+  --item-hover-bg: #fce7f3;
+  --wipe-bg: linear-gradient(135deg, #fff1f5, #fce7f3);
+  --pending-text: #9d5c78;
+  --active-typing-text: #4a1d32;
+  --unconverted-bg: rgba(245, 158, 11, 0.15);
+  --unconverted-text: #92400e;
+  --await-enter-text: #166534;
+  --wrong-text: #9f1239;
+  --wrong-bg: rgba(225, 29, 72, 0.16);
+  --key-active-text: #ffffff;
+  --joyo-active-text: #92400e;
+  --demo-play-text: #15803d;
+  --demo-badge-text: #be185d;
+}
+
+/* 青と白の爽やかなサマー */
+:root[data-theme="summer"] {
+  --page-bg: linear-gradient(135deg, #f0f9ff 0%, #dbeafe 55%, #ffffff 100%);
+  --bg: #f0f9ff;
+  --bg-soft: #e0f2fe;
+  --card: #ffffff;
+  --border: #93c5fd;
+  --text: #0c2d57;
+  --text-muted: #3b6998;
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --primary-end: #2563eb;
+  --success: #0891b2;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --ime-bg: rgba(2, 132, 199, 0.14);
+  --ime-converted-bg: rgba(8, 145, 178, 0.15);
+  --card-shadow: 0 18px 44px rgba(2, 132, 199, 0.14);
+  --heading-gradient: linear-gradient(90deg, #0369a1 0%, #0ea5e9 55%, #38bdf8 100%);
+  --group-bg: rgba(224, 242, 254, 0.7);
+  --group-border: rgba(2, 132, 199, 0.42);
+  --quick-bg: rgba(14, 165, 233, 0.08);
+  --quick-border: rgba(56, 189, 248, 0.45);
+  --quick-hover: rgba(14, 165, 233, 0.18);
+  --home-bg: rgba(8, 145, 178, 0.08);
+  --home-border: rgba(8, 145, 178, 0.35);
+  --home-hover: rgba(8, 145, 178, 0.18);
+  --item-hover-bg: #e0f2fe;
+  --wipe-bg: linear-gradient(135deg, #ffffff, #e0f2fe);
+  --pending-text: #4b7aa8;
+  --active-typing-text: #0c2d57;
+  --unconverted-bg: rgba(217, 119, 6, 0.14);
+  --unconverted-text: #92400e;
+  --await-enter-text: #155e75;
+  --wrong-text: #991b1b;
+  --wrong-bg: rgba(220, 38, 38, 0.15);
+  --key-active-text: #ffffff;
+  --joyo-active-text: #92400e;
+  --demo-play-text: #0e7490;
+  --demo-badge-text: #0369a1;
+}
+
+/* 紅葉っぽい赤・オレンジ・黄色系のオータム */
+:root[data-theme="autumn"] {
+  --page-bg: linear-gradient(135deg, #fffbeb 0%, #ffedd5 52%, #fee2e2 100%);
+  --bg: #fff7ed;
+  --bg-soft: #ffedd5;
+  --card: #fffdf8;
+  --border: #fdba74;
+  --text: #431407;
+  --text-muted: #9a3412;
+  --accent: #ea580c;
+  --accent-strong: #dc2626;
+  --primary-end: #f59e0b;
+  --success: #b45309;
+  --warning: #d97706;
+  --danger: #b91c1c;
+  --ime-bg: rgba(234, 88, 12, 0.14);
+  --ime-converted-bg: rgba(217, 119, 6, 0.16);
+  --card-shadow: 0 18px 44px rgba(194, 65, 12, 0.15);
+  --heading-gradient: linear-gradient(90deg, #b91c1c 0%, #ea580c 52%, #eab308 100%);
+  --group-bg: rgba(254, 243, 199, 0.65);
+  --group-border: rgba(234, 88, 12, 0.42);
+  --quick-bg: rgba(249, 115, 22, 0.09);
+  --quick-border: rgba(234, 88, 12, 0.34);
+  --quick-hover: rgba(249, 115, 22, 0.2);
+  --home-bg: rgba(250, 204, 21, 0.18);
+  --home-border: rgba(217, 119, 6, 0.4);
+  --home-hover: rgba(250, 204, 21, 0.3);
+  --item-hover-bg: #ffedd5;
+  --wipe-bg: linear-gradient(135deg, #fffbeb, #fee2e2);
+  --pending-text: #9a4a24;
+  --active-typing-text: #431407;
+  --unconverted-bg: rgba(245, 158, 11, 0.2);
+  --unconverted-text: #78350f;
+  --await-enter-text: #9a3412;
+  --wrong-text: #991b1b;
+  --wrong-bg: rgba(185, 28, 28, 0.18);
+  --key-active-text: #ffffff;
+  --joyo-active-text: #78350f;
+  --demo-play-text: #9a3412;
+  --demo-badge-text: #b91c1c;
+}
+
+/* モノトーン基調のスノー */
+:root[data-theme="snow"] {
   --page-bg: radial-gradient(circle at top, #fafafa 0%, #e4e4e7 75%);
   --bg: #f4f4f5;
   --bg-soft: #e4e4e7;

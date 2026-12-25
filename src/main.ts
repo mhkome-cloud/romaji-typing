@@ -190,9 +190,14 @@ function loadSettings(): GameSettings {
         demoTypoRate: [0, 1, 10].includes(parsed.demoTypoRate)
           ? parsed.demoTypoRate
           : DEFAULT_SETTINGS.demoTypoRate,
-        theme: (["natural", "dark", "pastel", "monotone"] as const).includes(parsed.theme)
-          ? parsed.theme
-          : DEFAULT_SETTINGS.theme,
+        theme:
+          parsed.theme === "monotone"
+            ? "snow"
+            : (["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const).includes(
+                  parsed.theme
+                )
+              ? parsed.theme
+              : DEFAULT_SETTINGS.theme,
       };
     }
   } catch {
@@ -1629,9 +1634,21 @@ const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, st
     label: "パステル",
     swatches: ["#fff5eb", "#ffd8be", "#f472b6", "#fbbf24", "#6ee7b7"],
   },
-  monotone: {
-    label: "モノトーン",
-    swatches: ["#ffffff", "#e4e4e7", "#a1a1aa", "#52525b", "#18181b"],
+  sakura: {
+    label: "サクラ",
+    swatches: ["#fff1f5", "#fbcfe8", "#f472b6", "#db2777", "#86efac"],
+  },
+  summer: {
+    label: "サマー",
+    swatches: ["#ffffff", "#e0f2fe", "#38bdf8", "#0284c7", "#1d4ed8"],
+  },
+  autumn: {
+    label: "オータム",
+    swatches: ["#fef3c7", "#fbbf24", "#f97316", "#dc2626", "#7c2d12"],
+  },
+  snow: {
+    label: "スノー",
+    swatches: ["#ffffff", "#f4f4f5", "#d4d4d8", "#71717a", "#18181b"],
   },
 };
 
@@ -1785,7 +1802,7 @@ function renderSettings() {
   });
 
   app.querySelector<HTMLButtonElement>("#theme-cycle-btn")?.addEventListener("click", () => {
-    const order: ThemeId[] = ["natural", "dark", "pastel", "monotone"];
+    const order: ThemeId[] = ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"];
     const nextIdx = (order.indexOf(settings.theme) + 1) % order.length;
     settings.theme = order[nextIdx];
     saveSettings();
