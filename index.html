@@ -3,7 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>日本語入力マスター v0.4.3</title>
+    <title>日本語入力マスター</title>
+    <script>
+      (function () {
+        var bgMap = {
+          natural: "#f1f5f9",
+          dark: "#0f172a",
+          pastel: "#fff5eb",
+          sakura: "#fff1f5",
+          summer: "#f0f9ff",
+          autumn: "#fff7ed",
+          snow: "#f4f4f5",
+        };
+        var theme = "natural";
+        try {
+          var raw = localStorage.getItem("romaji_typing_settings_v1");
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed.theme === "monotone") theme = "snow";
+            else if (parsed.theme && bgMap[parsed.theme]) theme = parsed.theme;
+          }
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.backgroundColor = bgMap[theme] || "#f1f5f9";
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

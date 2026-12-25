@@ -103,9 +103,9 @@ const DEFAULT_SETTINGS: GameSettings = {
   timeLimitMinutes: 0,
   soundEnabled: true,
   showCourseMenu: true,
-  endlessOptionEnabled: true,
-  autoCheckUpdate: true,
-  demoEnabled: true,
+  endlessOptionEnabled: false,
+  autoCheckUpdate: false,
+  demoEnabled: false,
   demoIdleMinutes: 2,
   demoSpeed: 3,
   demoTypoRate: 1,
@@ -3002,6 +3002,17 @@ async function setupEditorDragDrop() {
   }
 }
 
+async function showMainWindowReady() {
+  try {
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+    );
+    await getCurrentWindow().show();
+  } catch {
+    // ブラウザ実行時は無視
+  }
+}
+
 async function initApp() {
   await tryLoadExternalWordSets();
   void setupEditorDragDrop();
@@ -3019,6 +3030,7 @@ async function initApp() {
       void checkForAppUpdate(false);
     }
   }
+  void showMainWindowReady();
 }
 
 document.title = `日本語入力マスター v${pkg.version}`;
