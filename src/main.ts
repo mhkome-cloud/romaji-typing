@@ -163,7 +163,7 @@ function loadSettings(): GameSettings {
     if (saved) {
       const parsed = JSON.parse(saved);
       const rawCount = parsed.questionCount ?? DEFAULT_SETTINGS.questionCount;
-      const allowedCounts = IS_DEV_BUILD ? [1, 10, 15, 20] : [10, 15, 20];
+      const allowedCounts = IS_DEV_BUILD ? [0, 1, 10, 15, 20] : [0, 10, 15, 20];
       const validCount = allowedCounts.includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
       const rawMinutes = parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes;
       const allowedMinutes: GameSettings["timeLimitMinutes"][] = IS_DEV_BUILD
@@ -391,6 +391,16 @@ function isTimedMode(): boolean {
   );
 }
 
+function isEndlessMode(): boolean {
+  return (
+    !activeRabLesson &&
+    !demoActive &&
+    !isHomeMode(settings.difficulty) &&
+    settings.timeLimitMinutes === 0 &&
+    settings.questionCount === 0
+  );
+}
+
 function getDisplayTimerText(): string {
   if (isTimedMode()) {
     const limitMs = settings.timeLimitMinutes * 60 * 1000;
@@ -400,7 +410,7 @@ function getDisplayTimerText(): string {
 }
 
 function appendMorePhrasesIfNeeded() {
-  if (!isTimedMode()) return;
+  if (!isTimedMode() && !isEndlessMode()) return;
   const pool = getPoolForDifficulty(settings.difficulty);
   if (pool.length === 0) return;
   if (phraseIdx >= queue.length - 1) {
@@ -437,7 +447,10 @@ function startGame(overrideDiff?: Difficulty) {
   } else {
     const pool = getPoolForDifficulty(settings.difficulty);
     const picked: Phrase[] = [];
-    const targetCount = settings.timeLimitMinutes > 0 ? Math.max(pool.length, 6) : settings.questionCount;
+    const targetCount =
+      settings.timeLimitMinutes > 0 || settings.questionCount === 0
+        ? Math.max(pool.length, 6)
+        : settings.questionCount;
     const ordered = isAiueoMode(settings.difficulty);
     while (picked.length < targetCount && pool.length > 0) {
       picked.push(...(ordered ? pool : shuffle(pool)));
@@ -538,7 +551,7 @@ function advancePhrase() {
   phraseIdx += 1;
   sound.phraseClear();
 
-  if (isTimedMode()) {
+  if (isTimedMode() || isEndlessMode()) {
     appendMorePhrasesIfNeeded();
     setupCurrentPhrase();
     render();
@@ -1056,6 +1069,10 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (e.key === "Escape") {
     e.preventDefault();
+    if (isEndlessMode()) {
+      finishGame();
+      return;
+    }
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
@@ -1409,6 +1426,7 @@ function formatTimeLimitLabel(minutes: number): string {
 
 function amountChipLabel(): string {
   if (settings.timeLimitMinutes > 0) return formatTimeLimitLabel(settings.timeLimitMinutes);
+  if (settings.questionCount === 0) return "エンドレス";
   return `${settings.questionCount}問`;
 }
 
@@ -1423,6 +1441,7 @@ function cyclePracticeAmount() {
         { count: settings.questionCount, minutes: 5 },
         { count: settings.questionCount, minutes: 8 },
         { count: settings.questionCount, minutes: 10 },
+        { count: 0, minutes: 0 },
       ]
     : [
         { count: 10, minutes: 0 },
@@ -1431,6 +1450,7 @@ function cyclePracticeAmount() {
         { count: settings.questionCount, minutes: 5 },
         { count: settings.questionCount, minutes: 8 },
         { count: settings.questionCount, minutes: 10 },
+        { count: 0, minutes: 0 },
       ];
   const currentIdx = presets.findIndex(
     (p) =>
@@ -2130,7 +2150,9 @@ function renderPlay() {
   const phrase = queue[phraseIdx];
   const progress = isTimedMode()
     ? Math.min(100, Math.round((elapsedMs / (settings.timeLimitMinutes * 60 * 1000)) * 100))
-    : Math.round(((phraseIdx + session.getProgress()) / queue.length) * 100);
+    : isEndlessMode()
+      ? 100
+      : Math.round(((phraseIdx + session.getProgress()) / queue.length) * 100);
   const { accuracy } = computeMetrics();
 
   const segmentsHtml = session.segments
@@ -2179,8 +2201,8 @@ function renderPlay() {
           <span class="pill">${
             demoActive
               ? `完了 <strong>${stats.phrasesCompleted} 語</strong>`
-              : isTimedMode()
-                ? `完了 <strong>${stats.phrasesCompleted} 問</strong>`
+              : isTimedMode() || isEndlessMode()
+                ? `完了 <strong>${stats.phrasesCompleted} ${isAiueoMode(settings.difficulty) ? "行" : "問"}</strong>`
                 : `進捗 <strong>${phraseIdx + 1} / ${queue.length}</strong>`
           }</span>
           <span class="pill">正確率 <strong>${accuracy}%</strong></span>
@@ -2225,7 +2247,13 @@ function renderPlay() {
             ? "デモ再生中：マウス操作 または いずれかのキーでタイトルへ戻ります"
             : `変換回数: ${stats.convertCount} 回 / 変換・確定ミス: ${stats.convertMisses + stats.enterMisses} 回 / 通常ミス: ${stats.missKeys} 回`
         }</span>
-        <button class="secondary-btn" id="quit-btn">${demoActive ? "タイトルへ戻る" : "Esc でタイトルへ"}</button>
+        <button class="secondary-btn" id="quit-btn">${
+          demoActive
+            ? "タイトルへ戻る"
+            : isEndlessMode()
+              ? "Esc で結果を見る"
+              : "Esc でタイトルへ"
+        }</button>
       </div>
     </div>
   `;
@@ -2233,6 +2261,10 @@ function renderPlay() {
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
     if (demoActive) {
       stopDemoAndReturnToTitle();
+      return;
+    }
+    if (isEndlessMode()) {
+      finishGame();
       return;
     }
     if (timerId !== null) {
