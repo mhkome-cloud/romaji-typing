@@ -2328,6 +2328,10 @@ function renderResult() {
         </div>
       </div>
 
+      <div class="result-stepup-note ${score >= 85 ? "achieved" : ""}">
+        ${score >= 85 ? "✨ 85点以上クリア！ " : ""}3回連続で85点以上達成なら次のレベルに挑戦しましょう
+      </div>
+
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
         <button class="secondary-btn" id="back-btn">タイトルへ戻る</button>
