@@ -1247,7 +1247,9 @@ function handleKeyDown(e: KeyboardEvent) {
       stats.correctKeys += 1;
       sound.convert();
       triggerFlash("convert");
-      feedbackMessage = "そのまま Enter キーで確定しましょう";
+      feedbackMessage = session.allTyped
+        ? "最後に Enter キーで確定しましょう"
+        : "そのまま続きを入力できます";
       render();
       return;
     }
