@@ -119,6 +119,7 @@ let stats: GameStats = createEmptyStats();
 // デモ再生モード用
 let demoActive = false;
 let demoStartedAt = 0;
+let demoMouseGraceMs = 400;
 let demoStepTimer: number | null = null;
 let demoExtraMissRemaining = 0;
 let demoPrevDifficulty: Difficulty = "easy";
@@ -976,7 +977,7 @@ function stepDemo() {
   scheduleDemoStep(jitter());
 }
 
-function startDemo() {
+function startDemo(fromSettingsButton = false) {
   clearIdleTimer();
   stopDemoTimers();
   demoPrevDifficulty = settings.difficulty;
@@ -985,6 +986,7 @@ function startDemo() {
   demoActive = true;
   demoExtraMissRemaining = 0;
   demoStartedAt = performance.now();
+  demoMouseGraceMs = fromSettingsButton ? 2500 : 400;
   demoLastMouseX = null;
   demoLastMouseY = null;
 
@@ -1501,7 +1503,7 @@ function renderTitle() {
           <button
             class="word-joyo-pill ${settings.joyoWordMode ? "active" : ""}"
             id="title-joyo-toggle"
-            title="単語モードの常用漢字切替"
+            data-tooltip="単語モードの出題を常用漢字に切り替えます"
           >
             ${settings.joyoWordMode ? "常用漢字 ON" : "常用漢字 OFF"}
           </button>
@@ -1523,19 +1525,35 @@ function renderTitle() {
 
   const optionChipsHtml = `
         <div class="title-bottom-row">
-          <button class="toggle-chip" id="title-convert-chip">
+          <button
+            class="toggle-chip"
+            id="title-convert-chip"
+            data-tooltip="変換方法を選びます。通常モードは変換なし、Space 変換は Space で変換、Space + Enter は変換後に Enter で確定します。"
+          >
             <span class="chip-label">変換</span>
             <strong>${escapeHtml(modeLabel(settings.convertMode))}</strong>
           </button>
-          <button class="toggle-chip" id="title-skip-chip" title="変換せずに飛ばせる最大文節数">
+          <button
+            class="toggle-chip"
+            id="title-skip-chip"
+            data-tooltip="変換せずに続けて入力できる文節数の上限を選びます。毎回のときは文節ごとに Space が必要になります。"
+          >
             <span class="chip-label">文節飛ばし</span>
             <strong>${escapeHtml(maxConvertSkipLabel(settings.maxConvertSkip))}</strong>
           </button>
-          <button class="toggle-chip" id="title-bs-chip">
+          <button
+            class="toggle-chip"
+            id="title-bs-chip"
+            data-tooltip="ミスしたときの Backspace の扱いを選びます。なしはそのまま打ち直し、1回はまとめて消去、回数分は1文字ずつ消去します。"
+          >
             <span class="chip-label">ミス時BS</span>
             <strong>${escapeHtml(backspaceModeLabel(settings.backspaceMode))}</strong>
           </button>
-          <button class="toggle-chip" id="title-amount-chip">
+          <button
+            class="toggle-chip"
+            id="title-amount-chip"
+            data-tooltip="1回の練習で出題する問題数、または制限時間を選びます。"
+          >
             <span class="chip-label">練習量</span>
             <strong>${escapeHtml(amountChipLabel())}</strong>
           </button>
@@ -1915,7 +1933,7 @@ function renderSettings() {
   });
 
   app.querySelector<HTMLButtonElement>("#demo-play-now-btn")?.addEventListener("click", () => {
-    startDemo();
+    startDemo(true);
   });
 
   app.querySelector<HTMLButtonElement>("#demo-idle-chip")?.addEventListener("click", () => {
@@ -2452,7 +2470,7 @@ window.addEventListener("resize", updateViewportScale);
 window.addEventListener("keydown", handleKeyDown);
 window.addEventListener("mousemove", (e) => {
   if (demoActive) {
-    if (performance.now() - demoStartedAt < 400) {
+    if (performance.now() - demoStartedAt < demoMouseGraceMs) {
       demoLastMouseX = e.clientX;
       demoLastMouseY = e.clientY;
       return;

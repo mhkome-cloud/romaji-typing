@@ -335,7 +335,7 @@ body {
 /* 新タイトル画面 */
 .title-card {
   position: relative;
-  padding: 48px 20px 26px;
+  padding: 46px 20px 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -420,8 +420,8 @@ body {
 
 /* 第01〜08講 非表示版（シンプルタイトル画面） */
 .title-card-simple {
-  padding: 28px 30px 44px;
-  gap: 16px;
+  padding: 28px 26px 14px;
+  gap: 14px;
 }
 
 .title-simple-hero {
@@ -471,10 +471,10 @@ body {
 }
 
 .title-credit {
-  position: absolute;
-  right: 20px;
-  bottom: 14px;
-  font-size: 0.78rem;
+  align-self: flex-end;
+  margin-top: -2px;
+  padding-right: 4px;
+  font-size: 0.76rem;
   color: var(--text-muted);
   opacity: 0.85;
   letter-spacing: 0.04em;
@@ -705,6 +705,41 @@ body {
 .toggle-chip strong {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* オプションボタン用ホバーツールチップ */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 260px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 40;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .gear-icon-btn {
