@@ -43,6 +43,8 @@ export interface Phrase {
  */
 export type BackspaceMode = "none" | "once" | "all";
 
+export type ThemeId = "natural" | "dark" | "pastel" | "monotone";
+
 export interface GameSettings {
   difficulty: Difficulty;
   convertMode: ConvertMode;
@@ -65,6 +67,8 @@ export interface GameSettings {
   demoSpeed: 1 | 2 | 3 | 4 | 5;
   /** デモのタイポ発生率（0 / 1 / 10 %） */
   demoTypoRate: 0 | 1 | 10;
+  /** カラーテーマ（アプリ再起動後に反映） */
+  theme: ThemeId;
 }
 
 export interface GameStats {

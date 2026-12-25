@@ -20,6 +20,7 @@ import type {
   HighScoreEntry,
   Phrase,
   RabLesson,
+  ThemeId,
 } from "./types";
 
 let phrases: Phrase[] = rawPhrases as Phrase[];
@@ -84,9 +85,13 @@ const DEFAULT_SETTINGS: GameSettings = {
   demoIdleMinutes: 2,
   demoSpeed: 3,
   demoTypoRate: 1,
+  theme: "natural",
 };
 
 let settings: GameSettings = loadSettings();
+// テーマは起動時に確定し、変更時はアプリ再起動後に反映する
+const ACTIVE_THEME: ThemeId = settings.theme;
+document.documentElement.dataset.theme = ACTIVE_THEME;
 let screen: Screen = "title";
 
 // ゲーム進行状態
@@ -185,6 +190,9 @@ function loadSettings(): GameSettings {
         demoTypoRate: [0, 1, 10].includes(parsed.demoTypoRate)
           ? parsed.demoTypoRate
           : DEFAULT_SETTINGS.demoTypoRate,
+        theme: (["natural", "dark", "pastel", "monotone"] as const).includes(parsed.theme)
+          ? parsed.theme
+          : DEFAULT_SETTINGS.theme,
       };
     }
   } catch {
@@ -1608,13 +1616,42 @@ function renderCourse() {
   });
 }
 
+const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, string, string, string] }> = {
+  natural: {
+    label: "ナチュラル",
+    swatches: ["#ffffff", "#f1f5f9", "#0284c7", "#059669", "#0f172a"],
+  },
+  dark: {
+    label: "ダーク",
+    swatches: ["#0f172a", "#162033", "#38bdf8", "#34d399", "#f1f5f9"],
+  },
+  pastel: {
+    label: "パステル",
+    swatches: ["#fff5eb", "#ffd8be", "#f472b6", "#fbbf24", "#6ee7b7"],
+  },
+  monotone: {
+    label: "モノトーン",
+    swatches: ["#ffffff", "#e4e4e7", "#a1a1aa", "#52525b", "#18181b"],
+  },
+};
+
+function updateViewportScale() {
+  const baseW = 960;
+  const baseH = 720;
+  const scale = Math.max(1, Math.min(window.innerWidth / baseW, window.innerHeight / baseH));
+  document.documentElement.style.setProperty("--ui-scale", scale.toFixed(4));
+}
+
 function renderSettings() {
+  const selectedTheme = THEME_META[settings.theme];
+  const themeChanged = settings.theme !== ACTIVE_THEME;
+
   app.innerHTML = `
     <div class="card settings-card">
       <div class="header">
         <div class="title-wrap">
           <h1>設定</h1>
-          <p>音声・表示・アップデートの管理</p>
+          <p>音声・表示・テーマ・アップデートの管理</p>
         </div>
         <span class="version-badge">v${escapeHtml(pkg.version)}</span>
       </div>
@@ -1641,6 +1678,29 @@ function renderSettings() {
             <span class="switch-slider"></span>
           </span>
         </label>
+
+        <div class="settings-item settings-item-theme">
+          <div class="settings-item-info">
+            <div class="settings-item-title">カラーテーマ</div>
+            <div class="settings-item-desc ${themeChanged ? "theme-restart-note" : ""}">
+              ${
+                themeChanged
+                  ? `次回アプリ再起動後に「${escapeHtml(selectedTheme.label)}」へ反映されます`
+                  : "画面の配色を変更します（アプリ再起動後に反映）"
+              }
+            </div>
+          </div>
+          <div class="theme-control-wrap">
+            <div class="theme-color-bar" aria-label="${escapeHtml(selectedTheme.label)}のカラーイメージ">
+              ${selectedTheme.swatches
+                .map((c) => `<span class="theme-swatch" style="background: ${c}"></span>`)
+                .join("")}
+            </div>
+            <button class="toggle-chip theme-switch-btn" id="theme-cycle-btn">
+              <strong>${escapeHtml(selectedTheme.label)}</strong>
+            </button>
+          </div>
+        </div>
 
         <label class="settings-item" for="toggle-course-menu">
           <div class="settings-item-info">
@@ -1722,6 +1782,14 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-fullscreen")?.addEventListener("change", (ev) => {
     void toggleFullscreen((ev.target as HTMLInputElement).checked);
+  });
+
+  app.querySelector<HTMLButtonElement>("#theme-cycle-btn")?.addEventListener("click", () => {
+    const order: ThemeId[] = ["natural", "dark", "pastel", "monotone"];
+    const nextIdx = (order.indexOf(settings.theme) + 1) % order.length;
+    settings.theme = order[nextIdx];
+    saveSettings();
+    render();
   });
 
   app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
@@ -2206,6 +2274,8 @@ async function tryLoadExternalPhrases() {
 }
 
 document.title = `日本語入力マスター v${pkg.version}`;
+updateViewportScale();
+window.addEventListener("resize", updateViewportScale);
 window.addEventListener("keydown", handleKeyDown);
 window.addEventListener("mousemove", (e) => {
   if (demoActive) {
