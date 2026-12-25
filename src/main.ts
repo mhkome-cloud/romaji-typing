@@ -71,6 +71,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   timeLimitMinutes: 0,
   soundEnabled: true,
   showCourseMenu: true,
+  autoCheckUpdate: true,
 };
 
 let settings: GameSettings = loadSettings();
@@ -131,6 +132,7 @@ function loadSettings(): GameSettings {
         timeLimitMinutes: parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
         showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
+        autoCheckUpdate: parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate,
       };
     }
   } catch {
@@ -1314,6 +1316,17 @@ function renderSettings() {
           </span>
         </label>
 
+        <label class="settings-item" for="toggle-auto-update">
+          <div class="settings-item-info">
+            <div class="settings-item-title">起動時の自動アップデート確認</div>
+            <div class="settings-item-desc">OFF にすると起動時の更新チェックをスキップします（下のボタンから手動確認は可能）</div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-auto-update" ${settings.autoCheckUpdate ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
         <div class="settings-item settings-item-update">
           <div class="settings-item-info">
             <div class="settings-item-title">オンラインアップデート</div>
@@ -1345,6 +1358,11 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
     settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
+    saveSettings();
+  });
+
+  app.querySelector<HTMLInputElement>("#toggle-auto-update")?.addEventListener("change", (ev) => {
+    settings.autoCheckUpdate = (ev.target as HTMLInputElement).checked;
     saveSettings();
   });
 
@@ -1831,4 +1849,6 @@ document.title = `日本語入力マスター v${pkg.version}`;
 window.addEventListener("keydown", handleKeyDown);
 render();
 void tryLoadExternalPhrases();
-void checkForAppUpdate(false);
+if (settings.autoCheckUpdate) {
+  void checkForAppUpdate(false);
+}
