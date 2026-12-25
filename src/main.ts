@@ -2276,12 +2276,36 @@ function renderResult() {
         .join("")}</div>`
     : "";
 
+  const fireworksHtml = isPerfect
+    ? `<div class="fireworks-layer" aria-hidden="true">${[
+        { x: 14, y: 20, color: "#f43f5e", delay: 0 },
+        { x: 86, y: 18, color: "#38bdf8", delay: 0.55 },
+        { x: 24, y: 74, color: "#facc15", delay: 1.1 },
+        { x: 78, y: 72, color: "#a855f7", delay: 1.65 },
+        { x: 50, y: 14, color: "#34d399", delay: 2.15 },
+        { x: 90, y: 46, color: "#fb923c", delay: 2.6 },
+      ]
+        .map(
+          (fw) =>
+            `<div class="firework" style="left:${fw.x}%;top:${fw.y}%;--fw-color:${fw.color};--fw-delay:${fw.delay}s">${Array.from(
+              { length: 12 }
+            )
+              .map(
+                (_, idx) =>
+                  `<span class="fw-spark" style="--angle:${idx * 30}deg"></span>`
+              )
+              .join("")}</div>`
+        )
+        .join("")}</div>`
+    : "";
+
   const accPct = Math.min(100, Math.round((accuracyScore / 60) * 100));
   const spdPct = Math.min(100, Math.round((speedScore / 40) * 100));
 
   app.innerHTML = `
     <div class="card result-card ${celebrate ? "result-celebrate" : ""}">
       ${confettiHtml}
+      ${fireworksHtml}
 
       <div class="header result-header">
         <div class="title-wrap">

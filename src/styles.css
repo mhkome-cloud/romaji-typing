@@ -1688,6 +1688,59 @@ body {
   z-index: 2;
 }
 
+/* 100点満点（PERFECT）専用の花火演出 */
+.fireworks-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.firework {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.fw-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--fw-color, #facc15);
+  box-shadow: 0 0 8px var(--fw-color, #facc15), 0 0 16px var(--fw-color, #facc15);
+  opacity: 0;
+  animation: fwBurst 2.9s cubic-bezier(0.15, 0.85, 0.35, 1) var(--fw-delay, 0s) infinite;
+}
+
+@keyframes fwBurst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(0) scale(0.3);
+  }
+  8% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-10px) scale(1.15);
+  }
+  42% {
+    opacity: 0.95;
+    transform: rotate(var(--angle)) translateY(-64px) scale(0.95);
+  }
+  65% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-84px) scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-84px) scale(0.25);
+  }
+}
+
 .confetti-piece {
   position: absolute;
   top: -16px;
