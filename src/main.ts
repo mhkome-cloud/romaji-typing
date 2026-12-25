@@ -622,7 +622,7 @@ function computeMetrics() {
     stats.missKeys === 0 &&
     stats.convertMisses === 0 &&
     stats.enterMisses === 0;
-  const isPerfect = score === 100 || (isNoMiss && score >= 95);
+  const isPerfect = score === 100;
   return { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect };
 }
 
@@ -2224,7 +2224,7 @@ function renderPlay() {
 }
 
 function renderResult() {
-  const { kpm, accuracy, score, accuracyScore, speedScore, isNoMiss, isPerfect } =
+  const { kpm, accuracy, score, accuracyScore, speedScore, isPerfect } =
     computeMetrics();
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
@@ -2261,7 +2261,7 @@ function renderResult() {
             };
 
   const isClearGoal = score >= 85;
-  const celebrate = isPerfect || isClearGoal || isNoMiss;
+  const celebrate = score >= 95;
   const confettiColors = ["#f472b6", "#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb923c"];
   const confettiHtml = celebrate
     ? `<div class="confetti-layer" aria-hidden="true">${Array.from({ length: 28 })
@@ -2306,7 +2306,11 @@ function renderResult() {
 
       <div class="result-score-hero ${gradeInfo.cls}">
         <div class="score-dial-box">
-          <div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>
+          ${
+            isPerfect
+              ? `<div class="perfect-mega-banner">PERFECT</div>`
+              : `<div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>`
+          }
           <div class="score-big-row">
             <span class="score-big-num ${isClearGoal ? "rainbow-score" : ""}">${score}</span>
             <span class="score-big-unit">点</span>

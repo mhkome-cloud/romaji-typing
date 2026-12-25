@@ -1774,6 +1774,45 @@ body {
   box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
 }
 
+.perfect-mega-banner {
+  font-size: 2.05rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+  background: linear-gradient(
+    90deg,
+    #f43f5e,
+    #f97316,
+    #facc15,
+    #10b981,
+    #0ea5e9,
+    #8b5cf6,
+    #ec4899,
+    #f43f5e
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rainbowLeftToRight 2.2s linear infinite,
+    perfectGlowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes perfectGlowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7))
+      drop-shadow(0 0 22px rgba(236, 72, 153, 0.55));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.85))
+      drop-shadow(0 0 34px rgba(250, 204, 21, 0.75));
+  }
+}
+
 .score-rank-badge.rank-excellent {
   background: var(--ime-converted-bg);
   color: var(--success);
