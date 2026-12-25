@@ -1,38 +1,2202 @@
 [
-  { "id": "kc01", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "こーひー", "display": "コーヒー" }] },
-  { "id": "kc02", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "らーめん", "display": "ラーメン" }] },
-  { "id": "kc03", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "けーき", "display": "ケーキ" }] },
-  { "id": "kc04", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "じゅーす", "display": "ジュース" }] },
-  { "id": "kc05", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "びーる", "display": "ビール" }] },
-  { "id": "kc06", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "ちーず", "display": "チーズ" }] },
-  { "id": "kc07", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "ばたー", "display": "バター" }] },
-  { "id": "kc08", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "かれー", "display": "カレー" }] },
-  { "id": "kc09", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "はんばーがー", "display": "ハンバーガー" }] },
-  { "id": "kc10", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "あいすくりーむ", "display": "アイスクリーム" }] },
-  { "id": "kc11", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "よーぐると", "display": "ヨーグルト" }] },
-  { "id": "kc12", "difficulty": "katakana-choon", "category": "長音・食べ物", "chunks": [{ "kana": "そーせーじ", "display": "ソーセージ" }] },
-  { "id": "kc13", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "めーる", "display": "メール" }] },
-  { "id": "kc14", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "きーぼーど", "display": "キーボード" }] },
-  { "id": "kc15", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "ぷりんたー", "display": "プリンター" }] },
-  { "id": "kc16", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "すけじゅーる", "display": "スケジュール" }] },
-  { "id": "kc17", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "でーた", "display": "データ" }] },
-  { "id": "kc18", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "さーばー", "display": "サーバー" }] },
-  { "id": "kc19", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "ぱすわーど", "display": "パスワード" }] },
-  { "id": "kc20", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "ぺーじ", "display": "ページ" }] },
-  { "id": "kc21", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "めにゅー", "display": "メニュー" }] },
-  { "id": "kc22", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "ほーむ", "display": "ホーム" }] },
-  { "id": "kc23", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "げーむ", "display": "ゲーム" }] },
-  { "id": "kc24", "difficulty": "katakana-choon", "category": "長音・PC", "chunks": [{ "kana": "にゅーす", "display": "ニュース" }] },
-  { "id": "kc25", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "すーぱー", "display": "スーパー" }] },
-  { "id": "kc26", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "のーと", "display": "ノート" }] },
-  { "id": "kc27", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "かーど", "display": "カード" }] },
-  { "id": "kc28", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "てーぶる", "display": "テーブル" }] },
-  { "id": "kc29", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "かーてん", "display": "カーテン" }] },
-  { "id": "kc30", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "しゃわー", "display": "シャワー" }] },
-  { "id": "kc31", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "かれんだー", "display": "カレンダー" }] },
-  { "id": "kc32", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "たくしー", "display": "タクシー" }] },
-  { "id": "kc33", "difficulty": "katakana-choon", "category": "長音・暮らし", "chunks": [{ "kana": "えれべーたー", "display": "エレベーター" }] },
-  { "id": "kc34", "difficulty": "katakana-choon", "category": "長音・スポーツ", "chunks": [{ "kana": "すぽーつ", "display": "スポーツ" }] },
-  { "id": "kc35", "difficulty": "katakana-choon", "category": "長音・スポーツ", "chunks": [{ "kana": "すたーと", "display": "スタート" }] },
-  { "id": "kc36", "difficulty": "katakana-choon", "category": "長音・スポーツ", "chunks": [{ "kana": "ごーる", "display": "ゴール" }] }
+  {
+    "id": "kc01",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "こーひー",
+        "display": "コーヒー"
+      }
+    ]
+  },
+  {
+    "id": "kc02",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "らーめん",
+        "display": "ラーメン"
+      }
+    ]
+  },
+  {
+    "id": "kc03",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "けーき",
+        "display": "ケーキ"
+      }
+    ]
+  },
+  {
+    "id": "kc04",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "じゅーす",
+        "display": "ジュース"
+      }
+    ]
+  },
+  {
+    "id": "kc05",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "びーる",
+        "display": "ビール"
+      }
+    ]
+  },
+  {
+    "id": "kc06",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "ちーず",
+        "display": "チーズ"
+      }
+    ]
+  },
+  {
+    "id": "kc07",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "ばたー",
+        "display": "バター"
+      }
+    ]
+  },
+  {
+    "id": "kc08",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "かれー",
+        "display": "カレー"
+      }
+    ]
+  },
+  {
+    "id": "kc09",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "はんばーがー",
+        "display": "ハンバーガー"
+      }
+    ]
+  },
+  {
+    "id": "kc10",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "あいすくりーむ",
+        "display": "アイスクリーム"
+      }
+    ]
+  },
+  {
+    "id": "kc11",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "よーぐると",
+        "display": "ヨーグルト"
+      }
+    ]
+  },
+  {
+    "id": "kc12",
+    "difficulty": "katakana-choon",
+    "category": "長音・食べ物",
+    "chunks": [
+      {
+        "kana": "そーせーじ",
+        "display": "ソーセージ"
+      }
+    ]
+  },
+  {
+    "id": "kc13",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "めーる",
+        "display": "メール"
+      }
+    ]
+  },
+  {
+    "id": "kc14",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "きーぼーど",
+        "display": "キーボード"
+      }
+    ]
+  },
+  {
+    "id": "kc15",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "ぷりんたー",
+        "display": "プリンター"
+      }
+    ]
+  },
+  {
+    "id": "kc16",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "すけじゅーる",
+        "display": "スケジュール"
+      }
+    ]
+  },
+  {
+    "id": "kc17",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "でーた",
+        "display": "データ"
+      }
+    ]
+  },
+  {
+    "id": "kc18",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "さーばー",
+        "display": "サーバー"
+      }
+    ]
+  },
+  {
+    "id": "kc19",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "ぱすわーど",
+        "display": "パスワード"
+      }
+    ]
+  },
+  {
+    "id": "kc20",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "ぺーじ",
+        "display": "ページ"
+      }
+    ]
+  },
+  {
+    "id": "kc21",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "めにゅー",
+        "display": "メニュー"
+      }
+    ]
+  },
+  {
+    "id": "kc22",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "ほーむ",
+        "display": "ホーム"
+      }
+    ]
+  },
+  {
+    "id": "kc23",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "げーむ",
+        "display": "ゲーム"
+      }
+    ]
+  },
+  {
+    "id": "kc24",
+    "difficulty": "katakana-choon",
+    "category": "長音・PC",
+    "chunks": [
+      {
+        "kana": "にゅーす",
+        "display": "ニュース"
+      }
+    ]
+  },
+  {
+    "id": "kc25",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "すーぱー",
+        "display": "スーパー"
+      }
+    ]
+  },
+  {
+    "id": "kc26",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "のーと",
+        "display": "ノート"
+      }
+    ]
+  },
+  {
+    "id": "kc27",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "かーど",
+        "display": "カード"
+      }
+    ]
+  },
+  {
+    "id": "kc28",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "てーぶる",
+        "display": "テーブル"
+      }
+    ]
+  },
+  {
+    "id": "kc29",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "かーてん",
+        "display": "カーテン"
+      }
+    ]
+  },
+  {
+    "id": "kc30",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "しゃわー",
+        "display": "シャワー"
+      }
+    ]
+  },
+  {
+    "id": "kc31",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "かれんだー",
+        "display": "カレンダー"
+      }
+    ]
+  },
+  {
+    "id": "kc32",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "たくしー",
+        "display": "タクシー"
+      }
+    ]
+  },
+  {
+    "id": "kc33",
+    "difficulty": "katakana-choon",
+    "category": "長音・暮らし",
+    "chunks": [
+      {
+        "kana": "えれべーたー",
+        "display": "エレベーター"
+      }
+    ]
+  },
+  {
+    "id": "kc34",
+    "difficulty": "katakana-choon",
+    "category": "長音・スポーツ",
+    "chunks": [
+      {
+        "kana": "すぽーつ",
+        "display": "スポーツ"
+      }
+    ]
+  },
+  {
+    "id": "kc35",
+    "difficulty": "katakana-choon",
+    "category": "長音・スポーツ",
+    "chunks": [
+      {
+        "kana": "すたーと",
+        "display": "スタート"
+      }
+    ]
+  },
+  {
+    "id": "kc36",
+    "difficulty": "katakana-choon",
+    "category": "長音・スポーツ",
+    "chunks": [
+      {
+        "kana": "ごーる",
+        "display": "ゴール"
+      }
+    ]
+  },
+  {
+    "id": "kc37",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すーぷ",
+        "display": "スープ"
+      }
+    ]
+  },
+  {
+    "id": "kc38",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーら",
+        "display": "コーラ"
+      }
+    ]
+  },
+  {
+    "id": "kc39",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "そーだ",
+        "display": "ソーダ"
+      }
+    ]
+  },
+  {
+    "id": "kc40",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーす",
+        "display": "コース"
+      }
+    ]
+  },
+  {
+    "id": "kc41",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーと",
+        "display": "コート"
+      }
+    ]
+  },
+  {
+    "id": "kc42",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーど",
+        "display": "コード"
+      }
+    ]
+  },
+  {
+    "id": "kc43",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーなー",
+        "display": "コーナー"
+      }
+    ]
+  },
+  {
+    "id": "kc44",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーち",
+        "display": "コーチ"
+      }
+    ]
+  },
+  {
+    "id": "kc45",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーらす",
+        "display": "コーラス"
+      }
+    ]
+  },
+  {
+    "id": "kc46",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "そふぁー",
+        "display": "ソファー"
+      }
+    ]
+  },
+  {
+    "id": "kc47",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "べーかりー",
+        "display": "ベーカリー"
+      }
+    ]
+  },
+  {
+    "id": "kc48",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ばーがー",
+        "display": "バーガー"
+      }
+    ]
+  },
+  {
+    "id": "kc49",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちーずばーがー",
+        "display": "チーズバーガー"
+      }
+    ]
+  },
+  {
+    "id": "kc50",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "どーなつ",
+        "display": "ドーナツ"
+      }
+    ]
+  },
+  {
+    "id": "kc51",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "とーすと",
+        "display": "トースト"
+      }
+    ]
+  },
+  {
+    "id": "kc52",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱんけーき",
+        "display": "パンケーキ"
+      }
+    ]
+  },
+  {
+    "id": "kc53",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "くりーむ",
+        "display": "クリーム"
+      }
+    ]
+  },
+  {
+    "id": "kc54",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しょーとけーき",
+        "display": "ショートケーキ"
+      }
+    ]
+  },
+  {
+    "id": "kc55",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぜりー",
+        "display": "ゼリー"
+      }
+    ]
+  },
+  {
+    "id": "kc56",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "くっきー",
+        "display": "クッキー"
+      }
+    ]
+  },
+  {
+    "id": "kc57",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちーずけーき",
+        "display": "チーズケーキ"
+      }
+    ]
+  },
+  {
+    "id": "kc58",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "べーこん",
+        "display": "ベーコン"
+      }
+    ]
+  },
+  {
+    "id": "kc59",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すてーき",
+        "display": "ステーキ"
+      }
+    ]
+  },
+  {
+    "id": "kc60",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しちゅー",
+        "display": "シチュー"
+      }
+    ]
+  },
+  {
+    "id": "kc61",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すぱげてぃー",
+        "display": "スパゲティー"
+      }
+    ]
+  },
+  {
+    "id": "kc62",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぴーまん",
+        "display": "ピーマン"
+      }
+    ]
+  },
+  {
+    "id": "kc63",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "びーと",
+        "display": "ビート"
+      }
+    ]
+  },
+  {
+    "id": "kc64",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ごーや",
+        "display": "ゴーヤ"
+      }
+    ]
+  },
+  {
+    "id": "kc65",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぶるーべりー",
+        "display": "ブルーベリー"
+      }
+    ]
+  },
+  {
+    "id": "kc66",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すとろべりー",
+        "display": "ストロベリー"
+      }
+    ]
+  },
+  {
+    "id": "kc67",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "まんごー",
+        "display": "マンゴー"
+      }
+    ]
+  },
+  {
+    "id": "kc68",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぐれーぷ",
+        "display": "グレープ"
+      }
+    ]
+  },
+  {
+    "id": "kc69",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "おれんじじゅーす",
+        "display": "オレンジジュース"
+      }
+    ]
+  },
+  {
+    "id": "kc70",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "まうすかーそる",
+        "display": "マウスカーソル"
+      }
+    ]
+  },
+  {
+    "id": "kc71",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "もにたー",
+        "display": "モニター"
+      }
+    ]
+  },
+  {
+    "id": "kc72",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すきー",
+        "display": "スキー"
+      }
+    ]
+  },
+  {
+    "id": "kc73",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すけーと",
+        "display": "スケート"
+      }
+    ]
+  },
+  {
+    "id": "kc74",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーりんぐ",
+        "display": "ボーリング"
+      }
+    ]
+  },
+  {
+    "id": "kc75",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちーむ",
+        "display": "チーム"
+      }
+    ]
+  },
+  {
+    "id": "kc76",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "りーだー",
+        "display": "リーダー"
+      }
+    ]
+  },
+  {
+    "id": "kc77",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "めーかー",
+        "display": "メーカー"
+      }
+    ]
+  },
+  {
+    "id": "kc78",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ゆーざー",
+        "display": "ユーザー"
+      }
+    ]
+  },
+  {
+    "id": "kc79",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぷろぐらまー",
+        "display": "プログラマー"
+      }
+    ]
+  },
+  {
+    "id": "kc80",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "でざいなー",
+        "display": "デザイナー"
+      }
+    ]
+  },
+  {
+    "id": "kc81",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "まねーじゃー",
+        "display": "マネージャー"
+      }
+    ]
+  },
+  {
+    "id": "kc82",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "おーなー",
+        "display": "オーナー"
+      }
+    ]
+  },
+  {
+    "id": "kc83",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーとなー",
+        "display": "パートナー"
+      }
+    ]
+  },
+  {
+    "id": "kc84",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "めんばー",
+        "display": "メンバー"
+      }
+    ]
+  },
+  {
+    "id": "kc85",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "かばー",
+        "display": "カバー"
+      }
+    ]
+  },
+  {
+    "id": "kc86",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "からー",
+        "display": "カラー"
+      }
+    ]
+  },
+  {
+    "id": "kc87",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "みらー",
+        "display": "ミラー"
+      }
+    ]
+  },
+  {
+    "id": "kc88",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "えらー",
+        "display": "エラー"
+      }
+    ]
+  },
+  {
+    "id": "kc89",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ほらー",
+        "display": "ホラー"
+      }
+    ]
+  },
+  {
+    "id": "kc90",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "せーらー",
+        "display": "セーラー"
+      }
+    ]
+  },
+  {
+    "id": "kc91",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "たわー",
+        "display": "タワー"
+      }
+    ]
+  },
+  {
+    "id": "kc92",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱわー",
+        "display": "パワー"
+      }
+    ]
+  },
+  {
+    "id": "kc93",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふらわー",
+        "display": "フラワー"
+      }
+    ]
+  },
+  {
+    "id": "kc94",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "あわー",
+        "display": "アワー"
+      }
+    ]
+  },
+  {
+    "id": "kc95",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "へあー",
+        "display": "ヘアー"
+      }
+    ]
+  },
+  {
+    "id": "kc96",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぺあー",
+        "display": "ペアー"
+      }
+    ]
+  },
+  {
+    "id": "kc97",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しぇあー",
+        "display": "シェアー"
+      }
+    ]
+  },
+  {
+    "id": "kc98",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "うぇあー",
+        "display": "ウェアー"
+      }
+    ]
+  },
+  {
+    "id": "kc99",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちぇあー",
+        "display": "チェアー"
+      }
+    ]
+  },
+  {
+    "id": "kc100",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "えすかれーたー",
+        "display": "エスカレーター"
+      }
+    ]
+  },
+  {
+    "id": "kc101",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こんぴゅーたー",
+        "display": "コンピューター"
+      }
+    ]
+  },
+  {
+    "id": "kc102",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すくーたー",
+        "display": "スクーター"
+      }
+    ]
+  },
+  {
+    "id": "kc103",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "もーたー",
+        "display": "モーター"
+      }
+    ]
+  },
+  {
+    "id": "kc104",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ひーたー",
+        "display": "ヒーター"
+      }
+    ]
+  },
+  {
+    "id": "kc105",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "くーらー",
+        "display": "クーラー"
+      }
+    ]
+  },
+  {
+    "id": "kc106",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "めーたー",
+        "display": "メーター"
+      }
+    ]
+  },
+  {
+    "id": "kc107",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "せーたー",
+        "display": "セーター"
+      }
+    ]
+  },
+  {
+    "id": "kc108",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "せんたー",
+        "display": "センター"
+      }
+    ]
+  },
+  {
+    "id": "kc109",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "いんたーねっと",
+        "display": "インターネット"
+      }
+    ]
+  },
+  {
+    "id": "kc110",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "いんたーほん",
+        "display": "インターホン"
+      }
+    ]
+  },
+  {
+    "id": "kc111",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "いんたーばる",
+        "display": "インターバル"
+      }
+    ]
+  },
+  {
+    "id": "kc112",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーきんぐ",
+        "display": "パーキング"
+      }
+    ]
+  },
+  {
+    "id": "kc113",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーく",
+        "display": "パーク"
+      }
+    ]
+  },
+  {
+    "id": "kc114",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーと",
+        "display": "パート"
+      }
+    ]
+  },
+  {
+    "id": "kc115",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーてぃー",
+        "display": "パーティー"
+      }
+    ]
+  },
+  {
+    "id": "kc116",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーせんと",
+        "display": "パーセント"
+      }
+    ]
+  },
+  {
+    "id": "kc117",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーま",
+        "display": "パーマ"
+      }
+    ]
+  },
+  {
+    "id": "kc118",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーぷる",
+        "display": "パープル"
+      }
+    ]
+  },
+  {
+    "id": "kc119",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーる",
+        "display": "パール"
+      }
+    ]
+  },
+  {
+    "id": "kc120",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すーつ",
+        "display": "スーツ"
+      }
+    ]
+  },
+  {
+    "id": "kc121",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すーつけーす",
+        "display": "スーツケース"
+      }
+    ]
+  },
+  {
+    "id": "kc122",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しゅーず",
+        "display": "シューズ"
+      }
+    ]
+  },
+  {
+    "id": "kc123",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぶーつ",
+        "display": "ブーツ"
+      }
+    ]
+  },
+  {
+    "id": "kc124",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すにーかー",
+        "display": "スニーカー"
+      }
+    ]
+  },
+  {
+    "id": "kc125",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すかーと",
+        "display": "スカート"
+      }
+    ]
+  },
+  {
+    "id": "kc126",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すかーふ",
+        "display": "スカーフ"
+      }
+    ]
+  },
+  {
+    "id": "kc127",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "せーる",
+        "display": "セール"
+      }
+    ]
+  },
+  {
+    "id": "kc128",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "るーる",
+        "display": "ルール"
+      }
+    ]
+  },
+  {
+    "id": "kc129",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぷーる",
+        "display": "プール"
+      }
+    ]
+  },
+  {
+    "id": "kc130",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "つーる",
+        "display": "ツール"
+      }
+    ]
+  },
+  {
+    "id": "kc131",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "くーる",
+        "display": "クール"
+      }
+    ]
+  },
+  {
+    "id": "kc132",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ほーる",
+        "display": "ホール"
+      }
+    ]
+  },
+  {
+    "id": "kc133",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーる",
+        "display": "ボール"
+      }
+    ]
+  },
+  {
+    "id": "kc134",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ろーる",
+        "display": "ロール"
+      }
+    ]
+  },
+  {
+    "id": "kc135",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こーる",
+        "display": "コール"
+      }
+    ]
+  },
+  {
+    "id": "kc136",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "もーる",
+        "display": "モール"
+      }
+    ]
+  },
+  {
+    "id": "kc137",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "どーる",
+        "display": "ドール"
+      }
+    ]
+  },
+  {
+    "id": "kc138",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふぉーく",
+        "display": "フォーク"
+      }
+    ]
+  },
+  {
+    "id": "kc139",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すぷーん",
+        "display": "スプーン"
+      }
+    ]
+  },
+  {
+    "id": "kc140",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぷれーと",
+        "display": "プレート"
+      }
+    ]
+  },
+  {
+    "id": "kc141",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーるぺん",
+        "display": "ボールペン"
+      }
+    ]
+  },
+  {
+    "id": "kc142",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しゃーぷぺん",
+        "display": "シャープペン"
+      }
+    ]
+  },
+  {
+    "id": "kc143",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "まーかー",
+        "display": "マーカー"
+      }
+    ]
+  },
+  {
+    "id": "kc144",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "るーらー",
+        "display": "ルーラー"
+      }
+    ]
+  },
+  {
+    "id": "kc145",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふぉるだー",
+        "display": "フォルダー"
+      }
+    ]
+  },
+  {
+    "id": "kc146",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "れびゅー",
+        "display": "レビュー"
+      }
+    ]
+  },
+  {
+    "id": "kc147",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "いんたびゅー",
+        "display": "インタビュー"
+      }
+    ]
+  },
+  {
+    "id": "kc148",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "びゅーてぃー",
+        "display": "ビューティー"
+      }
+    ]
+  },
+  {
+    "id": "kc149",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "きゅーと",
+        "display": "キュート"
+      }
+    ]
+  },
+  {
+    "id": "kc150",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "みゅーじっく",
+        "display": "ミュージック"
+      }
+    ]
+  },
+  {
+    "id": "kc151",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "みゅーじあむ",
+        "display": "ミュージアム"
+      }
+    ]
+  },
+  {
+    "id": "kc152",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ひゅーまん",
+        "display": "ヒューマン"
+      }
+    ]
+  },
+  {
+    "id": "kc153",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふゅーちゃー",
+        "display": "フューチャー"
+      }
+    ]
+  },
+  {
+    "id": "kc154",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "しゅーくりーむ",
+        "display": "シュークリーム"
+      }
+    ]
+  },
+  {
+    "id": "kc155",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちゅーりっぷ",
+        "display": "チューリップ"
+      }
+    ]
+  },
+  {
+    "id": "kc156",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちゅーぶ",
+        "display": "チューブ"
+      }
+    ]
+  },
+  {
+    "id": "kc157",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "てーま",
+        "display": "テーマ"
+      }
+    ]
+  },
+  {
+    "id": "kc158",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "てーぷ",
+        "display": "テープ"
+      }
+    ]
+  },
+  {
+    "id": "kc159",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ねーむ",
+        "display": "ネーム"
+      }
+    ]
+  },
+  {
+    "id": "kc160",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふれーむ",
+        "display": "フレーム"
+      }
+    ]
+  },
+  {
+    "id": "kc161",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "れーす",
+        "display": "レース"
+      }
+    ]
+  },
+  {
+    "id": "kc162",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "けーす",
+        "display": "ケース"
+      }
+    ]
+  },
+  {
+    "id": "kc163",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "べーす",
+        "display": "ベース"
+      }
+    ]
+  },
+  {
+    "id": "kc164",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぺーす",
+        "display": "ペース"
+      }
+    ]
+  },
+  {
+    "id": "kc165",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すぺーす",
+        "display": "スペース"
+      }
+    ]
+  },
+  {
+    "id": "kc166",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぶーむ",
+        "display": "ブーム"
+      }
+    ]
+  },
+  {
+    "id": "kc167",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "るーむ",
+        "display": "ルーム"
+      }
+    ]
+  },
+  {
+    "id": "kc168",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ふぉーむ",
+        "display": "フォーム"
+      }
+    ]
+  },
+  {
+    "id": "kc169",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ゆにふぉーむ",
+        "display": "ユニフォーム"
+      }
+    ]
+  },
+  {
+    "id": "kc170",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "あーと",
+        "display": "アート"
+      }
+    ]
+  },
+  {
+    "id": "kc171",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "はーと",
+        "display": "ハート"
+      }
+    ]
+  },
+  {
+    "id": "kc172",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すまーと",
+        "display": "スマート"
+      }
+    ]
+  },
+  {
+    "id": "kc173",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ちゃーと",
+        "display": "チャート"
+      }
+    ]
+  },
+  {
+    "id": "kc174",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱーつ",
+        "display": "パーツ"
+      }
+    ]
+  },
+  {
+    "id": "kc175",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーと",
+        "display": "ボート"
+      }
+    ]
+  },
+  {
+    "id": "kc176",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぽーと",
+        "display": "ポート"
+      }
+    ]
+  },
+  {
+    "id": "kc177",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "りぞーと",
+        "display": "リゾート"
+      }
+    ]
+  },
+  {
+    "id": "kc178",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "れぽーと",
+        "display": "レポート"
+      }
+    ]
+  },
+  {
+    "id": "kc179",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "さぽーと",
+        "display": "サポート"
+      }
+    ]
+  },
+  {
+    "id": "kc180",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぱすぽーと",
+        "display": "パスポート"
+      }
+    ]
+  },
+  {
+    "id": "kc181",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "あぱーと",
+        "display": "アパート"
+      }
+    ]
+  },
+  {
+    "id": "kc182",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "でぱーと",
+        "display": "デパート"
+      }
+    ]
+  },
+  {
+    "id": "kc183",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "でざーと",
+        "display": "デザート"
+      }
+    ]
+  },
+  {
+    "id": "kc184",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "こんさーと",
+        "display": "コンサート"
+      }
+    ]
+  },
+  {
+    "id": "kc185",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "まーけっと",
+        "display": "マーケット"
+      }
+    ]
+  },
+  {
+    "id": "kc186",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すーぱーまーけっと",
+        "display": "スーパーマーケット"
+      }
+    ]
+  },
+  {
+    "id": "kc187",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "がーでん",
+        "display": "ガーデン"
+      }
+    ]
+  },
+  {
+    "id": "kc188",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "がーど",
+        "display": "ガード"
+      }
+    ]
+  },
+  {
+    "id": "kc189",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "はーど",
+        "display": "ハード"
+      }
+    ]
+  },
+  {
+    "id": "kc190",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "わーど",
+        "display": "ワード"
+      }
+    ]
+  },
+  {
+    "id": "kc191",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "きーわーど",
+        "display": "キーワード"
+      }
+    ]
+  },
+  {
+    "id": "kc192",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "もーど",
+        "display": "モード"
+      }
+    ]
+  },
+  {
+    "id": "kc193",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ろーど",
+        "display": "ロード"
+      }
+    ]
+  },
+  {
+    "id": "kc194",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーど",
+        "display": "ボード"
+      }
+    ]
+  },
+  {
+    "id": "kc195",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すけーとぼーど",
+        "display": "スケートボード"
+      }
+    ]
+  },
+  {
+    "id": "kc196",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "すのーぼーど",
+        "display": "スノーボード"
+      }
+    ]
+  },
+  {
+    "id": "kc197",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ほわいとぼーど",
+        "display": "ホワイトボード"
+      }
+    ]
+  },
+  {
+    "id": "kc198",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "だっしゅぼーど",
+        "display": "ダッシュボード"
+      }
+    ]
+  },
+  {
+    "id": "kc199",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "おーだー",
+        "display": "オーダー"
+      }
+    ]
+  },
+  {
+    "id": "kc200",
+    "difficulty": "katakana-choon",
+    "category": "カタカナ長音",
+    "chunks": [
+      {
+        "kana": "ぼーだー",
+        "display": "ボーダー"
+      }
+    ]
+  }
 ]
