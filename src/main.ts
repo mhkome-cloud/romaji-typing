@@ -2307,6 +2307,11 @@ function renderResult() {
         .join("")}</div>`
     : "";
 
+  const todayStr = new Date().toLocaleDateString("ja-JP");
+  const modeSummary = activeRabLesson
+    ? `第${String(activeRabLesson.number).padStart(2, "0")}講：${activeRabLesson.title}`
+    : difficultyLabel(settings.difficulty);
+
   const accPct = Math.min(100, Math.round((accuracyScore / 60) * 100));
   const spdPct = Math.min(100, Math.round((speedScore / 40) * 100));
 
@@ -2318,31 +2323,13 @@ function renderResult() {
       <div class="header result-header">
         <div class="title-wrap">
           <h1>結果発表</h1>
-          <p>${
-            activeRabLesson
-              ? `第${String(activeRabLesson.number).padStart(2, "0")}講：${escapeHtml(activeRabLesson.title)} / ${queue.length} 問`
-              : isTimedMode()
-                ? `${
-                    isHomeMode(settings.difficulty)
-                      ? "1文字練習"
-                      : modeLabel(settings.convertMode)
-                  } / ${formatTimeLimitLabel(settings.timeLimitMinutes)}モード`
-                : isAiueoMode(settings.difficulty)
-                  ? `${modeLabel(settings.convertMode)} / ${queue.length} 行`
-                  : isHomeMode(settings.difficulty)
-                    ? `1文字練習 / ${homeLetters.length} 文字`
-                    : `${modeLabel(settings.convertMode)} / ${queue.length} 問`
-          } / タイム ${formatTime(stats.elapsedMs)}</p>
+          <p>${escapeHtml(todayStr)} ／ ${escapeHtml(modeSummary)}</p>
         </div>
       </div>
 
       <div class="result-score-hero ${gradeInfo.cls}">
         <div class="score-dial-box">
-          ${
-            isPerfect
-              ? `<div class="perfect-mega-banner">PERFECT</div>`
-              : `<div class="score-rank-badge ${gradeInfo.cls}">${gradeInfo.rank}</div>`
-          }
+          ${isPerfect ? `<div class="perfect-mega-banner">PERFECT</div>` : ""}
           <div class="score-big-row">
             <span class="score-big-num ${isClearGoal ? "rainbow-score" : ""}">${score}</span>
             <span class="score-big-unit">点</span>
@@ -2369,8 +2356,6 @@ function renderResult() {
               <div class="breakdown-fill fill-spd" style="width: ${spdPct}%"></div>
             </div>
           </div>
-
-          <div class="score-guide-msg">${escapeHtml(gradeInfo.msg)}</div>
         </div>
       </div>
 
@@ -2406,7 +2391,7 @@ function renderResult() {
           ? `<div class="result-stepup-note achieved">
         <span class="stepup-rainbow-text">✨ 85点以上クリア！ 3回連続で85点以上達成なら次のレベルに挑戦しましょう</span>
       </div>`
-          : ""
+          : `<div class="result-stepup-note">${escapeHtml(gradeInfo.msg)}</div>`
       }
 
       <div class="result-actions">
