@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "np1",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "たじま",
+        "display": "但馬"
+      }
+    ]
+  },
+  {
+    "id": "np2",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いずし",
+        "display": "出石"
+      }
+    ]
+  },
+  {
+    "id": "np3",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "きのさき",
+        "display": "城崎"
+      }
+    ]
+  },
+  {
+    "id": "np4",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "やぶ",
+        "display": "養父"
+      }
+    ]
+  },
+  {
+    "id": "np5",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あさご",
+        "display": "朝来"
+      }
+    ]
+  },
+  {
+    "id": "np6",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しそう",
+        "display": "宍粟"
+      }
+    ]
+  },
+  {
+    "id": "np7",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あかし",
+        "display": "明石"
+      }
+    ]
+  },
+  {
+    "id": "np8",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "たつの",
+        "display": "龍野"
+      }
+    ]
+  },
+  {
+    "id": "np9",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "たからづか",
+        "display": "宝塚"
+      }
+    ]
+  },
+  {
+    "id": "np10",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あしや",
+        "display": "芦屋"
+      }
+    ]
+  },
+  {
+    "id": "np11",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "はなてん",
+        "display": "放出"
+      }
+    ]
+  },
+  {
+    "id": "np12",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "じゅうそう",
+        "display": "十三"
+      }
+    ]
+  },
+  {
+    "id": "np13",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ひらかた",
+        "display": "枚方"
+      }
+    ]
+  },
+  {
+    "id": "np14",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "かたの",
+        "display": "交野"
+      }
+    ]
+  },
+  {
+    "id": "np15",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "きれうりわり",
+        "display": "喜連瓜破"
+      }
+    ]
+  },
+  {
+    "id": "np16",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "もず",
+        "display": "百舌鳥"
+      }
+    ]
+  },
+  {
+    "id": "np17",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "とんだばやし",
+        "display": "富田林"
+      }
+    ]
+  },
+  {
+    "id": "np18",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しじょうなわて",
+        "display": "四條畷"
+      }
+    ]
+  },
+  {
+    "id": "np19",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "うずまさ",
+        "display": "太秦"
+      }
+    ]
+  },
+  {
+    "id": "np20",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ぽんとちょう",
+        "display": "先斗町"
+      }
+    ]
+  },
+  {
+    "id": "np21",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "きぶね",
+        "display": "貴船"
+      }
+    ]
+  },
+  {
+    "id": "np22",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "きょうたなべ",
+        "display": "京田辺"
+      }
+    ]
+  },
+  {
+    "id": "np23",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "まいはら",
+        "display": "米原"
+      }
+    ]
+  },
+  {
+    "id": "np24",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いかるが",
+        "display": "斑鳩"
+      }
+    ]
+  },
+  {
+    "id": "np25",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あすか",
+        "display": "明日香"
+      }
+    ]
+  },
+  {
+    "id": "np26",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ごせ",
+        "display": "御所"
+      }
+    ]
+  },
+  {
+    "id": "np27",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "へぐり",
+        "display": "平群"
+      }
+    ]
+  },
+  {
+    "id": "np28",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "かつらぎ",
+        "display": "葛城"
+      }
+    ]
+  },
+  {
+    "id": "np29",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しらはま",
+        "display": "白浜"
+      }
+    ]
+  },
+  {
+    "id": "np30",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "すさみ",
+        "display": "周参見"
+      }
+    ]
+  },
+  {
+    "id": "np31",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おしゃまんべ",
+        "display": "長万部"
+      }
+    ]
+  },
+  {
+    "id": "np32",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "くっちゃん",
+        "display": "倶知安"
+      }
+    ]
+  },
+  {
+    "id": "np33",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "てしかが",
+        "display": "弟子屈"
+      }
+    ]
+  },
+  {
+    "id": "np34",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あしょろ",
+        "display": "足寄"
+      }
+    ]
+  },
+  {
+    "id": "np35",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おとふけ",
+        "display": "音更"
+      }
+    ]
+  },
+  {
+    "id": "np36",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "びばい",
+        "display": "美唄"
+      }
+    ]
+  },
+  {
+    "id": "np37",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "もせうし",
+        "display": "妹背牛"
+      }
+    ]
+  },
+  {
+    "id": "np38",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ちっぷべつ",
+        "display": "秩父別"
+      }
+    ]
+  },
+  {
+    "id": "np39",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "わっかない",
+        "display": "稚内"
+      }
+    ]
+  },
+  {
+    "id": "np40",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "るもい",
+        "display": "留萌"
+      }
+    ]
+  },
+  {
+    "id": "np41",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しべちゃ",
+        "display": "標茶"
+      }
+    ]
+  },
+  {
+    "id": "np42",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ねむろ",
+        "display": "根室"
+      }
+    ]
+  },
+  {
+    "id": "np43",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "むつ",
+        "display": "陸奥"
+      }
+    ]
+  },
+  {
+    "id": "np44",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ひろさき",
+        "display": "弘前"
+      }
+    ]
+  },
+  {
+    "id": "np45",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おが",
+        "display": "男鹿"
+      }
+    ]
+  },
+  {
+    "id": "np46",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "きさかた",
+        "display": "象潟"
+      }
+    ]
+  },
+  {
+    "id": "np47",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "さかた",
+        "display": "酒田"
+      }
+    ]
+  },
+  {
+    "id": "np48",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しおがま",
+        "display": "塩竈"
+      }
+    ]
+  },
+  {
+    "id": "np49",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "なこそ",
+        "display": "勿来"
+      }
+    ]
+  },
+  {
+    "id": "np50",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あいづ",
+        "display": "会津"
+      }
+    ]
+  },
+  {
+    "id": "np51",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しすい",
+        "display": "酒々井"
+      }
+    ]
+  },
+  {
+    "id": "np52",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あびこ",
+        "display": "我孫子"
+      }
+    ]
+  },
+  {
+    "id": "np53",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "そうさ",
+        "display": "匝瑳"
+      }
+    ]
+  },
+  {
+    "id": "np54",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いすみ",
+        "display": "夷隅"
+      }
+    ]
+  },
+  {
+    "id": "np55",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ちょうし",
+        "display": "銚子"
+      }
+    ]
+  },
+  {
+    "id": "np56",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いたこ",
+        "display": "潮来"
+      }
+    ]
+  },
+  {
+    "id": "np57",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "まかべ",
+        "display": "真壁"
+      }
+    ]
+  },
+  {
+    "id": "np58",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "もおか",
+        "display": "真岡"
+      }
+    ]
+  },
+  {
+    "id": "np59",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おごせ",
+        "display": "越生"
+      }
+    ]
+  },
+  {
+    "id": "np60",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "こうのす",
+        "display": "鴻巣"
+      }
+    ]
+  },
+  {
+    "id": "np61",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おかちまち",
+        "display": "御徒町"
+      }
+    ]
+  },
+  {
+    "id": "np62",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "にっぽり",
+        "display": "日暮里"
+      }
+    ]
+  },
+  {
+    "id": "np63",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "とどろき",
+        "display": "等々力"
+      }
+    ]
+  },
+  {
+    "id": "np64",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しゃくじい",
+        "display": "石神井"
+      }
+    ]
+  },
+  {
+    "id": "np65",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ふっさ",
+        "display": "福生"
+      }
+    ]
+  },
+  {
+    "id": "np66",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おうめ",
+        "display": "青梅"
+      }
+    ]
+  },
+  {
+    "id": "np67",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ずし",
+        "display": "逗子"
+      }
+    ]
+  },
+  {
+    "id": "np68",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ちがさき",
+        "display": "茅ヶ崎"
+      }
+    ]
+  },
+  {
+    "id": "np69",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "はだの",
+        "display": "秦野"
+      }
+    ]
+  },
+  {
+    "id": "np70",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あつぎ",
+        "display": "厚木"
+      }
+    ]
+  },
+  {
+    "id": "np71",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いといがわ",
+        "display": "糸魚川"
+      }
+    ]
+  },
+  {
+    "id": "np72",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "なめりかわ",
+        "display": "滑川"
+      }
+    ]
+  },
+  {
+    "id": "np73",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "はくい",
+        "display": "羽咋"
+      }
+    ]
+  },
+  {
+    "id": "np74",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あわら",
+        "display": "芦原"
+      }
+    ]
+  },
+  {
+    "id": "np75",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あづみの",
+        "display": "安曇野"
+      }
+    ]
+  },
+  {
+    "id": "np76",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しおじり",
+        "display": "塩尻"
+      }
+    ]
+  },
+  {
+    "id": "np77",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "ひだ",
+        "display": "飛騨"
+      }
+    ]
+  },
+  {
+    "id": "np78",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "かかみがはら",
+        "display": "各務原"
+      }
+    ]
+  },
+  {
+    "id": "np79",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あたみ",
+        "display": "熱海"
+      }
+    ]
+  },
+  {
+    "id": "np80",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いず",
+        "display": "伊豆"
+      }
+    ]
+  },
+  {
+    "id": "np81",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おわせ",
+        "display": "尾鷲"
+      }
+    ]
+  },
+  {
+    "id": "np82",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "とば",
+        "display": "鳥羽"
+      }
+    ]
+  },
+  {
+    "id": "np83",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "くらしき",
+        "display": "倉敷"
+      }
+    ]
+  },
+  {
+    "id": "np84",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "つやま",
+        "display": "津山"
+      }
+    ]
+  },
+  {
+    "id": "np85",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "はつかいち",
+        "display": "廿日市"
+      }
+    ]
+  },
+  {
+    "id": "np86",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いつくしま",
+        "display": "厳島"
+      }
+    ]
+  },
+  {
+    "id": "np87",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "おのみち",
+        "display": "尾道"
+      }
+    ]
+  },
+  {
+    "id": "np88",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "はぎ",
+        "display": "萩"
+      }
+    ]
+  },
+  {
+    "id": "np89",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しものせき",
+        "display": "下関"
+      }
+    ]
+  },
+  {
+    "id": "np90",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "まるがめ",
+        "display": "丸亀"
+      }
+    ]
+  },
+  {
+    "id": "np91",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "どうご",
+        "display": "道後"
+      }
+    ]
+  },
+  {
+    "id": "np92",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "あき",
+        "display": "安芸"
+      }
+    ]
+  },
+  {
+    "id": "np93",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "だざいふ",
+        "display": "太宰府"
+      }
+    ]
+  },
+  {
+    "id": "np94",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "うきは",
+        "display": "浮羽"
+      }
+    ]
+  },
+  {
+    "id": "np95",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いまり",
+        "display": "伊万里"
+      }
+    ]
+  },
+  {
+    "id": "np96",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "べっぷ",
+        "display": "別府"
+      }
+    ]
+  },
+  {
+    "id": "np97",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "いぶすき",
+        "display": "指宿"
+      }
+    ]
+  },
+  {
+    "id": "np98",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "しぶし",
+        "display": "志布志"
+      }
+    ]
+  },
+  {
+    "id": "np99",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "よみたん",
+        "display": "読谷"
+      }
+    ]
+  },
+  {
+    "id": "np100",
+    "difficulty": "nandoku",
+    "category": "難読地名",
+    "chunks": [
+      {
+        "kana": "なは",
+        "display": "那覇"
+      }
+    ]
+  },
+  {
+    "id": "ns1",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "たかなし",
+        "display": "小鳥遊"
+      }
+    ]
+  },
+  {
+    "id": "ns2",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "やまなし",
+        "display": "月見里"
+      }
+    ]
+  },
+  {
+    "id": "ns3",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "わたぬき",
+        "display": "四月一日"
+      }
+    ]
+  },
+  {
+    "id": "ns4",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ほずみ",
+        "display": "八月一日"
+      }
+    ]
+  },
+  {
+    "id": "ns5",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かまつか",
+        "display": "一尺八寸"
+      }
+    ]
+  },
+  {
+    "id": "ns6",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "みない",
+        "display": "薬袋"
+      }
+    ]
+  },
+  {
+    "id": "ns7",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しょうじ",
+        "display": "東海林"
+      }
+    ]
+  },
+  {
+    "id": "ns8",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "てしがわら",
+        "display": "勅使河原"
+      }
+    ]
+  },
+  {
+    "id": "ns9",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "みたらい",
+        "display": "御手洗"
+      }
+    ]
+  },
+  {
+    "id": "ns10",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "いがらし",
+        "display": "五十嵐"
+      }
+    ]
+  },
+  {
+    "id": "ns11",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "はせがわ",
+        "display": "長谷川"
+      }
+    ]
+  },
+  {
+    "id": "ns12",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きらら",
+        "display": "雲母"
+      }
+    ]
+  },
+  {
+    "id": "ns13",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "いじゅういん",
+        "display": "伊集院"
+      }
+    ]
+  },
+  {
+    "id": "ns14",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "さいおんじ",
+        "display": "西園寺"
+      }
+    ]
+  },
+  {
+    "id": "ns15",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あやのこうじ",
+        "display": "綾小路"
+      }
+    ]
+  },
+  {
+    "id": "ns16",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "どうめき",
+        "display": "百目鬼"
+      }
+    ]
+  },
+  {
+    "id": "ns17",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "さおとめ",
+        "display": "五月女"
+      }
+    ]
+  },
+  {
+    "id": "ns18",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しめ",
+        "display": "七五三"
+      }
+    ]
+  },
+  {
+    "id": "ns19",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "つくも",
+        "display": "九十九"
+      }
+    ]
+  },
+  {
+    "id": "ns20",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "どど",
+        "display": "百々"
+      }
+    ]
+  },
+  {
+    "id": "ns21",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しののめ",
+        "display": "東雲"
+      }
+    ]
+  },
+  {
+    "id": "ns22",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きさらぎ",
+        "display": "如月"
+      }
+    ]
+  },
+  {
+    "id": "ns23",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "やよい",
+        "display": "弥生"
+      }
+    ]
+  },
+  {
+    "id": "ns24",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かんなづき",
+        "display": "神無月"
+      }
+    ]
+  },
+  {
+    "id": "ns25",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しわす",
+        "display": "師走"
+      }
+    ]
+  },
+  {
+    "id": "ns26",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "はっとり",
+        "display": "服部"
+      }
+    ]
+  },
+  {
+    "id": "ns27",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "わたべ",
+        "display": "渡部"
+      }
+    ]
+  },
+  {
+    "id": "ns28",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "くさかべ",
+        "display": "日下部"
+      }
+    ]
+  },
+  {
+    "id": "ns29",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "もののべ",
+        "display": "物部"
+      }
+    ]
+  },
+  {
+    "id": "ns30",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ちょうそかべ",
+        "display": "長宗我部"
+      }
+    ]
+  },
+  {
+    "id": "ns31",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "はたの",
+        "display": "波多野"
+      }
+    ]
+  },
+  {
+    "id": "ns32",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "うさみ",
+        "display": "宇佐美"
+      }
+    ]
+  },
+  {
+    "id": "ns33",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あらがき",
+        "display": "新垣"
+      }
+    ]
+  },
+  {
+    "id": "ns34",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ひが",
+        "display": "比嘉"
+      }
+    ]
+  },
+  {
+    "id": "ns35",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きんじょう",
+        "display": "金城"
+      }
+    ]
+  },
+  {
+    "id": "ns36",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "こちんだ",
+        "display": "東風平"
+      }
+    ]
+  },
+  {
+    "id": "ns37",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きゃん",
+        "display": "喜屋武"
+      }
+    ]
+  },
+  {
+    "id": "ns38",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "いちじょう",
+        "display": "一条"
+      }
+    ]
+  },
+  {
+    "id": "ns39",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "にじょう",
+        "display": "二条"
+      }
+    ]
+  },
+  {
+    "id": "ns40",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "さんじょう",
+        "display": "三条"
+      }
+    ]
+  },
+  {
+    "id": "ns41",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かすが",
+        "display": "春日"
+      }
+    ]
+  },
+  {
+    "id": "ns42",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あさひな",
+        "display": "朝比奈"
+      }
+    ]
+  },
+  {
+    "id": "ns43",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "たちばな",
+        "display": "橘"
+      }
+    ]
+  },
+  {
+    "id": "ns44",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あずま",
+        "display": "東"
+      }
+    ]
+  },
+  {
+    "id": "ns45",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "にのみや",
+        "display": "二宮"
+      }
+    ]
+  },
+  {
+    "id": "ns46",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しのはら",
+        "display": "篠原"
+      }
+    ]
+  },
+  {
+    "id": "ns47",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かみや",
+        "display": "神谷"
+      }
+    ]
+  },
+  {
+    "id": "ns48",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ふじわら",
+        "display": "藤原"
+      }
+    ]
+  },
+  {
+    "id": "ns49",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "すがわら",
+        "display": "菅原"
+      }
+    ]
+  },
+  {
+    "id": "ns50",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "おがさわら",
+        "display": "小笠原"
+      }
+    ]
+  },
+  {
+    "id": "ns51",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "まつだいら",
+        "display": "松平"
+      }
+    ]
+  },
+  {
+    "id": "ns52",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "とくがわ",
+        "display": "徳川"
+      }
+    ]
+  },
+  {
+    "id": "ns53",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あけち",
+        "display": "明智"
+      }
+    ]
+  },
+  {
+    "id": "ns54",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "はしば",
+        "display": "羽柴"
+      }
+    ]
+  },
+  {
+    "id": "ns55",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "さなだ",
+        "display": "真田"
+      }
+    ]
+  },
+  {
+    "id": "ns56",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "うえすぎ",
+        "display": "上杉"
+      }
+    ]
+  },
+  {
+    "id": "ns57",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "だて",
+        "display": "伊達"
+      }
+    ]
+  },
+  {
+    "id": "ns58",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しまづ",
+        "display": "島津"
+      }
+    ]
+  },
+  {
+    "id": "ns59",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "くろだ",
+        "display": "黒田"
+      }
+    ]
+  },
+  {
+    "id": "ns60",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ほそかわ",
+        "display": "細川"
+      }
+    ]
+  },
+  {
+    "id": "ns61",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あさくま",
+        "display": "朝熊"
+      }
+    ]
+  },
+  {
+    "id": "ns62",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "いかり",
+        "display": "碇"
+      }
+    ]
+  },
+  {
+    "id": "ns63",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "うかい",
+        "display": "鵜飼"
+      }
+    ]
+  },
+  {
+    "id": "ns64",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "えびはら",
+        "display": "海老原"
+      }
+    ]
+  },
+  {
+    "id": "ns65",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "なばため",
+        "display": "生田目"
+      }
+    ]
+  },
+  {
+    "id": "ns66",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "おおまめうだ",
+        "display": "大豆生田"
+      }
+    ]
+  },
+  {
+    "id": "ns67",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "こひるいまき",
+        "display": "小比類巻"
+      }
+    ]
+  },
+  {
+    "id": "ns68",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きぬがさ",
+        "display": "衣笠"
+      }
+    ]
+  },
+  {
+    "id": "ns69",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かでのこうじ",
+        "display": "勘解由"
+      }
+    ]
+  },
+  {
+    "id": "ns70",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "おおが",
+        "display": "大鋸"
+      }
+    ]
+  },
+  {
+    "id": "ns71",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あずさわ",
+        "display": "小豆澤"
+      }
+    ]
+  },
+  {
+    "id": "ns72",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "にのまえ",
+        "display": "一"
+      }
+    ]
+  },
+  {
+    "id": "ns73",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "せりざわ",
+        "display": "芹沢"
+      }
+    ]
+  },
+  {
+    "id": "ns74",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "そめや",
+        "display": "染谷"
+      }
+    ]
+  },
+  {
+    "id": "ns75",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "みこしば",
+        "display": "御子柴"
+      }
+    ]
+  },
+  {
+    "id": "ns76",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "みくりや",
+        "display": "御厨"
+      }
+    ]
+  },
+  {
+    "id": "ns77",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "やくしじ",
+        "display": "薬師寺"
+      }
+    ]
+  },
+  {
+    "id": "ns78",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "じんぐうじ",
+        "display": "神宮寺"
+      }
+    ]
+  },
+  {
+    "id": "ns79",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きとう",
+        "display": "鬼頭"
+      }
+    ]
+  },
+  {
+    "id": "ns80",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かもしだ",
+        "display": "鴨志田"
+      }
+    ]
+  },
+  {
+    "id": "ns81",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ふけ",
+        "display": "浮気"
+      }
+    ]
+  },
+  {
+    "id": "ns82",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "しおや",
+        "display": "塩谷"
+      }
+    ]
+  },
+  {
+    "id": "ns83",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あまり",
+        "display": "甘利"
+      }
+    ]
+  },
+  {
+    "id": "ns84",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あがつま",
+        "display": "我妻"
+      }
+    ]
+  },
+  {
+    "id": "ns85",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "ふわ",
+        "display": "不破"
+      }
+    ]
+  },
+  {
+    "id": "ns86",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "きょうごく",
+        "display": "京極"
+      }
+    ]
+  },
+  {
+    "id": "ns87",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "くじょう",
+        "display": "九条"
+      }
+    ]
+  },
+  {
+    "id": "ns88",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "このえ",
+        "display": "近衛"
+      }
+    ]
+  },
+  {
+    "id": "ns89",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "たかつかさ",
+        "display": "鷹司"
+      }
+    ]
+  },
+  {
+    "id": "ns90",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "だいご",
+        "display": "醍醐"
+      }
+    ]
+  },
+  {
+    "id": "ns91",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "かさんのいん",
+        "display": "花山院"
+      }
+    ]
+  },
+  {
+    "id": "ns92",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "おおいみかど",
+        "display": "大炊御門"
+      }
+    ]
+  },
+  {
+    "id": "ns93",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "おおぎまち",
+        "display": "正親町"
+      }
+    ]
+  },
+  {
+    "id": "ns94",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "までのこうじ",
+        "display": "万里小路"
+      }
+    ]
+  },
+  {
+    "id": "ns95",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あねがこうじ",
+        "display": "姉小路"
+      }
+    ]
+  },
+  {
+    "id": "ns96",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "れいぜい",
+        "display": "冷泉"
+      }
+    ]
+  },
+  {
+    "id": "ns97",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "むしゃのこうじ",
+        "display": "武者小路"
+      }
+    ]
+  },
+  {
+    "id": "ns98",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "もちづき",
+        "display": "望月"
+      }
+    ]
+  },
+  {
+    "id": "ns99",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "やなぎさわ",
+        "display": "柳沢"
+      }
+    ]
+  },
+  {
+    "id": "ns100",
+    "difficulty": "nandoku",
+    "category": "難読苗字",
+    "chunks": [
+      {
+        "kana": "あくつ",
+        "display": "阿久津"
+      }
+    ]
+  }
+]

@@ -11,6 +11,8 @@ export type Difficulty =
   | "home-lower"
   | "home-all";
 
+export type WordSet = "basic" | "joyo" | "nandoku" | `ext:${string}`;
+
 /**
  * 変換モード
  * - "none": 通常タイピング（スペース変換なし）
@@ -43,20 +45,43 @@ export interface Phrase {
  */
 export type BackspaceMode = "none" | "once" | "all";
 
+export type ThemeId =
+  | "natural"
+  | "dark"
+  | "pastel"
+  | "sakura"
+  | "summer"
+  | "autumn"
+  | "snow";
+
 export interface GameSettings {
   difficulty: Difficulty;
   convertMode: ConvertMode;
+  /** 変換せずに飛ばせる最大文節数（0 = 毎回変換、1〜3 = その文節数まで飛ばせる、99 = 無制限） */
+  maxConvertSkip: 0 | 1 | 2 | 3 | 99;
   backspaceMode: BackspaceMode;
-  /** 単語モードで常用漢字セットを使うか */
-  joyoWordMode: boolean;
+  /** 単語モードの出題セット（基本 / 常用漢字 / 難読各種） */
+  wordSet: WordSet;
   questionCount: number;
   /** 時間制限モード（0 = 問題数指定、0.5 = 30秒[開発版のみ]、5 / 8 / 10 = 分） */
   timeLimitMinutes: 0 | 0.5 | 5 | 8 | 10;
   soundEnabled: boolean;
   /** タイトル画面に第01講〜第08講を表示するか */
   showCourseMenu: boolean;
+  /** 練習量オプションにエンドレスを表示するか */
+  endlessOptionEnabled: boolean;
   /** 起動時にアップデートを自動確認するか */
   autoCheckUpdate: boolean;
+  /** タイトル画面放置時にデモを自動再生するか */
+  demoEnabled: boolean;
+  /** タイトル画面で何分放置後にデモを開始するか */
+  demoIdleMinutes: 1 | 2 | 3 | 5 | 10;
+  /** デモ入力速度（1=遅い 〜 5=超速） */
+  demoSpeed: 1 | 2 | 3 | 4 | 5;
+  /** デモのタイポ発生率（0 / 1 / 10 %） */
+  demoTypoRate: 0 | 1 | 10;
+  /** カラーテーマ（アプリ再起動後に反映） */
+  theme: ThemeId;
 }
 
 export interface GameStats {

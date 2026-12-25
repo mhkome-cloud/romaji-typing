@@ -1,111 +1,2217 @@
 [
-  { "id": "w001", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "あさ", "display": "朝" }] },
-  { "id": "w002", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "ひる", "display": "昼" }] },
-  { "id": "w003", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "よる", "display": "夜" }] },
-  { "id": "w004", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "いま", "display": "今" }] },
-  { "id": "w005", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "きょう", "display": "今日" }] },
-  { "id": "w006", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "あした", "display": "明日" }] },
-  { "id": "w007", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "きのう", "display": "昨日" }] },
-  { "id": "w008", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "まいにち", "display": "毎日" }] },
-  { "id": "w009", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "じかん", "display": "時間" }] },
-  { "id": "w010", "difficulty": "word", "category": "時間", "chunks": [{ "kana": "やすみ", "display": "休み" }] },
-  { "id": "w011", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "はる", "display": "春" }] },
-  { "id": "w012", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "なつ", "display": "夏" }] },
-  { "id": "w013", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "あき", "display": "秋" }] },
-  { "id": "w014", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "ふゆ", "display": "冬" }] },
-  { "id": "w015", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "てんき", "display": "天気" }] },
-  { "id": "w016", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "はれ", "display": "晴れ" }] },
-  { "id": "w017", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "あめ", "display": "雨" }] },
-  { "id": "w018", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "ゆき", "display": "雪" }] },
-  { "id": "w019", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "かぜ", "display": "風" }] },
-  { "id": "w020", "difficulty": "word", "category": "季節・天気", "chunks": [{ "kana": "くもり", "display": "曇り" }] },
-  { "id": "w021", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "やま", "display": "山" }] },
-  { "id": "w022", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "うみ", "display": "海" }] },
-  { "id": "w023", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "かわ", "display": "川" }] },
-  { "id": "w024", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "そら", "display": "空" }] },
-  { "id": "w025", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "はな", "display": "花" }] },
-  { "id": "w026", "difficulty": "word", "category": "自然", "chunks": [{ "kana": "もり", "display": "森" }] },
-  { "id": "w027", "difficulty": "word", "category": "生き物", "chunks": [{ "kana": "いぬ", "display": "犬" }] },
-  { "id": "w028", "difficulty": "word", "category": "生き物", "chunks": [{ "kana": "ねこ", "display": "猫" }] },
-  { "id": "w029", "difficulty": "word", "category": "生き物", "chunks": [{ "kana": "とり", "display": "鳥" }] },
-  { "id": "w030", "difficulty": "word", "category": "生き物", "chunks": [{ "kana": "さかな", "display": "魚" }] },
-  { "id": "w031", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "みず", "display": "水" }] },
-  { "id": "w032", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "おちゃ", "display": "お茶" }] },
-  { "id": "w033", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "ごはん", "display": "ご飯" }] },
-  { "id": "w034", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "みそしる", "display": "味噌汁" }] },
-  { "id": "w035", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "たまご", "display": "卵" }] },
-  { "id": "w036", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "やさい", "display": "野菜" }] },
-  { "id": "w037", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "くだもの", "display": "果物" }] },
-  { "id": "w038", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "りんご", "display": "りんご" }] },
-  { "id": "w039", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "ぎゅうにゅう", "display": "牛乳" }] },
-  { "id": "w040", "difficulty": "word", "category": "食べ物・飲み物", "chunks": [{ "kana": "りょうり", "display": "料理" }] },
-  { "id": "w041", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "かぞく", "display": "家族" }] },
-  { "id": "w042", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "ちち", "display": "父" }] },
-  { "id": "w043", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "はは", "display": "母" }] },
-  { "id": "w044", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "あに", "display": "兄" }] },
-  { "id": "w045", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "あね", "display": "姉" }] },
-  { "id": "w046", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "こども", "display": "子ども" }] },
-  { "id": "w047", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "ともだち", "display": "友達" }] },
-  { "id": "w048", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "せんせい", "display": "先生" }] },
-  { "id": "w049", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "なまえ", "display": "名前" }] },
-  { "id": "w050", "difficulty": "word", "category": "人・家族", "chunks": [{ "kana": "ひと", "display": "人" }] },
-  { "id": "w051", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "いえ", "display": "家" }] },
-  { "id": "w052", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "へや", "display": "部屋" }] },
-  { "id": "w053", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "まど", "display": "窓" }] },
-  { "id": "w054", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "つくえ", "display": "机" }] },
-  { "id": "w055", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "いす", "display": "椅子" }] },
-  { "id": "w056", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "とけい", "display": "時計" }] },
-  { "id": "w057", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "でんわ", "display": "電話" }] },
-  { "id": "w058", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "かぎ", "display": "鍵" }] },
-  { "id": "w059", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "くつ", "display": "靴" }] },
-  { "id": "w060", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "ふく", "display": "服" }] },
-  { "id": "w061", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "かさ", "display": "傘" }] },
-  { "id": "w062", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "かばん", "display": "鞄" }] },
-  { "id": "w063", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "ほん", "display": "本" }] },
-  { "id": "w064", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "かみ", "display": "紙" }] },
-  { "id": "w065", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "てがみ", "display": "手紙" }] },
-  { "id": "w066", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "しゃしん", "display": "写真" }] },
-  { "id": "w067", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "おんがく", "display": "音楽" }] },
-  { "id": "w068", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "えいが", "display": "映画" }] },
-  { "id": "w069", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "おふろ", "display": "お風呂" }] },
-  { "id": "w070", "difficulty": "word", "category": "家・暮らし", "chunks": [{ "kana": "そうじ", "display": "掃除" }] },
-  { "id": "w071", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "えき", "display": "駅" }] },
-  { "id": "w072", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "みせ", "display": "店" }] },
-  { "id": "w073", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "まち", "display": "町" }] },
-  { "id": "w074", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "みち", "display": "道" }] },
-  { "id": "w075", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "はし", "display": "橋" }] },
-  { "id": "w076", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "でんしゃ", "display": "電車" }] },
-  { "id": "w077", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "くるま", "display": "車" }] },
-  { "id": "w078", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "じてんしゃ", "display": "自転車" }] },
-  { "id": "w079", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "こうえん", "display": "公園" }] },
-  { "id": "w080", "difficulty": "word", "category": "町・移動", "chunks": [{ "kana": "びょういん", "display": "病院" }] },
-  { "id": "w081", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "がっこう", "display": "学校" }] },
-  { "id": "w082", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "かいしゃ", "display": "会社" }] },
-  { "id": "w083", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "しごと", "display": "仕事" }] },
-  { "id": "w084", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "べんきょう", "display": "勉強" }] },
-  { "id": "w085", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "かいぎ", "display": "会議" }] },
-  { "id": "w086", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "しりょう", "display": "資料" }] },
-  { "id": "w087", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "よてい", "display": "予定" }] },
-  { "id": "w088", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "れんらく", "display": "連絡" }] },
-  { "id": "w089", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "やくそく", "display": "約束" }] },
-  { "id": "w090", "difficulty": "word", "category": "学校・仕事", "chunks": [{ "kana": "れんしゅう", "display": "練習" }] },
-  { "id": "w091", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "げんき", "display": "元気" }] },
-  { "id": "w092", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "えがお", "display": "笑顔" }] },
-  { "id": "w093", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "きもち", "display": "気持ち" }] },
-  { "id": "w094", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "ことば", "display": "言葉" }] },
-  { "id": "w095", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "こたえ", "display": "答え" }] },
-  { "id": "w096", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "りゆう", "display": "理由" }] },
-  { "id": "w097", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "かいもの", "display": "買い物" }] },
-  { "id": "w098", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "さんぽ", "display": "散歩" }] },
-  { "id": "w099", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "りょこう", "display": "旅行" }] },
-  { "id": "w100", "difficulty": "word", "category": "よく使う言葉", "chunks": [{ "kana": "しゅみ", "display": "趣味" }] },
+  {
+    "id": "w001",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "あさ",
+        "display": "朝"
+      }
+    ]
+  },
+  {
+    "id": "w002",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "ひる",
+        "display": "昼"
+      }
+    ]
+  },
+  {
+    "id": "w003",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "よる",
+        "display": "夜"
+      }
+    ]
+  },
+  {
+    "id": "w004",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "いま",
+        "display": "今"
+      }
+    ]
+  },
+  {
+    "id": "w005",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "きょう",
+        "display": "今日"
+      }
+    ]
+  },
+  {
+    "id": "w006",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "あした",
+        "display": "明日"
+      }
+    ]
+  },
+  {
+    "id": "w007",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "きのう",
+        "display": "昨日"
+      }
+    ]
+  },
+  {
+    "id": "w008",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "まいにち",
+        "display": "毎日"
+      }
+    ]
+  },
+  {
+    "id": "w009",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "じかん",
+        "display": "時間"
+      }
+    ]
+  },
+  {
+    "id": "w010",
+    "difficulty": "word",
+    "category": "時間",
+    "chunks": [
+      {
+        "kana": "やすみ",
+        "display": "休み"
+      }
+    ]
+  },
+  {
+    "id": "w011",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "はる",
+        "display": "春"
+      }
+    ]
+  },
+  {
+    "id": "w012",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "なつ",
+        "display": "夏"
+      }
+    ]
+  },
+  {
+    "id": "w013",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "あき",
+        "display": "秋"
+      }
+    ]
+  },
+  {
+    "id": "w014",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "ふゆ",
+        "display": "冬"
+      }
+    ]
+  },
+  {
+    "id": "w015",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "てんき",
+        "display": "天気"
+      }
+    ]
+  },
+  {
+    "id": "w016",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "はれ",
+        "display": "晴れ"
+      }
+    ]
+  },
+  {
+    "id": "w017",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "あめ",
+        "display": "雨"
+      }
+    ]
+  },
+  {
+    "id": "w018",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "ゆき",
+        "display": "雪"
+      }
+    ]
+  },
+  {
+    "id": "w019",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "かぜ",
+        "display": "風"
+      }
+    ]
+  },
+  {
+    "id": "w020",
+    "difficulty": "word",
+    "category": "季節・天気",
+    "chunks": [
+      {
+        "kana": "くもり",
+        "display": "曇り"
+      }
+    ]
+  },
+  {
+    "id": "w021",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "やま",
+        "display": "山"
+      }
+    ]
+  },
+  {
+    "id": "w022",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "うみ",
+        "display": "海"
+      }
+    ]
+  },
+  {
+    "id": "w023",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "かわ",
+        "display": "川"
+      }
+    ]
+  },
+  {
+    "id": "w024",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "そら",
+        "display": "空"
+      }
+    ]
+  },
+  {
+    "id": "w025",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "はな",
+        "display": "花"
+      }
+    ]
+  },
+  {
+    "id": "w026",
+    "difficulty": "word",
+    "category": "自然",
+    "chunks": [
+      {
+        "kana": "もり",
+        "display": "森"
+      }
+    ]
+  },
+  {
+    "id": "w027",
+    "difficulty": "word",
+    "category": "生き物",
+    "chunks": [
+      {
+        "kana": "いぬ",
+        "display": "犬"
+      }
+    ]
+  },
+  {
+    "id": "w028",
+    "difficulty": "word",
+    "category": "生き物",
+    "chunks": [
+      {
+        "kana": "ねこ",
+        "display": "猫"
+      }
+    ]
+  },
+  {
+    "id": "w029",
+    "difficulty": "word",
+    "category": "生き物",
+    "chunks": [
+      {
+        "kana": "とり",
+        "display": "鳥"
+      }
+    ]
+  },
+  {
+    "id": "w030",
+    "difficulty": "word",
+    "category": "生き物",
+    "chunks": [
+      {
+        "kana": "さかな",
+        "display": "魚"
+      }
+    ]
+  },
+  {
+    "id": "w031",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "みず",
+        "display": "水"
+      }
+    ]
+  },
+  {
+    "id": "w032",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "おちゃ",
+        "display": "お茶"
+      }
+    ]
+  },
+  {
+    "id": "w033",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "ごはん",
+        "display": "ご飯"
+      }
+    ]
+  },
+  {
+    "id": "w034",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "みそしる",
+        "display": "味噌汁"
+      }
+    ]
+  },
+  {
+    "id": "w035",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "たまご",
+        "display": "卵"
+      }
+    ]
+  },
+  {
+    "id": "w036",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "やさい",
+        "display": "野菜"
+      }
+    ]
+  },
+  {
+    "id": "w037",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "くだもの",
+        "display": "果物"
+      }
+    ]
+  },
+  {
+    "id": "w038",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "りんご",
+        "display": "りんご"
+      }
+    ]
+  },
+  {
+    "id": "w039",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "ぎゅうにゅう",
+        "display": "牛乳"
+      }
+    ]
+  },
+  {
+    "id": "w040",
+    "difficulty": "word",
+    "category": "食べ物・飲み物",
+    "chunks": [
+      {
+        "kana": "りょうり",
+        "display": "料理"
+      }
+    ]
+  },
+  {
+    "id": "w041",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "かぞく",
+        "display": "家族"
+      }
+    ]
+  },
+  {
+    "id": "w042",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "ちち",
+        "display": "父"
+      }
+    ]
+  },
+  {
+    "id": "w043",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "はは",
+        "display": "母"
+      }
+    ]
+  },
+  {
+    "id": "w044",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "あに",
+        "display": "兄"
+      }
+    ]
+  },
+  {
+    "id": "w045",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "あね",
+        "display": "姉"
+      }
+    ]
+  },
+  {
+    "id": "w046",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "こども",
+        "display": "子ども"
+      }
+    ]
+  },
+  {
+    "id": "w047",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "ともだち",
+        "display": "友達"
+      }
+    ]
+  },
+  {
+    "id": "w048",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "せんせい",
+        "display": "先生"
+      }
+    ]
+  },
+  {
+    "id": "w049",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "なまえ",
+        "display": "名前"
+      }
+    ]
+  },
+  {
+    "id": "w050",
+    "difficulty": "word",
+    "category": "人・家族",
+    "chunks": [
+      {
+        "kana": "ひと",
+        "display": "人"
+      }
+    ]
+  },
+  {
+    "id": "w051",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "いえ",
+        "display": "家"
+      }
+    ]
+  },
+  {
+    "id": "w052",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "へや",
+        "display": "部屋"
+      }
+    ]
+  },
+  {
+    "id": "w053",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "まど",
+        "display": "窓"
+      }
+    ]
+  },
+  {
+    "id": "w054",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "つくえ",
+        "display": "机"
+      }
+    ]
+  },
+  {
+    "id": "w055",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "いす",
+        "display": "椅子"
+      }
+    ]
+  },
+  {
+    "id": "w056",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "とけい",
+        "display": "時計"
+      }
+    ]
+  },
+  {
+    "id": "w057",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "でんわ",
+        "display": "電話"
+      }
+    ]
+  },
+  {
+    "id": "w058",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "かぎ",
+        "display": "鍵"
+      }
+    ]
+  },
+  {
+    "id": "w059",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "くつ",
+        "display": "靴"
+      }
+    ]
+  },
+  {
+    "id": "w060",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "ふく",
+        "display": "服"
+      }
+    ]
+  },
+  {
+    "id": "w061",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "かさ",
+        "display": "傘"
+      }
+    ]
+  },
+  {
+    "id": "w062",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "かばん",
+        "display": "鞄"
+      }
+    ]
+  },
+  {
+    "id": "w063",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "ほん",
+        "display": "本"
+      }
+    ]
+  },
+  {
+    "id": "w064",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "かみ",
+        "display": "紙"
+      }
+    ]
+  },
+  {
+    "id": "w065",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "てがみ",
+        "display": "手紙"
+      }
+    ]
+  },
+  {
+    "id": "w066",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "しゃしん",
+        "display": "写真"
+      }
+    ]
+  },
+  {
+    "id": "w067",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "おんがく",
+        "display": "音楽"
+      }
+    ]
+  },
+  {
+    "id": "w068",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "えいが",
+        "display": "映画"
+      }
+    ]
+  },
+  {
+    "id": "w069",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "おふろ",
+        "display": "お風呂"
+      }
+    ]
+  },
+  {
+    "id": "w070",
+    "difficulty": "word",
+    "category": "家・暮らし",
+    "chunks": [
+      {
+        "kana": "そうじ",
+        "display": "掃除"
+      }
+    ]
+  },
+  {
+    "id": "w071",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "えき",
+        "display": "駅"
+      }
+    ]
+  },
+  {
+    "id": "w072",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "みせ",
+        "display": "店"
+      }
+    ]
+  },
+  {
+    "id": "w073",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "まち",
+        "display": "町"
+      }
+    ]
+  },
+  {
+    "id": "w074",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "みち",
+        "display": "道"
+      }
+    ]
+  },
+  {
+    "id": "w075",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "はし",
+        "display": "橋"
+      }
+    ]
+  },
+  {
+    "id": "w076",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "でんしゃ",
+        "display": "電車"
+      }
+    ]
+  },
+  {
+    "id": "w077",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "くるま",
+        "display": "車"
+      }
+    ]
+  },
+  {
+    "id": "w078",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "じてんしゃ",
+        "display": "自転車"
+      }
+    ]
+  },
+  {
+    "id": "w079",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "こうえん",
+        "display": "公園"
+      }
+    ]
+  },
+  {
+    "id": "w080",
+    "difficulty": "word",
+    "category": "町・移動",
+    "chunks": [
+      {
+        "kana": "びょういん",
+        "display": "病院"
+      }
+    ]
+  },
+  {
+    "id": "w081",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "がっこう",
+        "display": "学校"
+      }
+    ]
+  },
+  {
+    "id": "w082",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "かいしゃ",
+        "display": "会社"
+      }
+    ]
+  },
+  {
+    "id": "w083",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "しごと",
+        "display": "仕事"
+      }
+    ]
+  },
+  {
+    "id": "w084",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "べんきょう",
+        "display": "勉強"
+      }
+    ]
+  },
+  {
+    "id": "w085",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "かいぎ",
+        "display": "会議"
+      }
+    ]
+  },
+  {
+    "id": "w086",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "しりょう",
+        "display": "資料"
+      }
+    ]
+  },
+  {
+    "id": "w087",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "よてい",
+        "display": "予定"
+      }
+    ]
+  },
+  {
+    "id": "w088",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "れんらく",
+        "display": "連絡"
+      }
+    ]
+  },
+  {
+    "id": "w089",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "やくそく",
+        "display": "約束"
+      }
+    ]
+  },
+  {
+    "id": "w090",
+    "difficulty": "word",
+    "category": "学校・仕事",
+    "chunks": [
+      {
+        "kana": "れんしゅう",
+        "display": "練習"
+      }
+    ]
+  },
+  {
+    "id": "w091",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "げんき",
+        "display": "元気"
+      }
+    ]
+  },
+  {
+    "id": "w092",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "えがお",
+        "display": "笑顔"
+      }
+    ]
+  },
+  {
+    "id": "w093",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "きもち",
+        "display": "気持ち"
+      }
+    ]
+  },
+  {
+    "id": "w094",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "ことば",
+        "display": "言葉"
+      }
+    ]
+  },
+  {
+    "id": "w095",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "こたえ",
+        "display": "答え"
+      }
+    ]
+  },
+  {
+    "id": "w096",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "りゆう",
+        "display": "理由"
+      }
+    ]
+  },
+  {
+    "id": "w097",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "かいもの",
+        "display": "買い物"
+      }
+    ]
+  },
+  {
+    "id": "w098",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "さんぽ",
+        "display": "散歩"
+      }
+    ]
+  },
+  {
+    "id": "w099",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "りょこう",
+        "display": "旅行"
+      }
+    ]
+  },
+  {
+    "id": "w100",
+    "difficulty": "word",
+    "category": "よく使う言葉",
+    "chunks": [
+      {
+        "kana": "しゅみ",
+        "display": "趣味"
+      }
+    ]
+  },
+  {
+    "id": "w101",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "あさって",
+        "display": "明後日"
+      }
+    ]
+  },
+  {
+    "id": "w102",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "おととい",
+        "display": "一昨日"
+      }
+    ]
+  },
+  {
+    "id": "w103",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "ことし",
+        "display": "今年"
+      }
+    ]
+  },
+  {
+    "id": "w104",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "きょねん",
+        "display": "去年"
+      }
+    ]
+  },
+  {
+    "id": "w105",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "らいねん",
+        "display": "来年"
+      }
+    ]
+  },
+  {
+    "id": "w106",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "こんしゅう",
+        "display": "今週"
+      }
+    ]
+  },
+  {
+    "id": "w107",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "らいしゅう",
+        "display": "来週"
+      }
+    ]
+  },
+  {
+    "id": "w108",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "せんしゅう",
+        "display": "先週"
+      }
+    ]
+  },
+  {
+    "id": "w109",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "こんげつ",
+        "display": "今月"
+      }
+    ]
+  },
+  {
+    "id": "w110",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "らいげつ",
+        "display": "来月"
+      }
+    ]
+  },
+  {
+    "id": "w111",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "しゅうまつ",
+        "display": "週末"
+      }
+    ]
+  },
+  {
+    "id": "w112",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "へいじつ",
+        "display": "平日"
+      }
+    ]
+  },
+  {
+    "id": "w113",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "ゆうがた",
+        "display": "夕方"
+      }
+    ]
+  },
+  {
+    "id": "w114",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "よなか",
+        "display": "夜中"
+      }
+    ]
+  },
+  {
+    "id": "w115",
+    "difficulty": "word",
+    "category": "単語・時間",
+    "chunks": [
+      {
+        "kana": "たんじょうび",
+        "display": "誕生日"
+      }
+    ]
+  },
+  {
+    "id": "w116",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "たいよう",
+        "display": "太陽"
+      }
+    ]
+  },
+  {
+    "id": "w117",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "つき",
+        "display": "月"
+      }
+    ]
+  },
+  {
+    "id": "w118",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "ほし",
+        "display": "星"
+      }
+    ]
+  },
+  {
+    "id": "w119",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "くも",
+        "display": "雲"
+      }
+    ]
+  },
+  {
+    "id": "w120",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "にじ",
+        "display": "虹"
+      }
+    ]
+  },
+  {
+    "id": "w121",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "かみなり",
+        "display": "雷"
+      }
+    ]
+  },
+  {
+    "id": "w122",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "きり",
+        "display": "霧"
+      }
+    ]
+  },
+  {
+    "id": "w123",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "いけ",
+        "display": "池"
+      }
+    ]
+  },
+  {
+    "id": "w124",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "みずうみ",
+        "display": "湖"
+      }
+    ]
+  },
+  {
+    "id": "w125",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "しま",
+        "display": "島"
+      }
+    ]
+  },
+  {
+    "id": "w126",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "たに",
+        "display": "谷"
+      }
+    ]
+  },
+  {
+    "id": "w127",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "はやし",
+        "display": "林"
+      }
+    ]
+  },
+  {
+    "id": "w128",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "くさ",
+        "display": "草"
+      }
+    ]
+  },
+  {
+    "id": "w129",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "き",
+        "display": "木"
+      }
+    ]
+  },
+  {
+    "id": "w130",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "はっぱ",
+        "display": "葉っぱ"
+      }
+    ]
+  },
+  {
+    "id": "w131",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "さくら",
+        "display": "桜"
+      }
+    ]
+  },
+  {
+    "id": "w132",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "もみじ",
+        "display": "紅葉"
+      }
+    ]
+  },
+  {
+    "id": "w133",
+    "difficulty": "word",
+    "category": "単語・自然",
+    "chunks": [
+      {
+        "kana": "たけ",
+        "display": "竹"
+      }
+    ]
+  },
+  {
+    "id": "w134",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "うし",
+        "display": "牛"
+      }
+    ]
+  },
+  {
+    "id": "w135",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "うま",
+        "display": "馬"
+      }
+    ]
+  },
+  {
+    "id": "w136",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "ぶた",
+        "display": "豚"
+      }
+    ]
+  },
+  {
+    "id": "w137",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "うさぎ",
+        "display": "うさぎ"
+      }
+    ]
+  },
+  {
+    "id": "w138",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "くま",
+        "display": "熊"
+      }
+    ]
+  },
+  {
+    "id": "w139",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "さる",
+        "display": "猿"
+      }
+    ]
+  },
+  {
+    "id": "w140",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "かめ",
+        "display": "亀"
+      }
+    ]
+  },
+  {
+    "id": "w141",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "かえる",
+        "display": "蛙"
+      }
+    ]
+  },
+  {
+    "id": "w142",
+    "difficulty": "word",
+    "category": "単語・生き物",
+    "chunks": [
+      {
+        "kana": "むし",
+        "display": "虫"
+      }
+    ]
+  },
+  {
+    "id": "w143",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "にく",
+        "display": "肉"
+      }
+    ]
+  },
+  {
+    "id": "w144",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "さかな",
+        "display": "魚料理"
+      }
+    ]
+  },
+  {
+    "id": "w145",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "おにぎり",
+        "display": "おにぎり"
+      }
+    ]
+  },
+  {
+    "id": "w146",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "すし",
+        "display": "寿司"
+      }
+    ]
+  },
+  {
+    "id": "w147",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "うどん",
+        "display": "うどん"
+      }
+    ]
+  },
+  {
+    "id": "w148",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "そば",
+        "display": "そば"
+      }
+    ]
+  },
+  {
+    "id": "w149",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "とうふ",
+        "display": "豆腐"
+      }
+    ]
+  },
+  {
+    "id": "w150",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "なっとう",
+        "display": "納豆"
+      }
+    ]
+  },
+  {
+    "id": "w151",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "つけもの",
+        "display": "漬物"
+      }
+    ]
+  },
+  {
+    "id": "w152",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "だいこん",
+        "display": "大根"
+      }
+    ]
+  },
+  {
+    "id": "w153",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "にんじん",
+        "display": "人参"
+      }
+    ]
+  },
+  {
+    "id": "w154",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "たまねぎ",
+        "display": "玉ねぎ"
+      }
+    ]
+  },
+  {
+    "id": "w155",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "きゅうり",
+        "display": "きゅうり"
+      }
+    ]
+  },
+  {
+    "id": "w156",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "なす",
+        "display": "なす"
+      }
+    ]
+  },
+  {
+    "id": "w157",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "みかん",
+        "display": "みかん"
+      }
+    ]
+  },
+  {
+    "id": "w158",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "いちご",
+        "display": "いちご"
+      }
+    ]
+  },
+  {
+    "id": "w159",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "ぶどう",
+        "display": "ぶどう"
+      }
+    ]
+  },
+  {
+    "id": "w160",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "もも",
+        "display": "桃"
+      }
+    ]
+  },
+  {
+    "id": "w161",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "すいか",
+        "display": "すいか"
+      }
+    ]
+  },
+  {
+    "id": "w162",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "かき",
+        "display": "柿"
+      }
+    ]
+  },
+  {
+    "id": "w163",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "なし",
+        "display": "梨"
+      }
+    ]
+  },
+  {
+    "id": "w164",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "おかし",
+        "display": "お菓子"
+      }
+    ]
+  },
+  {
+    "id": "w165",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "もち",
+        "display": "餅"
+      }
+    ]
+  },
+  {
+    "id": "w166",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "しお",
+        "display": "塩"
+      }
+    ]
+  },
+  {
+    "id": "w167",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "さとう",
+        "display": "砂糖"
+      }
+    ]
+  },
+  {
+    "id": "w168",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "しょうゆ",
+        "display": "醤油"
+      }
+    ]
+  },
+  {
+    "id": "w169",
+    "difficulty": "word",
+    "category": "単語・食べ物",
+    "chunks": [
+      {
+        "kana": "みそ",
+        "display": "味噌"
+      }
+    ]
+  },
+  {
+    "id": "w170",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "あたま",
+        "display": "頭"
+      }
+    ]
+  },
+  {
+    "id": "w171",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "かお",
+        "display": "顔"
+      }
+    ]
+  },
+  {
+    "id": "w172",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "め",
+        "display": "目"
+      }
+    ]
+  },
+  {
+    "id": "w173",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "みみ",
+        "display": "耳"
+      }
+    ]
+  },
+  {
+    "id": "w174",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "はな",
+        "display": "鼻"
+      }
+    ]
+  },
+  {
+    "id": "w175",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "くち",
+        "display": "口"
+      }
+    ]
+  },
+  {
+    "id": "w176",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "て",
+        "display": "手"
+      }
+    ]
+  },
+  {
+    "id": "w177",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "あし",
+        "display": "足"
+      }
+    ]
+  },
+  {
+    "id": "w178",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "ゆび",
+        "display": "指"
+      }
+    ]
+  },
+  {
+    "id": "w179",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "かた",
+        "display": "肩"
+      }
+    ]
+  },
+  {
+    "id": "w180",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "こし",
+        "display": "腰"
+      }
+    ]
+  },
+  {
+    "id": "w181",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "せなか",
+        "display": "背中"
+      }
+    ]
+  },
+  {
+    "id": "w182",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "からだ",
+        "display": "体"
+      }
+    ]
+  },
+  {
+    "id": "w183",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "こころ",
+        "display": "心"
+      }
+    ]
+  },
+  {
+    "id": "w184",
+    "difficulty": "word",
+    "category": "単語・体",
+    "chunks": [
+      {
+        "kana": "くすり",
+        "display": "薬"
+      }
+    ]
+  },
+  {
+    "id": "w185",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "げんかん",
+        "display": "玄関"
+      }
+    ]
+  },
+  {
+    "id": "w186",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "だいどころ",
+        "display": "台所"
+      }
+    ]
+  },
+  {
+    "id": "w187",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "にわ",
+        "display": "庭"
+      }
+    ]
+  },
+  {
+    "id": "w188",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "ふとん",
+        "display": "布団"
+      }
+    ]
+  },
+  {
+    "id": "w189",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "まくら",
+        "display": "枕"
+      }
+    ]
+  },
+  {
+    "id": "w190",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "かがみ",
+        "display": "鏡"
+      }
+    ]
+  },
+  {
+    "id": "w191",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "はさみ",
+        "display": "はさみ"
+      }
+    ]
+  },
+  {
+    "id": "w192",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "えんぴつ",
+        "display": "鉛筆"
+      }
+    ]
+  },
+  {
+    "id": "w193",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "はがき",
+        "display": "はがき"
+      }
+    ]
+  },
+  {
+    "id": "w194",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "きって",
+        "display": "切手"
+      }
+    ]
+  },
+  {
+    "id": "w195",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "さいふ",
+        "display": "財布"
+      }
+    ]
+  },
+  {
+    "id": "w196",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "おかね",
+        "display": "お金"
+      }
+    ]
+  },
+  {
+    "id": "w197",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "めがね",
+        "display": "眼鏡"
+      }
+    ]
+  },
+  {
+    "id": "w198",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "ぼうし",
+        "display": "帽子"
+      }
+    ]
+  },
+  {
+    "id": "w199",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "くつした",
+        "display": "靴下"
+      }
+    ]
+  },
+  {
+    "id": "w200",
+    "difficulty": "word",
+    "category": "単語・暮らし",
+    "chunks": [
+      {
+        "kana": "てぶくろ",
+        "display": "手袋"
+      }
+    ]
+  },
   {
     "id": "e01",
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おはよう", "display": "おはよう" },
-      { "kana": "ございます。", "display": "ございます。" }
+      {
+        "kana": "おはよう",
+        "display": "おはよう"
+      },
+      {
+        "kana": "ございます。",
+        "display": "ございます。"
+      }
     ]
   },
   {
@@ -113,10 +2219,22 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "きょうは", "display": "今日は" },
-      { "kana": "いい", "display": "いい" },
-      { "kana": "てんき", "display": "天気" },
-      { "kana": "ですね。", "display": "ですね。" }
+      {
+        "kana": "きょうは",
+        "display": "今日は"
+      },
+      {
+        "kana": "いい",
+        "display": "いい"
+      },
+      {
+        "kana": "てんき",
+        "display": "天気"
+      },
+      {
+        "kana": "ですね。",
+        "display": "ですね。"
+      }
     ]
   },
   {
@@ -124,8 +2242,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おつかれ", "display": "お疲れ" },
-      { "kana": "さまでした。", "display": "様でした。" }
+      {
+        "kana": "おつかれ",
+        "display": "お疲れ"
+      },
+      {
+        "kana": "さまでした。",
+        "display": "様でした。"
+      }
     ]
   },
   {
@@ -133,9 +2257,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "ちょっと", "display": "ちょっと" },
-      { "kana": "まって", "display": "待って" },
-      { "kana": "ください。", "display": "ください。" }
+      {
+        "kana": "ちょっと",
+        "display": "ちょっと"
+      },
+      {
+        "kana": "まって",
+        "display": "待って"
+      },
+      {
+        "kana": "ください。",
+        "display": "ください。"
+      }
     ]
   },
   {
@@ -143,9 +2276,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "おひる", "display": "お昼" },
-      { "kana": "なに", "display": "何" },
-      { "kana": "たべますか。", "display": "食べますか。" }
+      {
+        "kana": "おひる",
+        "display": "お昼"
+      },
+      {
+        "kana": "なに",
+        "display": "何"
+      },
+      {
+        "kana": "たべますか。",
+        "display": "食べますか。"
+      }
     ]
   },
   {
@@ -153,8 +2295,14 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "ありがとう", "display": "ありがとう" },
-      { "kana": "ございます。", "display": "ございます。" }
+      {
+        "kana": "ありがとう",
+        "display": "ありがとう"
+      },
+      {
+        "kana": "ございます。",
+        "display": "ございます。"
+      }
     ]
   },
   {
@@ -162,9 +2310,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "もうすぐ", "display": "もうすぐ" },
-      { "kana": "えきに", "display": "駅に" },
-      { "kana": "つきます。", "display": "着きます。" }
+      {
+        "kana": "もうすぐ",
+        "display": "もうすぐ"
+      },
+      {
+        "kana": "えきに",
+        "display": "駅に"
+      },
+      {
+        "kana": "つきます。",
+        "display": "着きます。"
+      }
     ]
   },
   {
@@ -172,9 +2329,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "また", "display": "また" },
-      { "kana": "あした", "display": "明日" },
-      { "kana": "あいましょう。", "display": "会いましょう。" }
+      {
+        "kana": "また",
+        "display": "また"
+      },
+      {
+        "kana": "あした",
+        "display": "明日"
+      },
+      {
+        "kana": "あいましょう。",
+        "display": "会いましょう。"
+      }
     ]
   },
   {
@@ -182,9 +2348,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "みずを", "display": "水を" },
-      { "kana": "いっぱい", "display": "一杯" },
-      { "kana": "ください。", "display": "ください。" }
+      {
+        "kana": "みずを",
+        "display": "水を"
+      },
+      {
+        "kana": "いっぱい",
+        "display": "一杯"
+      },
+      {
+        "kana": "ください。",
+        "display": "ください。"
+      }
     ]
   },
   {
@@ -192,9 +2367,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "いま", "display": "今" },
-      { "kana": "いえに", "display": "家に" },
-      { "kana": "かえりました。", "display": "帰りました。" }
+      {
+        "kana": "いま",
+        "display": "今"
+      },
+      {
+        "kana": "いえに",
+        "display": "家に"
+      },
+      {
+        "kana": "かえりました。",
+        "display": "帰りました。"
+      }
     ]
   },
   {
@@ -202,8 +2386,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "こんにちは。", "display": "こんにちは。" },
-      { "kana": "おげんきですか。", "display": "お元気ですか。" }
+      {
+        "kana": "こんにちは。",
+        "display": "こんにちは。"
+      },
+      {
+        "kana": "おげんきですか。",
+        "display": "お元気ですか。"
+      }
     ]
   },
   {
@@ -211,10 +2401,22 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "こんばんは。", "display": "こんばんは。" },
-      { "kana": "きょうは", "display": "今日は" },
-      { "kana": "さむかった", "display": "寒かった" },
-      { "kana": "ですね。", "display": "ですね。" }
+      {
+        "kana": "こんばんは。",
+        "display": "こんばんは。"
+      },
+      {
+        "kana": "きょうは",
+        "display": "今日は"
+      },
+      {
+        "kana": "さむかった",
+        "display": "寒かった"
+      },
+      {
+        "kana": "ですね。",
+        "display": "ですね。"
+      }
     ]
   },
   {
@@ -222,9 +2424,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "いってきます。", "display": "いってきます。" },
-      { "kana": "きをつけて", "display": "気をつけて" },
-      { "kana": "ください。", "display": "ください。" }
+      {
+        "kana": "いってきます。",
+        "display": "いってきます。"
+      },
+      {
+        "kana": "きをつけて",
+        "display": "気をつけて"
+      },
+      {
+        "kana": "ください。",
+        "display": "ください。"
+      }
     ]
   },
   {
@@ -232,8 +2443,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "ただいま。", "display": "ただいま。" },
-      { "kana": "おかえりなさい。", "display": "おかえりなさい。" }
+      {
+        "kana": "ただいま。",
+        "display": "ただいま。"
+      },
+      {
+        "kana": "おかえりなさい。",
+        "display": "おかえりなさい。"
+      }
     ]
   },
   {
@@ -241,8 +2458,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "いただきます。", "display": "いただきます。" },
-      { "kana": "ごちそうさまでした。", "display": "ごちそうさまでした。" }
+      {
+        "kana": "いただきます。",
+        "display": "いただきます。"
+      },
+      {
+        "kana": "ごちそうさまでした。",
+        "display": "ごちそうさまでした。"
+      }
     ]
   },
   {
@@ -250,9 +2473,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おやすみなさい。", "display": "おやすみなさい。" },
-      { "kana": "また", "display": "また" },
-      { "kana": "あした。", "display": "明日。" }
+      {
+        "kana": "おやすみなさい。",
+        "display": "おやすみなさい。"
+      },
+      {
+        "kana": "また",
+        "display": "また"
+      },
+      {
+        "kana": "あした。",
+        "display": "明日。"
+      }
     ]
   },
   {
@@ -260,8 +2492,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "よろしく", "display": "よろしく" },
-      { "kana": "おねがいします。", "display": "お願いします。" }
+      {
+        "kana": "よろしく",
+        "display": "よろしく"
+      },
+      {
+        "kana": "おねがいします。",
+        "display": "お願いします。"
+      }
     ]
   },
   {
@@ -269,8 +2507,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おさきに", "display": "お先に" },
-      { "kana": "しつれいします。", "display": "失礼します。" }
+      {
+        "kana": "おさきに",
+        "display": "お先に"
+      },
+      {
+        "kana": "しつれいします。",
+        "display": "失礼します。"
+      }
     ]
   },
   {
@@ -278,9 +2522,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "しつれいします。", "display": "失礼します。" },
-      { "kana": "すこし", "display": "少し" },
-      { "kana": "よろしいですか。", "display": "よろしいですか。" }
+      {
+        "kana": "しつれいします。",
+        "display": "失礼します。"
+      },
+      {
+        "kana": "すこし",
+        "display": "少し"
+      },
+      {
+        "kana": "よろしいですか。",
+        "display": "よろしいですか。"
+      }
     ]
   },
   {
@@ -288,8 +2541,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "すみません、", "display": "すみません、" },
-      { "kana": "ありがとうございました。", "display": "ありがとうございました。" }
+      {
+        "kana": "すみません、",
+        "display": "すみません、"
+      },
+      {
+        "kana": "ありがとうございました。",
+        "display": "ありがとうございました。"
+      }
     ]
   },
   {
@@ -297,8 +2556,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おひさしぶりです。", "display": "お久しぶりです。" },
-      { "kana": "おげんきでしたか。", "display": "お元気でしたか。" }
+      {
+        "kana": "おひさしぶりです。",
+        "display": "お久しぶりです。"
+      },
+      {
+        "kana": "おげんきでしたか。",
+        "display": "お元気でしたか。"
+      }
     ]
   },
   {
@@ -306,9 +2571,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "いつも", "display": "いつも" },
-      { "kana": "ありがとう", "display": "ありがとう" },
-      { "kana": "ございます。", "display": "ございます。" }
+      {
+        "kana": "いつも",
+        "display": "いつも"
+      },
+      {
+        "kana": "ありがとう",
+        "display": "ありがとう"
+      },
+      {
+        "kana": "ございます。",
+        "display": "ございます。"
+      }
     ]
   },
   {
@@ -316,8 +2590,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おきをつけて", "display": "お気をつけて" },
-      { "kana": "おかえりください。", "display": "お帰りください。" }
+      {
+        "kana": "おきをつけて",
+        "display": "お気をつけて"
+      },
+      {
+        "kana": "おかえりください。",
+        "display": "お帰りください。"
+      }
     ]
   },
   {
@@ -325,8 +2605,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "こちらこそ、", "display": "こちらこそ、" },
-      { "kana": "ありがとうございます。", "display": "ありがとうございます。" }
+      {
+        "kana": "こちらこそ、",
+        "display": "こちらこそ、"
+      },
+      {
+        "kana": "ありがとうございます。",
+        "display": "ありがとうございます。"
+      }
     ]
   },
   {
@@ -334,8 +2620,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おまたせして", "display": "お待たせして" },
-      { "kana": "すみません。", "display": "すみません。" }
+      {
+        "kana": "おまたせして",
+        "display": "お待たせして"
+      },
+      {
+        "kana": "すみません。",
+        "display": "すみません。"
+      }
     ]
   },
   {
@@ -343,9 +2635,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "はじめまして。", "display": "はじめまして。" },
-      { "kana": "よろしく", "display": "よろしく" },
-      { "kana": "おねがいします。", "display": "お願いします。" }
+      {
+        "kana": "はじめまして。",
+        "display": "はじめまして。"
+      },
+      {
+        "kana": "よろしく",
+        "display": "よろしく"
+      },
+      {
+        "kana": "おねがいします。",
+        "display": "お願いします。"
+      }
     ]
   },
   {
@@ -353,8 +2654,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おじゃまします。", "display": "お邪魔します。" },
-      { "kana": "おじゃましました。", "display": "お邪魔しました。" }
+      {
+        "kana": "おじゃまします。",
+        "display": "お邪魔します。"
+      },
+      {
+        "kana": "おじゃましました。",
+        "display": "お邪魔しました。"
+      }
     ]
   },
   {
@@ -362,8 +2669,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "ごめんなさい。", "display": "ごめんなさい。" },
-      { "kana": "きをつけます。", "display": "気をつけます。" }
+      {
+        "kana": "ごめんなさい。",
+        "display": "ごめんなさい。"
+      },
+      {
+        "kana": "きをつけます。",
+        "display": "気をつけます。"
+      }
     ]
   },
   {
@@ -371,8 +2684,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "おめでとうございます。", "display": "おめでとうございます。" },
-      { "kana": "よかったですね。", "display": "よかったですね。" }
+      {
+        "kana": "おめでとうございます。",
+        "display": "おめでとうございます。"
+      },
+      {
+        "kana": "よかったですね。",
+        "display": "よかったですね。"
+      }
     ]
   },
   {
@@ -380,9 +2699,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "どうぞ、", "display": "どうぞ、" },
-      { "kana": "こちらへ", "display": "こちらへ" },
-      { "kana": "おはいりください。", "display": "お入りください。" }
+      {
+        "kana": "どうぞ、",
+        "display": "どうぞ、"
+      },
+      {
+        "kana": "こちらへ",
+        "display": "こちらへ"
+      },
+      {
+        "kana": "おはいりください。",
+        "display": "お入りください。"
+      }
     ]
   },
   {
@@ -390,9 +2718,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "もうすぐ", "display": "もうすぐ" },
-      { "kana": "あめが", "display": "雨が" },
-      { "kana": "ふりそうですね。", "display": "降りそうですね。" }
+      {
+        "kana": "もうすぐ",
+        "display": "もうすぐ"
+      },
+      {
+        "kana": "あめが",
+        "display": "雨が"
+      },
+      {
+        "kana": "ふりそうですね。",
+        "display": "降りそうですね。"
+      }
     ]
   },
   {
@@ -400,9 +2737,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "きょうは", "display": "今日は" },
-      { "kana": "とても", "display": "とても" },
-      { "kana": "あたたかいですね。", "display": "暖かいですね。" }
+      {
+        "kana": "きょうは",
+        "display": "今日は"
+      },
+      {
+        "kana": "とても",
+        "display": "とても"
+      },
+      {
+        "kana": "あたたかいですね。",
+        "display": "暖かいですね。"
+      }
     ]
   },
   {
@@ -410,9 +2756,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "きょうも", "display": "今日も" },
-      { "kana": "いちにち", "display": "一日" },
-      { "kana": "おつかれさまでした。", "display": "お疲れ様でした。" }
+      {
+        "kana": "きょうも",
+        "display": "今日も"
+      },
+      {
+        "kana": "いちにち",
+        "display": "一日"
+      },
+      {
+        "kana": "おつかれさまでした。",
+        "display": "お疲れ様でした。"
+      }
     ]
   },
   {
@@ -420,9 +2775,18 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "あしたも", "display": "明日も" },
-      { "kana": "よろしく", "display": "よろしく" },
-      { "kana": "おねがいします。", "display": "お願いします。" }
+      {
+        "kana": "あしたも",
+        "display": "明日も"
+      },
+      {
+        "kana": "よろしく",
+        "display": "よろしく"
+      },
+      {
+        "kana": "おねがいします。",
+        "display": "お願いします。"
+      }
     ]
   },
   {
@@ -430,9 +2794,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "すこし", "display": "少し" },
-      { "kana": "やすんでから", "display": "休んでから" },
-      { "kana": "はじめましょう。", "display": "始めましょう。" }
+      {
+        "kana": "すこし",
+        "display": "少し"
+      },
+      {
+        "kana": "やすんでから",
+        "display": "休んでから"
+      },
+      {
+        "kana": "はじめましょう。",
+        "display": "始めましょう。"
+      }
     ]
   },
   {
@@ -440,8 +2813,14 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "おちゃを", "display": "お茶を" },
-      { "kana": "いれますね。", "display": "いれますね。" }
+      {
+        "kana": "おちゃを",
+        "display": "お茶を"
+      },
+      {
+        "kana": "いれますね。",
+        "display": "いれますね。"
+      }
     ]
   },
   {
@@ -449,8 +2828,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "ゆっくり", "display": "ゆっくり" },
-      { "kana": "やすんでください。", "display": "休んでください。" }
+      {
+        "kana": "ゆっくり",
+        "display": "ゆっくり"
+      },
+      {
+        "kana": "やすんでください。",
+        "display": "休んでください。"
+      }
     ]
   },
   {
@@ -458,8 +2843,14 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "わかりました。", "display": "分かりました。" },
-      { "kana": "ありがとうございます。", "display": "ありがとうございます。" }
+      {
+        "kana": "わかりました。",
+        "display": "分かりました。"
+      },
+      {
+        "kana": "ありがとうございます。",
+        "display": "ありがとうございます。"
+      }
     ]
   },
   {
@@ -467,9 +2858,18 @@
     "difficulty": "easy",
     "category": "日常",
     "chunks": [
-      { "kana": "もしよければ、", "display": "もしよければ、" },
-      { "kana": "いっしょに", "display": "一緒に" },
-      { "kana": "どうぞ。", "display": "どうぞ。" }
+      {
+        "kana": "もしよければ、",
+        "display": "もしよければ、"
+      },
+      {
+        "kana": "いっしょに",
+        "display": "一緒に"
+      },
+      {
+        "kana": "どうぞ。",
+        "display": "どうぞ。"
+      }
     ]
   },
   {
@@ -477,8 +2877,14 @@
     "difficulty": "easy",
     "category": "あいさつ",
     "chunks": [
-      { "kana": "また", "display": "また" },
-      { "kana": "おはなししましょう。", "display": "お話ししましょう。" }
+      {
+        "kana": "また",
+        "display": "また"
+      },
+      {
+        "kana": "おはなししましょう。",
+        "display": "お話ししましょう。"
+      }
     ]
   },
   {
@@ -486,10 +2892,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "しゅうまつは", "display": "週末は" },
-      { "kana": "どこかに", "display": "どこかに" },
-      { "kana": "でかける", "display": "出かける" },
-      { "kana": "よていですか。", "display": "予定ですか。" }
+      {
+        "kana": "しゅうまつは",
+        "display": "週末は"
+      },
+      {
+        "kana": "どこかに",
+        "display": "どこかに"
+      },
+      {
+        "kana": "でかける",
+        "display": "出かける"
+      },
+      {
+        "kana": "よていですか。",
+        "display": "予定ですか。"
+      }
     ]
   },
   {
@@ -497,12 +2915,30 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "あしたの", "display": "明日の" },
-      { "kana": "かいぎは", "display": "会議は" },
-      { "kana": "ごぜん", "display": "午前" },
-      { "kana": "じゅう", "display": "10" },
-      { "kana": "じから", "display": "時から" },
-      { "kana": "はじまります。", "display": "始まります。" }
+      {
+        "kana": "あしたの",
+        "display": "明日の"
+      },
+      {
+        "kana": "かいぎは",
+        "display": "会議は"
+      },
+      {
+        "kana": "ごぜん",
+        "display": "午前"
+      },
+      {
+        "kana": "じゅう",
+        "display": "10"
+      },
+      {
+        "kana": "じから",
+        "display": "時から"
+      },
+      {
+        "kana": "はじまります。",
+        "display": "始まります。"
+      }
     ]
   },
   {
@@ -510,11 +2946,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "さっきの", "display": "さっきの" },
-      { "kana": "はなし、", "display": "話、" },
-      { "kana": "もういちど", "display": "もう一度" },
-      { "kana": "おしえて", "display": "教えて" },
-      { "kana": "もらえますか。", "display": "もらえますか。" }
+      {
+        "kana": "さっきの",
+        "display": "さっきの"
+      },
+      {
+        "kana": "はなし、",
+        "display": "話、"
+      },
+      {
+        "kana": "もういちど",
+        "display": "もう一度"
+      },
+      {
+        "kana": "おしえて",
+        "display": "教えて"
+      },
+      {
+        "kana": "もらえますか。",
+        "display": "もらえますか。"
+      }
     ]
   },
   {
@@ -522,11 +2973,26 @@
     "difficulty": "normal",
     "category": "お店・食事",
     "chunks": [
-      { "kana": "あたらしく", "display": "新しく" },
-      { "kana": "できた", "display": "できた" },
-      { "kana": "かふぇ", "display": "カフェ" },
-      { "kana": "に", "display": "に" },
-      { "kana": "いってみませんか。", "display": "行ってみませんか。" }
+      {
+        "kana": "あたらしく",
+        "display": "新しく"
+      },
+      {
+        "kana": "できた",
+        "display": "できた"
+      },
+      {
+        "kana": "かふぇ",
+        "display": "カフェ"
+      },
+      {
+        "kana": "に",
+        "display": "に"
+      },
+      {
+        "kana": "いってみませんか。",
+        "display": "行ってみませんか。"
+      }
     ]
   },
   {
@@ -534,10 +3000,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "さいきん", "display": "最近" },
-      { "kana": "よるが", "display": "夜が" },
-      { "kana": "さむく", "display": "寒く" },
-      { "kana": "なってきましたね。", "display": "なってきましたね。" }
+      {
+        "kana": "さいきん",
+        "display": "最近"
+      },
+      {
+        "kana": "よるが",
+        "display": "夜が"
+      },
+      {
+        "kana": "さむく",
+        "display": "寒く"
+      },
+      {
+        "kana": "なってきましたね。",
+        "display": "なってきましたね。"
+      }
     ]
   },
   {
@@ -545,10 +3023,22 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "れんらくが", "display": "連絡が" },
-      { "kana": "おくれて", "display": "遅れて" },
-      { "kana": "すみません。", "display": "すみません。" },
-      { "kana": "かくにんします。", "display": "確認します。" }
+      {
+        "kana": "れんらくが",
+        "display": "連絡が"
+      },
+      {
+        "kana": "おくれて",
+        "display": "遅れて"
+      },
+      {
+        "kana": "すみません。",
+        "display": "すみません。"
+      },
+      {
+        "kana": "かくにんします。",
+        "display": "確認します。"
+      }
     ]
   },
   {
@@ -556,11 +3046,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "かえりに", "display": "帰りに" },
-      { "kana": "すーぱー", "display": "スーパー" },
-      { "kana": "で", "display": "で" },
-      { "kana": "ぎゅうにゅうを", "display": "牛乳を" },
-      { "kana": "かってきます。", "display": "買ってきます。" }
+      {
+        "kana": "かえりに",
+        "display": "帰りに"
+      },
+      {
+        "kana": "すーぱー",
+        "display": "スーパー"
+      },
+      {
+        "kana": "で",
+        "display": "で"
+      },
+      {
+        "kana": "ぎゅうにゅうを",
+        "display": "牛乳を"
+      },
+      {
+        "kana": "かってきます。",
+        "display": "買ってきます。"
+      }
     ]
   },
   {
@@ -568,10 +3073,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "この", "display": "この" },
-      { "kana": "えいがは", "display": "映画は" },
-      { "kana": "おもしろいと", "display": "面白いと" },
-      { "kana": "ききました。", "display": "聞きました。" }
+      {
+        "kana": "この",
+        "display": "この"
+      },
+      {
+        "kana": "えいがは",
+        "display": "映画は"
+      },
+      {
+        "kana": "おもしろいと",
+        "display": "面白いと"
+      },
+      {
+        "kana": "ききました。",
+        "display": "聞きました。"
+      }
     ]
   },
   {
@@ -579,10 +3096,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "でかける", "display": "出かける" },
-      { "kana": "じゅんびが", "display": "準備が" },
-      { "kana": "できたので、", "display": "できたので、" },
-      { "kana": "しゅっぱつします。", "display": "出発します。" }
+      {
+        "kana": "でかける",
+        "display": "出かける"
+      },
+      {
+        "kana": "じゅんびが",
+        "display": "準備が"
+      },
+      {
+        "kana": "できたので、",
+        "display": "できたので、"
+      },
+      {
+        "kana": "しゅっぱつします。",
+        "display": "出発します。"
+      }
     ]
   },
   {
@@ -590,10 +3119,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "てつだって", "display": "手伝って" },
-      { "kana": "くれて", "display": "くれて" },
-      { "kana": "ほんとうに", "display": "本当に" },
-      { "kana": "たすかりました。", "display": "助かりました。" }
+      {
+        "kana": "てつだって",
+        "display": "手伝って"
+      },
+      {
+        "kana": "くれて",
+        "display": "くれて"
+      },
+      {
+        "kana": "ほんとうに",
+        "display": "本当に"
+      },
+      {
+        "kana": "たすかりました。",
+        "display": "助かりました。"
+      }
     ]
   },
   {
@@ -601,11 +3142,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "きのうは", "display": "昨日は" },
-      { "kana": "よく", "display": "よく" },
-      { "kana": "ねむれましたか。", "display": "眠れましたか。" },
-      { "kana": "すこし", "display": "少し" },
-      { "kana": "つかれていませんか。", "display": "疲れていませんか。" }
+      {
+        "kana": "きのうは",
+        "display": "昨日は"
+      },
+      {
+        "kana": "よく",
+        "display": "よく"
+      },
+      {
+        "kana": "ねむれましたか。",
+        "display": "眠れましたか。"
+      },
+      {
+        "kana": "すこし",
+        "display": "少し"
+      },
+      {
+        "kana": "つかれていませんか。",
+        "display": "疲れていませんか。"
+      }
     ]
   },
   {
@@ -613,11 +3169,26 @@
     "difficulty": "normal",
     "category": "お店・食事",
     "chunks": [
-      { "kana": "ばんごはんは", "display": "晩ご飯は" },
-      { "kana": "かれー", "display": "カレー" },
-      { "kana": "に", "display": "に" },
-      { "kana": "しようと", "display": "しようと" },
-      { "kana": "おもっています。", "display": "思っています。" }
+      {
+        "kana": "ばんごはんは",
+        "display": "晩ご飯は"
+      },
+      {
+        "kana": "かれー",
+        "display": "カレー"
+      },
+      {
+        "kana": "に",
+        "display": "に"
+      },
+      {
+        "kana": "しようと",
+        "display": "しようと"
+      },
+      {
+        "kana": "おもっています。",
+        "display": "思っています。"
+      }
     ]
   },
   {
@@ -625,11 +3196,26 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "きょうの", "display": "今日の" },
-      { "kana": "ゆうがたまでに", "display": "夕方までに" },
-      { "kana": "めーる", "display": "メール" },
-      { "kana": "を", "display": "を" },
-      { "kana": "おくりますね。", "display": "送りますね。" }
+      {
+        "kana": "きょうの",
+        "display": "今日の"
+      },
+      {
+        "kana": "ゆうがたまでに",
+        "display": "夕方までに"
+      },
+      {
+        "kana": "めーる",
+        "display": "メール"
+      },
+      {
+        "kana": "を",
+        "display": "を"
+      },
+      {
+        "kana": "おくりますね。",
+        "display": "送りますね。"
+      }
     ]
   },
   {
@@ -637,10 +3223,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "こんしゅうは", "display": "今週は" },
-      { "kana": "いそがしかったので、", "display": "忙しかったので、" },
-      { "kana": "ゆっくり", "display": "ゆっくり" },
-      { "kana": "やすみたいです。", "display": "休みたいです。" }
+      {
+        "kana": "こんしゅうは",
+        "display": "今週は"
+      },
+      {
+        "kana": "いそがしかったので、",
+        "display": "忙しかったので、"
+      },
+      {
+        "kana": "ゆっくり",
+        "display": "ゆっくり"
+      },
+      {
+        "kana": "やすみたいです。",
+        "display": "休みたいです。"
+      }
     ]
   },
   {
@@ -648,13 +3246,34 @@
     "difficulty": "normal",
     "category": "お店・食事",
     "chunks": [
-      { "kana": "あそこの", "display": "あそこの" },
-      { "kana": "ぱんや", "display": "パン屋" },
-      { "kana": "は", "display": "は" },
-      { "kana": "あさ", "display": "朝" },
-      { "kana": "はち", "display": "8" },
-      { "kana": "じから", "display": "時から" },
-      { "kana": "あいています。", "display": "開いています。" }
+      {
+        "kana": "あそこの",
+        "display": "あそこの"
+      },
+      {
+        "kana": "ぱんや",
+        "display": "パン屋"
+      },
+      {
+        "kana": "は",
+        "display": "は"
+      },
+      {
+        "kana": "あさ",
+        "display": "朝"
+      },
+      {
+        "kana": "はち",
+        "display": "8"
+      },
+      {
+        "kana": "じから",
+        "display": "時から"
+      },
+      {
+        "kana": "あいています。",
+        "display": "開いています。"
+      }
     ]
   },
   {
@@ -662,10 +3281,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "かさ", "display": "傘" },
-      { "kana": "を", "display": "を" },
-      { "kana": "もっていったほうが", "display": "持っていったほうが" },
-      { "kana": "いいかもしれませんね。", "display": "いいかもしれませんね。" }
+      {
+        "kana": "かさ",
+        "display": "傘"
+      },
+      {
+        "kana": "を",
+        "display": "を"
+      },
+      {
+        "kana": "もっていったほうが",
+        "display": "持っていったほうが"
+      },
+      {
+        "kana": "いいかもしれませんね。",
+        "display": "いいかもしれませんね。"
+      }
     ]
   },
   {
@@ -673,11 +3304,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "その", "display": "その" },
-      { "kana": "しゃしん、", "display": "写真、" },
-      { "kana": "とても", "display": "とても" },
-      { "kana": "きれいに", "display": "きれいに" },
-      { "kana": "とれていますね。", "display": "撮れていますね。" }
+      {
+        "kana": "その",
+        "display": "その"
+      },
+      {
+        "kana": "しゃしん、",
+        "display": "写真、"
+      },
+      {
+        "kana": "とても",
+        "display": "とても"
+      },
+      {
+        "kana": "きれいに",
+        "display": "きれいに"
+      },
+      {
+        "kana": "とれていますね。",
+        "display": "撮れていますね。"
+      }
     ]
   },
   {
@@ -685,11 +3331,26 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "でんわ", "display": "電話" },
-      { "kana": "に", "display": "に" },
-      { "kana": "でられず", "display": "出られず" },
-      { "kana": "すみません。", "display": "すみません。" },
-      { "kana": "おりかえします。", "display": "折り返します。" }
+      {
+        "kana": "でんわ",
+        "display": "電話"
+      },
+      {
+        "kana": "に",
+        "display": "に"
+      },
+      {
+        "kana": "でられず",
+        "display": "出られず"
+      },
+      {
+        "kana": "すみません。",
+        "display": "すみません。"
+      },
+      {
+        "kana": "おりかえします。",
+        "display": "折り返します。"
+      }
     ]
   },
   {
@@ -697,11 +3358,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "らいしゅうの", "display": "来週の" },
-      { "kana": "にちようびに", "display": "日曜日に" },
-      { "kana": "かぞくで", "display": "家族で" },
-      { "kana": "こうえんへ", "display": "公園へ" },
-      { "kana": "いきます。", "display": "行きます。" }
+      {
+        "kana": "らいしゅうの",
+        "display": "来週の"
+      },
+      {
+        "kana": "にちようびに",
+        "display": "日曜日に"
+      },
+      {
+        "kana": "かぞくで",
+        "display": "家族で"
+      },
+      {
+        "kana": "こうえんへ",
+        "display": "公園へ"
+      },
+      {
+        "kana": "いきます。",
+        "display": "行きます。"
+      }
     ]
   },
   {
@@ -709,11 +3385,26 @@
     "difficulty": "normal",
     "category": "お店・食事",
     "chunks": [
-      { "kana": "こーひー", "display": "コーヒー" },
-      { "kana": "と", "display": "と" },
-      { "kana": "こうちゃ、", "display": "紅茶、" },
-      { "kana": "どちらが", "display": "どちらが" },
-      { "kana": "いいですか。", "display": "いいですか。" }
+      {
+        "kana": "こーひー",
+        "display": "コーヒー"
+      },
+      {
+        "kana": "と",
+        "display": "と"
+      },
+      {
+        "kana": "こうちゃ、",
+        "display": "紅茶、"
+      },
+      {
+        "kana": "どちらが",
+        "display": "どちらが"
+      },
+      {
+        "kana": "いいですか。",
+        "display": "いいですか。"
+      }
     ]
   },
   {
@@ -721,11 +3412,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "きょうは", "display": "今日は" },
-      { "kana": "みちが", "display": "道が" },
-      { "kana": "こんでいたので", "display": "混んでいたので" },
-      { "kana": "すこし", "display": "少し" },
-      { "kana": "おくれました。", "display": "遅れました。" }
+      {
+        "kana": "きょうは",
+        "display": "今日は"
+      },
+      {
+        "kana": "みちが",
+        "display": "道が"
+      },
+      {
+        "kana": "こんでいたので",
+        "display": "混んでいたので"
+      },
+      {
+        "kana": "すこし",
+        "display": "少し"
+      },
+      {
+        "kana": "おくれました。",
+        "display": "遅れました。"
+      }
     ]
   },
   {
@@ -733,10 +3439,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "へやの", "display": "部屋の" },
-      { "kana": "そうじが", "display": "掃除が" },
-      { "kana": "おわって、", "display": "終わって、" },
-      { "kana": "すっきりしました。", "display": "すっきりしました。" }
+      {
+        "kana": "へやの",
+        "display": "部屋の"
+      },
+      {
+        "kana": "そうじが",
+        "display": "掃除が"
+      },
+      {
+        "kana": "おわって、",
+        "display": "終わって、"
+      },
+      {
+        "kana": "すっきりしました。",
+        "display": "すっきりしました。"
+      }
     ]
   },
   {
@@ -744,10 +3462,22 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "この", "display": "この" },
-      { "kana": "しりょうは", "display": "資料は" },
-      { "kana": "あしたまでに", "display": "明日までに" },
-      { "kana": "よんでおきます。", "display": "読んでおきます。" }
+      {
+        "kana": "この",
+        "display": "この"
+      },
+      {
+        "kana": "しりょうは",
+        "display": "資料は"
+      },
+      {
+        "kana": "あしたまでに",
+        "display": "明日までに"
+      },
+      {
+        "kana": "よんでおきます。",
+        "display": "読んでおきます。"
+      }
     ]
   },
   {
@@ -755,11 +3485,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "まどを", "display": "窓を" },
-      { "kana": "あけたら", "display": "開けたら" },
-      { "kana": "すずしい", "display": "涼しい" },
-      { "kana": "かぜが", "display": "風が" },
-      { "kana": "はいってきました。", "display": "入ってきました。" }
+      {
+        "kana": "まどを",
+        "display": "窓を"
+      },
+      {
+        "kana": "あけたら",
+        "display": "開けたら"
+      },
+      {
+        "kana": "すずしい",
+        "display": "涼しい"
+      },
+      {
+        "kana": "かぜが",
+        "display": "風が"
+      },
+      {
+        "kana": "はいってきました。",
+        "display": "入ってきました。"
+      }
     ]
   },
   {
@@ -767,11 +3512,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "じぶんの", "display": "自分の" },
-      { "kana": "ぺーす", "display": "ペース" },
-      { "kana": "で", "display": "で" },
-      { "kana": "れんしゅうするのが", "display": "練習するのが" },
-      { "kana": "いちばんです。", "display": "一番です。" }
+      {
+        "kana": "じぶんの",
+        "display": "自分の"
+      },
+      {
+        "kana": "ぺーす",
+        "display": "ペース"
+      },
+      {
+        "kana": "で",
+        "display": "で"
+      },
+      {
+        "kana": "れんしゅうするのが",
+        "display": "練習するのが"
+      },
+      {
+        "kana": "いちばんです。",
+        "display": "一番です。"
+      }
     ]
   },
   {
@@ -779,10 +3539,22 @@
     "difficulty": "normal",
     "category": "お店・食事",
     "chunks": [
-      { "kana": "おかいけいは", "display": "お会計は" },
-      { "kana": "ご", "display": "5" },
-      { "kana": "ひゃくえんに", "display": "百円に" },
-      { "kana": "なります。", "display": "なります。" }
+      {
+        "kana": "おかいけいは",
+        "display": "お会計は"
+      },
+      {
+        "kana": "ご",
+        "display": "5"
+      },
+      {
+        "kana": "ひゃくえんに",
+        "display": "百円に"
+      },
+      {
+        "kana": "なります。",
+        "display": "なります。"
+      }
     ]
   },
   {
@@ -790,11 +3562,26 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "あしたは", "display": "明日は" },
-      { "kana": "はやく", "display": "早く" },
-      { "kana": "おきるので、", "display": "起きるので、" },
-      { "kana": "もう", "display": "もう" },
-      { "kana": "ねますね。", "display": "寝ますね。" }
+      {
+        "kana": "あしたは",
+        "display": "明日は"
+      },
+      {
+        "kana": "はやく",
+        "display": "早く"
+      },
+      {
+        "kana": "おきるので、",
+        "display": "起きるので、"
+      },
+      {
+        "kana": "もう",
+        "display": "もう"
+      },
+      {
+        "kana": "ねますね。",
+        "display": "寝ますね。"
+      }
     ]
   },
   {
@@ -802,10 +3589,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "さいきん", "display": "最近" },
-      { "kana": "よんでいる", "display": "読んでいる" },
-      { "kana": "ほんが", "display": "本が" },
-      { "kana": "おもしろいです。", "display": "面白いです。" }
+      {
+        "kana": "さいきん",
+        "display": "最近"
+      },
+      {
+        "kana": "よんでいる",
+        "display": "読んでいる"
+      },
+      {
+        "kana": "ほんが",
+        "display": "本が"
+      },
+      {
+        "kana": "おもしろいです。",
+        "display": "面白いです。"
+      }
     ]
   },
   {
@@ -813,11 +3612,26 @@
     "difficulty": "normal",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "ちかくの", "display": "近くの" },
-      { "kana": "えきまで", "display": "駅まで" },
-      { "kana": "じてんしゃで", "display": "自転車で" },
-      { "kana": "じゅう", "display": "10" },
-      { "kana": "ぷんくらいです。", "display": "分くらいです。" }
+      {
+        "kana": "ちかくの",
+        "display": "近くの"
+      },
+      {
+        "kana": "えきまで",
+        "display": "駅まで"
+      },
+      {
+        "kana": "じてんしゃで",
+        "display": "自転車で"
+      },
+      {
+        "kana": "じゅう",
+        "display": "10"
+      },
+      {
+        "kana": "ぷんくらいです。",
+        "display": "分くらいです。"
+      }
     ]
   },
   {
@@ -825,10 +3639,22 @@
     "difficulty": "normal",
     "category": "日常",
     "chunks": [
-      { "kana": "わからないことが", "display": "分からないことが" },
-      { "kana": "あったら、", "display": "あったら、" },
-      { "kana": "きがるに", "display": "気軽に" },
-      { "kana": "きいてください。", "display": "聞いてください。" }
+      {
+        "kana": "わからないことが",
+        "display": "分からないことが"
+      },
+      {
+        "kana": "あったら、",
+        "display": "あったら、"
+      },
+      {
+        "kana": "きがるに",
+        "display": "気軽に"
+      },
+      {
+        "kana": "きいてください。",
+        "display": "聞いてください。"
+      }
     ]
   },
   {
@@ -836,12 +3662,30 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "おいそがしい", "display": "お忙しい" },
-      { "kana": "ところ", "display": "ところ" },
-      { "kana": "きょうしゅくですが、", "display": "恐縮ですが、" },
-      { "kana": "しりょうの", "display": "資料の" },
-      { "kana": "ごかくにんを", "display": "ご確認を" },
-      { "kana": "おねがいします。", "display": "お願いします。" }
+      {
+        "kana": "おいそがしい",
+        "display": "お忙しい"
+      },
+      {
+        "kana": "ところ",
+        "display": "ところ"
+      },
+      {
+        "kana": "きょうしゅくですが、",
+        "display": "恐縮ですが、"
+      },
+      {
+        "kana": "しりょうの",
+        "display": "資料の"
+      },
+      {
+        "kana": "ごかくにんを",
+        "display": "ご確認を"
+      },
+      {
+        "kana": "おねがいします。",
+        "display": "お願いします。"
+      }
     ]
   },
   {
@@ -849,13 +3693,34 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "さきほどの", "display": "先ほどの" },
-      { "kana": "ごしつもんに", "display": "ご質問に" },
-      { "kana": "つきましては、", "display": "つきましては、" },
-      { "kana": "ごじつ", "display": "後日" },
-      { "kana": "めーる", "display": "メール" },
-      { "kana": "で", "display": "で" },
-      { "kana": "おへんじします。", "display": "お返事します。" }
+      {
+        "kana": "さきほどの",
+        "display": "先ほどの"
+      },
+      {
+        "kana": "ごしつもんに",
+        "display": "ご質問に"
+      },
+      {
+        "kana": "つきましては、",
+        "display": "つきましては、"
+      },
+      {
+        "kana": "ごじつ",
+        "display": "後日"
+      },
+      {
+        "kana": "めーる",
+        "display": "メール"
+      },
+      {
+        "kana": "で",
+        "display": "で"
+      },
+      {
+        "kana": "おへんじします。",
+        "display": "お返事します。"
+      }
     ]
   },
   {
@@ -863,13 +3728,34 @@
     "difficulty": "hard",
     "category": "日常",
     "chunks": [
-      { "kana": "でんしゃが", "display": "電車が" },
-      { "kana": "すこし", "display": "少し" },
-      { "kana": "おくれている", "display": "遅れている" },
-      { "kana": "ようなので、", "display": "ようなので、" },
-      { "kana": "じゅっ", "display": "10" },
-      { "kana": "ぷんほど", "display": "分ほど" },
-      { "kana": "おそくなります。", "display": "遅くなります。" }
+      {
+        "kana": "でんしゃが",
+        "display": "電車が"
+      },
+      {
+        "kana": "すこし",
+        "display": "少し"
+      },
+      {
+        "kana": "おくれている",
+        "display": "遅れている"
+      },
+      {
+        "kana": "ようなので、",
+        "display": "ようなので、"
+      },
+      {
+        "kana": "じゅっ",
+        "display": "10"
+      },
+      {
+        "kana": "ぷんほど",
+        "display": "分ほど"
+      },
+      {
+        "kana": "おそくなります。",
+        "display": "遅くなります。"
+      }
     ]
   },
   {
@@ -877,12 +3763,30 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "こんかいは", "display": "今回は" },
-      { "kana": "すてきな", "display": "素敵な" },
-      { "kana": "じかんを", "display": "時間を" },
-      { "kana": "すごすことが", "display": "過ごすことが" },
-      { "kana": "できて、", "display": "できて、" },
-      { "kana": "うれしかったです。", "display": "嬉しかったです。" }
+      {
+        "kana": "こんかいは",
+        "display": "今回は"
+      },
+      {
+        "kana": "すてきな",
+        "display": "素敵な"
+      },
+      {
+        "kana": "じかんを",
+        "display": "時間を"
+      },
+      {
+        "kana": "すごすことが",
+        "display": "過ごすことが"
+      },
+      {
+        "kana": "できて、",
+        "display": "できて、"
+      },
+      {
+        "kana": "うれしかったです。",
+        "display": "嬉しかったです。"
+      }
     ]
   },
   {
@@ -890,14 +3794,38 @@
     "difficulty": "hard",
     "category": "お店・予約",
     "chunks": [
-      { "kana": "こんしゅうの", "display": "今週の" },
-      { "kana": "きんようびの", "display": "金曜日の" },
-      { "kana": "じゅうきゅう", "display": "19" },
-      { "kana": "じから", "display": "時から" },
-      { "kana": "よ", "display": "4" },
-      { "kana": "にんで", "display": "人で" },
-      { "kana": "よやくを", "display": "予約を" },
-      { "kana": "おねがいします。", "display": "お願いします。" }
+      {
+        "kana": "こんしゅうの",
+        "display": "今週の"
+      },
+      {
+        "kana": "きんようびの",
+        "display": "金曜日の"
+      },
+      {
+        "kana": "じゅうきゅう",
+        "display": "19"
+      },
+      {
+        "kana": "じから",
+        "display": "時から"
+      },
+      {
+        "kana": "よ",
+        "display": "4"
+      },
+      {
+        "kana": "にんで",
+        "display": "人で"
+      },
+      {
+        "kana": "よやくを",
+        "display": "予約を"
+      },
+      {
+        "kana": "おねがいします。",
+        "display": "お願いします。"
+      }
     ]
   },
   {
@@ -905,13 +3833,34 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "けいかくの", "display": "計画の" },
-      { "kana": "へんこうに", "display": "変更に" },
-      { "kana": "ともなって、", "display": "伴って、" },
-      { "kana": "すけじゅーる", "display": "スケジュール" },
-      { "kana": "を", "display": "を" },
-      { "kana": "みなおす", "display": "見直す" },
-      { "kana": "ひつようがあります。", "display": "必要があります。" }
+      {
+        "kana": "けいかくの",
+        "display": "計画の"
+      },
+      {
+        "kana": "へんこうに",
+        "display": "変更に"
+      },
+      {
+        "kana": "ともなって、",
+        "display": "伴って、"
+      },
+      {
+        "kana": "すけじゅーる",
+        "display": "スケジュール"
+      },
+      {
+        "kana": "を",
+        "display": "を"
+      },
+      {
+        "kana": "みなおす",
+        "display": "見直す"
+      },
+      {
+        "kana": "ひつようがあります。",
+        "display": "必要があります。"
+      }
     ]
   },
   {
@@ -919,12 +3868,30 @@
     "difficulty": "hard",
     "category": "日常",
     "chunks": [
-      { "kana": "きのうの", "display": "昨日の" },
-      { "kana": "よるは", "display": "夜は" },
-      { "kana": "かぜが", "display": "風が" },
-      { "kana": "つよかったですね。", "display": "強かったですね。" },
-      { "kana": "よく", "display": "よく" },
-      { "kana": "ねむれましたか。", "display": "眠れましたか。" }
+      {
+        "kana": "きのうの",
+        "display": "昨日の"
+      },
+      {
+        "kana": "よるは",
+        "display": "夜は"
+      },
+      {
+        "kana": "かぜが",
+        "display": "風が"
+      },
+      {
+        "kana": "つよかったですね。",
+        "display": "強かったですね。"
+      },
+      {
+        "kana": "よく",
+        "display": "よく"
+      },
+      {
+        "kana": "ねむれましたか。",
+        "display": "眠れましたか。"
+      }
     ]
   },
   {
@@ -932,12 +3899,30 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "もし", "display": "もし" },
-      { "kana": "ふめいな", "display": "不明な" },
-      { "kana": "てんが", "display": "点が" },
-      { "kana": "ございましたら、", "display": "ございましたら、" },
-      { "kana": "いつでも", "display": "いつでも" },
-      { "kana": "おこえがけください。", "display": "お声がけください。" }
+      {
+        "kana": "もし",
+        "display": "もし"
+      },
+      {
+        "kana": "ふめいな",
+        "display": "不明な"
+      },
+      {
+        "kana": "てんが",
+        "display": "点が"
+      },
+      {
+        "kana": "ございましたら、",
+        "display": "ございましたら、"
+      },
+      {
+        "kana": "いつでも",
+        "display": "いつでも"
+      },
+      {
+        "kana": "おこえがけください。",
+        "display": "お声がけください。"
+      }
     ]
   },
   {
@@ -945,14 +3930,38 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "おいそがしい", "display": "お忙しい" },
-      { "kana": "ところ", "display": "ところ" },
-      { "kana": "まことに", "display": "誠に" },
-      { "kana": "もうしわけ", "display": "申し訳" },
-      { "kana": "ございませんが、", "display": "ございませんが、" },
-      { "kana": "ごへんしんを", "display": "ご返信を" },
-      { "kana": "いただけますと", "display": "いただけますと" },
-      { "kana": "さいわいです。", "display": "幸いです。" }
+      {
+        "kana": "おいそがしい",
+        "display": "お忙しい"
+      },
+      {
+        "kana": "ところ",
+        "display": "ところ"
+      },
+      {
+        "kana": "まことに",
+        "display": "誠に"
+      },
+      {
+        "kana": "もうしわけ",
+        "display": "申し訳"
+      },
+      {
+        "kana": "ございませんが、",
+        "display": "ございませんが、"
+      },
+      {
+        "kana": "ごへんしんを",
+        "display": "ご返信を"
+      },
+      {
+        "kana": "いただけますと",
+        "display": "いただけますと"
+      },
+      {
+        "kana": "さいわいです。",
+        "display": "幸いです。"
+      }
     ]
   },
   {
@@ -960,13 +3969,34 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "ごれんらく", "display": "ご連絡" },
-      { "kana": "いただき", "display": "いただき" },
-      { "kana": "ありがとう", "display": "ありがとう" },
-      { "kana": "ございます。", "display": "ございます。" },
-      { "kana": "ただいま", "display": "ただいま" },
-      { "kana": "ないようを", "display": "内容を" },
-      { "kana": "かくにんしております。", "display": "確認しております。" }
+      {
+        "kana": "ごれんらく",
+        "display": "ご連絡"
+      },
+      {
+        "kana": "いただき",
+        "display": "いただき"
+      },
+      {
+        "kana": "ありがとう",
+        "display": "ありがとう"
+      },
+      {
+        "kana": "ございます。",
+        "display": "ございます。"
+      },
+      {
+        "kana": "ただいま",
+        "display": "ただいま"
+      },
+      {
+        "kana": "ないようを",
+        "display": "内容を"
+      },
+      {
+        "kana": "かくにんしております。",
+        "display": "確認しております。"
+      }
     ]
   },
   {
@@ -974,12 +4004,30 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "ほんじつは", "display": "本日は" },
-      { "kana": "おあしもとの", "display": "お足元の" },
-      { "kana": "わるいなか、", "display": "悪い中、" },
-      { "kana": "おこしいただき", "display": "お越しいただき" },
-      { "kana": "まことに", "display": "誠に" },
-      { "kana": "ありがとうございました。", "display": "ありがとうございました。" }
+      {
+        "kana": "ほんじつは",
+        "display": "本日は"
+      },
+      {
+        "kana": "おあしもとの",
+        "display": "お足元の"
+      },
+      {
+        "kana": "わるいなか、",
+        "display": "悪い中、"
+      },
+      {
+        "kana": "おこしいただき",
+        "display": "お越しいただき"
+      },
+      {
+        "kana": "まことに",
+        "display": "誠に"
+      },
+      {
+        "kana": "ありがとうございました。",
+        "display": "ありがとうございました。"
+      }
     ]
   },
   {
@@ -987,13 +4035,34 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "うちあわせの", "display": "打ち合わせの" },
-      { "kana": "にっていを", "display": "日程を" },
-      { "kana": "らいしゅうの", "display": "来週の" },
-      { "kana": "かようび、", "display": "火曜日、" },
-      { "kana": "じゅうよ", "display": "14" },
-      { "kana": "じに", "display": "時に" },
-      { "kana": "へんこうできますか。", "display": "変更できますか。" }
+      {
+        "kana": "うちあわせの",
+        "display": "打ち合わせの"
+      },
+      {
+        "kana": "にっていを",
+        "display": "日程を"
+      },
+      {
+        "kana": "らいしゅうの",
+        "display": "来週の"
+      },
+      {
+        "kana": "かようび、",
+        "display": "火曜日、"
+      },
+      {
+        "kana": "じゅうよ",
+        "display": "14"
+      },
+      {
+        "kana": "じに",
+        "display": "時に"
+      },
+      {
+        "kana": "へんこうできますか。",
+        "display": "変更できますか。"
+      }
     ]
   },
   {
@@ -1001,12 +4070,30 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "これからも", "display": "これからも" },
-      { "kana": "かわらぬ", "display": "変わらぬ" },
-      { "kana": "ごしえんを", "display": "ご支援を" },
-      { "kana": "たまわりますよう、", "display": "賜りますよう、" },
-      { "kana": "よろしく", "display": "よろしく" },
-      { "kana": "おねがいもうしあげます。", "display": "お願い申し上げます。" }
+      {
+        "kana": "これからも",
+        "display": "これからも"
+      },
+      {
+        "kana": "かわらぬ",
+        "display": "変わらぬ"
+      },
+      {
+        "kana": "ごしえんを",
+        "display": "ご支援を"
+      },
+      {
+        "kana": "たまわりますよう、",
+        "display": "賜りますよう、"
+      },
+      {
+        "kana": "よろしく",
+        "display": "よろしく"
+      },
+      {
+        "kana": "おねがいもうしあげます。",
+        "display": "お願い申し上げます。"
+      }
     ]
   },
   {
@@ -1014,13 +4101,34 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "てんぷ", "display": "添付" },
-      { "kana": "ふぁいる", "display": "ファイル" },
-      { "kana": "の", "display": "の" },
-      { "kana": "ないように", "display": "内容に" },
-      { "kana": "ごりかいを", "display": "ご理解を" },
-      { "kana": "いただけますと", "display": "いただけますと" },
-      { "kana": "たすかります。", "display": "助かります。" }
+      {
+        "kana": "てんぷ",
+        "display": "添付"
+      },
+      {
+        "kana": "ふぁいる",
+        "display": "ファイル"
+      },
+      {
+        "kana": "の",
+        "display": "の"
+      },
+      {
+        "kana": "ないように",
+        "display": "内容に"
+      },
+      {
+        "kana": "ごりかいを",
+        "display": "ご理解を"
+      },
+      {
+        "kana": "いただけますと",
+        "display": "いただけますと"
+      },
+      {
+        "kana": "たすかります。",
+        "display": "助かります。"
+      }
     ]
   },
   {
@@ -1028,12 +4136,30 @@
     "difficulty": "hard",
     "category": "お店・予約",
     "chunks": [
-      { "kana": "たいへん", "display": "大変" },
-      { "kana": "もうしわけありませんが、", "display": "申し訳ありませんが、" },
-      { "kana": "ただいまの", "display": "ただいまの" },
-      { "kana": "じかんは", "display": "時間は" },
-      { "kana": "まんせきと", "display": "満席と" },
-      { "kana": "なっております。", "display": "なっております。" }
+      {
+        "kana": "たいへん",
+        "display": "大変"
+      },
+      {
+        "kana": "もうしわけありませんが、",
+        "display": "申し訳ありませんが、"
+      },
+      {
+        "kana": "ただいまの",
+        "display": "ただいまの"
+      },
+      {
+        "kana": "じかんは",
+        "display": "時間は"
+      },
+      {
+        "kana": "まんせきと",
+        "display": "満席と"
+      },
+      {
+        "kana": "なっております。",
+        "display": "なっております。"
+      }
     ]
   },
   {
@@ -1041,11 +4167,26 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "きせつの", "display": "季節の" },
-      { "kana": "かわりめですので、", "display": "変わり目ですので、" },
-      { "kana": "どうぞ", "display": "どうぞ" },
-      { "kana": "ごじあいのうえ", "display": "ご自愛の上" },
-      { "kana": "おすごしください。", "display": "お過ごしください。" }
+      {
+        "kana": "きせつの",
+        "display": "季節の"
+      },
+      {
+        "kana": "かわりめですので、",
+        "display": "変わり目ですので、"
+      },
+      {
+        "kana": "どうぞ",
+        "display": "どうぞ"
+      },
+      {
+        "kana": "ごじあいのうえ",
+        "display": "ご自愛の上"
+      },
+      {
+        "kana": "おすごしください。",
+        "display": "お過ごしください。"
+      }
     ]
   },
   {
@@ -1053,12 +4194,30 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "おてすうをおかけして", "display": "お手数をおかけして" },
-      { "kana": "きょうしゅくですが、", "display": "恐縮ですが、" },
-      { "kana": "ごぜんちゅうまでに", "display": "午前中までに" },
-      { "kana": "れぽーと", "display": "レポート" },
-      { "kana": "を", "display": "を" },
-      { "kana": "ごていしゅつください。", "display": "ご提出ください。" }
+      {
+        "kana": "おてすうをおかけして",
+        "display": "お手数をおかけして"
+      },
+      {
+        "kana": "きょうしゅくですが、",
+        "display": "恐縮ですが、"
+      },
+      {
+        "kana": "ごぜんちゅうまでに",
+        "display": "午前中までに"
+      },
+      {
+        "kana": "れぽーと",
+        "display": "レポート"
+      },
+      {
+        "kana": "を",
+        "display": "を"
+      },
+      {
+        "kana": "ごていしゅつください。",
+        "display": "ご提出ください。"
+      }
     ]
   },
   {
@@ -1066,11 +4225,26 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "ごじつ", "display": "後日" },
-      { "kana": "あらためて", "display": "改めて" },
-      { "kana": "たんとうしゃより", "display": "担当者より" },
-      { "kana": "ごあんないを", "display": "ご案内を" },
-      { "kana": "おおくりいたします。", "display": "お送りいたします。" }
+      {
+        "kana": "ごじつ",
+        "display": "後日"
+      },
+      {
+        "kana": "あらためて",
+        "display": "改めて"
+      },
+      {
+        "kana": "たんとうしゃより",
+        "display": "担当者より"
+      },
+      {
+        "kana": "ごあんないを",
+        "display": "ご案内を"
+      },
+      {
+        "kana": "おおくりいたします。",
+        "display": "お送りいたします。"
+      }
     ]
   },
   {
@@ -1078,14 +4252,38 @@
     "difficulty": "hard",
     "category": "仕事・連絡",
     "chunks": [
-      { "kana": "しすてむ", "display": "システム" },
-      { "kana": "の", "display": "の" },
-      { "kana": "めんてなんす", "display": "メンテナンス" },
-      { "kana": "は", "display": "は" },
-      { "kana": "ごご", "display": "午後" },
-      { "kana": "にじゅうに", "display": "22" },
-      { "kana": "じから", "display": "時から" },
-      { "kana": "よていしております。", "display": "予定しております。" }
+      {
+        "kana": "しすてむ",
+        "display": "システム"
+      },
+      {
+        "kana": "の",
+        "display": "の"
+      },
+      {
+        "kana": "めんてなんす",
+        "display": "メンテナンス"
+      },
+      {
+        "kana": "は",
+        "display": "は"
+      },
+      {
+        "kana": "ごご",
+        "display": "午後"
+      },
+      {
+        "kana": "にじゅうに",
+        "display": "22"
+      },
+      {
+        "kana": "じから",
+        "display": "時から"
+      },
+      {
+        "kana": "よていしております。",
+        "display": "予定しております。"
+      }
     ]
   },
   {
@@ -1093,11 +4291,26 @@
     "difficulty": "hard",
     "category": "丁寧な会話",
     "chunks": [
-      { "kana": "おせわに", "display": "お世話に" },
-      { "kana": "なっております。", "display": "なっております。" },
-      { "kana": "ひきつづき", "display": "引き続き" },
-      { "kana": "よろしく", "display": "よろしく" },
-      { "kana": "おねがいいたします。", "display": "お願いいたします。" }
+      {
+        "kana": "おせわに",
+        "display": "お世話に"
+      },
+      {
+        "kana": "なっております。",
+        "display": "なっております。"
+      },
+      {
+        "kana": "ひきつづき",
+        "display": "引き続き"
+      },
+      {
+        "kana": "よろしく",
+        "display": "よろしく"
+      },
+      {
+        "kana": "おねがいいたします。",
+        "display": "お願いいたします。"
+      }
     ]
   }
 ]

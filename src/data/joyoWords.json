@@ -1,62 +1,2202 @@
 [
-  { "id": "j01", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けいざい", "display": "経済" }] },
-  { "id": "j02", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かんきょう", "display": "環境" }] },
-  { "id": "j03", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "じょうほう", "display": "情報" }] },
-  { "id": "j04", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しゃかい", "display": "社会" }] },
-  { "id": "j05", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "せいじ", "display": "政治" }] },
-  { "id": "j06", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ぶんか", "display": "文化" }] },
-  { "id": "j07", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "れきし", "display": "歴史" }] },
-  { "id": "j08", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ぎじゅつ", "display": "技術" }] },
-  { "id": "j09", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "きょういく", "display": "教育" }] },
-  { "id": "j10", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けんこう", "display": "健康" }] },
-  { "id": "j11", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "いりょう", "display": "医療" }] },
-  { "id": "j12", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "あんぜん", "display": "安全" }] },
-  { "id": "j13", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "せきにん", "display": "責任" }] },
-  { "id": "j14", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "きょうりょく", "display": "協力" }] },
-  { "id": "j15", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "どりょく", "display": "努力" }] },
-  { "id": "j16", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けいけん", "display": "経験" }] },
-  { "id": "j17", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "せいちょう", "display": "成長" }] },
-  { "id": "j18", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "もくひょう", "display": "目標" }] },
-  { "id": "j19", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けいかく", "display": "計画" }] },
-  { "id": "j20", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かくにん", "display": "確認" }] },
-  { "id": "j21", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ほうこく", "display": "報告" }] },
-  { "id": "j22", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "そうだん", "display": "相談" }] },
-  { "id": "j23", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ていあん", "display": "提案" }] },
-  { "id": "j24", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けってい", "display": "決定" }] },
-  { "id": "j25", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かいけつ", "display": "解決" }] },
-  { "id": "j26", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かいぜん", "display": "改善" }] },
-  { "id": "j27", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "じゅんび", "display": "準備" }] },
-  { "id": "j28", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "さんか", "display": "参加" }] },
-  { "id": "j29", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かんしゃ", "display": "感謝" }] },
-  { "id": "j30", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "あいさつ", "display": "挨拶" }] },
-  { "id": "j31", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "せつめい", "display": "説明" }] },
-  { "id": "j32", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "りかい", "display": "理解" }] },
-  { "id": "j33", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ひょうげん", "display": "表現" }] },
-  { "id": "j34", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "きおく", "display": "記憶" }] },
-  { "id": "j35", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しゅうちゅう", "display": "集中" }] },
-  { "id": "j36", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しゅうかん", "display": "習慣" }] },
-  { "id": "j37", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けいぞく", "display": "継続" }] },
-  { "id": "j38", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ちょうせん", "display": "挑戦" }] },
-  { "id": "j39", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "はっけん", "display": "発見" }] },
-  { "id": "j40", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "そうぞう", "display": "創造" }] },
-  { "id": "j41", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "はってん", "display": "発展" }] },
-  { "id": "j42", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "へんか", "display": "変化" }] },
-  { "id": "j43", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "えいきょう", "display": "影響" }] },
-  { "id": "j44", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かんけい", "display": "関係" }] },
-  { "id": "j45", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しんらい", "display": "信頼" }] },
-  { "id": "j46", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "あんしん", "display": "安心" }] },
-  { "id": "j47", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "まんぞく", "display": "満足" }] },
-  { "id": "j48", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "きぼう", "display": "希望" }] },
-  { "id": "j49", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "みらい", "display": "未来" }] },
-  { "id": "j50", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "でんとう", "display": "伝統" }] },
-  { "id": "j51", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しぜん", "display": "自然" }] },
-  { "id": "j52", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "きせつ", "display": "季節" }] },
-  { "id": "j53", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "ちいき", "display": "地域" }] },
-  { "id": "j54", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "こうつう", "display": "交通" }] },
-  { "id": "j55", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "けんちく", "display": "建築" }] },
-  { "id": "j56", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "さんぎょう", "display": "産業" }] },
-  { "id": "j57", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しょうぎょう", "display": "商業" }] },
-  { "id": "j58", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "のうぎょう", "display": "農業" }] },
-  { "id": "j59", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "かがく", "display": "科学" }] },
-  { "id": "j60", "difficulty": "word", "category": "常用漢字", "chunks": [{ "kana": "しんぽ", "display": "進歩" }] }
+  {
+    "id": "j01",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいざい",
+        "display": "経済"
+      }
+    ]
+  },
+  {
+    "id": "j02",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんきょう",
+        "display": "環境"
+      }
+    ]
+  },
+  {
+    "id": "j03",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じょうほう",
+        "display": "情報"
+      }
+    ]
+  },
+  {
+    "id": "j04",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゃかい",
+        "display": "社会"
+      }
+    ]
+  },
+  {
+    "id": "j05",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいじ",
+        "display": "政治"
+      }
+    ]
+  },
+  {
+    "id": "j06",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ぶんか",
+        "display": "文化"
+      }
+    ]
+  },
+  {
+    "id": "j07",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "れきし",
+        "display": "歴史"
+      }
+    ]
+  },
+  {
+    "id": "j08",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ぎじゅつ",
+        "display": "技術"
+      }
+    ]
+  },
+  {
+    "id": "j09",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょういく",
+        "display": "教育"
+      }
+    ]
+  },
+  {
+    "id": "j10",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けんこう",
+        "display": "健康"
+      }
+    ]
+  },
+  {
+    "id": "j11",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いりょう",
+        "display": "医療"
+      }
+    ]
+  },
+  {
+    "id": "j12",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "あんぜん",
+        "display": "安全"
+      }
+    ]
+  },
+  {
+    "id": "j13",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せきにん",
+        "display": "責任"
+      }
+    ]
+  },
+  {
+    "id": "j14",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうりょく",
+        "display": "協力"
+      }
+    ]
+  },
+  {
+    "id": "j15",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "どりょく",
+        "display": "努力"
+      }
+    ]
+  },
+  {
+    "id": "j16",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいけん",
+        "display": "経験"
+      }
+    ]
+  },
+  {
+    "id": "j17",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいちょう",
+        "display": "成長"
+      }
+    ]
+  },
+  {
+    "id": "j18",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "もくひょう",
+        "display": "目標"
+      }
+    ]
+  },
+  {
+    "id": "j19",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいかく",
+        "display": "計画"
+      }
+    ]
+  },
+  {
+    "id": "j20",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かくにん",
+        "display": "確認"
+      }
+    ]
+  },
+  {
+    "id": "j21",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ほうこく",
+        "display": "報告"
+      }
+    ]
+  },
+  {
+    "id": "j22",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "そうだん",
+        "display": "相談"
+      }
+    ]
+  },
+  {
+    "id": "j23",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ていあん",
+        "display": "提案"
+      }
+    ]
+  },
+  {
+    "id": "j24",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けってい",
+        "display": "決定"
+      }
+    ]
+  },
+  {
+    "id": "j25",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいけつ",
+        "display": "解決"
+      }
+    ]
+  },
+  {
+    "id": "j26",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいぜん",
+        "display": "改善"
+      }
+    ]
+  },
+  {
+    "id": "j27",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じゅんび",
+        "display": "準備"
+      }
+    ]
+  },
+  {
+    "id": "j28",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さんか",
+        "display": "参加"
+      }
+    ]
+  },
+  {
+    "id": "j29",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんしゃ",
+        "display": "感謝"
+      }
+    ]
+  },
+  {
+    "id": "j30",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "あいさつ",
+        "display": "挨拶"
+      }
+    ]
+  },
+  {
+    "id": "j31",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せつめい",
+        "display": "説明"
+      }
+    ]
+  },
+  {
+    "id": "j32",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "りかい",
+        "display": "理解"
+      }
+    ]
+  },
+  {
+    "id": "j33",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ひょうげん",
+        "display": "表現"
+      }
+    ]
+  },
+  {
+    "id": "j34",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きおく",
+        "display": "記憶"
+      }
+    ]
+  },
+  {
+    "id": "j35",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゅうちゅう",
+        "display": "集中"
+      }
+    ]
+  },
+  {
+    "id": "j36",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゅうかん",
+        "display": "習慣"
+      }
+    ]
+  },
+  {
+    "id": "j37",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいぞく",
+        "display": "継続"
+      }
+    ]
+  },
+  {
+    "id": "j38",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ちょうせん",
+        "display": "挑戦"
+      }
+    ]
+  },
+  {
+    "id": "j39",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "はっけん",
+        "display": "発見"
+      }
+    ]
+  },
+  {
+    "id": "j40",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "そうぞう",
+        "display": "創造"
+      }
+    ]
+  },
+  {
+    "id": "j41",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "はってん",
+        "display": "発展"
+      }
+    ]
+  },
+  {
+    "id": "j42",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "へんか",
+        "display": "変化"
+      }
+    ]
+  },
+  {
+    "id": "j43",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "えいきょう",
+        "display": "影響"
+      }
+    ]
+  },
+  {
+    "id": "j44",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんけい",
+        "display": "関係"
+      }
+    ]
+  },
+  {
+    "id": "j45",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しんらい",
+        "display": "信頼"
+      }
+    ]
+  },
+  {
+    "id": "j46",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "あんしん",
+        "display": "安心"
+      }
+    ]
+  },
+  {
+    "id": "j47",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "まんぞく",
+        "display": "満足"
+      }
+    ]
+  },
+  {
+    "id": "j48",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きぼう",
+        "display": "希望"
+      }
+    ]
+  },
+  {
+    "id": "j49",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "みらい",
+        "display": "未来"
+      }
+    ]
+  },
+  {
+    "id": "j50",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "でんとう",
+        "display": "伝統"
+      }
+    ]
+  },
+  {
+    "id": "j51",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しぜん",
+        "display": "自然"
+      }
+    ]
+  },
+  {
+    "id": "j52",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きせつ",
+        "display": "季節"
+      }
+    ]
+  },
+  {
+    "id": "j53",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "ちいき",
+        "display": "地域"
+      }
+    ]
+  },
+  {
+    "id": "j54",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうつう",
+        "display": "交通"
+      }
+    ]
+  },
+  {
+    "id": "j55",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けんちく",
+        "display": "建築"
+      }
+    ]
+  },
+  {
+    "id": "j56",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さんぎょう",
+        "display": "産業"
+      }
+    ]
+  },
+  {
+    "id": "j57",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうぎょう",
+        "display": "商業"
+      }
+    ]
+  },
+  {
+    "id": "j58",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "のうぎょう",
+        "display": "農業"
+      }
+    ]
+  },
+  {
+    "id": "j59",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かがく",
+        "display": "科学"
+      }
+    ]
+  },
+  {
+    "id": "j60",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しんぽ",
+        "display": "進歩"
+      }
+    ]
+  },
+  {
+    "id": "j61",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いけん",
+        "display": "意見"
+      }
+    ]
+  },
+  {
+    "id": "j62",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いしき",
+        "display": "意識"
+      }
+    ]
+  },
+  {
+    "id": "j63",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いみ",
+        "display": "意味"
+      }
+    ]
+  },
+  {
+    "id": "j64",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いらい",
+        "display": "依頼"
+      }
+    ]
+  },
+  {
+    "id": "j65",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "いんしょう",
+        "display": "印象"
+      }
+    ]
+  },
+  {
+    "id": "j66",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "うんえい",
+        "display": "運営"
+      }
+    ]
+  },
+  {
+    "id": "j67",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "うんどう",
+        "display": "運動"
+      }
+    ]
+  },
+  {
+    "id": "j68",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "えいきょう",
+        "display": "影響力"
+      }
+    ]
+  },
+  {
+    "id": "j69",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "えいぎょう",
+        "display": "営業"
+      }
+    ]
+  },
+  {
+    "id": "j70",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "えいせい",
+        "display": "衛生"
+      }
+    ]
+  },
+  {
+    "id": "j71",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "おうえん",
+        "display": "応援"
+      }
+    ]
+  },
+  {
+    "id": "j72",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "おうよう",
+        "display": "応用"
+      }
+    ]
+  },
+  {
+    "id": "j73",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいぎ",
+        "display": "会議"
+      }
+    ]
+  },
+  {
+    "id": "j74",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいけつ",
+        "display": "解決策"
+      }
+    ]
+  },
+  {
+    "id": "j75",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいさい",
+        "display": "開催"
+      }
+    ]
+  },
+  {
+    "id": "j76",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいし",
+        "display": "開始"
+      }
+    ]
+  },
+  {
+    "id": "j77",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいしゃ",
+        "display": "会社"
+      }
+    ]
+  },
+  {
+    "id": "j78",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいしゃく",
+        "display": "解釈"
+      }
+    ]
+  },
+  {
+    "id": "j79",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいぜん",
+        "display": "改善点"
+      }
+    ]
+  },
+  {
+    "id": "j80",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいてき",
+        "display": "快適"
+      }
+    ]
+  },
+  {
+    "id": "j81",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいはつ",
+        "display": "開発"
+      }
+    ]
+  },
+  {
+    "id": "j82",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かいわ",
+        "display": "会話"
+      }
+    ]
+  },
+  {
+    "id": "j83",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かがやく",
+        "display": "輝く"
+      }
+    ]
+  },
+  {
+    "id": "j84",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かくじつ",
+        "display": "確実"
+      }
+    ]
+  },
+  {
+    "id": "j85",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かくだい",
+        "display": "拡大"
+      }
+    ]
+  },
+  {
+    "id": "j86",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かくほ",
+        "display": "確保"
+      }
+    ]
+  },
+  {
+    "id": "j87",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かくりつ",
+        "display": "確立"
+      }
+    ]
+  },
+  {
+    "id": "j88",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かだい",
+        "display": "課題"
+      }
+    ]
+  },
+  {
+    "id": "j89",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かつどう",
+        "display": "活動"
+      }
+    ]
+  },
+  {
+    "id": "j90",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かつやく",
+        "display": "活躍"
+      }
+    ]
+  },
+  {
+    "id": "j91",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かつよう",
+        "display": "活用"
+      }
+    ]
+  },
+  {
+    "id": "j92",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かのう",
+        "display": "可能"
+      }
+    ]
+  },
+  {
+    "id": "j93",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんきょう",
+        "display": "環境保護"
+      }
+    ]
+  },
+  {
+    "id": "j94",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんけい",
+        "display": "関係者"
+      }
+    ]
+  },
+  {
+    "id": "j95",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんこう",
+        "display": "観光"
+      }
+    ]
+  },
+  {
+    "id": "j96",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんさつ",
+        "display": "観察"
+      }
+    ]
+  },
+  {
+    "id": "j97",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんじょう",
+        "display": "感情"
+      }
+    ]
+  },
+  {
+    "id": "j98",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんせい",
+        "display": "完成"
+      }
+    ]
+  },
+  {
+    "id": "j99",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんそう",
+        "display": "感想"
+      }
+    ]
+  },
+  {
+    "id": "j100",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんり",
+        "display": "管理"
+      }
+    ]
+  },
+  {
+    "id": "j101",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "かんれん",
+        "display": "関連"
+      }
+    ]
+  },
+  {
+    "id": "j102",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きかい",
+        "display": "機会"
+      }
+    ]
+  },
+  {
+    "id": "j103",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きかん",
+        "display": "期間"
+      }
+    ]
+  },
+  {
+    "id": "j104",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きぎょう",
+        "display": "企業"
+      }
+    ]
+  },
+  {
+    "id": "j105",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きじゅん",
+        "display": "基準"
+      }
+    ]
+  },
+  {
+    "id": "j106",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きそ",
+        "display": "基礎"
+      }
+    ]
+  },
+  {
+    "id": "j107",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きたい",
+        "display": "期待"
+      }
+    ]
+  },
+  {
+    "id": "j108",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きのう",
+        "display": "機能"
+      }
+    ]
+  },
+  {
+    "id": "j109",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きぼ",
+        "display": "規模"
+      }
+    ]
+  },
+  {
+    "id": "j110",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きほん",
+        "display": "基本"
+      }
+    ]
+  },
+  {
+    "id": "j111",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きゅうけい",
+        "display": "休憩"
+      }
+    ]
+  },
+  {
+    "id": "j112",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょういく",
+        "display": "教育現場"
+      }
+    ]
+  },
+  {
+    "id": "j113",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうかい",
+        "display": "境界"
+      }
+    ]
+  },
+  {
+    "id": "j114",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうか",
+        "display": "強化"
+      }
+    ]
+  },
+  {
+    "id": "j115",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうきゅう",
+        "display": "供給"
+      }
+    ]
+  },
+  {
+    "id": "j116",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうそう",
+        "display": "競争"
+      }
+    ]
+  },
+  {
+    "id": "j117",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうつう",
+        "display": "共通"
+      }
+    ]
+  },
+  {
+    "id": "j118",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうどう",
+        "display": "共同"
+      }
+    ]
+  },
+  {
+    "id": "j119",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうみ",
+        "display": "興味"
+      }
+    ]
+  },
+  {
+    "id": "j120",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょうゆう",
+        "display": "共有"
+      }
+    ]
+  },
+  {
+    "id": "j121",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょか",
+        "display": "許可"
+      }
+    ]
+  },
+  {
+    "id": "j122",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きょり",
+        "display": "距離"
+      }
+    ]
+  },
+  {
+    "id": "j123",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きろく",
+        "display": "記録"
+      }
+    ]
+  },
+  {
+    "id": "j124",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "きんちょう",
+        "display": "緊張"
+      }
+    ]
+  },
+  {
+    "id": "j125",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "くふう",
+        "display": "工夫"
+      }
+    ]
+  },
+  {
+    "id": "j126",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "くんれん",
+        "display": "訓練"
+      }
+    ]
+  },
+  {
+    "id": "j127",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいか",
+        "display": "経過"
+      }
+    ]
+  },
+  {
+    "id": "j128",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいけん",
+        "display": "経験値"
+      }
+    ]
+  },
+  {
+    "id": "j129",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいこく",
+        "display": "警告"
+      }
+    ]
+  },
+  {
+    "id": "j130",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいさん",
+        "display": "計算"
+      }
+    ]
+  },
+  {
+    "id": "j131",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいしき",
+        "display": "形式"
+      }
+    ]
+  },
+  {
+    "id": "j132",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けいやく",
+        "display": "契約"
+      }
+    ]
+  },
+  {
+    "id": "j133",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けっか",
+        "display": "結果"
+      }
+    ]
+  },
+  {
+    "id": "j134",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けつろん",
+        "display": "結論"
+      }
+    ]
+  },
+  {
+    "id": "j135",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けんきゅう",
+        "display": "研究"
+      }
+    ]
+  },
+  {
+    "id": "j136",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けんさ",
+        "display": "検査"
+      }
+    ]
+  },
+  {
+    "id": "j137",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "けんとう",
+        "display": "検討"
+      }
+    ]
+  },
+  {
+    "id": "j138",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "げんいん",
+        "display": "原因"
+      }
+    ]
+  },
+  {
+    "id": "j139",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "げんかい",
+        "display": "限界"
+      }
+    ]
+  },
+  {
+    "id": "j140",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "げんざい",
+        "display": "現在"
+      }
+    ]
+  },
+  {
+    "id": "j141",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "げんじつ",
+        "display": "現実"
+      }
+    ]
+  },
+  {
+    "id": "j142",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "げんば",
+        "display": "現場"
+      }
+    ]
+  },
+  {
+    "id": "j143",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうか",
+        "display": "効果"
+      }
+    ]
+  },
+  {
+    "id": "j144",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうかい",
+        "display": "公開"
+      }
+    ]
+  },
+  {
+    "id": "j145",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうかん",
+        "display": "交換"
+      }
+    ]
+  },
+  {
+    "id": "j146",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうけん",
+        "display": "貢献"
+      }
+    ]
+  },
+  {
+    "id": "j147",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうじょう",
+        "display": "向上"
+      }
+    ]
+  },
+  {
+    "id": "j148",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうせい",
+        "display": "構成"
+      }
+    ]
+  },
+  {
+    "id": "j149",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうどう",
+        "display": "行動"
+      }
+    ]
+  },
+  {
+    "id": "j150",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こうりつ",
+        "display": "効率"
+      }
+    ]
+  },
+  {
+    "id": "j151",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こくさい",
+        "display": "国際"
+      }
+    ]
+  },
+  {
+    "id": "j152",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こじん",
+        "display": "個人"
+      }
+    ]
+  },
+  {
+    "id": "j153",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こんきょ",
+        "display": "根拠"
+      }
+    ]
+  },
+  {
+    "id": "j154",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "こんご",
+        "display": "今後"
+      }
+    ]
+  },
+  {
+    "id": "j155",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さいよう",
+        "display": "採用"
+      }
+    ]
+  },
+  {
+    "id": "j156",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さぎょう",
+        "display": "作業"
+      }
+    ]
+  },
+  {
+    "id": "j157",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さくせい",
+        "display": "作成"
+      }
+    ]
+  },
+  {
+    "id": "j158",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "さんこう",
+        "display": "参考"
+      }
+    ]
+  },
+  {
+    "id": "j159",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しかく",
+        "display": "資格"
+      }
+    ]
+  },
+  {
+    "id": "j160",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しげん",
+        "display": "資源"
+      }
+    ]
+  },
+  {
+    "id": "j161",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しじ",
+        "display": "指示"
+      }
+    ]
+  },
+  {
+    "id": "j162",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しせい",
+        "display": "姿勢"
+      }
+    ]
+  },
+  {
+    "id": "j163",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しせつ",
+        "display": "施設"
+      }
+    ]
+  },
+  {
+    "id": "j164",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しつもん",
+        "display": "質問"
+      }
+    ]
+  },
+  {
+    "id": "j165",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "してい",
+        "display": "指定"
+      }
+    ]
+  },
+  {
+    "id": "j166",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "してん",
+        "display": "視点"
+      }
+    ]
+  },
+  {
+    "id": "j167",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しどう",
+        "display": "指導"
+      }
+    ]
+  },
+  {
+    "id": "j168",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゅうり",
+        "display": "修理"
+      }
+    ]
+  },
+  {
+    "id": "j169",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゅだん",
+        "display": "手段"
+      }
+    ]
+  },
+  {
+    "id": "j170",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しゅっぱつ",
+        "display": "出発"
+      }
+    ]
+  },
+  {
+    "id": "j171",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じゅよう",
+        "display": "需要"
+      }
+    ]
+  },
+  {
+    "id": "j172",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうかい",
+        "display": "紹介"
+      }
+    ]
+  },
+  {
+    "id": "j173",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうさい",
+        "display": "詳細"
+      }
+    ]
+  },
+  {
+    "id": "j174",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうにん",
+        "display": "承認"
+      }
+    ]
+  },
+  {
+    "id": "j175",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうひ",
+        "display": "消費"
+      }
+    ]
+  },
+  {
+    "id": "j176",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょうめい",
+        "display": "証明"
+      }
+    ]
+  },
+  {
+    "id": "j177",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しょり",
+        "display": "処理"
+      }
+    ]
+  },
+  {
+    "id": "j178",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しんこう",
+        "display": "進行"
+      }
+    ]
+  },
+  {
+    "id": "j179",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しんさ",
+        "display": "審査"
+      }
+    ]
+  },
+  {
+    "id": "j180",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "しんちょう",
+        "display": "慎重"
+      }
+    ]
+  },
+  {
+    "id": "j181",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じっさい",
+        "display": "実際"
+      }
+    ]
+  },
+  {
+    "id": "j182",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じっし",
+        "display": "実施"
+      }
+    ]
+  },
+  {
+    "id": "j183",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じっせき",
+        "display": "実績"
+      }
+    ]
+  },
+  {
+    "id": "j184",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じつげん",
+        "display": "実現"
+      }
+    ]
+  },
+  {
+    "id": "j185",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じゆう",
+        "display": "自由"
+      }
+    ]
+  },
+  {
+    "id": "j186",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じゅうよう",
+        "display": "重要"
+      }
+    ]
+  },
+  {
+    "id": "j187",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じょうけん",
+        "display": "条件"
+      }
+    ]
+  },
+  {
+    "id": "j188",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じょうきょう",
+        "display": "状況"
+      }
+    ]
+  },
+  {
+    "id": "j189",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "じょうたつ",
+        "display": "上達"
+      }
+    ]
+  },
+  {
+    "id": "j190",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "すいしん",
+        "display": "推進"
+      }
+    ]
+  },
+  {
+    "id": "j191",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいかく",
+        "display": "正確"
+      }
+    ]
+  },
+  {
+    "id": "j192",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいかつ",
+        "display": "生活"
+      }
+    ]
+  },
+  {
+    "id": "j193",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいさん",
+        "display": "生産"
+      }
+    ]
+  },
+  {
+    "id": "j194",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいせき",
+        "display": "成績"
+      }
+    ]
+  },
+  {
+    "id": "j195",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいど",
+        "display": "制度"
+      }
+    ]
+  },
+  {
+    "id": "j196",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せいひん",
+        "display": "製品"
+      }
+    ]
+  },
+  {
+    "id": "j197",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せきにん",
+        "display": "責任感"
+      }
+    ]
+  },
+  {
+    "id": "j198",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せつび",
+        "display": "設備"
+      }
+    ]
+  },
+  {
+    "id": "j199",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せんたく",
+        "display": "選択"
+      }
+    ]
+  },
+  {
+    "id": "j200",
+    "difficulty": "word",
+    "category": "常用漢字",
+    "chunks": [
+      {
+        "kana": "せんもん",
+        "display": "専門"
+      }
+    ]
+  }
 ]
