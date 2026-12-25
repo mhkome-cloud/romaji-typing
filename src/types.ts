@@ -11,7 +11,7 @@ export type Difficulty =
   | "home-lower"
   | "home-all";
 
-export type WordSet = "basic" | "joyo" | "nandoku";
+export type WordSet = "basic" | "joyo" | "nandoku" | `ext:${string}`;
 
 /**
  * 変換モード

@@ -31,6 +31,25 @@ const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const nandokuWords: Phrase[] = rawNandokuWords as Phrase[];
+
+interface ExternalWordSetFile {
+  name: string;
+  ext: string;
+  content: string;
+}
+
+interface ExternalWordSet {
+  name: string;
+  phrases: Phrase[];
+}
+
+let externalWordSets: ExternalWordSet[] = [];
+let wordsetsDirPath = "";
+let launchedAsEditor = false;
+let editorSelectedName = "";
+let editorSetName = "";
+let editorEntries: { kana: string; display: string }[] = [];
+let editorStatus = "";
 const RAB_PROGRESS_KEY = "romaji_typing_rab_cleared_v1";
 // GitHub Actions の正式リリースビルド時のみ VITE_RELEASE_BUILD="true" になり開発用プリセットを除外する
 const IS_DEV_BUILD = import.meta.env.VITE_RELEASE_BUILD !== "true";
@@ -72,7 +91,7 @@ function isAiueoMode(diff: Difficulty): boolean {
 const HIGHSCORE_KEY = "romaji_typing_highscores_v1";
 const SETTINGS_KEY = "romaji_typing_settings_v1";
 
-type Screen = "title" | "course" | "settings" | "play" | "result";
+type Screen = "title" | "course" | "settings" | "editor" | "play" | "result";
 
 const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
@@ -191,13 +210,15 @@ function loadSettings(): GameSettings {
           ? parsed.maxConvertSkip
           : DEFAULT_SETTINGS.maxConvertSkip,
         backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
-        wordSet: (["basic", "joyo", "nandoku"] as const).includes(parsed.wordSet)
-          ? parsed.wordSet
-          : typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("nandoku")
-            ? "nandoku"
-            : parsed.joyoWordMode
-              ? "joyo"
-              : DEFAULT_SETTINGS.wordSet,
+        wordSet:
+          (["basic", "joyo", "nandoku"] as const).includes(parsed.wordSet) ||
+          (typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("ext:"))
+            ? parsed.wordSet
+            : typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("nandoku")
+              ? "nandoku"
+              : parsed.joyoWordMode
+                ? "joyo"
+                : DEFAULT_SETTINGS.wordSet,
         questionCount: validCount,
         timeLimitMinutes: validMinutes,
         soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
@@ -279,6 +300,15 @@ function modeLabel(mode: ConvertMode): string {
   }
 }
 
+function getAvailableWordSets(): WordSet[] {
+  return [
+    "basic",
+    "joyo",
+    "nandoku",
+    ...externalWordSets.map((s) => `ext:${s.name}` as WordSet),
+  ];
+}
+
 function wordSetLabel(set: WordSet): string {
   switch (set) {
     case "basic":
@@ -287,6 +317,8 @@ function wordSetLabel(set: WordSet): string {
       return "常用漢字";
     case "nandoku":
       return "難読漢字";
+    default:
+      return set.startsWith("ext:") ? set.slice(4) : set;
   }
 }
 
@@ -333,6 +365,13 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
     }
     if (settings.wordSet === "nandoku") {
       return nandokuWords;
+    }
+    if (settings.wordSet.startsWith("ext:")) {
+      const targetName = settings.wordSet.slice(4);
+      const found = externalWordSets.find((s) => s.name === targetName);
+      if (found && found.phrases.length > 0) {
+        return found.phrases;
+      }
     }
   }
   const list = phrases.filter((p) => p.difficulty === diff);
@@ -1737,7 +1776,7 @@ function renderTitle() {
     });
   });
   bindCycleControl(app.querySelector("#title-wordset-toggle"), (delta) => {
-    settings.wordSet = cycleValue(["basic", "joyo", "nandoku"] as const, settings.wordSet, delta);
+    settings.wordSet = cycleValue(getAvailableWordSets(), settings.wordSet, delta);
     saveSettings();
     render();
   });
@@ -1969,6 +2008,16 @@ function renderSettings() {
 
         <div class="settings-item settings-item-update">
           <div class="settings-item-info">
+            <div class="settings-item-title">お題エディタ</div>
+            <div class="settings-item-desc">
+              wordsets フォルダへオリジナルの単語セットを追加・編集できます。現在 ${externalWordSets.length} セット読み込み中です。
+            </div>
+          </div>
+          <button class="secondary-btn update-check-btn" id="open-editor-btn">お題エディタを開く</button>
+        </div>
+
+        <div class="settings-item settings-item-update">
+          <div class="settings-item-info">
             <div class="settings-item-title">オンラインアップデート</div>
             <div class="settings-item-desc">
               ${updateStatus ? escapeHtml(updateStatus) : `現在のバージョンは v${escapeHtml(pkg.version)} です。最新版の有無を確認できます。`}
@@ -2051,11 +2100,232 @@ function renderSettings() {
     render();
   });
 
+  app.querySelector<HTMLButtonElement>("#open-editor-btn")?.addEventListener("click", () => {
+    openEditorScreen();
+  });
+
   app.querySelector<HTMLButtonElement>("#check-update-btn")?.addEventListener("click", () => {
     void checkForAppUpdate(true);
   });
 
   app.querySelector("#settings-back-btn")?.addEventListener("click", () => {
+    screen = "title";
+    render();
+  });
+}
+
+function openEditorScreen(selectName?: string) {
+  editorStatus = "";
+  const target =
+    selectName !== undefined
+      ? externalWordSets.find((s) => s.name === selectName)
+      : externalWordSets[0];
+  if (target) {
+    editorSelectedName = target.name;
+    editorSetName = target.name;
+    editorEntries = target.phrases.map((p) => ({
+      kana: p.chunks.map((c) => c.kana).join(""),
+      display: p.chunks.map((c) => c.display).join(""),
+    }));
+  } else {
+    editorSelectedName = "";
+    editorSetName = "";
+    editorEntries = [];
+  }
+  screen = "editor";
+  render();
+}
+
+function renderEditor() {
+  app.innerHTML = `
+    <div class="card editor-card">
+      <div class="header">
+        <div class="title-wrap">
+          <h1>お題エディタ</h1>
+          <p>保存先: ${escapeHtml(wordsetsDirPath || "実行ファイル配下の wordsets フォルダ")}</p>
+        </div>
+        <div class="editor-top-actions">
+          <button class="secondary-btn" id="editor-new-btn">＋ 新規セット</button>
+          <button class="secondary-btn" id="editor-back-btn">${launchedAsEditor ? "本編へ" : "戻る"}</button>
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <div class="editor-sidebar">
+          <div class="editor-sidebar-title">登録済みセット（${externalWordSets.length}）</div>
+          <div class="editor-set-list">
+            ${
+              externalWordSets.length > 0
+                ? externalWordSets
+                    .map(
+                      (s) => `
+                  <button class="editor-set-item ${editorSelectedName === s.name ? "active" : ""}" data-edit-set="${escapeHtml(s.name)}">
+                    <span>${escapeHtml(s.name)}</span>
+                    <small>${s.phrases.length}問</small>
+                  </button>`
+                    )
+                    .join("")
+                : `<div class="editor-empty-hint">まだ外部セットがありません。<br>右側から作成して保存してください。</div>`
+            }
+          </div>
+        </div>
+
+        <div class="editor-main">
+          <div class="editor-name-row">
+            <label for="editor-set-name">セット名</label>
+            <input
+              type="text"
+              id="editor-set-name"
+              class="editor-input"
+              placeholder="例：パソコン用語、地元グルメ"
+              value="${escapeHtml(editorSetName)}"
+            />
+          </div>
+
+          <div class="editor-add-row">
+            <input
+              type="text"
+              id="editor-kana-input"
+              class="editor-input"
+              placeholder="よみがな（例：くりっく）"
+            />
+            <input
+              type="text"
+              id="editor-disp-input"
+              class="editor-input"
+              placeholder="表示（例：クリック）"
+            />
+            <button class="secondary-btn editor-add-btn" id="editor-add-btn">追加</button>
+          </div>
+
+          <div class="editor-entries-list">
+            ${
+              editorEntries.length > 0
+                ? editorEntries
+                    .map(
+                      (e, idx) => `
+                  <div class="editor-entry-row">
+                    <span class="editor-entry-num">${idx + 1}.</span>
+                    <span class="editor-entry-kana">${escapeHtml(e.kana)}</span>
+                    <span class="editor-entry-arrow">→</span>
+                    <span class="editor-entry-disp">${escapeHtml(e.display)}</span>
+                    <button class="editor-del-row-btn" data-del-entry="${idx}" title="削除">×</button>
+                  </div>`
+                    )
+                    .join("")
+                : `<div class="editor-empty-hint">上の入力欄から「よみがな」と「表示」を追加してください。</div>`
+            }
+          </div>
+
+          ${editorStatus ? `<div class="editor-status">${escapeHtml(editorStatus)}</div>` : ""}
+
+          <div class="editor-footer-actions">
+            <button class="primary-btn" id="editor-save-btn">wordsets に保存（${editorEntries.length}問）</button>
+            ${
+              editorSelectedName
+                ? `<button class="secondary-btn exit-btn" id="editor-delete-set-btn">削除</button>`
+                : ""
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const nameInput = app.querySelector<HTMLInputElement>("#editor-set-name");
+  const kanaInput = app.querySelector<HTMLInputElement>("#editor-kana-input");
+  const dispInput = app.querySelector<HTMLInputElement>("#editor-disp-input");
+
+  nameInput?.addEventListener("input", () => {
+    editorSetName = nameInput.value;
+  });
+
+  const addEntry = () => {
+    const kana = (kanaInput?.value ?? "").trim();
+    const display = (dispInput?.value ?? "").trim() || kana;
+    if (!kana) {
+      editorStatus = "よみがなを入力してください。";
+      render();
+      return;
+    }
+    editorEntries.push({ kana, display });
+    editorStatus = "";
+    render();
+    app.querySelector<HTMLInputElement>("#editor-kana-input")?.focus();
+  };
+
+  app.querySelector("#editor-add-btn")?.addEventListener("click", addEntry);
+  dispInput?.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      addEntry();
+    }
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-del-entry]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.delEntry);
+      editorEntries.splice(idx, 1);
+      render();
+    });
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-edit-set]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openEditorScreen(btn.dataset.editSet ?? "");
+    });
+  });
+
+  app.querySelector("#editor-new-btn")?.addEventListener("click", () => {
+    editorSelectedName = "";
+    editorSetName = "";
+    editorEntries = [];
+    editorStatus = "";
+    render();
+    app.querySelector<HTMLInputElement>("#editor-set-name")?.focus();
+  });
+
+  app.querySelector("#editor-save-btn")?.addEventListener("click", async () => {
+    const cleanName = editorSetName.trim();
+    if (!cleanName) {
+      editorStatus = "セット名を入力してください。";
+      render();
+      return;
+    }
+    if (editorEntries.length === 0) {
+      editorStatus = "単語を1つ以上追加してください。";
+      render();
+      return;
+    }
+    const csv = editorEntries.map((e) => `${e.kana},${e.display}`).join("\n") + "\n";
+    try {
+      await invoke<string>("save_external_wordset", { name: cleanName, content: csv });
+      await tryLoadExternalWordSets();
+      editorSelectedName = cleanName;
+      settings.wordSet = `ext:${cleanName}` as WordSet;
+      saveSettings();
+      editorStatus = `「${cleanName}」を保存しました！単語モードからすぐ遊べます。`;
+      render();
+    } catch (err) {
+      editorStatus = `保存エラー: ${String(err)}`;
+      render();
+    }
+  });
+
+  app.querySelector("#editor-delete-set-btn")?.addEventListener("click", async () => {
+    if (!editorSelectedName) return;
+    if (!window.confirm(`「${editorSelectedName}」を削除してもよろしいですか？`)) return;
+    try {
+      await invoke("delete_external_wordset", { name: editorSelectedName });
+      await tryLoadExternalWordSets();
+      openEditorScreen();
+    } catch (err) {
+      editorStatus = `削除エラー: ${String(err)}`;
+      render();
+    }
+  });
+
+  app.querySelector("#editor-back-btn")?.addEventListener("click", () => {
     screen = "title";
     render();
   });
@@ -2548,22 +2818,100 @@ function render() {
     clearIdleTimer();
     if (screen === "course") renderCourse();
     else if (screen === "settings") renderSettings();
+    else if (screen === "editor") renderEditor();
     else if (screen === "play") renderPlay();
     else renderResult();
   }
 }
 
-async function tryLoadExternalPhrases() {
-  try {
-    const raw = await invoke<string | null>("load_external_phrases");
-    if (!raw) return;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      phrases = parsed as Phrase[];
-      if (screen === "title") render();
+function parseExternalWordSetFile(file: ExternalWordSetFile): Phrase[] {
+  const raw = file.content.replace(/^\uFEFF/, "");
+  if (file.ext === "json") {
+    try {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const out: Phrase[] = [];
+      parsed.forEach((item, idx) => {
+        if (item && Array.isArray(item.chunks) && item.chunks.length > 0) {
+          out.push({
+            id: `ext-${file.name}-${idx + 1}`,
+            difficulty: "word",
+            category: file.name,
+            chunks: item.chunks,
+          });
+        } else if (item && typeof item.kana === "string" && item.kana.trim()) {
+          const kana = item.kana.trim();
+          const display = typeof item.display === "string" && item.display.trim() ? item.display.trim() : kana;
+          out.push({
+            id: `ext-${file.name}-${idx + 1}`,
+            difficulty: "word",
+            category: file.name,
+            chunks: [{ kana, display }],
+          });
+        }
+      });
+      return out;
+    } catch {
+      return [];
     }
+  }
+
+  // CSV / TXT: 1行に「よみがな,表示」またはタブ区切り
+  const lines = raw.split(/\r?\n/);
+  const out: Phrase[] = [];
+  lines.forEach((line, idx) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) return;
+    const parts = trimmed.includes("\t") ? trimmed.split("\t") : trimmed.split(",");
+    const kana = (parts[0] ?? "").trim();
+    const display = (parts[1] ?? "").trim() || kana;
+    if (!kana) return;
+    if (idx === 0 && (kana === "よみがな" || kana.toLowerCase() === "kana")) return;
+    out.push({
+      id: `ext-${file.name}-${out.length + 1}`,
+      difficulty: "word",
+      category: file.name,
+      chunks: [{ kana, display }],
+    });
+  });
+  return out;
+}
+
+async function tryLoadExternalWordSets() {
+  try {
+    wordsetsDirPath = await invoke<string>("get_wordsets_dir");
+    const files = await invoke<ExternalWordSetFile[]>("load_external_wordsets");
+    externalWordSets = files
+      .map((f) => ({ name: f.name, phrases: parseExternalWordSetFile(f) }))
+      .filter((s) => s.phrases.length > 0);
+    if (
+      settings.wordSet.startsWith("ext:") &&
+      !externalWordSets.some((s) => `ext:${s.name}` === settings.wordSet)
+    ) {
+      settings.wordSet = "basic";
+      saveSettings();
+    }
+    if (screen === "title" || screen === "settings") render();
   } catch {
-    // ブラウザ実行時や未配置時は内蔵データをそのまま利用
+    // ブラウザ実行時など Tauri 未接続時は内蔵データのみ利用
+  }
+}
+
+async function initApp() {
+  await tryLoadExternalWordSets();
+  try {
+    launchedAsEditor = await invoke<boolean>("is_editor_launch");
+  } catch {
+    launchedAsEditor = false;
+  }
+  if (launchedAsEditor) {
+    document.title = `お題エディタ - 日本語入力マスター v${pkg.version}`;
+    openEditorScreen();
+  } else {
+    render();
+    if (settings.autoCheckUpdate) {
+      void checkForAppUpdate(false);
+    }
   }
 }
 
@@ -2608,8 +2956,4 @@ window.addEventListener("wheel", () => {
     resetIdleTimer();
   }
 });
-render();
-void tryLoadExternalPhrases();
-if (settings.autoCheckUpdate) {
-  void checkForAppUpdate(false);
-}
+void initApp();

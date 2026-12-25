@@ -28,6 +28,10 @@
     "active": true,
     "targets": ["nsis", "msi"],
     "createUpdaterArtifacts": true,
+    "resources": {
+      "resources/word-editor.bat": "word-editor.bat",
+      "resources/wordsets/README.txt": "wordsets/README.txt"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
