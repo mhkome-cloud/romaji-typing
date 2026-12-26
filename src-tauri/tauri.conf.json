@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "日本語入力マスター",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "identifier": "com.local.romaji-typing",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "日本語入力マスター v0.5.0",
+        "title": "日本語入力マスター",
         "width": 960,
         "height": 640,
         "minWidth": 960,
