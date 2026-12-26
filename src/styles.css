@@ -252,46 +252,46 @@
   --demo-badge-text: #b91c1c;
 }
 
-/* モノトーン基調のスノー */
+/* 雪と氷を基調とした明るいスノー */
 :root[data-theme="snow"] {
-  --page-bg: radial-gradient(circle at top, #fafafa 0%, #e4e4e7 75%);
-  --bg: #f4f4f5;
-  --bg-soft: #e4e4e7;
+  --page-bg: radial-gradient(circle at top, #ffffff 0%, #f4f8fc 58%, #e6eef7 100%);
+  --bg: #f8fbff;
+  --bg-soft: #edf3fa;
   --card: #ffffff;
-  --border: #d4d4d8;
-  --text: #18181b;
-  --text-muted: #52525b;
-  --accent: #27272a;
-  --accent-strong: #27272a;
-  --primary-end: #52525b;
-  --success: #3f3f46;
-  --warning: #52525b;
-  --danger: #18181b;
-  --ime-bg: rgba(39, 39, 42, 0.1);
-  --ime-converted-bg: rgba(63, 63, 70, 0.14);
-  --card-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
-  --heading-gradient: linear-gradient(90deg, #18181b 0%, #52525b 100%);
-  --group-bg: rgba(244, 244, 245, 0.9);
-  --group-border: #a1a1aa;
-  --quick-bg: #fafafa;
-  --quick-border: #d4d4d8;
-  --quick-hover: #e4e4e7;
-  --home-bg: #f4f4f5;
-  --home-border: #a1a1aa;
-  --home-hover: #e4e4e7;
-  --item-hover-bg: #e4e4e7;
-  --wipe-bg: linear-gradient(135deg, #fafafa, #f4f4f5);
-  --pending-text: #71717a;
-  --active-typing-text: #18181b;
-  --unconverted-bg: rgba(82, 82, 91, 0.14);
-  --unconverted-text: #27272a;
-  --await-enter-text: #18181b;
-  --wrong-text: #18181b;
-  --wrong-bg: rgba(24, 24, 27, 0.16);
+  --border: #cbd8e6;
+  --text: #2c3e55;
+  --text-muted: #6c8099;
+  --accent: #3b82c4;
+  --accent-strong: #4f8fd0;
+  --primary-end: #7eb3e6;
+  --success: #0d9488;
+  --warning: #6366f1;
+  --danger: #e11d48;
+  --ime-bg: rgba(79, 143, 208, 0.14);
+  --ime-converted-bg: rgba(13, 148, 136, 0.14);
+  --card-shadow: 0 18px 44px rgba(59, 100, 145, 0.1);
+  --heading-gradient: linear-gradient(90deg, #3b82c4 0%, #6ea8dc 55%, #0d9488 100%);
+  --group-bg: rgba(240, 246, 252, 0.88);
+  --group-border: #b8cde2;
+  --quick-bg: #f8fbff;
+  --quick-border: #c9d9e8;
+  --quick-hover: #e8f1fa;
+  --home-bg: rgba(13, 148, 136, 0.08);
+  --home-border: rgba(13, 148, 136, 0.36);
+  --home-hover: rgba(13, 148, 136, 0.16);
+  --item-hover-bg: #eef4fb;
+  --wipe-bg: linear-gradient(135deg, #ffffff, #f0f6fc);
+  --pending-text: #8296ad;
+  --active-typing-text: #1e2f44;
+  --unconverted-bg: rgba(99, 102, 241, 0.14);
+  --unconverted-text: #4338ca;
+  --await-enter-text: #0f766e;
+  --wrong-text: #9f1239;
+  --wrong-bg: rgba(225, 29, 72, 0.14);
   --key-active-text: #ffffff;
-  --joyo-active-text: #18181b;
-  --demo-play-text: #18181b;
-  --demo-badge-text: #27272a;
+  --joyo-active-text: #3730a3;
+  --demo-play-text: #0f766e;
+  --demo-badge-text: #3b82c4;
 }
 
 * {
@@ -1869,7 +1869,7 @@ body {
 
 .chunk.done {
   color: var(--success);
-  border-bottom-color: rgba(52, 211, 153, 0.4);
+  border-bottom-color: var(--home-border);
 }
 
 .chunk.pending {
@@ -2852,6 +2852,23 @@ body {
   font-size: 0.8rem;
   line-height: 1.48;
   color: var(--text);
+  flex: 1;
+  min-width: 0;
+}
+
+.trainer-panel-with-avatar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+}
+
+.trainer-inline-avatar {
+  flex-shrink: 0;
+  width: 112px;
+  height: 132px;
+  pointer-events: none;
 }
 
 .trainer-panel-head {
@@ -3124,4 +3141,192 @@ body {
   padding: 5px 11px;
   font-size: 0.74rem;
   color: var(--text-muted);
+}
+
+/* =========================================================
+   プレイ開始前カウントダウン演出（3・2・1・スタート！）
+   ========================================================= */
+.play-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.countdown-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(4px);
+  border-radius: inherit;
+}
+
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px 46px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  box-shadow: var(--card-shadow);
+  animation: countdownPop 0.36s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.countdown-box.countdown-start {
+  border-color: var(--success);
+}
+
+.countdown-text {
+  font-size: 4.4rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-box.countdown-start .countdown-text {
+  font-size: 3.1rem;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.countdown-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   Live2D風アバター（左右配置・常駐レイヤー）
+   ========================================================= */
+.avatar-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity 0.25s ease;
+}
+
+.avatar-stage-hidden,
+.avatar-stage-trainer-hide,
+.avatar-stage-no-space {
+  display: none;
+}
+
+.avatar-stage-dimmed {
+  opacity: 0.35;
+}
+
+.avatar-stage-switching {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.avatar-slot {
+  position: fixed;
+  bottom: 2px;
+  width: 148px;
+  height: 178px;
+  pointer-events: none;
+}
+
+.avatar-slot-hidden {
+  display: none;
+}
+
+.avatar-slot-left {
+  left: 4px;
+  z-index: 2;
+}
+
+.avatar-slot-right {
+  right: 4px;
+  z-index: 1;
+}
+
+/* タイトルメニュー時：左側に男性（左側・奥・少し背が高め）、その右隣に女性（手前） */
+.avatar-stage-title-duo .avatar-slot-right {
+  right: auto;
+  left: 4px;
+  bottom: 2px;
+  z-index: 1;
+  transform: scale(1.08);
+  transform-origin: bottom center;
+}
+
+.avatar-stage-title-duo .avatar-slot-left {
+  left: 56px;
+  z-index: 2;
+}
+
+/* プレイ中：キーボードボックス内に収まるようにトランジションなしですぐ追従 */
+.avatar-stage-play-kb .avatar-slot {
+  transition: none;
+}
+
+@media (min-width: 1220px) {
+  .avatar-slot {
+    bottom: 6px;
+    width: 210px;
+    height: 340px;
+  }
+  .avatar-slot-left {
+    left: 10px;
+  }
+  .avatar-slot-right {
+    right: 10px;
+  }
+  .avatar-stage-title-duo .avatar-slot-right {
+    right: auto;
+    left: 8px;
+    bottom: 6px;
+  }
+  .avatar-stage-title-duo .avatar-slot-left {
+    left: 82px;
+  }
+}
+
+@media (min-width: 1520px) {
+  .avatar-slot {
+    bottom: 8px;
+    width: 255px;
+    height: 420px;
+  }
+  .avatar-slot-left {
+    left: 18px;
+  }
+  .avatar-slot-right {
+    right: 18px;
+  }
+  .avatar-stage-title-duo .avatar-slot-right {
+    right: auto;
+    left: 14px;
+    bottom: 8px;
+  }
+  .avatar-stage-title-duo .avatar-slot-left {
+    left: 102px;
+  }
 }

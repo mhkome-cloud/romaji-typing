@@ -153,6 +153,15 @@ class SoundEffects {
     setTimeout(() => this.playTone(880, 0.12, "sine", 0.08), 65);
   }
 
+  countdownTick() {
+    this.playTone(523.25, 0.09, "triangle", 0.085);
+  }
+
+  countdownStart() {
+    this.playTone(783.99, 0.1, "triangle", 0.095);
+    setTimeout(() => this.playTone(1046.5, 0.22, "triangle", 0.1), 75);
+  }
+
   finish() {
     if (this.playBuffer("finish", 0.75)) return;
     const notes = [523.25, 659.25, 783.99, 1046.5];

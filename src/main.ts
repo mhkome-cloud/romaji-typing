@@ -14,6 +14,8 @@ import rawDakuonWords from "./data/dakuonWords.json";
 import rawYouonWords from "./data/youonWords.json";
 import { ImeSession } from "./engine/imeSession";
 import { sound } from "./engine/sound";
+import { Live2DAvatar as FemaleAvatar } from "./engine/live2dAvatar";
+import { Live2DAvatar as MaleAvatar } from "./engine/live2dAvatar2";
 import {
   analyzeTrainerHistory,
   buildAiTrainingPrompt,
@@ -21,6 +23,7 @@ import {
   type PromptTopic,
 } from "./engine/trainer";
 import type {
+  AvatarDisplayMode,
   BackspaceMode,
   ConvertMode,
   Difficulty,
@@ -123,6 +126,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   demoTypoRate: 1,
   theme: "natural",
   personalTrainerEnabled: false,
+  avatarMode: "no-title",
 };
 
 let settings: GameSettings = loadSettings();
@@ -150,6 +154,8 @@ let elapsedMs = 0;
 let feedbackMessage = "";
 let stageFlash: "" | "miss" | "convert" = "";
 let stageFlashTimer: number | null = null;
+let countdownStep: "3" | "2" | "1" | "スタート！" | null = null;
+let countdownTimer: number | null = null;
 let stats: GameStats = createEmptyStats();
 
 // デモ再生モード用
@@ -158,6 +164,8 @@ let demoStartedAt = 0;
 let demoMouseGraceMs = 400;
 let demoStepTimer: number | null = null;
 let demoExtraMissRemaining = 0;
+let demoOverrunChars = "";
+let demoConsecutiveMissCount = 0;
 let demoPrevDifficulty: Difficulty = "easy";
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
@@ -169,18 +177,65 @@ let trainerPromptTopic: PromptTopic = "daily";
 let trainerCopyFeedback = "";
 let trainerReturnScreen: "title" | "result" = "title";
 
-const DEMO_SPEED_MS: Record<GameSettings["demoSpeed"], number> = {
-  1: 420,
-  2: 280,
-  3: 185,
-  4: 120,
-  5: 70,
+// Live2D風アバター（左：女性キャラ / 右：男性キャラ）
+let leftAvatar: FemaleAvatar | null = null;
+let rightAvatar: MaleAvatar | null = null;
+let trainerFemaleAvatar: FemaleAvatar | null = null;
+let trainerMaleAvatar: MaleAvatar | null = null;
+let trainerAvatarMotionTimer: number | null = null;
+let avatarCombo = 0;
+let avatarLightPassTimers: number[] = [];
+let avatarIdleMotionTimer: number | null = null;
+let avatarIdleSubTimer: number | null = null;
+let lastAvatarScreen: Screen | null = null;
+let avatarTransitionRaf1: number | null = null;
+let avatarTransitionRaf2: number | null = null;
+let halfwayTriggered = false;
+let exitingApp = false;
+
+// クリア基準 KPM に合わせた 5 段階のデモ速度
+const DEMO_SPEED_KPM: Record<1 | 2 | 3 | 4 | 5, number> = {
+  1: 60,  // 基礎練習基準
+  2: 80,  // 単語・初級基準
+  3: 220, // 中級基準
+  4: 260, // 上級（問題数）基準
+  5: 300, // 上級（時間制限）基準
 };
 
-const QWERTY_NEIGHBORS: Record<string, string> = {
-  q: "wa", w: "qesa", e: "wrds", r: "etfd", t: "rygf", y: "tuhg", u: "yijh", i: "uokj", o: "iplk", p: "ol",
-  a: "qwsz", s: "awedxz", d: "serfcx", f: "drtgvc", g: "ftyhbv", h: "gyujnb", j: "huikmn", k: "jiolm", l: "kop",
-  z: "asx", x: "zsdc", c: "xdfv", v: "cfgb", b: "vghn", n: "bhjm", m: "njk",
+// 左右の隣キー（最優先）
+const QWERTY_SIDE_NEIGHBORS: Record<string, string> = {
+  q: "w", w: "qe", e: "wr", r: "et", t: "ry", y: "tu", u: "yi", i: "uo", o: "ip", p: "o-",
+  a: "s", s: "ad", d: "sf", f: "dg", g: "fh", h: "gj", j: "hk", k: "jl", l: "k",
+  z: "x", x: "zc", c: "xv", v: "cb", b: "vn", n: "bm", m: "n,",
+  ",": "m.", ".": ",/", "-": "0p",
+};
+
+// よく押し間違えやすい定番パターン（Z↔D、同指の上下、小指・薬指の迷いなど）
+const QWERTY_COMMON_SLIPS: Record<string, string> = {
+  z: "ds",
+  d: "ze",
+  a: "qz",
+  s: "wz",
+  e: "ds",
+  r: "ft",
+  t: "gf",
+  y: "hu",
+  u: "ji",
+  i: "ko",
+  o: "lp",
+  p: "l-",
+  f: "rv",
+  g: "tb",
+  h: "yn",
+  j: "um",
+  k: "i,",
+  l: "o.",
+  c: "df",
+  v: "fg",
+  b: "gh",
+  n: "hj",
+  m: "jk",
+  "-": "p0",
 };
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -250,9 +305,13 @@ function loadSettings(): GameSettings {
         demoIdleMinutes: [1, 2, 3, 5, 10].includes(parsed.demoIdleMinutes)
           ? parsed.demoIdleMinutes
           : DEFAULT_SETTINGS.demoIdleMinutes,
-        demoSpeed: [1, 2, 3, 4, 5].includes(parsed.demoSpeed)
-          ? parsed.demoSpeed
-          : DEFAULT_SETTINGS.demoSpeed,
+        demoSpeed:
+          parsed.demoSpeed === "trainer" &&
+          (parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled)
+            ? "trainer"
+            : [1, 2, 3, 4, 5].includes(parsed.demoSpeed)
+              ? parsed.demoSpeed
+              : DEFAULT_SETTINGS.demoSpeed,
         demoTypoRate: [0, 1, 10].includes(parsed.demoTypoRate)
           ? parsed.demoTypoRate
           : DEFAULT_SETTINGS.demoTypoRate,
@@ -266,6 +325,9 @@ function loadSettings(): GameSettings {
               : DEFAULT_SETTINGS.theme,
         personalTrainerEnabled:
           parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled,
+        avatarMode: (["both", "no-title", "no-play", "off"] as const).includes(parsed.avatarMode)
+          ? parsed.avatarMode
+          : DEFAULT_SETTINGS.avatarMode,
       };
     }
   } catch {
@@ -507,12 +569,71 @@ function markRabCleared(lessonNumber: number) {
   }
 }
 
+function stopCountdown() {
+  if (countdownTimer !== null) {
+    window.clearTimeout(countdownTimer);
+    countdownTimer = null;
+  }
+  countdownStep = null;
+}
+
+function startCountdown() {
+  stopCountdown();
+  const steps: { label: "3" | "2" | "1" | "スタート！"; duration: number; isStart: boolean }[] = [
+    { label: "3", duration: 1000, isStart: false },
+    { label: "2", duration: 1000, isStart: false },
+    { label: "1", duration: 1000, isStart: false },
+    { label: "スタート！", duration: 650, isStart: true },
+  ];
+
+  const runStep = (idx: number) => {
+    if (screen !== "play" || demoActive) {
+      stopCountdown();
+      return;
+    }
+    if (idx >= steps.length) {
+      stopCountdown();
+      render();
+      return;
+    }
+    const step = steps[idx];
+    countdownStep = step.label;
+    if (step.isStart) {
+      sound.countdownStart();
+      avatarOnCountdownStart();
+    } else {
+      sound.countdownTick();
+    }
+    render();
+    countdownTimer = window.setTimeout(() => {
+      runStep(idx + 1);
+    }, step.duration);
+  };
+
+  runStep(0);
+}
+
+function buildCountdownOverlayHtml(): string {
+  if (!countdownStep) return "";
+  const isStart = countdownStep === "スタート！";
+  return `
+    <div class="countdown-overlay" aria-live="polite">
+      <div class="countdown-box ${isStart ? "countdown-start" : ""}">
+        <div class="countdown-text">${escapeHtml(countdownStep)}</div>
+        ${isStart ? "" : `<div class="countdown-sub">ホームポジションに指を置いて準備しましょう</div>`}
+      </div>
+    </div>
+  `;
+}
+
 function startRabLesson(lessonNumber: number) {
   const lesson = rabLessons.find((l) => l.number === lessonNumber);
   if (!lesson) return;
 
   stopDemoTimers();
+  stopCountdown();
   demoActive = false;
+  halfwayTriggered = false;
   activeRabLesson = lesson;
   stats = createEmptyStats();
   feedbackMessage = "";
@@ -538,7 +659,7 @@ function startRabLesson(lessonNumber: number) {
     }
   }, 200);
 
-  render();
+  startCountdown();
 }
 
 function isTimedMode(): boolean {
@@ -586,7 +707,9 @@ function appendMoreHomeLettersIfNeeded() {
 
 function startGame(overrideDiff?: Difficulty) {
   stopDemoTimers();
+  stopCountdown();
   demoActive = false;
+  halfwayTriggered = false;
   activeRabLesson = null;
   if (overrideDiff) {
     settings.difficulty = overrideDiff;
@@ -632,12 +755,15 @@ function startGame(overrideDiff?: Difficulty) {
         finishGame();
         return;
       }
+      if (isTimedMode()) {
+        checkHalfwayAvatarReaction();
+      }
       const timerEl = document.querySelector("#live-timer");
       if (timerEl) timerEl.textContent = getDisplayTimerText();
     }
   }, 200);
 
-  render();
+  startCountdown();
 }
 
 function getRabProfile(lessonNumber: number): {
@@ -709,6 +835,7 @@ function advancePhrase() {
   stats.phrasesCompleted += 1;
   phraseIdx += 1;
   sound.phraseClear();
+  avatarOnWordComplete();
 
   if (isTimedMode() || isEndlessMode()) {
     appendMorePhrasesIfNeeded();
@@ -723,10 +850,12 @@ function advancePhrase() {
   }
 
   setupCurrentPhrase();
+  checkHalfwayAvatarReaction();
   render();
 }
 
 function finishGame() {
+  stopCountdown();
   if (timerId !== null) {
     window.clearInterval(timerId);
     timerId = null;
@@ -745,6 +874,7 @@ function finishGame() {
   } else {
     sound.finish();
   }
+  avatarOnSessionComplete(accuracy, score);
   saveHighScore({
     score,
     kpm,
@@ -826,7 +956,589 @@ function computeMetrics() {
   return { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect };
 }
 
+function avatarModeLabel(mode: AvatarDisplayMode): string {
+  switch (mode) {
+    case "both":
+      return "すべて表示";
+    case "no-title":
+      return "タイトル非表示";
+    case "no-play":
+      return "プレイ中非表示";
+    case "off":
+      return "非表示";
+  }
+}
+
+function getPreferredAvatarCrop(): "bust" | "full" {
+  if (screen === "play") return "bust";
+  return window.innerWidth >= 1220 ? "full" : "bust";
+}
+
+function resetAvatarSlotInlinePosition(el: HTMLElement | null) {
+  if (!el) return;
+  el.style.left = "";
+  el.style.right = "";
+  el.style.top = "";
+  el.style.bottom = "";
+  el.style.width = "";
+  el.style.height = "";
+  el.style.transform = "";
+}
+
+function positionAvatarsForCurrentScreen() {
+  const stage = document.getElementById("avatar-stage");
+  const leftSlot = document.getElementById("avatar-slot-left");
+  const rightSlot = document.getElementById("avatar-slot-right");
+  if (!stage || !leftSlot || !rightSlot) return;
+
+  if (settings.avatarMode === "off") {
+    resetAvatarSlotInlinePosition(leftSlot);
+    resetAvatarSlotInlinePosition(rightSlot);
+    stage.classList.remove("avatar-stage-no-space");
+    return;
+  }
+
+  // 1) プレイ画面：キーボードボックスの内側コーナーへバストアップ配置
+  if (screen === "play") {
+    stage.classList.remove("avatar-stage-no-space");
+    if (settings.avatarMode === "no-play") {
+      resetAvatarSlotInlinePosition(leftSlot);
+      resetAvatarSlotInlinePosition(rightSlot);
+      return;
+    }
+    const kb = app.querySelector<HTMLElement>(".keyboard");
+    if (!kb) return;
+    const rect = kb.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const h = Math.round(Math.max(88, Math.min(rect.height * 0.86, 175)));
+    const w = Math.round(h * 0.82);
+    const top = Math.round(rect.bottom - h - 4);
+    const padX = Math.round(Math.max(4, rect.width * 0.01));
+
+    leftSlot.style.left = `${Math.round(rect.left + padX)}px`;
+    leftSlot.style.right = "auto";
+    leftSlot.style.top = `${top}px`;
+    leftSlot.style.bottom = "auto";
+    leftSlot.style.width = `${w}px`;
+    leftSlot.style.height = `${h}px`;
+    leftSlot.style.transform = "none";
+
+    rightSlot.style.left = `${Math.round(rect.right - w - padX)}px`;
+    rightSlot.style.right = "auto";
+    rightSlot.style.top = `${top}px`;
+    rightSlot.style.bottom = "auto";
+    rightSlot.style.width = `${w}px`;
+    rightSlot.style.height = `${h}px`;
+    rightSlot.style.transform = "none";
+    return;
+  }
+
+  // 2) タイトル画面・リザルト画面など：中央カード（.card）の外側余白に被らないよう自動配置
+  const card = app.querySelector<HTMLElement>(".card");
+  if (!card) return;
+  const cardRect = card.getBoundingClientRect();
+  const leftMargin = Math.floor(cardRect.left) - 10;
+  const rightMargin = Math.floor(window.innerWidth - cardRect.right) - 10;
+
+  if (screen === "title") {
+    // 左側余白に男性（左・奥・少し背が高め）と女性（右・手前）を離して配置
+    if (leftMargin < 120) {
+      stage.classList.add("avatar-stage-no-space");
+      return;
+    }
+    stage.classList.remove("avatar-stage-no-space");
+
+    const crop = getPreferredAvatarCrop();
+    const aspect = crop === "full" ? 1.6 : 1.22;
+    // 2人の合計幅 = 1人幅 * (1 + spacingRatio) が leftMargin に収まるように算出
+    const spacingRatio = 0.64; // ほどよく離して2人の顔がしっかり見える間隔
+    const maxWByMargin = Math.floor(leftMargin / (1 + spacingRatio));
+    const maxWByHeight = Math.floor((window.innerHeight * 0.56) / aspect);
+    const w = Math.max(76, Math.min(maxWByMargin, maxWByHeight, 175));
+    const h = Math.round(w * aspect);
+    const gapX = Math.round(w * spacingRatio);
+    const totalDuoW = w + gapX;
+    const baseLeft = Math.max(4, Math.floor((leftMargin - totalDuoW) / 2));
+    const bottomPx = 8;
+
+    // 男性（奥側・左・少し背が高め）
+    rightSlot.style.left = `${baseLeft}px`;
+    rightSlot.style.right = "auto";
+    rightSlot.style.top = "auto";
+    rightSlot.style.bottom = `${bottomPx}px`;
+    rightSlot.style.width = `${w}px`;
+    rightSlot.style.height = `${h}px`;
+    rightSlot.style.transform = "scale(1.08)";
+    rightSlot.style.transformOrigin = "bottom center";
+
+    // 女性（手前・右隣に少し離す）
+    leftSlot.style.left = `${baseLeft + gapX}px`;
+    leftSlot.style.right = "auto";
+    leftSlot.style.top = "auto";
+    leftSlot.style.bottom = `${bottomPx}px`;
+    leftSlot.style.width = `${w}px`;
+    leftSlot.style.height = `${h}px`;
+    leftSlot.style.transform = "none";
+    return;
+  }
+
+  // リザルト画面等：左右それぞれの余白に1体ずつ、カードに被らないよう配置
+  const sideMargin = Math.min(leftMargin, rightMargin);
+  if (sideMargin < 92) {
+    stage.classList.add("avatar-stage-no-space");
+    return;
+  }
+  stage.classList.remove("avatar-stage-no-space");
+
+  const crop = getPreferredAvatarCrop();
+  const aspect = crop === "full" ? 1.6 : 1.22;
+  const maxWByHeight = Math.floor((window.innerHeight * 0.58) / aspect);
+  const w = Math.max(84, Math.min(sideMargin - 6, maxWByHeight, 220));
+  const h = Math.round(w * aspect);
+  const leftX = Math.max(4, Math.floor((leftMargin - w) / 2));
+  const rightX = Math.max(4, Math.floor((rightMargin - w) / 2));
+  const bottomPx = 8;
+
+  leftSlot.style.left = `${leftX}px`;
+  leftSlot.style.right = "auto";
+  leftSlot.style.top = "auto";
+  leftSlot.style.bottom = `${bottomPx}px`;
+  leftSlot.style.width = `${w}px`;
+  leftSlot.style.height = `${h}px`;
+  leftSlot.style.transform = "none";
+
+  rightSlot.style.left = "auto";
+  rightSlot.style.right = `${rightX}px`;
+  rightSlot.style.top = "auto";
+  rightSlot.style.bottom = `${bottomPx}px`;
+  rightSlot.style.width = `${w}px`;
+  rightSlot.style.height = `${h}px`;
+  rightSlot.style.transform = "none";
+}
+
+function syncAvatarStage() {
+  const stage = document.getElementById("avatar-stage");
+  const leftSlot = document.getElementById("avatar-slot-left");
+  const rightSlot = document.getElementById("avatar-slot-right");
+  if (!stage || !leftSlot || !rightSlot) return;
+
+  const enabled = settings.avatarMode !== "off";
+  const crop = getPreferredAvatarCrop();
+
+  stage.classList.toggle("avatar-stage-hidden", !enabled);
+  leftSlot.classList.toggle("avatar-slot-hidden", !enabled);
+  rightSlot.classList.toggle("avatar-slot-hidden", !enabled);
+
+  if (enabled && !leftAvatar) {
+    leftAvatar = new FemaleAvatar({
+      container: leftSlot,
+      assetBasePath: "/avatar",
+      cropMode: crop,
+      trackMouse: true,
+      flipX: true,
+    });
+  } else if (!enabled && leftAvatar) {
+    leftAvatar.destroy();
+    leftAvatar = null;
+  } else if (leftAvatar) {
+    leftAvatar.setCropMode(crop);
+  }
+
+  if (enabled && !rightAvatar) {
+    rightAvatar = new MaleAvatar({
+      container: rightSlot,
+      assetBasePath: "/avatar-2",
+      cropMode: crop,
+      trackMouse: true,
+      flipX: false,
+    });
+  } else if (!enabled && rightAvatar) {
+    rightAvatar.destroy();
+    rightAvatar = null;
+  } else if (rightAvatar) {
+    rightAvatar.setCropMode(crop);
+  }
+
+  syncAvatarScreenAppearance();
+}
+
+function avatarLookAtKey(rawKey: string) {
+  if (screen !== "play") return;
+  const k = rawKey === " " ? "space" : rawKey.toLowerCase();
+  const keyEl = app.querySelector<HTMLElement>(`.keyboard .kb-key[data-key="${CSS.escape(k)}"]`);
+  if (!keyEl) return;
+  const rect = keyEl.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const cx = rect.left + rect.width * 0.5;
+  const cy = rect.top + rect.height * 0.5;
+  leftAvatar?.lookAtClientPoint(cx, cy);
+  rightAvatar?.lookAtClientPoint(cx, cy);
+}
+
+function syncAvatarScreenAppearance() {
+  const stage = document.getElementById("avatar-stage");
+  if (!stage) return;
+  const isTitleScreen = screen === "title";
+  const isPlayScreen = screen === "play";
+  const hideForTrainerDetail = screen === "trainer" && loadTrainerHistory().length > 0;
+  const hideForTitle = settings.avatarMode === "no-title" && isTitleScreen;
+  const hideForPlay = settings.avatarMode === "no-play";
+  const dimmed = screen === "settings" || screen === "editor" || screen === "trainer";
+  stage.classList.toggle("avatar-stage-dimmed", dimmed);
+  stage.classList.toggle("avatar-stage-title-duo", isTitleScreen);
+  stage.classList.toggle("avatar-stage-play-kb", isPlayScreen);
+  stage.classList.toggle(
+    "avatar-stage-trainer-hide",
+    hideForTrainerDetail || hideForTitle || hideForPlay
+  );
+
+  // プレイ中はバストアップ固定＆マウス追従OFF（押されたキーの位置を見る）
+  const crop = getPreferredAvatarCrop();
+  leftAvatar?.setCropMode(crop);
+  rightAvatar?.setCropMode(crop);
+  leftAvatar?.setTrackMouse(!isPlayScreen);
+  rightAvatar?.setTrackMouse(!isPlayScreen);
+
+  // タイトル画面では2人とも左側に並ぶため、男性キャラも中央（右）向きに合わせる
+  leftAvatar?.setFlipX(true);
+  rightAvatar?.setFlipX(isTitleScreen);
+
+  const state = isPlayScreen ? "play" : screen === "result" ? "result" : "title";
+  leftAvatar?.setScreenState(state);
+  rightAvatar?.setScreenState(state);
+
+  const screenChanged = lastAvatarScreen !== null && lastAvatarScreen !== screen;
+  lastAvatarScreen = screen;
+
+  if (screenChanged) {
+    if (avatarTransitionRaf1 !== null) cancelAnimationFrame(avatarTransitionRaf1);
+    if (avatarTransitionRaf2 !== null) cancelAnimationFrame(avatarTransitionRaf2);
+    stage.classList.add("avatar-stage-switching");
+  }
+
+  positionAvatarsForCurrentScreen();
+  if (screenChanged) {
+    avatarTransitionRaf1 = requestAnimationFrame(() => {
+      positionAvatarsForCurrentScreen();
+      avatarTransitionRaf2 = requestAnimationFrame(() => {
+        stage.classList.remove("avatar-stage-switching");
+      });
+    });
+  } else {
+    requestAnimationFrame(() => positionAvatarsForCurrentScreen());
+  }
+}
+
+function destroyTrainerAvatars() {
+  if (trainerAvatarMotionTimer !== null) {
+    window.clearInterval(trainerAvatarMotionTimer);
+    trainerAvatarMotionTimer = null;
+  }
+  if (trainerFemaleAvatar) {
+    trainerFemaleAvatar.destroy();
+    trainerFemaleAvatar = null;
+  }
+  if (trainerMaleAvatar) {
+    trainerMaleAvatar.destroy();
+    trainerMaleAvatar = null;
+  }
+}
+
+function mountTrainerPanelAvatars() {
+  destroyTrainerAvatars();
+  if (settings.avatarMode === "off") return;
+
+  const praiseSlot = document.getElementById("trainer-praise-avatar");
+  const adviceSlot = document.getElementById("trainer-advice-avatar");
+
+  if (praiseSlot) {
+    trainerFemaleAvatar = new FemaleAvatar({
+      container: praiseSlot,
+      assetBasePath: "/avatar",
+      cropMode: "bust",
+      trackMouse: true,
+      flipX: false,
+    });
+    trainerFemaleAvatar.setScreenState("result");
+    trainerFemaleAvatar.setExpression("happy", 3600);
+    window.setTimeout(() => {
+      trainerFemaleAvatar?.playGanbatte(2200);
+    }, 350);
+  }
+
+  if (adviceSlot) {
+    trainerMaleAvatar = new MaleAvatar({
+      container: adviceSlot,
+      assetBasePath: "/avatar-2",
+      cropMode: "bust",
+      trackMouse: true,
+      flipX: false,
+    });
+    trainerMaleAvatar.setScreenState("title");
+    window.setTimeout(() => {
+      trainerMaleAvatar?.playAdvice(2800);
+    }, 300);
+  }
+
+  trainerAvatarMotionTimer = window.setInterval(() => {
+    if (screen !== "trainer") {
+      destroyTrainerAvatars();
+      return;
+    }
+    if (trainerFemaleAvatar) {
+      if (Math.random() < 0.8) {
+        trainerFemaleAvatar.playGanbatte(2100);
+      } else {
+        trainerFemaleAvatar.setExpression("happy", 2600);
+      }
+    }
+    if (trainerMaleAvatar) {
+      trainerMaleAvatar.playAdvice(2400);
+    }
+  }, 3600);
+}
+
+function stopAvatarIdleMotion() {
+  if (avatarIdleMotionTimer !== null) {
+    window.clearTimeout(avatarIdleMotionTimer);
+    avatarIdleMotionTimer = null;
+  }
+  if (avatarIdleSubTimer !== null) {
+    window.clearTimeout(avatarIdleSubTimer);
+    avatarIdleSubTimer = null;
+  }
+}
+
+function triggerFemaleIdleMotion() {
+  if (!leftAvatar) return;
+  const r = Math.random();
+  if (r < 0.55) leftAvatar.playGanbatte(1800);
+  else leftAvatar.setExpression("happy", 2400);
+}
+
+function triggerMaleIdleMotion() {
+  if (!rightAvatar) return;
+  // 耳デカ手品は 0.1% の超レアモーション
+  if (Math.random() < 0.001) {
+    rightAvatar.playBigEar(2400);
+    return;
+  }
+  const r = Math.random();
+  if (r < 0.45) rightAvatar.playGanbatte(1800);
+  else if (r < 0.8) rightAvatar.playAdvice(2200);
+  else rightAvatar.setExpression("happy", 2400);
+}
+
+function startAvatarIdleMotion() {
+  stopAvatarIdleMotion();
+
+  const scheduleNext = () => {
+    const delayMs = 8000 + Math.floor(Math.random() * 9000); // 8〜17秒のランダム間隔
+    avatarIdleMotionTimer = window.setTimeout(() => {
+      if (
+        !exitingApp &&
+        screen === "title" &&
+        !demoActive &&
+        settings.avatarMode !== "off" &&
+        settings.avatarMode !== "no-title"
+      ) {
+        if (leftAvatar && rightAvatar) {
+          // 0.1% の超レア枠で男性の耳デカ手品が発生
+          if (Math.random() < 0.001) {
+            rightAvatar.playBigEar(2400);
+          } else {
+            const pattern = Math.random();
+            if (pattern < 0.25) {
+              // 息ぴったり同期モーション
+              if (Math.random() < 0.65) {
+                leftAvatar.playGanbatte(1800);
+                rightAvatar.playGanbatte(1800);
+              } else {
+                leftAvatar.setExpression("happy", 2400);
+                rightAvatar.setExpression("happy", 2400);
+              }
+            } else if (pattern < 0.6) {
+              // 少しタイミングをずらして2人が動く（250〜650ms差）
+              const femaleFirst = Math.random() < 0.5;
+              const staggerMs = 250 + Math.floor(Math.random() * 400);
+              const sameMotion = Math.random() < 0.6;
+              if (sameMotion) {
+                const useGanbatte = Math.random() < 0.65;
+                const first = femaleFirst ? leftAvatar : rightAvatar;
+                const second = femaleFirst ? rightAvatar : leftAvatar;
+                if (useGanbatte) first.playGanbatte(1800);
+                else first.setExpression("happy", 2400);
+                avatarIdleSubTimer = window.setTimeout(() => {
+                  if (exitingApp || screen !== "title" || demoActive) return;
+                  if (useGanbatte) second.playGanbatte(1800);
+                  else second.setExpression("happy", 2400);
+                }, staggerMs);
+              } else {
+                if (femaleFirst) {
+                  triggerFemaleIdleMotion();
+                  avatarIdleSubTimer = window.setTimeout(() => {
+                    if (!exitingApp && screen === "title" && !demoActive) triggerMaleIdleMotion();
+                  }, staggerMs);
+                } else {
+                  triggerMaleIdleMotion();
+                  avatarIdleSubTimer = window.setTimeout(() => {
+                    if (!exitingApp && screen === "title" && !demoActive) triggerFemaleIdleMotion();
+                  }, staggerMs);
+                }
+              }
+            } else {
+              // 片方だけ気ままに動く
+              if (Math.random() < 0.5) triggerFemaleIdleMotion();
+              else triggerMaleIdleMotion();
+            }
+          }
+        } else if (leftAvatar) {
+          triggerFemaleIdleMotion();
+        } else if (rightAvatar) {
+          triggerMaleIdleMotion();
+        }
+      }
+      scheduleNext();
+    }, delayMs);
+  };
+
+  scheduleNext();
+}
+
+function clearAvatarLightPassTimers() {
+  for (const id of avatarLightPassTimers) {
+    window.clearTimeout(id);
+  }
+  avatarLightPassTimers = [];
+}
+
+function avatarPlayLightPass(direction: "left-to-right" | "right-to-left") {
+  clearAvatarLightPassTimers();
+  if (direction === "left-to-right") {
+    if (leftAvatar && rightAvatar) {
+      leftAvatar.playThumbsUpBlow();
+      avatarLightPassTimers.push(
+        window.setTimeout(() => {
+          rightAvatar?.playReceiveLight();
+        }, 1550)
+      );
+    } else {
+      leftAvatar?.playThumbsUpBlow();
+      rightAvatar?.playSendLight();
+    }
+  } else {
+    if (rightAvatar && leftAvatar) {
+      rightAvatar.playSendLight();
+      avatarLightPassTimers.push(
+        window.setTimeout(() => {
+          leftAvatar?.playReceiveLight();
+        }, 1550)
+      );
+    } else {
+      rightAvatar?.playSendLight();
+      leftAvatar?.playThumbsUpBlow();
+    }
+  }
+}
+
+function avatarPlayLightRally() {
+  clearAvatarLightPassTimers();
+  if (leftAvatar && rightAvatar) {
+    // 1. 女性（左）→ 男性（右）へ光を飛ばして受け取る
+    leftAvatar.playThumbsUpBlow();
+    avatarLightPassTimers.push(
+      window.setTimeout(() => {
+        if (screen !== "play") return;
+        rightAvatar?.playReceiveLight();
+      }, 1550)
+    );
+    // 2. 続けて男性（右）→ 女性（左）へ光を飛ばし返して受け取る
+    avatarLightPassTimers.push(
+      window.setTimeout(() => {
+        if (screen !== "play") return;
+        rightAvatar?.playSendLight();
+      }, 3200)
+    );
+    avatarLightPassTimers.push(
+      window.setTimeout(() => {
+        if (screen !== "play") return;
+        leftAvatar?.playReceiveLight();
+      }, 4750)
+    );
+  } else {
+    leftAvatar?.playThumbsUpBlow();
+    rightAvatar?.playSendLight();
+  }
+}
+
+function avatarOnKeyHit() {
+  avatarCombo += 1;
+  leftAvatar?.onKeyHit(avatarCombo);
+  rightAvatar?.onKeyHit(avatarCombo);
+}
+
+function avatarOnKeyMiss() {
+  avatarCombo = 0;
+  leftAvatar?.onKeyMiss();
+  rightAvatar?.onKeyMiss();
+}
+
+function avatarOnWordComplete() {
+  leftAvatar?.onWordComplete();
+  rightAvatar?.onWordComplete();
+}
+
+function avatarOnCountdownStart() {
+  avatarCombo = 0;
+  leftAvatar?.playGanbatte(1600);
+  rightAvatar?.playGanbatte(1600);
+}
+
+function avatarOnSessionComplete(accuracy: number, score: number) {
+  leftAvatar?.onSessionComplete(accuracy);
+  rightAvatar?.onSessionComplete(accuracy);
+  if (score >= 95 && leftAvatar && rightAvatar) {
+    window.setTimeout(() => {
+      if (screen === "result") {
+        avatarPlayLightPass("right-to-left");
+      }
+    }, 900);
+  }
+}
+
+function checkHalfwayAvatarReaction() {
+  if (halfwayTriggered || demoActive || screen !== "play") return;
+  if (settings.avatarMode === "off") return;
+
+  let reached = false;
+  if (isTimedMode()) {
+    const halfMs = (settings.timeLimitMinutes * 60 * 1000) / 2;
+    reached = startTime > 0 && elapsedMs >= halfMs;
+  } else if (!activeRabLesson && isHomeMode(settings.difficulty)) {
+    reached = homeLetters.length > 1 && homeIdx >= Math.ceil(homeLetters.length / 2);
+  } else if (!isEndlessMode()) {
+    reached = queue.length > 1 && phraseIdx >= Math.ceil(queue.length / 2);
+  }
+
+  if (!reached) return;
+  halfwayTriggered = true;
+
+  const { score, isPerfect } = computeMetrics();
+  if (isPerfect) {
+    avatarPlayLightRally();
+  } else if (score >= 85) {
+    avatarPlayLightPass(Math.random() < 0.5 ? "left-to-right" : "right-to-left");
+  } else {
+    leftAvatar?.playGanbatte(1800);
+    rightAvatar?.playGanbatte(1800);
+  }
+}
+
 function triggerFlash(kind: "miss" | "convert" | "f7" | "f10") {
+  if (kind === "miss") {
+    avatarOnKeyMiss();
+  }
   stageFlash = kind === "f7" || kind === "f10" ? "convert" : kind;
   const stageEl = document.querySelector(".stage");
   if (stageEl) {
@@ -869,6 +1581,26 @@ let updateStatus = "";
 let checkingUpdate = false;
 
 async function exitApp() {
+  if (exitingApp) return;
+  exitingApp = true;
+  stopAvatarIdleMotion();
+  clearAvatarLightPassTimers();
+
+  const stage = document.getElementById("avatar-stage");
+  const avatarVisibleNow =
+    settings.avatarMode !== "off" &&
+    settings.avatarMode !== "no-play" &&
+    !(settings.avatarMode === "no-title" && screen === "title") &&
+    !stage?.classList.contains("avatar-stage-no-space") &&
+    Boolean(leftAvatar || rightAvatar);
+
+  if (avatarVisibleNow) {
+    // バイバイを長めに再生し、待機モーションへ戻る前にそのままウィンドウを閉じる
+    leftAvatar?.playBye(2600);
+    rightAvatar?.playBye(2600);
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 1250));
+  }
+
   try {
     await exit(0);
   } catch {
@@ -967,9 +1699,14 @@ function resetIdleTimer() {
 
 function pickTypoChar(expected: string): string {
   const lower = expected.toLowerCase();
-  const neighbors = QWERTY_NEIGHBORS[lower];
-  if (neighbors && neighbors.length > 0) {
-    return neighbors[Math.floor(Math.random() * neighbors.length)];
+  const sides = QWERTY_SIDE_NEIGHBORS[lower];
+  const slips = QWERTY_COMMON_SLIPS[lower];
+  // 約 75% は左右の隣キー、約 25% は Z↔D などのよくある押し間違いパターン
+  if (slips && slips.length > 0 && (!sides || Math.random() < 0.25)) {
+    return slips[Math.floor(Math.random() * slips.length)];
+  }
+  if (sides && sides.length > 0) {
+    return sides[Math.floor(Math.random() * sides.length)];
   }
   const fallback = "asdfghjkl".replace(lower, "");
   return fallback[Math.floor(Math.random() * fallback.length)] || "x";
@@ -979,11 +1716,13 @@ function advanceDemoPhrase() {
   stats.phrasesCompleted += 1;
   phraseIdx += 1;
   sound.phraseClear();
+  avatarOnWordComplete();
   const pool = getPoolForDifficulty("word");
   if (phraseIdx >= queue.length - 1 && pool.length > 0) {
     queue.push(...shuffle(pool));
   }
   setupCurrentPhrase();
+  checkHalfwayAvatarReaction();
   render();
 }
 
@@ -995,20 +1734,59 @@ function scheduleDemoStep(delayMs: number) {
   }, Math.max(30, Math.round(delayMs)));
 }
 
-function demoKeyDelay(speed: GameSettings["demoSpeed"], base: number): number {
+function getTrainerDemoProfile(): { hasData: boolean; kpm: number; missRatePct: number } {
+  const history = loadTrainerHistory();
+  if (history.length === 0) {
+    return { hasData: false, kpm: 80, missRatePct: settings.demoTypoRate };
+  }
+  const analysis = analyzeTrainerHistory(history);
+  const totalMisses = history.reduce((sum, r) => sum + r.missKeys, 0);
+  const totalKeys = Math.max(1, analysis.totalKeys);
+  const missRatePct = Math.min(25, Math.round((totalMisses / totalKeys) * 1000) / 10);
+  return {
+    hasData: true,
+    kpm: Math.max(20, analysis.avgKpm),
+    missRatePct,
+  };
+}
+
+function getEffectiveDemoKpm(): number {
+  if (settings.demoSpeed === "trainer" && settings.personalTrainerEnabled) {
+    return getTrainerDemoProfile().kpm;
+  }
+  const key = settings.demoSpeed === "trainer" ? 2 : settings.demoSpeed;
+  return DEMO_SPEED_KPM[key] ?? 80;
+}
+
+function getEffectiveDemoTypoRate(): number {
+  if (settings.demoSpeed === "trainer" && settings.personalTrainerEnabled) {
+    return getTrainerDemoProfile().missRatePct;
+  }
+  return settings.demoTypoRate;
+}
+
+function kpmToSpeedTier(kpm: number): 1 | 2 | 3 | 4 | 5 {
+  if (kpm <= 70) return 1;
+  if (kpm <= 140) return 2;
+  if (kpm <= 235) return 3;
+  if (kpm <= 280) return 4;
+  return 5;
+}
+
+function demoKeyDelay(tier: 1 | 2 | 3 | 4 | 5, base: number): number {
   // 速度が低いほど打鍵間隔のばらつきを大きくする（初心者らしい迷い・間を再現）
-  const ranges: Record<GameSettings["demoSpeed"], [number, number]> = {
+  const ranges: Record<1 | 2 | 3 | 4 | 5, [number, number]> = {
     1: [0.55, 1.75],
     2: [0.65, 1.55],
     3: [0.75, 1.35],
     4: [0.84, 1.22],
     5: [0.9, 1.12],
   };
-  const [minMul, maxMul] = ranges[speed] ?? [0.75, 1.35];
+  const [minMul, maxMul] = ranges[tier] ?? [0.75, 1.35];
   let delay = base * (minMul + Math.random() * (maxMul - minMul));
   // 低速時はときどきキーを探すような小さな間を入れる
-  if (speed <= 2 && Math.random() < 0.12) {
-    delay += base * (0.35 + Math.random() * 0.4);
+  if (tier <= 2 && Math.random() < 0.12) {
+    delay += base * (0.25 + Math.random() * 0.3);
   }
   return delay;
 }
@@ -1016,51 +1794,61 @@ function demoKeyDelay(speed: GameSettings["demoSpeed"], base: number): number {
 function demoSpeedLabel(speed: GameSettings["demoSpeed"]): string {
   switch (speed) {
     case 1:
-      return "1（ゆっくり）";
+      return "基礎（60 KPM）";
     case 2:
-      return "2（ややゆっくり）";
+      return "初級（80 KPM）";
     case 3:
-      return "3（ふつう）";
+      return "中級（220 KPM）";
     case 4:
-      return "4（はやい）";
+      return "上級（260 KPM）";
     case 5:
-      return "5（超高速）";
+      return "上級・時間（300 KPM）";
+    case "trainer": {
+      const prof = getTrainerDemoProfile();
+      return prof.hasData ? `自分の記録（${prof.kpm} KPM）` : "自分の記録（未記録）";
+    }
   }
 }
 
-function rollDemoExtraMisses(speed: GameSettings["demoSpeed"]): number {
-  switch (speed) {
+function rollDemoExtraMisses(tier: 1 | 2 | 3 | 4 | 5): number {
+  // 2回目以降の連続ミスでは追加誤入力をせず 1 文字だけにする
+  if (demoConsecutiveMissCount >= 2) return 0;
+  switch (tier) {
     case 1:
-      return Math.random() < 0.3 ? 1 : 0;
+      return Math.random() < 0.2 ? 1 : 0;
     case 2:
-      return Math.random() < 0.65 ? 1 : 0;
+      return Math.random() < 0.45 ? 1 : 0;
     case 3:
-      return 1 + Math.floor(Math.random() * 2); // 1〜2文字追加
+      return Math.random() < 0.7 ? 1 : 0;
     case 4:
-      return 1 + Math.floor(Math.random() * 3); // 1〜3文字追加
+      return Math.random() < 0.85 ? 1 : 0;
     case 5:
-      return 2 + Math.floor(Math.random() * 3); // 2〜4文字追加
+      return 1;
   }
 }
 
 function stepDemo() {
   if (!demoActive || screen !== "play" || !session) return;
-  const speed = settings.demoSpeed;
-  const base = DEMO_SPEED_MS[speed] ?? 185;
-  const jitter = () => demoKeyDelay(speed, base);
+  const kpm = getEffectiveDemoKpm();
+  const tier = kpmToSpeedTier(kpm);
+  const base = Math.max(90, Math.round(60000 / kpm));
+  const typoRate = getEffectiveDemoTypoRate();
+  const jitter = () => demoKeyDelay(tier, base);
 
   // 1) 誤入力バッファがある場合
   if (wrongBuffer.length > 0) {
-    // ミス時BSが「回数分」かつ勢いで連続ミスが残っている場合は、そのまま続けて誤入力を積む
-    if (demoExtraMissRemaining > 0 && getActiveBackspaceMode() === "all") {
-      const nextHint = session.getNextExpectedChar() || "a";
-      wrongBuffer += pickTypoChar(nextHint);
+    // ミス時BSが「回数分」かつ勢いでオーバーランが残っている場合は、本来次に打つはずだった正しい文字を勢いで入力する
+    if (demoExtraMissRemaining > 0 && demoOverrunChars.length > 0 && getActiveBackspaceMode() === "all") {
+      const overrunChar = demoOverrunChars[0];
+      demoOverrunChars = demoOverrunChars.slice(1);
+      wrongBuffer += overrunChar;
       demoExtraMissRemaining -= 1;
       sound.miss();
+      avatarLookAtKey(overrunChar);
       feedbackMessage = "誤入力があります。Backspace で消してから続けてください";
       render();
       triggerFlash("miss");
-      if (demoExtraMissRemaining > 0) {
+      if (demoExtraMissRemaining > 0 && demoOverrunChars.length > 0) {
         // 勢いで打ち続けてしまうテンポ
         scheduleDemoStep(base * (0.75 + Math.random() * 0.3));
       } else {
@@ -1126,11 +1914,11 @@ function stepDemo() {
   const nextChar = session.getNextExpectedChar();
   if (!nextChar) return;
 
-  const shouldTypo =
-    settings.demoTypoRate > 0 && Math.random() * 100 < settings.demoTypoRate;
+  const shouldTypo = typoRate > 0 && Math.random() * 100 < typoRate;
 
   if (shouldTypo) {
     const wrongChar = pickTypoChar(nextChar);
+    demoConsecutiveMissCount += 1;
     stats.totalKeys += 1;
     stats.missKeys += 1;
     stats.missedCharCounts[nextChar] = (stats.missedCharCounts[nextChar] ?? 0) + 1;
@@ -1138,17 +1926,22 @@ function stepDemo() {
       wrongBuffer = wrongChar;
       feedbackMessage = "Backspace で誤入力を消してから続けてください";
       if (getActiveBackspaceMode() === "all") {
-        demoExtraMissRemaining = rollDemoExtraMisses(speed);
+        demoOverrunChars = session.getRemainingRomaji().slice(1);
+        demoExtraMissRemaining =
+          demoOverrunChars.length > 0 ? rollDemoExtraMisses(tier) : 0;
       } else {
+        demoOverrunChars = "";
         demoExtraMissRemaining = 0;
       }
     } else {
+      demoOverrunChars = "";
       demoExtraMissRemaining = 0;
     }
     sound.miss();
+    avatarLookAtKey(wrongChar);
     render();
     triggerFlash("miss");
-    if (demoExtraMissRemaining > 0) {
+    if (demoExtraMissRemaining > 0 && demoOverrunChars.length > 0) {
       // 高速入力の勢いで次の誤打鍵が続く
       scheduleDemoStep(base * (0.75 + Math.random() * 0.3));
     } else {
@@ -1159,11 +1952,14 @@ function stepDemo() {
   }
 
   session.inputChar(nextChar);
+  demoConsecutiveMissCount = 0;
   stats.totalKeys += 1;
   stats.correctKeys += 1;
   missCountedAtPos = false;
   feedbackMessage = "";
   sound.keyTap();
+  avatarOnKeyHit();
+  avatarLookAtKey(nextChar);
 
   if (session.isPhraseComplete) {
     advanceDemoPhrase();
@@ -1178,11 +1974,14 @@ function stepDemo() {
 function startDemo(fromSettingsButton = false) {
   clearIdleTimer();
   stopDemoTimers();
+  stopCountdown();
   demoPrevDifficulty = settings.difficulty;
   settings.difficulty = "word";
   activeRabLesson = null;
   demoActive = true;
   demoExtraMissRemaining = 0;
+  demoOverrunChars = "";
+  demoConsecutiveMissCount = 0;
   demoStartedAt = performance.now();
   demoMouseGraceMs = fromSettingsButton ? 2500 : 400;
   demoLastMouseX = null;
@@ -1254,6 +2053,16 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (e.key === "Escape") {
     e.preventDefault();
+    if (countdownStep !== null) {
+      stopCountdown();
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+      screen = "title";
+      render();
+      return;
+    }
     if (isEndlessMode()) {
       finishGame();
       return;
@@ -1264,6 +2073,12 @@ function handleKeyDown(e: KeyboardEvent) {
     }
     screen = "title";
     render();
+    return;
+  }
+
+  // カウントダウン中はタイピング入力を無効化
+  if (countdownStep !== null) {
+    e.preventDefault();
     return;
   }
 
@@ -1278,6 +2093,9 @@ function handleKeyDown(e: KeyboardEvent) {
     startTime = performance.now();
   }
 
+  // プレイ中の視線を、押されたキーの位置へ向ける
+  avatarLookAtKey(e.code === "Space" ? " " : e.key);
+
   // ホームポジション 1文字練習モード（変換・確定なし）
   if (!activeRabLesson && isHomeMode(settings.difficulty)) {
     if (e.key.length !== 1) return;
@@ -1289,6 +2107,7 @@ function handleKeyDown(e: KeyboardEvent) {
     if (e.key.toLowerCase() === expected.toLowerCase()) {
       stats.correctKeys += 1;
       sound.keyTap();
+      avatarOnKeyHit();
       homeIdx += 1;
       stats.phrasesCompleted = homeIdx;
       if (isTimedMode()) {
@@ -1297,6 +2116,7 @@ function handleKeyDown(e: KeyboardEvent) {
         finishGame();
         return;
       }
+      checkHalfwayAvatarReaction();
     } else {
       stats.missKeys += 1;
       stats.missedCharCounts[expected] = (stats.missedCharCounts[expected] ?? 0) + 1;
@@ -1357,6 +2177,7 @@ function handleKeyDown(e: KeyboardEvent) {
       stats.correctKeys += 1;
       stats.convertCount += 1;
       sound.katakanaBonus();
+      rightAvatar?.playBigEar(2400);
       if (session.isPhraseComplete) {
         advancePhrase();
         triggerFlash("f7");
@@ -1387,6 +2208,7 @@ function handleKeyDown(e: KeyboardEvent) {
       stats.correctKeys += 1;
       stats.convertCount += 1;
       sound.katakanaBonus();
+      rightAvatar?.playBigEar(2400);
       if (session.isPhraseComplete) {
         advancePhrase();
         triggerFlash("f10");
@@ -1554,6 +2376,7 @@ function handleKeyDown(e: KeyboardEvent) {
     stats.correctKeys += 1;
     missCountedAtPos = false;
     sound.keyTap();
+    avatarOnKeyHit();
     feedbackMessage = "";
 
     if (session.isPhraseComplete) {
@@ -2040,7 +2863,7 @@ const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, st
   },
   snow: {
     label: "スノー",
-    swatches: ["#ffffff", "#f4f4f5", "#d4d4d8", "#71717a", "#18181b"],
+    swatches: ["#ffffff", "#edf3fa", "#cbd8e6", "#4f8fd0", "#0d9488"],
   },
 };
 
@@ -2115,6 +2938,16 @@ function renderSettings() {
           </div>
         </div>
 
+        <div class="settings-item settings-item-theme">
+          <div class="settings-item-info">
+            <div class="settings-item-title">キャラクター表示</div>
+            <div class="settings-item-desc">左右に表示する応援キャラクターの表示方法を切り替えます</div>
+          </div>
+          <button class="toggle-chip theme-switch-btn" id="avatar-mode-cycle-btn">
+            <strong>${escapeHtml(avatarModeLabel(settings.avatarMode))}</strong>
+          </button>
+        </div>
+
         <div class="settings-section-title">練習メニュー・トレーナー</div>
 
         <label class="settings-item" for="toggle-course-menu">
@@ -2187,9 +3020,17 @@ function renderSettings() {
               <span class="chip-label">入力速度</span>
               <strong>${escapeHtml(demoSpeedLabel(settings.demoSpeed))}</strong>
             </button>
-            <button class="toggle-chip" id="demo-typo-chip">
+            <button
+              class="toggle-chip"
+              id="demo-typo-chip"
+              ${settings.demoSpeed === "trainer" && settings.personalTrainerEnabled ? "disabled data-tooltip=\"「自分の記録」選択中は、あなたの平均ミス率が自動適用されます\"" : ""}
+            >
               <span class="chip-label">ミス率</span>
-              <strong>${settings.demoTypoRate}%</strong>
+              <strong>${
+                settings.demoSpeed === "trainer" && settings.personalTrainerEnabled
+                  ? `自分の記録（${getTrainerDemoProfile().missRatePct}%）`
+                  : `${settings.demoTypoRate}%`
+              }</strong>
             </button>
           </div>
         </div>
@@ -2259,6 +3100,17 @@ function renderSettings() {
     render();
   });
 
+  bindCycleControl(app.querySelector("#avatar-mode-cycle-btn"), (delta) => {
+    settings.avatarMode = cycleValue(
+      ["both", "no-title", "no-play", "off"] as const,
+      settings.avatarMode,
+      delta
+    );
+    saveSettings();
+    syncAvatarStage();
+    render();
+  });
+
   app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
     settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
     saveSettings();
@@ -2274,7 +3126,11 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-personal-trainer")?.addEventListener("change", (ev) => {
     settings.personalTrainerEnabled = (ev.target as HTMLInputElement).checked;
+    if (!settings.personalTrainerEnabled && settings.demoSpeed === "trainer") {
+      settings.demoSpeed = 2;
+    }
     saveSettings();
+    render();
   });
 
   app.querySelector<HTMLButtonElement>("#settings-clear-trainer-btn")?.addEventListener("click", () => {
@@ -2304,16 +3160,21 @@ function renderSettings() {
   });
 
   bindCycleControl(app.querySelector("#demo-speed-chip"), (delta) => {
-    settings.demoSpeed = cycleValue([1, 2, 3, 4, 5] as const, settings.demoSpeed, delta);
+    const order: readonly GameSettings["demoSpeed"][] = settings.personalTrainerEnabled
+      ? [1, 2, 3, 4, 5, "trainer"]
+      : [1, 2, 3, 4, 5];
+    settings.demoSpeed = cycleValue(order, settings.demoSpeed, delta);
     saveSettings();
     render();
   });
 
-  bindCycleControl(app.querySelector("#demo-typo-chip"), (delta) => {
-    settings.demoTypoRate = cycleValue([0, 1, 10] as const, settings.demoTypoRate, delta);
-    saveSettings();
-    render();
-  });
+  if (!(settings.demoSpeed === "trainer" && settings.personalTrainerEnabled)) {
+    bindCycleControl(app.querySelector("#demo-typo-chip"), (delta) => {
+      settings.demoTypoRate = cycleValue([0, 1, 10] as const, settings.demoTypoRate, delta);
+      saveSettings();
+      render();
+    });
+  }
 
   app.querySelector<HTMLButtonElement>("#open-editor-btn")?.addEventListener("click", () => {
     openEditorScreen();
@@ -2607,7 +3468,7 @@ function renderKeyboard(
     const cls = ["kb-key", extraClass, isHit ? "active" : "", isHomeAnchor ? "home-anchor" : ""]
       .filter(Boolean)
       .join(" ");
-    return `<span class="${cls}">${escapeHtml(label ?? ch.toUpperCase())}</span>`;
+    return `<span class="${cls}" data-key="${escapeHtml(ch.toLowerCase())}">${escapeHtml(label ?? ch.toUpperCase())}</span>`;
   };
 
   const spaceCls = ["kb-key", "kb-space", special.space ? "active-space" : ""].filter(Boolean).join(" ");
@@ -2618,20 +3479,20 @@ function renderKeyboard(
     <div class="keyboard">
       <div class="kb-row">
         ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-"].map((c) => key(c)).join("")}
-        <span class="${bkspCls}">BS</span>
+        <span class="${bkspCls}" data-key="backspace">BS</span>
       </div>
       <div class="kb-row">
         ${["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"].map((c) => key(c)).join("")}
       </div>
       <div class="kb-row">
         ${["a", "s", "d", "f", "g", "h", "j", "k", "l"].map((c) => key(c)).join("")}
-        <span class="${enterCls}">Enter</span>
+        <span class="${enterCls}" data-key="enter">Enter</span>
       </div>
       <div class="kb-row">
         ${["z", "x", "c", "v", "b", "n", "m", ",", ".", "/"].map((c) => key(c)).join("")}
       </div>
       <div class="kb-row">
-        <span class="${spaceCls}">Space</span>
+        <span class="${spaceCls}" data-key="space">Space</span>
       </div>
     </div>
   `;
@@ -2650,7 +3511,8 @@ function renderHomePlay() {
   const nextLetters = homeLetters.slice(homeIdx + 1, homeIdx + 6);
 
   app.innerHTML = `
-    <div class="card">
+    <div class="card play-card">
+      ${buildCountdownOverlayHtml()}
       <div class="play-topbar">
         <div>
           <span class="badge">${escapeHtml(difficultyLabel(settings.difficulty))}</span>
@@ -2687,6 +3549,7 @@ function renderHomePlay() {
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    stopCountdown();
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
@@ -2756,7 +3619,8 @@ function renderPlay() {
   const fullSentence = phrase.chunks.map((c) => c.display).join("");
 
   app.innerHTML = `
-    <div class="card">
+    <div class="card play-card">
+      ${buildCountdownOverlayHtml()}
       <div class="play-topbar">
         <div class="play-badges">
           <span class="badge ${demoActive ? "demo-badge" : ""}"${
@@ -2833,6 +3697,7 @@ function renderPlay() {
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    stopCountdown();
     if (demoActive) {
       stopDemoAndReturnToTitle();
       return;
@@ -3102,6 +3967,7 @@ function renderTrainerHeatmap(missedTotals: Record<string, number>): string {
 }
 
 function renderTrainer() {
+  destroyTrainerAvatars();
   const prevScrollTop = app.querySelector<HTMLElement>(".trainer-card")?.scrollTop ?? 0;
   const history = loadTrainerHistory();
   const analysis = analyzeTrainerHistory(history);
@@ -3174,16 +4040,30 @@ function renderTrainer() {
       <div class="trainer-two-col">
         <div class="sub-panel trainer-panel trainer-praise-panel">
           <h3>✨ 成長ポイント・よかった点</h3>
-          <ul class="trainer-bullet-list">
-            ${analysis.praises.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
-          </ul>
+          <div class="trainer-panel-with-avatar">
+            <ul class="trainer-bullet-list">
+              ${analysis.praises.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
+            </ul>
+            ${
+              settings.avatarMode !== "off"
+                ? `<div class="trainer-inline-avatar" id="trainer-praise-avatar" aria-hidden="true"></div>`
+                : ""
+            }
+          </div>
         </div>
 
         <div class="sub-panel trainer-panel trainer-advice-panel">
           <h3>💡 傾向とワンポイントアドバイス</h3>
-          <ul class="trainer-bullet-list">
-            ${analysis.advices.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}
-          </ul>
+          <div class="trainer-panel-with-avatar">
+            <ul class="trainer-bullet-list">
+              ${analysis.advices.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}
+            </ul>
+            ${
+              settings.avatarMode !== "off"
+                ? `<div class="trainer-inline-avatar" id="trainer-advice-avatar" aria-hidden="true"></div>`
+                : ""
+            }
+          </div>
         </div>
       </div>
 
@@ -3282,6 +4162,8 @@ function renderTrainer() {
     nextTrainerCard.scrollTop = prevScrollTop;
   }
 
+  mountTrainerPanelAvatars();
+
   app.querySelector("#trainer-back-btn")?.addEventListener("click", () => {
     screen = trainerReturnScreen;
     render();
@@ -3335,6 +4217,9 @@ function renderTrainer() {
 }
 
 function render() {
+  if (screen !== "trainer") {
+    destroyTrainerAvatars();
+  }
   if (screen === "title") {
     renderTitle();
     resetIdleTimer();
@@ -3347,6 +4232,7 @@ function render() {
     else if (screen === "play") renderPlay();
     else renderResult();
   }
+  syncAvatarScreenAppearance();
 }
 
 function parseExternalWordSetFile(file: ExternalWordSetFile): Phrase[] {
@@ -3551,7 +4437,12 @@ async function initApp() {
 
 document.title = APP_WINDOW_TITLE;
 updateViewportScale();
-window.addEventListener("resize", updateViewportScale);
+syncAvatarStage();
+startAvatarIdleMotion();
+window.addEventListener("resize", () => {
+  updateViewportScale();
+  syncAvatarStage();
+});
 window.addEventListener("keydown", handleKeyDown);
 window.addEventListener("mousemove", (e) => {
   if (demoActive) {
