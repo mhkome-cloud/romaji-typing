@@ -511,6 +511,8 @@ function startRabLesson(lessonNumber: number) {
   const lesson = rabLessons.find((l) => l.number === lessonNumber);
   if (!lesson) return;
 
+  stopDemoTimers();
+  demoActive = false;
   activeRabLesson = lesson;
   stats = createEmptyStats();
   feedbackMessage = "";
@@ -1277,7 +1279,7 @@ function handleKeyDown(e: KeyboardEvent) {
   }
 
   // ホームポジション 1文字練習モード（変換・確定なし）
-  if (isHomeMode(settings.difficulty)) {
+  if (!activeRabLesson && isHomeMode(settings.difficulty)) {
     if (e.key.length !== 1) return;
     e.preventDefault();
     const expected = homeLetters[homeIdx];
@@ -2695,7 +2697,7 @@ function renderHomePlay() {
 }
 
 function buildPlayOptionBadgesHtml(): string {
-  if (demoActive || isHomeMode(settings.difficulty)) return "";
+  if (demoActive || (!activeRabLesson && isHomeMode(settings.difficulty))) return "";
   const items: string[] = [];
   const activeConvert = getActiveConvertMode();
   if (activeConvert !== "none") {
