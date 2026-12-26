@@ -320,7 +320,7 @@ body {
 
 #app {
   width: 100%;
-  max-width: 860px;
+  max-width: 780px;
   zoom: var(--ui-scale, 1);
 }
 

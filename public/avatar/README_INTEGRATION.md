@@ -7,11 +7,12 @@
 ## 配置済みファイル
 
 1. **モジュール本体**：`romaji-typing/src/engine/live2dAvatar.ts`
-2. **透過PNGパーツ一式（13枚）**：`romaji-typing/public/avatar/`
+2. **透過PNGパーツ一式（16枚）**：`romaji-typing/public/avatar/`
    - `body.png` / `head_base.png` / `sidetail.png`
    - `iris_left.png` / `iris_right.png` / `mouth_normal.png`
    - `body_wave_base.png` / `wave_hand_left.png` / `wave_arm_left.png` / `wave_hand_right.png` / `wave_arm_right.png`
    - `body_cheer.png` / `cheer_arm_right.png`
+   - `body_thumbsup.png` / `body_receive.png` / `receive_arm_right.png`
 
 ---
 
