@@ -65,7 +65,9 @@ interface FairyDust {
 
 interface LoadedParts {
   body: HTMLImageElement;
-  armThumb: HTMLImageElement;
+  armThumbSleeve: HTMLImageElement;
+  armThumbHand: HTMLImageElement;
+  armWaveHand: HTMLImageElement;
   armAdvice: HTMLImageElement;
   earLeft: HTMLImageElement;
   headBase: HTMLImageElement;
@@ -97,7 +99,8 @@ const SRC_W = 498;
 const SRC_H = 1024;
 const NECK_PIVOT = { x: 232, y: 440 };
 const THUMB_ARM_PIVOT = { x: 108, y: 505 };
-const LEFT_EAR_PIVOT = { x: 102, y: 312 };
+const THUMB_WRIST_PIVOT = { x: 68, y: 526 };
+const LEFT_EAR_PIVOT = { x: 95, y: 306 };
 // サムズアップ親指先端 & 胸元の光座標（メンション先と同じナビィ風演出用）
 const THUMB_TIP = { x: 64, y: 374 };
 const CHEST_CENTER = { x: 245, y: 505 };
@@ -295,7 +298,9 @@ export class Live2DAvatar {
   private async loadAssets(): Promise<void> {
     const [
       body,
-      armThumb,
+      armThumbSleeve,
+      armThumbHand,
+      armWaveHand,
       armAdvice,
       earLeft,
       headBase,
@@ -304,7 +309,9 @@ export class Live2DAvatar {
       mouthNormal,
     ] = await Promise.all([
       this.loadImage("body.png"),
-      this.loadImage("arm_thumb.png"),
+      this.loadImage("arm_thumb_sleeve.png"),
+      this.loadImage("arm_thumb_hand.png"),
+      this.loadImage("arm_wave_hand.png"),
       this.loadImage("arm_advice.png"),
       this.loadImage("ear_left.png"),
       this.loadImage("head_base.png"),
@@ -314,7 +321,9 @@ export class Live2DAvatar {
     ]);
     this.parts = {
       body,
-      armThumb,
+      armThumbSleeve,
+      armThumbHand,
+      armWaveHand,
       armAdvice,
       earLeft,
       headBase,
@@ -917,19 +926,21 @@ export class Live2DAvatar {
     let poseHeadShiftX = 0;
     let poseArmAngle = 0;
     let poseArmLiftY = 0;
+    let poseWristAngle = 0;
     let bigEarScale = 1;
     let bigEarWobble = 0;
 
     if (this.activePose === "bye") {
-      // そっと小首を傾げながら右手を軽やかに振るバイバイ
+      // そっと小首を傾げながら、肘を軽く持ち上げて手首から先を軽やかにフリフリ振るバイバイ
       const env =
         Math.min(1, this.poseElapsed * 4.5) *
         Math.min(1, (this.poseDuration - this.poseElapsed) * 3.5);
-      poseArmAngle = (-0.08 + Math.sin(this.poseElapsed * 9.2) * 0.16) * env;
+      poseArmAngle = -0.05 * env;
       poseArmLiftY = -14 * env;
+      poseWristAngle = Math.sin(this.poseElapsed * 9.5) * 0.22 * env;
       poseHeadTilt = 0.042 * env;
     } else if (this.activePose === "ganbatte") {
-      // グッドサインをグッ・グッと2回力強く上げる応援モーション
+      // グッドサインをグッ・グッと2回力強く上げる応援モーション（手首スナップ付き）
       const t = this.poseElapsed;
       const pump1 = Math.exp(-Math.pow((t - 0.35) / 0.16, 2));
       const pump2 = Math.exp(-Math.pow((t - 0.95) / 0.18, 2));
@@ -939,7 +950,8 @@ export class Live2DAvatar {
       poseScaleX = 1 + pump * 0.01;
       poseHeadNodY = pump * 7;
       poseHeadTilt = -pump * 0.032;
-      poseArmAngle = pump * 0.14;
+      poseArmAngle = pump * 0.10;
+      poseWristAngle = pump * 0.14;
       poseArmLiftY = -pump * 20;
     } else if (this.activePose === "advice") {
       // 人差し指をピンッと立てて「ここがポイント！」と2回軽く強調するアドバイスモーション
@@ -1015,15 +1027,26 @@ export class Live2DAvatar {
     ctx.translate(-245, -980);
     ctx.drawImage(this.parts.body, 0, 0, SRC_W, SRC_H);
 
-    // 2. 右腕レイヤー（アドバイス時は人差し指、それ以外はグッドサイン👍）
-    const activeArmImg =
-      this.activePose === "advice" ? this.parts.armAdvice : this.parts.armThumb;
-    ctx.save();
-    ctx.translate(THUMB_ARM_PIVOT.x, THUMB_ARM_PIVOT.y + this.armOffsetY + poseArmLiftY);
-    ctx.rotate(this.armAngle + poseArmAngle);
-    ctx.translate(-THUMB_ARM_PIVOT.x, -THUMB_ARM_PIVOT.y);
-    ctx.drawImage(activeArmImg, 0, 0, SRC_W, SRC_H);
-    ctx.restore();
+    // 2. 右腕レイヤー（通常・バイバイ・頑張って時：体の前面＆顔の奥に2関節構造で描画）
+    //    ※アドバイス時は人差し指が顔より手前に来るよう、頭部描画の後に描画する！
+    if (this.activePose !== "advice") {
+      ctx.save();
+      ctx.translate(THUMB_ARM_PIVOT.x, THUMB_ARM_PIVOT.y + this.armOffsetY + poseArmLiftY);
+      ctx.rotate(this.armAngle + poseArmAngle);
+      ctx.translate(-THUMB_ARM_PIVOT.x, -THUMB_ARM_PIVOT.y);
+      // 2a. 肘から先の白い袖・カフス
+      ctx.drawImage(this.parts.armThumbSleeve, 0, 0, SRC_W, SRC_H);
+      // 2b. 手首から先（バイバイ時はパーの手👋、それ以外はサムズアップ手👍）
+      const activeHandImg =
+        this.activePose === "bye" ? this.parts.armWaveHand : this.parts.armThumbHand;
+      ctx.save();
+      ctx.translate(THUMB_WRIST_PIVOT.x, THUMB_WRIST_PIVOT.y);
+      ctx.rotate(this.armAngle * 0.75 + poseWristAngle);
+      ctx.translate(-THUMB_WRIST_PIVOT.x, -THUMB_WRIST_PIVOT.y);
+      ctx.drawImage(activeHandImg, 0, 0, SRC_W, SRC_H);
+      ctx.restore();
+      ctx.restore();
+    }
 
     ctx.restore();
 
@@ -1033,18 +1056,16 @@ export class Live2DAvatar {
     ctx.rotate(this.headAngle + poseHeadTilt);
     ctx.translate(-NECK_PIVOT.x, -NECK_PIVOT.y);
 
-    // 手品「耳がでっかくなっちゃった！」時：headBaseの奥から巨大化した左耳がボヨーンと生える！
-    if (this.activePose === "bigEar" && bigEarScale > 1.02) {
-      ctx.save();
-      ctx.translate(LEFT_EAR_PIVOT.x, LEFT_EAR_PIVOT.y);
-      ctx.rotate(bigEarWobble);
-      ctx.scale(bigEarScale, bigEarScale * 0.94);
-      ctx.translate(-LEFT_EAR_PIVOT.x, -LEFT_EAR_PIVOT.y);
-      ctx.drawImage(this.parts.earLeft, 0, 0, SRC_W, SRC_H);
-      ctx.restore();
-    }
+    // 本物の左耳パーツ（常にheadBaseの奥に描画し、bigEar時はそのまま約2.9倍にボヨーンと拡大！）
+    ctx.save();
+    ctx.translate(LEFT_EAR_PIVOT.x, LEFT_EAR_PIVOT.y);
+    ctx.rotate(bigEarWobble);
+    ctx.scale(bigEarScale, bigEarScale * (bigEarScale > 1.05 ? 0.94 : 1.0));
+    ctx.translate(-LEFT_EAR_PIVOT.x, -LEFT_EAR_PIVOT.y);
+    ctx.drawImage(this.parts.earLeft, 0, 0, SRC_W, SRC_H);
+    ctx.restore();
 
-    // 頭部ベース（元絵の髪・眉・まつ毛・二重・鼻・耳・チークがそのまま！）
+    // 頭部ベース（左耳を分離済み・元絵の髪・眉・まつ毛・二重・鼻・チークがそのまま！）
     ctx.drawImage(this.parts.headBase, 0, 0, SRC_W, SRC_H);
 
     // ほっぺの赤みブースト
@@ -1061,6 +1082,21 @@ export class Live2DAvatar {
     this.drawMouth(ctx, expr, this.smileLift);
 
     ctx.restore();
+
+    // 3.5 アドバイス時の右腕（人差し指が顔より手前に来るように頭部の前面に描画！）
+    if (this.activePose === "advice") {
+      ctx.save();
+      ctx.translate(245, 980 + bodyShiftY);
+      ctx.rotate(this.bodyTilt + poseHeadTilt * 0.22);
+      ctx.scale(bodyScaleX, bodyScaleY);
+      ctx.translate(-245, -980);
+
+      ctx.translate(THUMB_ARM_PIVOT.x, THUMB_ARM_PIVOT.y + this.armOffsetY + poseArmLiftY);
+      ctx.rotate(this.armAngle + poseArmAngle);
+      ctx.translate(-THUMB_ARM_PIVOT.x, -THUMB_ARM_PIVOT.y);
+      ctx.drawImage(this.parts.armAdvice, 0, 0, SRC_W, SRC_H);
+      ctx.restore();
+    }
 
     // 4. パーティクルエフェクト
     this.drawParticles(ctx);

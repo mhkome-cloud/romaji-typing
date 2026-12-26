@@ -50,6 +50,9 @@ interface LoadedParts {
   waveArmRight: HTMLImageElement;
   bodyCheer: HTMLImageElement;
   cheerArmRight: HTMLImageElement;
+  bodyThumbsUp: HTMLImageElement | null;
+  bodyReceive: HTMLImageElement | null;
+  receiveArmRight: HTMLImageElement | null;
   headBase: HTMLImageElement;
   sidetail: HTMLImageElement;
   irisLeft: HTMLImageElement;
@@ -102,10 +105,10 @@ const RIGHT_EYE = {
 const WAVE_PIVOT_LEFT = { x: 258, y: 476 };
 const WAVE_PIVOT_RIGHT = { x: 496, y: 479 };
 
-// サムズアップ親指先端の基準座標（向かって左の手：後で専用画像に差し替え時もここを調整するだけ）
-const THUMB_TIP = { x: 282, y: 422 };
-// 光が胸に吸い込まれる中心座標
-const CHEST_CENTER = { x: 378, y: 505 };
+// サムズアップ親指先端の正確な座標（向かって左の片手サムズアップ）
+const THUMB_TIP = { x: 219, y: 368 };
+// 光が胸に吸い込まれる中心座標（両手を胸に添える中心）
+const CHEST_CENTER = { x: 378, y: 492 };
 
 // mouth_normal.png の元画像上の配置座標 (116 x 56, 中心 374, 342)
 const MOUTH_RECT = { x: 316, y: 314, w: 116, h: 56 };
@@ -156,6 +159,7 @@ export class Live2DAvatar {
   private gazeY = 0;
   private targetGazeX = 0;
   private targetGazeY = 0;
+  private manualGazeTimer = 0;
 
   private headAngle = 0;
   private headAngleVel = 0;
@@ -267,6 +271,15 @@ export class Live2DAvatar {
     });
   }
 
+  private loadOptionalImage(filename: string): Promise<HTMLImageElement | null> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = `${this.assetBasePath}/${filename}`;
+    });
+  }
+
   private async loadAssets(): Promise<void> {
     const [
       body,
@@ -277,6 +290,9 @@ export class Live2DAvatar {
       waveArmRight,
       bodyCheer,
       cheerArmRight,
+      bodyThumbsUp,
+      bodyReceive,
+      receiveArmRight,
       headBase,
       sidetail,
       irisLeft,
@@ -291,6 +307,9 @@ export class Live2DAvatar {
       this.loadImage("wave_arm_right.png"),
       this.loadImage("body_cheer.png"),
       this.loadImage("cheer_arm_right.png"),
+      this.loadOptionalImage("body_thumbsup.png"),
+      this.loadOptionalImage("body_receive.png"),
+      this.loadOptionalImage("receive_arm_right.png"),
       this.loadImage("head_base.png"),
       this.loadImage("sidetail.png"),
       this.loadImage("iris_left.png"),
@@ -306,6 +325,9 @@ export class Live2DAvatar {
       waveArmRight,
       bodyCheer,
       cheerArmRight,
+      bodyThumbsUp,
+      bodyReceive,
+      receiveArmRight,
       headBase,
       sidetail,
       irisLeft,
@@ -323,17 +345,12 @@ export class Live2DAvatar {
   }
 
   private handleMouseMove(e: MouseEvent): void {
-    this.lookAtClientPoint(e.clientX, e.clientY);
-  }
-
-  /** 指定した画面座標（押されたキーの位置など）へ視線と頭を向ける */
-  public lookAtClientPoint(clientX: number, clientY: number): void {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const cx = rect.left + rect.width * 0.5;
     const cy = rect.top + rect.height * 0.38;
-    this.targetGazeX = clamp((clientX - cx) / 360, -1, 1);
-    this.targetGazeY = clamp((clientY - cy) / 280, -1, 1);
+    this.targetGazeX = clamp((e.clientX - cx) / 360, -1, 1);
+    this.targetGazeY = clamp((e.clientY - cy) / 280, -1, 1);
   }
 
   // =========================================================================
@@ -463,6 +480,17 @@ export class Live2DAvatar {
       this.targetGazeX = 0;
       this.targetGazeY = 0;
     }
+  }
+
+  /** 画面上のクライアント座標（押されたキーなど）へ視線を向ける */
+  public lookAtClientPoint(clientX: number, clientY: number): void {
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.38;
+    this.targetGazeX = clamp((clientX - cx) / 360, -1, 1);
+    this.targetGazeY = clamp((clientY - cy) / 280, -1, 1);
+    this.manualGazeTimer = 1.6;
   }
 
   /** 眼鏡キラリ演出 */
@@ -681,10 +709,14 @@ export class Live2DAvatar {
       }
     }
 
+    if (this.manualGazeTimer > 0) {
+      this.manualGazeTimer = Math.max(0, this.manualGazeTimer - dt);
+    }
+
     // 反転時はマウス視線追従の左右も反転させて自然にカーソル方向を見る
     let gxTarget = this.flipX ? -this.targetGazeX : this.targetGazeX;
     let gyTarget = this.targetGazeY;
-    if (!this.trackMouse) {
+    if (!this.trackMouse && this.manualGazeTimer <= 0) {
       gxTarget = Math.sin(this.elapsed * 0.7) * 0.22;
       gyTarget = Math.cos(this.elapsed * 0.5) * 0.14;
     }
@@ -937,12 +969,12 @@ export class Live2DAvatar {
       ctx.restore();
 
       ctx.drawImage(this.parts.waveArmLeft, 0, 0, SRC_W, SRC_H);
-    } else if (
-      this.activePose === "ganbatte" ||
-      this.activePose === "thumbsup_blow" ||
-      (this.activePose === "receive_light" && this.poseElapsed >= 1.0)
-    ) {
+    } else if (this.activePose === "ganbatte") {
       ctx.drawImage(this.parts.bodyCheer, 0, 0, SRC_W, SRC_H);
+    } else if (this.activePose === "thumbsup_blow") {
+      ctx.drawImage(this.parts.bodyThumbsUp ?? this.parts.bodyCheer, 0, 0, SRC_W, SRC_H);
+    } else if (this.activePose === "receive_light" && this.poseElapsed >= 1.0) {
+      ctx.drawImage(this.parts.bodyReceive ?? this.parts.bodyCheer, 0, 0, SRC_W, SRC_H);
     } else {
       ctx.drawImage(this.parts.body, 0, 0, SRC_W, SRC_H);
     }
@@ -970,18 +1002,26 @@ export class Live2DAvatar {
       ctx.restore();
     }
 
-    // 「頑張って！」／「サムズアップ光吹きかけ」／「光受け取り（両手添え）」時：右腕を後ろ髪のさらに手前に描画
-    if (
-      this.activePose === "ganbatte" ||
-      this.activePose === "thumbsup_blow" ||
-      (this.activePose === "receive_light" && this.poseElapsed >= 1.0)
-    ) {
+    // 「頑張って！」時：右腕（肘〜拳）を後ろ髪のさらに手前に描画
+    if (this.activePose === "ganbatte") {
       ctx.save();
       ctx.translate(378, 980 + bodyShiftY);
       ctx.rotate(this.bodyTilt + poseHeadTilt * 0.25);
       ctx.scale(bodyScaleX, bodyScaleY);
       ctx.translate(-378, -980);
       ctx.drawImage(this.parts.cheerArmRight, 0, 0, SRC_W, SRC_H);
+      ctx.restore();
+    }
+
+    // 「光受け取り（両手添え）」時：右前腕＋開いた右手を後ろ髪のさらに手前に描画
+    if (this.activePose === "receive_light" && this.poseElapsed >= 1.0) {
+      const overlay = this.parts.receiveArmRight ?? this.parts.cheerArmRight;
+      ctx.save();
+      ctx.translate(378, 980 + bodyShiftY);
+      ctx.rotate(this.bodyTilt + poseHeadTilt * 0.25);
+      ctx.scale(bodyScaleX, bodyScaleY);
+      ctx.translate(-378, -980);
+      ctx.drawImage(overlay, 0, 0, SRC_W, SRC_H);
       ctx.restore();
     }
 
