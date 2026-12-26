@@ -13,7 +13,7 @@
           sakura: "#fff1f5",
           summer: "#f0f9ff",
           autumn: "#fff7ed",
-          snow: "#f4f4f5",
+          snow: "#f4f8fc",
         };
         var theme = "natural";
         try {
@@ -30,6 +30,10 @@
     </script>
   </head>
   <body>
+    <div id="avatar-stage" class="avatar-stage" aria-hidden="true">
+      <div id="avatar-slot-left" class="avatar-slot avatar-slot-left"></div>
+      <div id="avatar-slot-right" class="avatar-slot avatar-slot-right"></div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -63,6 +63,10 @@ export type ThemeId =
   | "autumn"
   | "snow";
 
+export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
+
+export type DemoSpeed = 1 | 2 | 3 | 4 | 5 | "trainer";
+
 export interface GameSettings {
   difficulty: Difficulty;
   convertMode: ConvertMode;
@@ -85,14 +89,16 @@ export interface GameSettings {
   demoEnabled: boolean;
   /** タイトル画面で何分放置後にデモを開始するか */
   demoIdleMinutes: 1 | 2 | 3 | 5 | 10;
-  /** デモ入力速度（1=遅い 〜 5=超速） */
-  demoSpeed: 1 | 2 | 3 | 4 | 5;
+  /** デモ入力速度（1〜5=各レベルのクリア基準KPM / "trainer"=自分の記録） */
+  demoSpeed: DemoSpeed;
   /** デモのタイポ発生率（0 / 1 / 10 %） */
   demoTypoRate: 0 | 1 | 10;
   /** カラーテーマ（アプリ再起動後に反映） */
   theme: ThemeId;
   /** パーソナルトレーナーモード（初期OFF） */
   personalTrainerEnabled: boolean;
+  /** キャラクター（Live2D風アバター）表示設定 */
+  avatarMode: AvatarDisplayMode;
 }
 
 export interface GameStats {
