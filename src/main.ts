@@ -1050,12 +1050,12 @@ function positionAvatarsForCurrentScreen() {
     stage.classList.remove("avatar-stage-no-space");
 
     const crop = getPreferredAvatarCrop();
-    const aspect = crop === "full" ? 1.6 : 1.22;
+    const aspect = crop === "full" ? 1.58 : 1.2;
     // 2人の合計幅 = 1人幅 * (1 + spacingRatio) が leftMargin に収まるように算出
-    const spacingRatio = 0.64; // ほどよく離して2人の顔がしっかり見える間隔
+    const spacingRatio = 0.68; // ほどよく離して2人の顔がしっかり見える間隔
     const maxWByMargin = Math.floor(leftMargin / (1 + spacingRatio));
     const maxWByHeight = Math.floor((window.innerHeight * 0.56) / aspect);
-    const w = Math.max(76, Math.min(maxWByMargin, maxWByHeight, 175));
+    const w = Math.max(76, Math.min(maxWByMargin, maxWByHeight, 210));
     const h = Math.round(w * aspect);
     const gapX = Math.round(w * spacingRatio);
     const totalDuoW = w + gapX;
@@ -1413,15 +1413,33 @@ function clearAvatarLightPassTimers() {
   avatarLightPassTimers = [];
 }
 
+function computeLightPassDelayMs(): number {
+  // 送り手側で光が親指から吹き飛ばされ、自分の枠を抜けるまでの時間（約 2.15 秒）
+  const exitMs = 2150;
+  const leftSlot = document.getElementById("avatar-slot-left");
+  const rightSlot = document.getElementById("avatar-slot-right");
+  if (!leftSlot || !rightSlot) {
+    return exitMs + 900;
+  }
+  const lr = leftSlot.getBoundingClientRect();
+  const rr = rightSlot.getBoundingClientRect();
+  // 左右スロット間の実際の空き距離（px）
+  const gapPx = Math.max(0, Math.min(Math.abs(rr.left - lr.right), Math.abs(lr.left - rr.right)));
+  // 光の飛行速度（約 480 px/s）から画面横断時間を算出
+  const flightMs = Math.max(450, Math.min(1800, Math.round((gapPx / 480) * 1000)));
+  return exitMs + flightMs;
+}
+
 function avatarPlayLightPass(direction: "left-to-right" | "right-to-left") {
   clearAvatarLightPassTimers();
+  const delayMs = computeLightPassDelayMs();
   if (direction === "left-to-right") {
     if (leftAvatar && rightAvatar) {
       leftAvatar.playThumbsUpBlow();
       avatarLightPassTimers.push(
         window.setTimeout(() => {
           rightAvatar?.playReceiveLight();
-        }, 1550)
+        }, delayMs)
       );
     } else {
       leftAvatar?.playThumbsUpBlow();
@@ -1433,7 +1451,7 @@ function avatarPlayLightPass(direction: "left-to-right" | "right-to-left") {
       avatarLightPassTimers.push(
         window.setTimeout(() => {
           leftAvatar?.playReceiveLight();
-        }, 1550)
+        }, delayMs)
       );
     } else {
       rightAvatar?.playSendLight();
@@ -1445,26 +1463,28 @@ function avatarPlayLightPass(direction: "left-to-right" | "right-to-left") {
 function avatarPlayLightRally() {
   clearAvatarLightPassTimers();
   if (leftAvatar && rightAvatar) {
+    const delayMs = computeLightPassDelayMs();
+    const returnStartMs = delayMs + 2500;
     // 1. 女性（左）→ 男性（右）へ光を飛ばして受け取る
     leftAvatar.playThumbsUpBlow();
     avatarLightPassTimers.push(
       window.setTimeout(() => {
         if (screen !== "play") return;
         rightAvatar?.playReceiveLight();
-      }, 1550)
+      }, delayMs)
     );
-    // 2. 続けて男性（右）→ 女性（左）へ光を飛ばし返して受け取る
+    // 2. 受け取り完了後、男性（右）→ 女性（左）へ光を飛ばし返して受け取る
     avatarLightPassTimers.push(
       window.setTimeout(() => {
         if (screen !== "play") return;
         rightAvatar?.playSendLight();
-      }, 3200)
+      }, returnStartMs)
     );
     avatarLightPassTimers.push(
       window.setTimeout(() => {
         if (screen !== "play") return;
         leftAvatar?.playReceiveLight();
-      }, 4750)
+      }, returnStartMs + delayMs)
     );
   } else {
     leftAvatar?.playThumbsUpBlow();
@@ -2868,9 +2888,9 @@ const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, st
 };
 
 function updateViewportScale() {
-  const baseW = 960;
-  const baseH = 640;
-  const scale = Math.max(1, Math.min(window.innerWidth / baseW, window.innerHeight / baseH));
+  const baseW = 1120;
+  const baseH = 700;
+  const scale = Math.max(0.9, Math.min(window.innerWidth / baseW, window.innerHeight / baseH, 1.38));
   document.documentElement.style.setProperty("--ui-scale", scale.toFixed(4));
 }
 

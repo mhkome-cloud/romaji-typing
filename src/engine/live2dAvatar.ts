@@ -338,10 +338,11 @@ export class Live2DAvatar {
 
   private updateCanvasSize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = this.fixedWidth ?? Math.max(120, this.container.clientWidth || 260);
-    const h = this.fixedHeight ?? Math.max(120, this.container.clientHeight || 320);
-    this.canvas.width = Math.round(w * dpr);
-    this.canvas.height = Math.round(h * dpr);
+    const cw = this.fixedWidth ?? this.container.clientWidth;
+    const ch = this.fixedHeight ?? this.container.clientHeight;
+    if (cw <= 0 || ch <= 0) return;
+    this.canvas.width = Math.max(1, Math.round(cw * dpr));
+    this.canvas.height = Math.max(1, Math.round(ch * dpr));
   }
 
   private handleMouseMove(e: MouseEvent): void {
