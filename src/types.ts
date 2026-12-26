@@ -91,6 +91,8 @@ export interface GameSettings {
   demoTypoRate: 0 | 1 | 10;
   /** カラーテーマ（アプリ再起動後に反映） */
   theme: ThemeId;
+  /** パーソナルトレーナーモード（初期OFF） */
+  personalTrainerEnabled: boolean;
 }
 
 export interface GameStats {
@@ -122,4 +124,23 @@ export interface HighScoreEntry {
   convertMode: ConvertMode;
   questionCount: number;
   date: string;
+}
+
+export interface TrainerSessionRecord {
+  id: string;
+  timestamp: number;
+  dateLabel: string;
+  modeLabel: string;
+  difficulty: Difficulty;
+  convertMode: ConvertMode;
+  score: number;
+  kpm: number;
+  accuracy: number;
+  totalKeys: number;
+  missKeys: number;
+  convertMisses: number;
+  enterMisses: number;
+  phrasesCompleted: number;
+  elapsedMs: number;
+  missedCharCounts: Record<string, number>;
 }

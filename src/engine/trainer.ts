@@ -1,0 +1,406 @@
+import type { Difficulty, TrainerSessionRecord, WordSet } from "../types";
+
+export interface KeyMeta {
+  hand: "left" | "right";
+  row: "number" | "upper" | "home" | "lower";
+  finger: "pinky" | "ring" | "middle" | "index";
+}
+
+const KEY_META: Record<string, KeyMeta> = {
+  // 数字段
+  "1": { hand: "left", row: "number", finger: "pinky" },
+  "2": { hand: "left", row: "number", finger: "ring" },
+  "3": { hand: "left", row: "number", finger: "middle" },
+  "4": { hand: "left", row: "number", finger: "index" },
+  "5": { hand: "left", row: "number", finger: "index" },
+  "6": { hand: "right", row: "number", finger: "index" },
+  "7": { hand: "right", row: "number", finger: "index" },
+  "8": { hand: "right", row: "number", finger: "middle" },
+  "9": { hand: "right", row: "number", finger: "ring" },
+  "0": { hand: "right", row: "number", finger: "pinky" },
+  "-": { hand: "right", row: "number", finger: "pinky" },
+  // 上段
+  q: { hand: "left", row: "upper", finger: "pinky" },
+  w: { hand: "left", row: "upper", finger: "ring" },
+  e: { hand: "left", row: "upper", finger: "middle" },
+  r: { hand: "left", row: "upper", finger: "index" },
+  t: { hand: "left", row: "upper", finger: "index" },
+  y: { hand: "right", row: "upper", finger: "index" },
+  u: { hand: "right", row: "upper", finger: "index" },
+  i: { hand: "right", row: "upper", finger: "middle" },
+  o: { hand: "right", row: "upper", finger: "ring" },
+  p: { hand: "right", row: "upper", finger: "pinky" },
+  // 中段（ホームポジション）
+  a: { hand: "left", row: "home", finger: "pinky" },
+  s: { hand: "left", row: "home", finger: "ring" },
+  d: { hand: "left", row: "home", finger: "middle" },
+  f: { hand: "left", row: "home", finger: "index" },
+  g: { hand: "left", row: "home", finger: "index" },
+  h: { hand: "right", row: "home", finger: "index" },
+  j: { hand: "right", row: "home", finger: "index" },
+  k: { hand: "right", row: "home", finger: "middle" },
+  l: { hand: "right", row: "home", finger: "ring" },
+  // 下段
+  z: { hand: "left", row: "lower", finger: "pinky" },
+  x: { hand: "left", row: "lower", finger: "ring" },
+  c: { hand: "left", row: "lower", finger: "middle" },
+  v: { hand: "left", row: "lower", finger: "index" },
+  b: { hand: "left", row: "lower", finger: "index" },
+  n: { hand: "right", row: "lower", finger: "index" },
+  m: { hand: "right", row: "lower", finger: "index" },
+  ",": { hand: "right", row: "lower", finger: "middle" },
+  ".": { hand: "right", row: "lower", finger: "ring" },
+  "/": { hand: "right", row: "lower", finger: "pinky" },
+};
+
+export interface TrainerRecommendation {
+  title: string;
+  reason: string;
+  difficulty: Difficulty;
+  wordSet?: WordSet;
+}
+
+export interface TrainerAnalysis {
+  sessionCount: number;
+  totalKeys: number;
+  avgScore: number;
+  bestScore: number;
+  avgKpm: number;
+  bestKpm: number;
+  avgAccuracy: number;
+  clearStreak: number;
+  recentRecords: TrainerSessionRecord[];
+  missedTotals: Record<string, number>;
+  topMissedKeys: [string, number][];
+  handMisses: { left: number; right: number };
+  rowMisses: { number: number; upper: number; home: number; lower: number };
+  fingerMisses: { pinky: number; ring: number; middle: number; index: number };
+  totalConvertMisses: number;
+  praises: string[];
+  advices: string[];
+  recommendation: TrainerRecommendation | null;
+}
+
+export type PromptTopic = "daily" | "pc" | "business" | "food";
+
+export function promptTopicLabel(topic: PromptTopic): string {
+  switch (topic) {
+    case "daily":
+      return "日常・暮らし";
+    case "pc":
+      return "パソコン・IT";
+    case "business":
+      return "ビジネス・事務";
+    case "food":
+      return "食べ物・趣味";
+  }
+}
+
+export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerAnalysis {
+  const sessionCount = records.length;
+  if (sessionCount === 0) {
+    return {
+      sessionCount: 0,
+      totalKeys: 0,
+      avgScore: 0,
+      bestScore: 0,
+      avgKpm: 0,
+      bestKpm: 0,
+      avgAccuracy: 0,
+      clearStreak: 0,
+      recentRecords: [],
+      missedTotals: {},
+      topMissedKeys: [],
+      handMisses: { left: 0, right: 0 },
+      rowMisses: { number: 0, upper: 0, home: 0, lower: 0 },
+      fingerMisses: { pinky: 0, ring: 0, middle: 0, index: 0 },
+      totalConvertMisses: 0,
+      praises: [],
+      advices: [],
+      recommendation: null,
+    };
+  }
+
+  let totalKeys = 0;
+  let scoreSum = 0;
+  let kpmSum = 0;
+  let accSum = 0;
+  let bestScore = 0;
+  let bestKpm = 0;
+  let totalConvertMisses = 0;
+
+  const missedTotals: Record<string, number> = {};
+  const handMisses = { left: 0, right: 0 };
+  const rowMisses = { number: 0, upper: 0, home: 0, lower: 0 };
+  const fingerMisses = { pinky: 0, ring: 0, middle: 0, index: 0 };
+
+  for (const r of records) {
+    totalKeys += r.totalKeys;
+    scoreSum += r.score;
+    kpmSum += r.kpm;
+    accSum += r.accuracy;
+    if (r.score > bestScore) bestScore = r.score;
+    if (r.kpm > bestKpm) bestKpm = r.kpm;
+    totalConvertMisses += r.convertMisses + r.enterMisses;
+
+    for (const [rawKey, count] of Object.entries(r.missedCharCounts)) {
+      const k = rawKey.toLowerCase();
+      missedTotals[k] = (missedTotals[k] ?? 0) + count;
+      const meta = KEY_META[k];
+      if (meta) {
+        handMisses[meta.hand] += count;
+        rowMisses[meta.row] += count;
+        fingerMisses[meta.finger] += count;
+      }
+    }
+  }
+
+  // 85点以上の連続クリア回数（最新からさかのぼる）
+  let clearStreak = 0;
+  for (let i = records.length - 1; i >= 0; i--) {
+    if (records[i].score >= 85) clearStreak += 1;
+    else break;
+  }
+
+  const avgScore = Math.round(scoreSum / sessionCount);
+  const avgKpm = Math.round(kpmSum / sessionCount);
+  const avgAccuracy = Math.round(accSum / sessionCount);
+  const topMissedKeys = Object.entries(missedTotals)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8);
+
+  const recentRecords = records.slice(-12);
+  const latest = records[records.length - 1];
+  const prevRecords = records.slice(0, -1);
+
+  // ── ほめコメント生成 ──
+  const praises: string[] = [];
+
+  if (clearStreak >= 3) {
+    praises.push(`85点以上を ${clearStreak} 回連続で達成中！次のレベルへ挑戦する準備ができています。`);
+  } else if (latest.score === 100) {
+    praises.push("直近の練習で 100点満点（PERFECT）を達成！正確さも速さも完璧です！");
+  }
+
+  if (prevRecords.length >= 1) {
+    const prevAvgScore = prevRecords.reduce((s, r) => s + r.score, 0) / prevRecords.length;
+    const prevAvgKpm = prevRecords.reduce((s, r) => s + r.kpm, 0) / prevRecords.length;
+    const prevAvgAcc = prevRecords.reduce((s, r) => s + r.accuracy, 0) / prevRecords.length;
+    const prevBestKpm = Math.max(...prevRecords.map((r) => r.kpm));
+
+    if (latest.kpm > prevBestKpm && latest.kpm >= 40) {
+      praises.push(`最新の入力速度が ${latest.kpm} KPM で自己ベストを更新しました！指の動きがどんどん滑らかになっています。`);
+    } else if (latest.kpm - prevAvgKpm >= 8) {
+      praises.push(`最新の入力速度（${latest.kpm} KPM）が、これまでの平均より +${Math.round(latest.kpm - prevAvgKpm)} KPM アップしています！`);
+    }
+
+    if (latest.score - prevAvgScore >= 5) {
+      praises.push(`最新スコアがこれまでの平均より +${Math.round(latest.score - prevAvgScore)} 点アップ！着実に上達しています。`);
+    }
+
+    if (latest.accuracy >= 96 && latest.accuracy > prevAvgAcc) {
+      praises.push(`正確率 ${latest.accuracy}% ととても丁寧な入力ができています！ミスが少ないのは大きな強みです。`);
+    }
+
+    // 過去によく間違えていたキーが最新回で 0 ミスになっていたら褒める
+    const prevMissed: Record<string, number> = {};
+    for (const r of prevRecords) {
+      for (const [k, c] of Object.entries(r.missedCharCounts)) {
+        prevMissed[k.toLowerCase()] = (prevMissed[k.toLowerCase()] ?? 0) + c;
+      }
+    }
+    const prevWorst = Object.entries(prevMissed).sort((a, b) => b[1] - a[1])[0];
+    if (prevWorst && prevWorst[1] >= 3 && !(latest.missedCharCounts[prevWorst[0]] > 0)) {
+      const displayKey = prevWorst[0] === "-" ? "ー（長音）" : prevWorst[0].toUpperCase();
+      praises.push(`これまで苦手だった「${displayKey}」キーを最新回ではノーミスでクリアできました！`);
+    }
+  } else {
+    if (latest.accuracy >= 95) {
+      praises.push(`初回から正確率 ${latest.accuracy}% と、とても落ち着いた丁寧な入力です！`);
+    } else {
+      praises.push("パーソナルトレーナーの記録がスタートしました！これから毎回の成長を一緒に追いかけていきましょう。");
+    }
+  }
+
+  if (sessionCount >= 5) {
+    praises.push(`これまで合計 ${sessionCount} 回（累計 ${totalKeys.toLocaleString()} キー）練習を積み上げています。継続は力なりです！`);
+  }
+
+  if (praises.length === 0) {
+    praises.push(`最新の正確率は ${latest.accuracy}%、速さは ${latest.kpm} KPM です。コツコツ練習を続けていて素晴らしいです！`);
+  }
+
+  // ── 傾向アドバイス生成 ──
+  const advices: string[] = [];
+  const totalTrackedMisses = handMisses.left + handMisses.right;
+
+  if (totalTrackedMisses > 0) {
+    // 苦手キー上位
+    if (topMissedKeys.length > 0) {
+      const topLabels = topMissedKeys
+        .slice(0, 3)
+        .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
+        .join("・");
+      advices.push(`特にミスが多いキーは「${topLabels}」です。下の特訓プロンプトで苦手キーを集中的に練習すると効果的です。`);
+    }
+
+    // 指の傾向
+    const fingerEntries: [keyof typeof fingerMisses, number, string][] = [
+      ["pinky", fingerMisses.pinky, "小指（A・Q・Z・P・ー など）のミスが多めです。手首を固定しすぎず、小指を軽く伸ばす意識で打ってみましょう。"],
+      ["ring", fingerMisses.ring, "薬指（S・W・X・L・O など）のミスが目立ちます。中指につられやすいので、1音ずつはっきり押すのがコツです。"],
+      ["middle", fingerMisses.middle, "中指（D・E・C・K・I など）のミスが少し多めです。上下に動かしたあと中段へ戻すリズムを意識してみましょう。"],
+      ["index", fingerMisses.index, "人差し指（F・G・R・T・J・H・Y・U など）の担当範囲で迷いやすい傾向です。F と J の突起を指先で確かめながら打つと安定します。"],
+    ];
+    const worstFinger = fingerEntries.sort((a, b) => b[1] - a[1])[0];
+    if (worstFinger && worstFinger[1] >= 3 && worstFinger[1] / totalTrackedMisses >= 0.34) {
+      advices.push(worstFinger[2]);
+    }
+
+    // 段の傾向
+    if (rowMisses.upper >= 4 && rowMisses.upper > rowMisses.home && rowMisses.upper > rowMisses.lower) {
+      advices.push("上段キー（Q〜P）のミスが多めです。上段を打った直後にホームポジション（F・J）へ指を戻す癖をつけると正確性が上がります。");
+    } else if (rowMisses.lower >= 4 && rowMisses.lower > rowMisses.home && rowMisses.lower > rowMisses.upper) {
+      advices.push("下段キー（Z〜M）のミスが多めです。指先を少し丸めて斜め下に下ろすイメージで打つと隣キーの誤打が減ります。");
+    } else if (rowMisses.number >= 3 && (missedTotals["-"] ?? 0) >= 3) {
+      advices.push("長音「ー」キー（右上）のミスが多めです。右手小指で右上へ伸ばす感覚を「カタカナ長音」モードで掴みましょう。");
+    }
+
+    // 左右バランス
+    if (totalTrackedMisses >= 8) {
+      const leftRatio = handMisses.left / totalTrackedMisses;
+      if (leftRatio >= 0.68) {
+        advices.push(`ミスの約 ${Math.round(leftRatio * 100)}% が左手に集中しています。左手側のキーを意識して少しゆっくり打ってみましょう。`);
+      } else if (leftRatio <= 0.32) {
+        advices.push(`ミスの約 ${Math.round((1 - leftRatio) * 100)}% が右手に集中しています。右手側（母音 U・I・O や N・M など）の位置を丁寧に確認しましょう。`);
+      }
+    }
+  } else {
+    advices.push("タイプミスが非常に少なく正確です！この丁寧さを保ったまま、少しだけテンポを上げてみましょう。");
+  }
+
+  // 変換・確定ミス傾向
+  if (totalConvertMisses >= Math.max(3, sessionCount * 2)) {
+    advices.push("変換（Space）や確定（Enter）のミスがやや多めです。文節の区切りで一拍置いて Space を押すリズムを意識してみましょう。");
+  }
+
+  // ── おすすめ練習メニュー ──
+  let recommendation: TrainerRecommendation | null = null;
+  if ((missedTotals["-"] ?? 0) >= 3) {
+    recommendation = {
+      title: "単語・カタカナ長音",
+      reason: "長音「ー」キーのミスを克服するためにおすすめです。",
+      difficulty: "word",
+      wordSet: "katakana-choon",
+    };
+  } else if (rowMisses.upper >= 4 && rowMisses.upper >= rowMisses.lower && rowMisses.upper >= rowMisses.home) {
+    recommendation = {
+      title: "ホームポジション練習・中段＋上段",
+      reason: "上段キーの位置とホームポジションへの戻りを強化できます。",
+      difficulty: "home-upper",
+    };
+  } else if (rowMisses.lower >= 4 && rowMisses.lower > rowMisses.upper) {
+    recommendation = {
+      title: "ホームポジション練習・中段＋下段",
+      reason: "下段キーの打ち間違いを減らす基礎固めにぴったりです。",
+      difficulty: "home-lower",
+    };
+  } else if (avgAccuracy < 88) {
+    recommendation = {
+      title: "単語・基本",
+      reason: "まずは短い単語で正確率 95% 以上を安定させるのが上達の近道です。",
+      difficulty: "word",
+      wordSet: "basic",
+    };
+  } else if (clearStreak >= 3) {
+    if (latest.difficulty === "word" || latest.difficulty === "home-mid" || latest.difficulty === "home-upper" || latest.difficulty === "home-lower" || latest.difficulty === "home-all") {
+      recommendation = {
+        title: "初級（短いあいさつ文）",
+        reason: "3回連続85点以上クリア！文章入力の初級へステップアップしましょう。",
+        difficulty: "easy",
+      };
+    } else if (latest.difficulty === "easy") {
+      recommendation = {
+        title: "中級（ふだんの日常会話）",
+        reason: "初級が安定しています！中級の日常会話にチャレンジしてみましょう。",
+        difficulty: "normal",
+      };
+    } else if (latest.difficulty === "normal") {
+      recommendation = {
+        title: "上級（丁寧な文章・敬語）",
+        reason: "中級もバッチリです！仕上げの上級モードに挑戦してみましょう。",
+        difficulty: "hard",
+      };
+    } else {
+      recommendation = {
+        title: "上級（丁寧な文章・敬語）",
+        reason: "素晴らしい実力です！さらなるスピードとノーミスを狙いましょう。",
+        difficulty: "hard",
+      };
+    }
+  } else {
+    recommendation = {
+      title: "初級（短いあいさつ文）",
+      reason: "無理のないペースで正確性と速さのバランスを伸ばせます。",
+      difficulty: "easy",
+    };
+  }
+
+  return {
+    sessionCount,
+    totalKeys,
+    avgScore,
+    bestScore,
+    avgKpm,
+    bestKpm,
+    avgAccuracy,
+    clearStreak,
+    recentRecords,
+    missedTotals,
+    topMissedKeys,
+    handMisses,
+    rowMisses,
+    fingerMisses,
+    totalConvertMisses,
+    praises: praises.slice(0, 3),
+    advices: advices.slice(0, 3),
+    recommendation,
+  };
+}
+
+export function buildAiTrainingPrompt(
+  analysis: TrainerAnalysis,
+  count: 30 | 50 | 100,
+  topic: PromptTopic
+): string {
+  const weakKeysText =
+    analysis.topMissedKeys.length > 0
+      ? analysis.topMissedKeys
+          .slice(0, 6)
+          .map(([k, c]) => `${k === "-" ? "ー（長音・ハイフン）" : k.toUpperCase()}（ミス${c}回）`)
+          .join("、")
+      : "特定の苦手キーなし（バランスよく練習したい）";
+
+  const hasChoonWeak = (analysis.missedTotals["-"] ?? 0) > 0;
+  const topicDesc = promptTopicLabel(topic);
+
+  return `あなたは親切な日本語タイピングのパーソナルトレーナーです。
+以下の私のタイピング練習データをもとに、苦手キーを楽しく克服できる「特訓用単語集」を CSV 形式で作成してください。
+
+【私の練習データ】
+- 練習回数：${analysis.sessionCount}回
+- 平均スコア：${analysis.avgScore}点 / 最高スコア：${analysis.bestScore}点
+- 平均入力速度：${analysis.avgKpm} KPM / 最高速度：${analysis.bestKpm} KPM
+- 平均正確率：${analysis.avgAccuracy}%
+- よく間違えるキー（多い順）：${weakKeysText}
+- 希望する単語のテーマ：${topicDesc}
+- 作成してほしい問題数：${count}問
+
+【出力のルール（厳守）】
+1. 1行に「よみがな,表示」の形式で、ちょうど${count}行の CSV データをコードブロック内に出力してください（ヘッダー行や番号は不要です）。
+2. 「よみがな」は必ずすべて「ひらがな」と「ー（長音）」のみにしてください。カタカナ・漢字・英字・数字・スペースは絶対に入れないでください。
+   - 良い例：ぱそこん,パソコン / いんたーねっと,インターネット / ありがとう,ありがとう
+   - 悪い例：PC,パソコン / インターネット,インターネット
+3. よく間違えるキーをローマ字入力で自然かつ多く打つことになる日本語の単語・短いフレーズを中心にしてください。${hasChoonWeak ? "長音「ー」を含むカタカナ語も多めに入れてください。" : ""}
+4. 同じ単語は重複させず、シニアや初心者でも馴染みのある自然な言葉を選んでください。
+5. CSV のあとに、私の練習データに対する「良かった点・成長ポイントのほめコメント」と「苦手キー克服のワンポイントアドバイス」を3行程度でやさしく添えてください。`;
+}
