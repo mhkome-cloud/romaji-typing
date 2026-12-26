@@ -2209,7 +2209,7 @@ function renderSettings() {
             <div class="settings-item-info">
               <div class="settings-item-title">オンラインアップデート</div>
               <div class="settings-item-desc">
-                ${updateStatus ? escapeHtml(updateStatus) : `現在のバージョン：v${escapeHtml(pkg.version)}`}
+                現在のバージョン：v${escapeHtml(pkg.version)}${updateStatus ? ` ／ ${escapeHtml(updateStatus)}` : ""}
               </div>
             </div>
             <button class="secondary-btn update-check-btn" id="check-update-btn" ${checkingUpdate ? "disabled" : ""}>
@@ -3507,12 +3507,21 @@ async function setupEditorDragDrop() {
   }
 }
 
+const APP_WINDOW_TITLE = IS_DEV_BUILD
+  ? `日本語入力マスター v${pkg.version}`
+  : "日本語入力マスター";
+const EDITOR_WINDOW_TITLE = IS_DEV_BUILD
+  ? `お題エディタ - 日本語入力マスター v${pkg.version}`
+  : "お題エディタ - 日本語入力マスター";
+
 async function showMainWindowReady() {
   try {
+    const win = getCurrentWindow();
+    await win.setTitle(launchedAsEditor ? EDITOR_WINDOW_TITLE : APP_WINDOW_TITLE);
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
     );
-    await getCurrentWindow().show();
+    await win.show();
   } catch {
     // ブラウザ実行時は無視
   }
@@ -3527,7 +3536,7 @@ async function initApp() {
     launchedAsEditor = false;
   }
   if (launchedAsEditor) {
-    document.title = `お題エディタ - 日本語入力マスター v${pkg.version}`;
+    document.title = EDITOR_WINDOW_TITLE;
     openEditorScreen();
   } else {
     render();
@@ -3538,7 +3547,7 @@ async function initApp() {
   void showMainWindowReady();
 }
 
-document.title = `日本語入力マスター v${pkg.version}`;
+document.title = APP_WINDOW_TITLE;
 updateViewportScale();
 window.addEventListener("resize", updateViewportScale);
 window.addEventListener("keydown", handleKeyDown);
