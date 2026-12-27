@@ -65,6 +65,7 @@ interface FairyDust {
 
 interface LoadedParts {
   body: HTMLImageElement;
+  bodyIdle: HTMLImageElement | null;
   armThumbSleeve: HTMLImageElement;
   armThumbHand: HTMLImageElement;
   armWaveHand: HTMLImageElement;
@@ -295,9 +296,19 @@ export class Live2DAvatar {
     });
   }
 
+  private loadOptionalImage(filename: string): Promise<HTMLImageElement | null> {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = `${this.assetBasePath}/${filename}`;
+    });
+  }
+
   private async loadAssets(): Promise<void> {
     const [
       body,
+      bodyIdle,
       armThumbSleeve,
       armThumbHand,
       armWaveHand,
@@ -309,6 +320,7 @@ export class Live2DAvatar {
       mouthNormal,
     ] = await Promise.all([
       this.loadImage("body.png"),
+      this.loadOptionalImage("body_idle.png"),
       this.loadImage("arm_thumb_sleeve.png"),
       this.loadImage("arm_thumb_hand.png"),
       this.loadImage("arm_wave_hand.png"),
@@ -321,6 +333,7 @@ export class Live2DAvatar {
     ]);
     this.parts = {
       body,
+      bodyIdle,
       armThumbSleeve,
       armThumbHand,
       armWaveHand,
@@ -335,11 +348,10 @@ export class Live2DAvatar {
 
   private updateCanvasSize(): void {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cw = this.fixedWidth ?? this.container.clientWidth;
-    const ch = this.fixedHeight ?? this.container.clientHeight;
-    if (cw <= 0 || ch <= 0) return;
-    this.canvas.width = Math.max(1, Math.round(cw * dpr));
-    this.canvas.height = Math.max(1, Math.round(ch * dpr));
+    const w = this.fixedWidth ?? Math.max(120, this.container.clientWidth || 260);
+    const h = this.fixedHeight ?? Math.max(120, this.container.clientHeight || 320);
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
   }
 
   private handleMouseMove(e: MouseEvent): void {
@@ -925,6 +937,7 @@ export class Live2DAvatar {
     let poseHeadTilt = 0;
     let poseHeadNodY = 0;
     let poseHeadShiftX = 0;
+    let poseArmShiftX = 0;
     let poseArmAngle = 0;
     let poseArmLiftY = 0;
     let poseWristAngle = 0;
@@ -983,9 +996,9 @@ export class Live2DAvatar {
       bigEarScale = 1 + env * 1.9 + spring + idleJelly;
       bigEarWobble = -env * Math.sin(t * 13) * 0.07;
       // 巨大化した左耳が画面内に綺麗に収まるようわずかに右へ寄せつつ驚きの傾き
+      // 腕の位置はそのまま（バイバイのポーズと同じ位置）でパーの手を添える
       poseHeadShiftX = 34 * env;
       poseHeadTilt = 0.065 * env;
-      poseArmLiftY = -10 * env;
     } else if (this.activePose === "receiveLight") {
       // 胸に光が吸い込まれる瞬間にそっと受け止める優しいうなずき＆引き寄せ（メンション先と統一）
       const t = this.poseElapsed;
@@ -1020,26 +1033,35 @@ export class Live2DAvatar {
     const headTx = this.headOffsetX + poseHeadShiftX;
     const headTy = bodyShiftY + this.headOffsetY + poseHeadNodY;
 
-    // 1. 体レイヤー（胴体・ネクタイ・左手のタブレット・足）
+    const useIdleBody =
+      this.parts.bodyIdle !== null &&
+      (this.activePose === "idle" || this.activePose === "receiveLight");
+
+    // 1. 体レイヤー（待機・光受け取り時は両腕を下ろした自然な立ち姿、アクション時は左腕下ろし＋専用右腕）
     ctx.save();
     ctx.translate(245, 980 + bodyShiftY);
     ctx.rotate(this.bodyTilt + poseHeadTilt * 0.22);
     ctx.scale(bodyScaleX, bodyScaleY);
     ctx.translate(-245, -980);
-    ctx.drawImage(this.parts.body, 0, 0, SRC_W, SRC_H);
+    ctx.drawImage(useIdleBody ? this.parts.bodyIdle! : this.parts.body, 0, 0, SRC_W, SRC_H);
 
-    // 2. 右腕レイヤー（通常・バイバイ・頑張って時：体の前面＆顔の奥に2関節構造で描画）
+    // 2. 右腕レイヤー（バイバイ・頑張って・耳拡大・光飛ばし時：体の前面＆顔の奥に2関節構造で描画）
     //    ※アドバイス時は人差し指が顔より手前に来るよう、頭部描画の後に描画する！
-    if (this.activePose !== "advice") {
+    if (!useIdleBody && this.activePose !== "advice") {
       ctx.save();
-      ctx.translate(THUMB_ARM_PIVOT.x, THUMB_ARM_PIVOT.y + this.armOffsetY + poseArmLiftY);
+      ctx.translate(
+        THUMB_ARM_PIVOT.x + poseArmShiftX,
+        THUMB_ARM_PIVOT.y + this.armOffsetY + poseArmLiftY
+      );
       ctx.rotate(this.armAngle + poseArmAngle);
       ctx.translate(-THUMB_ARM_PIVOT.x, -THUMB_ARM_PIVOT.y);
       // 2a. 肘から先の白い袖・カフス
       ctx.drawImage(this.parts.armThumbSleeve, 0, 0, SRC_W, SRC_H);
-      // 2b. 手首から先（バイバイ時はパーの手👋、それ以外はサムズアップ手👍）
+      // 2b. 手首から先（バイバイ・耳拡大時はパーの手👋、それ以外はサムズアップ手👍）
       const activeHandImg =
-        this.activePose === "bye" ? this.parts.armWaveHand : this.parts.armThumbHand;
+        this.activePose === "bye" || this.activePose === "bigEar"
+          ? this.parts.armWaveHand
+          : this.parts.armThumbHand;
       ctx.save();
       ctx.translate(THUMB_WRIST_PIVOT.x, THUMB_WRIST_PIVOT.y);
       ctx.rotate(this.armAngle * 0.75 + poseWristAngle);
