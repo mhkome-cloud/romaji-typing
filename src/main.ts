@@ -220,6 +220,7 @@ let demoExtraMissRemaining = 0;
 let demoOverrunChars = "";
 let demoConsecutiveMissCount = 0;
 let demoPrevDifficulty: Difficulty = "easy";
+let demoReturnScreen: "title" | "settings" = "title";
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
 let demoRuntimeSpeedTier: DemoSpeedTier = 3;
@@ -570,11 +571,11 @@ function difficultyLabel(diff: Difficulty): string {
     case "katakana-choon":
       return "カタカナ長音";
     case "easy":
-      return "初級";
+      return "あいさつ文";
     case "normal":
-      return "中級";
+      return "短い文";
     case "hard":
-      return "上級";
+      return "長い文";
     case "aiueo":
       return "あいうえお";
     case "home-mid":
@@ -2478,6 +2479,7 @@ function startDemo(fromSettingsButton = false) {
   stopDemoTimers();
   stopCountdown();
   demoPrevDifficulty = settings.difficulty;
+  demoReturnScreen = fromSettingsButton ? "settings" : "title";
   settings.difficulty = "word";
   activeRabLesson = null;
   demoActive = true;
@@ -2530,7 +2532,7 @@ function stopDemoAndReturnToTitle() {
     window.clearInterval(timerId);
     timerId = null;
   }
-  screen = "title";
+  screen = demoReturnScreen;
   render();
 }
 
@@ -3038,13 +3040,6 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
           <div class="title-block-label">タッチタイピングへの道</div>
           <div class="title-mode-row title-main-modes-row">
             <div class="word-tile">
-              <button
-                class="course-item title-quick-btn word-main-btn"
-                data-quick="word"
-                data-tooltip="選んだ単語セットを練習"
-              >
-                <div class="course-title">単語</div>
-              </button>
               <div
                 class="word-stepper"
                 id="title-wordset-stepper"
@@ -3054,27 +3049,34 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
                 <span class="stepper-label" id="wordset-label">${escapeHtml(wordSetLabel(settings.wordSet))}</span>
                 <button class="stepper-arrow" id="wordset-next" type="button" aria-label="次の単語セット">▶</button>
               </div>
+              <button
+                class="course-item title-quick-btn word-main-btn"
+                data-quick="word"
+                data-tooltip="選んだ単語セットを練習"
+              >
+                <div class="course-title">単語</div>
+              </button>
             </div>
             <button
               class="course-item title-quick-btn"
               data-quick="easy"
               data-tooltip="短いあいさつ文"
             >
-              <div class="course-title">初級</div>
+              <div class="course-title">あいさつ文</div>
             </button>
             <button
               class="course-item title-quick-btn"
               data-quick="normal"
               data-tooltip="ふだんの日常会話"
             >
-              <div class="course-title">中級</div>
+              <div class="course-title">短い文</div>
             </button>
             <button
               class="course-item title-quick-btn"
               data-quick="hard"
               data-tooltip="丁寧な文章・敬語"
             >
-              <div class="course-title">上級</div>
+              <div class="course-title">長い文</div>
             </button>
           </div>
           <div class="title-bottom-row ${includeTrainerChip ? "has-trainer" : ""}">
@@ -3239,9 +3241,9 @@ function bindMainModesGroupEvents() {
 }
 
 const COURSE_TITLE_BREAKS: Record<string, string> = {
-  "ホームポジションと長音・ん": "ホームポジションと\n長音・ん",
+  "ホームポジションと長音・ん": "ﾎｰﾑﾎﾟｼﾞｼｮﾝと\n長音・ん",
   "日本語変換とカタカナ": "日本語変換と\nカタカナ",
-  "記号とファンクションキー": "記号と\nファンクションキー",
+  "記号とファンクションキー": "記号と\nﾌｧﾝｸｼｮﾝｷｰ",
 };
 
 function formatCourseTitleHtml(title: string): string {
@@ -3816,10 +3818,24 @@ function renderSettings() {
 
   app.innerHTML = `
     <div class="card settings-card">
-      <div class="header">
-        <div class="title-wrap">
-          <h1>設定</h1>
-          <p>利用モード・表示・メニュー・デモ再生・データの管理</p>
+      <div class="header settings-sticky-header">
+        <div class="settings-title-left">
+          <button
+            class="settings-back-icon-btn"
+            id="settings-back-btn"
+            type="button"
+            title="タイトルへ戻る"
+            aria-label="タイトルへ戻る"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <div class="title-wrap">
+            <h1>設定</h1>
+            <p>利用モード・表示・メニュー・デモ再生・データの管理</p>
+          </div>
         </div>
         <span class="version-badge">v${escapeHtml(pkg.version)}</span>
       </div>
@@ -4055,10 +4071,6 @@ function renderSettings() {
             </span>
           </label>
         </div>
-      </div>
-
-      <div class="result-actions" style="margin-top: 18px;">
-        <button class="primary-btn" id="settings-back-btn">タイトルへ戻る</button>
       </div>
     </div>
   `;
@@ -4710,7 +4722,11 @@ function renderPlay() {
             wrongBuffer.length > 0
               ? `<span class="romaji-wrong">${escapeHtml(wrongBuffer)}</span>`
               : ""
-          }<span class="romaji-rest">${escapeHtml(rest)}</span>
+          }${
+            wrongBuffer.length === 0 && !session.mustConvertBeforeNext() && rest.length > 0
+              ? `<span class="romaji-next">${escapeHtml(rest[0])}</span><span class="romaji-rest">${escapeHtml(rest.slice(1))}</span>`
+              : `<span class="romaji-rest">${escapeHtml(rest)}</span>`
+          }
         </div>
         <div class="action-hint">${hintHtml}</div>
       </div>
@@ -4731,12 +4747,14 @@ function renderPlay() {
       <div class="play-footer">
         <span>${
           demoActive
-            ? "デモ再生中：マウス操作 または いずれかのキーでタイトルへ戻ります"
+            ? `デモ再生中：マウス操作 または いずれかのキーで${demoReturnScreen === "settings" ? "設定" : "タイトル"}へ戻ります`
             : `変換回数: ${stats.convertCount} 回 / 変換・確定ミス: ${stats.convertMisses + stats.enterMisses} 回 / 通常ミス: ${stats.missKeys} 回`
         }</span>
         <button class="secondary-btn" id="quit-btn">${
           demoActive
-            ? "タイトルへ戻る"
+            ? demoReturnScreen === "settings"
+              ? "設定へ戻る"
+              : "タイトルへ戻る"
             : isEndlessMode()
               ? "Esc で結果を見る"
               : "Esc でタイトルへ"
