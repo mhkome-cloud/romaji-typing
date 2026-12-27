@@ -46,7 +46,7 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     convertMode: "space",
     maxConvertSkip: 0,
     backspaceMode: "once",
-    summary: "操作追加：ミス時BS（1回）",
+    summary: "操作追加：BS 1回",
   },
   {
     level: 4,
@@ -91,7 +91,7 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     convertMode: "space-enter",
     maxConvertSkip: 2,
     backspaceMode: "all",
-    summary: "操作追加：ミス時BS（回数分）",
+    summary: "操作追加：BS 回数分",
   },
   {
     level: 9,
@@ -100,7 +100,7 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     convertMode: "space-enter",
     maxConvertSkip: 3,
     backspaceMode: "all",
-    summary: "KPMの壁①（200 KPM）・3文節飛ばし解放",
+    summary: "200 KPM 挑戦・3文節飛ばし解放",
   },
   {
     level: 10,
@@ -118,7 +118,7 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     convertMode: "space-enter",
     maxConvertSkip: 99,
     backspaceMode: "all",
-    summary: "KPMの壁②（300 KPM）・文節飛ばし無制限",
+    summary: "300 KPM 挑戦・文節飛ばし無制限",
   },
   {
     level: 12,
@@ -127,7 +127,7 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     convertMode: "space-enter",
     maxConvertSkip: 99,
     backspaceMode: "all",
-    summary: "最高難易度（300 KPM × 98%精度）",
+    summary: "最高難易度・300 KPM × 98%精度",
   },
 ] as const;
 

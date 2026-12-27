@@ -233,11 +233,12 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
   // ── 傾向アドバイス生成 ──
   const advices: string[] = [];
   const totalTrackedMisses = handMisses.left + handMisses.right;
+  const notableMissedKeys = topMissedKeys.filter(([, count]) => count >= 3);
 
   if (totalTrackedMisses > 0) {
-    // 苦手キー上位
-    if (topMissedKeys.length > 0) {
-      const topLabels = topMissedKeys
+    // 苦手キー上位（累計3回以上ミスしたキーのみ「ミスが多い」と判定）
+    if (notableMissedKeys.length > 0) {
+      const topLabels = notableMissedKeys
         .slice(0, 3)
         .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
         .join("・");
@@ -252,7 +253,12 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
       ["index", fingerMisses.index, "人差し指（F・G・R・T・J・H・Y・U など）の担当範囲で迷いやすい傾向です。F と J の突起を指先で確かめながら打つと安定します。"],
     ];
     const worstFinger = fingerEntries.sort((a, b) => b[1] - a[1])[0];
-    if (worstFinger && worstFinger[1] >= 3 && worstFinger[1] / totalTrackedMisses >= 0.34) {
+    if (
+      totalTrackedMisses >= 5 &&
+      worstFinger &&
+      worstFinger[1] >= 3 &&
+      worstFinger[1] / totalTrackedMisses >= 0.34
+    ) {
       advices.push(worstFinger[2]);
     }
 
@@ -272,6 +278,17 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
         advices.push(`ミスの約 ${Math.round(leftRatio * 100)}% が左手に集中しています。左手側のキーを意識して少しゆっくり打ってみましょう。`);
       } else if (leftRatio <= 0.32) {
         advices.push(`ミスの約 ${Math.round((1 - leftRatio) * 100)}% が右手に集中しています。右手側（母音 U・I・O や N・M など）の位置を丁寧に確認しましょう。`);
+      }
+    }
+
+    // どの傾向条件にも当てはまらない場合（ミスが1〜2回程度・データが少ないなど）
+    if (advices.length === 0) {
+      if (sessionCount < 3) {
+        advices.push("まだ練習回数が少ないため、明確な苦手傾向は出ていません。あと数回プレイすると、より詳しい弱点分析ができるようになります。");
+      } else if (avgAccuracy >= 95) {
+        advices.push("どのキーもミスがごくわずかで、偏りなく正確に打てています！この丁寧さを保ったまま、少しだけテンポを上げてみましょう。");
+      } else {
+        advices.push("特定のキーへの偏りはまだ見られません。全体のリズムを一定に保ちながら練習を続けてみましょう。");
       }
     }
   } else {
@@ -314,32 +331,32 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
   } else if (clearStreak >= 3) {
     if (latest.difficulty === "word" || latest.difficulty === "home-mid" || latest.difficulty === "home-upper" || latest.difficulty === "home-lower" || latest.difficulty === "home-all") {
       recommendation = {
-        title: "初級（短いあいさつ文）",
+        title: "初級",
         reason: "3回連続85点以上クリア！文章入力の初級へステップアップしましょう。",
         difficulty: "easy",
       };
     } else if (latest.difficulty === "easy") {
       recommendation = {
-        title: "中級（ふだんの日常会話）",
+        title: "中級",
         reason: "初級が安定しています！中級の日常会話にチャレンジしてみましょう。",
         difficulty: "normal",
       };
     } else if (latest.difficulty === "normal") {
       recommendation = {
-        title: "上級（丁寧な文章・敬語）",
+        title: "上級",
         reason: "中級もバッチリです！仕上げの上級モードに挑戦してみましょう。",
         difficulty: "hard",
       };
     } else {
       recommendation = {
-        title: "上級（丁寧な文章・敬語）",
+        title: "上級",
         reason: "素晴らしい実力です！さらなるスピードとノーミスを狙いましょう。",
         difficulty: "hard",
       };
     }
   } else {
     recommendation = {
-      title: "初級（短いあいさつ文）",
+      title: "初級",
       reason: "無理のないペースで正確性と速さのバランスを伸ばせます。",
       difficulty: "easy",
     };

@@ -101,7 +101,8 @@ export class ImeSession {
     this.typingIndex = index;
     const seg = this.segments[index];
     seg.state = "typing";
-    this.matcher = new RomajiMatcher(seg.kana);
+    const nextSegFirstChar = this.segments[index + 1]?.kana[0] ?? "";
+    this.matcher = new RomajiMatcher(seg.kana, nextSegFirstChar);
     this.segmentMatchers[index] = this.matcher;
     this.segmentDigitCompleted[index] = false;
     this.digitTyped = "";

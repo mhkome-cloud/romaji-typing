@@ -112,6 +112,8 @@ export interface GameSettings {
   avatarMode: AvatarDisplayMode;
   /** 教室モード（ON のときは共用PC向けに一部設定を固定・ロック） */
   classroomMode: boolean;
+  /** プレイ開始前に F と J の同時押しでカウントダウン開始するか（基礎練習は常にOFF） */
+  requireFJStart: boolean;
   /** 初回セットアップモーダルを完了済みか */
   initialSetupCompleted: boolean;
 }

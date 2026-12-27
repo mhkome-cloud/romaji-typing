@@ -184,6 +184,7 @@ export class Live2DAvatar {
   private gazeY = 0;
   private targetGazeX = 0;
   private targetGazeY = 0;
+  private manualGazeTimer = 0;
 
   private headAngle = 0;
   private headAngleVel = 0;
@@ -347,25 +348,33 @@ export class Live2DAvatar {
   }
 
   private updateCanvasSize(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = this.fixedWidth ?? Math.max(120, this.container.clientWidth || 260);
-    const h = this.fixedHeight ?? Math.max(120, this.container.clientHeight || 320);
-    this.canvas.width = Math.round(w * dpr);
-    this.canvas.height = Math.round(h * dpr);
+    const renderScale = Math.min(3, Math.max(window.devicePixelRatio || 1, 2));
+    const rect = this.container.getBoundingClientRect();
+    const cw = this.fixedWidth ?? Math.max(this.container.clientWidth, rect.width);
+    const ch = this.fixedHeight ?? Math.max(this.container.clientHeight, rect.height);
+    if (cw <= 0 || ch <= 0) return;
+    this.canvas.width = Math.max(1, Math.round(cw * renderScale));
+    this.canvas.height = Math.max(1, Math.round(ch * renderScale));
   }
 
   private handleMouseMove(e: MouseEvent): void {
-    this.lookAtClientPoint(e.clientX, e.clientY);
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const cx = rect.left + rect.width * 0.5;
+    const cy = rect.top + rect.height * 0.36;
+    this.targetGazeX = clamp((e.clientX - cx) / 340, -1, 1);
+    this.targetGazeY = clamp((e.clientY - cy) / 260, -1, 1);
   }
 
-  /** 指定した画面座標（押されたキーの位置など）へ視線と頭を向ける */
+  /** 指定した画面座標（キーボード上の次キーなど）へ視線と頭を向ける */
   public lookAtClientPoint(clientX: number, clientY: number): void {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const cx = rect.left + rect.width * 0.5;
     const cy = rect.top + rect.height * 0.36;
-    this.targetGazeX = clamp((clientX - cx) / 340, -1, 1);
-    this.targetGazeY = clamp((clientY - cy) / 260, -1, 1);
+    this.targetGazeX = clamp((clientX - cx) / 260, -1, 1);
+    this.targetGazeY = clamp((clientY - cy) / 160, -1, 1);
+    this.manualGazeTimer = 999;
   }
 
   // =========================================================================
@@ -488,6 +497,7 @@ export class Live2DAvatar {
     if (this.trackMouse === enabled) return;
     this.trackMouse = enabled;
     if (enabled) {
+      this.manualGazeTimer = 0;
       window.addEventListener("mousemove", this.boundMouseMove, { passive: true });
       window.addEventListener("mouseleave", this.boundMouseLeave, { passive: true });
     } else {
@@ -763,9 +773,13 @@ export class Live2DAvatar {
     }
 
     // 反転時はマウス視線追従の左右も反転させて自然にカーソル方向を見る
+    if (this.manualGazeTimer > 0) {
+      this.manualGazeTimer = Math.max(0, this.manualGazeTimer - dt);
+    }
+
     let gxTarget = this.flipX ? -this.targetGazeX : this.targetGazeX;
     let gyTarget = this.targetGazeY;
-    if (!this.trackMouse) {
+    if (!this.trackMouse && this.manualGazeTimer <= 0) {
       gxTarget = Math.sin(this.elapsed * 0.7) * 0.22;
       gyTarget = Math.cos(this.elapsed * 0.5) * 0.14;
     }
@@ -921,6 +935,8 @@ export class Live2DAvatar {
         : (ch - view.h * scale) * 0.5 - view.y * scale;
 
     ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     if (this.flipX) {
       ctx.translate(cw, 0);
       ctx.scale(-1, 1);
