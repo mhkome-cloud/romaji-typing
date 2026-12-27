@@ -337,12 +337,13 @@ export class Live2DAvatar {
   }
 
   private updateCanvasSize(): void {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cw = this.fixedWidth ?? this.container.clientWidth;
-    const ch = this.fixedHeight ?? this.container.clientHeight;
+    const renderScale = Math.min(3, Math.max(window.devicePixelRatio || 1, 2));
+    const rect = this.container.getBoundingClientRect();
+    const cw = this.fixedWidth ?? Math.max(this.container.clientWidth, rect.width);
+    const ch = this.fixedHeight ?? Math.max(this.container.clientHeight, rect.height);
     if (cw <= 0 || ch <= 0) return;
-    this.canvas.width = Math.max(1, Math.round(cw * dpr));
-    this.canvas.height = Math.max(1, Math.round(ch * dpr));
+    this.canvas.width = Math.max(1, Math.round(cw * renderScale));
+    this.canvas.height = Math.max(1, Math.round(ch * renderScale));
   }
 
   private handleMouseMove(e: MouseEvent): void {
@@ -473,6 +474,7 @@ export class Live2DAvatar {
     if (this.trackMouse === enabled) return;
     this.trackMouse = enabled;
     if (enabled) {
+      this.manualGazeTimer = 0;
       window.addEventListener("mousemove", this.boundMouseMove, { passive: true });
       window.addEventListener("mouseleave", this.boundMouseLeave, { passive: true });
     } else {
@@ -483,15 +485,15 @@ export class Live2DAvatar {
     }
   }
 
-  /** 画面上のクライアント座標（押されたキーなど）へ視線を向ける */
+  /** 画面上のクライアント座標（キーボード上の次キーなど）へ視線を向ける */
   public lookAtClientPoint(clientX: number, clientY: number): void {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const cx = rect.left + rect.width * 0.5;
-    const cy = rect.top + rect.height * 0.38;
-    this.targetGazeX = clamp((clientX - cx) / 360, -1, 1);
-    this.targetGazeY = clamp((clientY - cy) / 280, -1, 1);
-    this.manualGazeTimer = 1.6;
+    const cy = rect.top + rect.height * 0.36;
+    this.targetGazeX = clamp((clientX - cx) / 260, -1, 1);
+    this.targetGazeY = clamp((clientY - cy) / 160, -1, 1);
+    this.manualGazeTimer = 999;
   }
 
   /** 眼鏡キラリ演出 */
@@ -877,6 +879,8 @@ export class Live2DAvatar {
         : (ch - view.h * scale) * 0.5 - view.y * scale;
 
     ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     if (this.flipX) {
       ctx.translate(cw, 0);
       ctx.scale(-1, 1);

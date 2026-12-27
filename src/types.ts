@@ -65,19 +65,30 @@ export type ThemeId =
 
 export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
 
-export type DemoSpeed = 1 | 2 | 3 | 4 | 5 | "trainer";
+export type RegulationLevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+export type RegulationLevel = RegulationLevelNumber | "custom";
+
+export type DemoSpeedTier = 1 | 2 | 3 | 4 | 5 | 6;
+
+export type DemoSpeed = DemoSpeedTier | "random" | "trainer";
+
+export type DemoTypoRate = 2 | 6 | 10 | 16 | 20 | "random";
 
 export interface GameSettings {
   difficulty: Difficulty;
+  /** 評価・操作レギュレーション（Lv1〜Lv12 / custom） */
+  level: RegulationLevel;
   convertMode: ConvertMode;
   /** 変換せずに飛ばせる最大文節数（0 = 毎回変換、1〜3 = その文節数まで飛ばせる、99 = 無制限） */
   maxConvertSkip: 0 | 1 | 2 | 3 | 99;
   backspaceMode: BackspaceMode;
   /** 単語モードの出題セット（基本 / 常用漢字 / 難読各種） */
   wordSet: WordSet;
+  /** 旧設定互換・エンドレス判定用（0 = エンドレス） */
   questionCount: number;
-  /** 時間制限モード（0 = 問題数指定、0.5 = 30秒[開発版のみ]、5 / 8 / 10 = 分） */
-  timeLimitMinutes: 0 | 0.5 | 5 | 8 | 10;
+  /** 時間制限モード（0 = エンドレス、0.25 = 15秒[開発版のみ]、3 / 5 / 8 / 10 = 分） */
+  timeLimitMinutes: 0 | 0.25 | 3 | 5 | 8 | 10;
   soundEnabled: boolean;
   /** タイトル画面に第01講〜第08講を表示するか */
   showCourseMenu: boolean;
@@ -89,16 +100,22 @@ export interface GameSettings {
   demoEnabled: boolean;
   /** タイトル画面で何分放置後にデモを開始するか */
   demoIdleMinutes: 1 | 2 | 3 | 5 | 10;
-  /** デモ入力速度（1〜5=各レベルのクリア基準KPM / "trainer"=自分の記録） */
+  /** デモ入力速度（1〜12=各Levelの基準KPM / "random"=ランダム / "trainer"=自分の記録） */
   demoSpeed: DemoSpeed;
-  /** デモのタイポ発生率（0 / 1 / 10 %） */
-  demoTypoRate: 0 | 1 | 10;
-  /** カラーテーマ（アプリ再起動後に反映） */
+  /** デモのタイポ発生率（2 / 6 / 10 / 16 / 20 % または "random"） */
+  demoTypoRate: DemoTypoRate;
+  /** カラーテーマ（アプリ再起動後に反映、初期設定時は即時反映） */
   theme: ThemeId;
   /** パーソナルトレーナーモード（初期OFF） */
   personalTrainerEnabled: boolean;
   /** キャラクター（Live2D風アバター）表示設定 */
   avatarMode: AvatarDisplayMode;
+  /** 教室モード（ON のときは共用PC向けに一部設定を固定・ロック） */
+  classroomMode: boolean;
+  /** プレイ開始前に F と J の同時押しでカウントダウン開始するか（基礎練習は常にOFF） */
+  requireFJStart: boolean;
+  /** 初回セットアップモーダルを完了済みか */
+  initialSetupCompleted: boolean;
 }
 
 export interface GameStats {
@@ -127,6 +144,7 @@ export interface HighScoreEntry {
   kpm: number;
   accuracy: number;
   difficulty: Difficulty;
+  level?: RegulationLevel;
   convertMode: ConvertMode;
   questionCount: number;
   date: string;
@@ -138,6 +156,7 @@ export interface TrainerSessionRecord {
   dateLabel: string;
   modeLabel: string;
   difficulty: Difficulty;
+  level?: RegulationLevel;
   convertMode: ConvertMode;
   score: number;
   kpm: number;

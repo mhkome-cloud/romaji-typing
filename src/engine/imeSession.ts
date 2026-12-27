@@ -83,11 +83,15 @@ export class ImeSession {
   matcher: RomajiMatcher | null = null;
   /** 隠し機能: 半角数字セグメントで数字キー直打ち中に入力済みの文字列 */
   digitTyped = "";
+  private segmentMatchers: (RomajiMatcher | null)[] = [];
+  private segmentDigitCompleted: boolean[] = [];
 
   constructor(chunks: PhraseChunk[], convertMode: ConvertMode, maxConvertSkip = 99) {
     this.segments = expandChunksToSegments(chunks);
     this.convertMode = convertMode;
     this.maxConvertSkip = maxConvertSkip;
+    this.segmentMatchers = this.segments.map(() => null);
+    this.segmentDigitCompleted = this.segments.map(() => false);
     if (this.segments.length > 0) {
       this.activateSegment(0);
     }
@@ -97,7 +101,10 @@ export class ImeSession {
     this.typingIndex = index;
     const seg = this.segments[index];
     seg.state = "typing";
-    this.matcher = new RomajiMatcher(seg.kana);
+    const nextSegFirstChar = this.segments[index + 1]?.kana[0] ?? "";
+    this.matcher = new RomajiMatcher(seg.kana, nextSegFirstChar);
+    this.segmentMatchers[index] = this.matcher;
+    this.segmentDigitCompleted[index] = false;
     this.digitTyped = "";
   }
 
@@ -232,6 +239,7 @@ export class ImeSession {
         if (this.digitTyped.length >= currentSeg.display.length) {
           // 数字直打ち完了時はそのまま確定扱い（変換不要）
           currentSeg.state = "committed";
+          this.segmentDigitCompleted[this.typingIndex] = true;
           this.digitTyped = "";
           const nextIndex = this.typingIndex + 1;
           if (nextIndex < this.segments.length) {
@@ -363,5 +371,48 @@ export class ImeSession {
       (s) => s.state === "unconverted" || s.state === "converted" || s.state === "committed"
     ).length;
     return typedCount / this.segments.length;
+  }
+
+  /**
+   * 確定済み・未変換も含めて、このお題の先頭まで正しく入力済みの文字を 1 文字ずつ消去する。
+   * すでに先頭で消せない場合は false を返す。
+   */
+  backspace(): boolean {
+    if (this.typingIndex < this.segments.length) {
+      if (this.digitTyped.length > 0) {
+        this.digitTyped = this.digitTyped.slice(0, -1);
+        return true;
+      }
+      if (this.matcher && this.matcher.backspace()) {
+        return true;
+      }
+    }
+
+    if (this.typingIndex > 0) {
+      if (this.typingIndex < this.segments.length) {
+        this.segments[this.typingIndex].state = "pending";
+        this.segmentMatchers[this.typingIndex] = null;
+        this.segmentDigitCompleted[this.typingIndex] = false;
+      }
+      this.typingIndex -= 1;
+      const prevSeg = this.segments[this.typingIndex];
+      prevSeg.state = "typing";
+
+      if (this.segmentDigitCompleted[this.typingIndex]) {
+        this.segmentDigitCompleted[this.typingIndex] = false;
+        this.matcher = new RomajiMatcher(prevSeg.kana);
+        this.segmentMatchers[this.typingIndex] = this.matcher;
+        this.digitTyped = prevSeg.display.slice(0, -1);
+        return true;
+      }
+
+      const savedMatcher = this.segmentMatchers[this.typingIndex] ?? new RomajiMatcher(prevSeg.kana);
+      this.segmentMatchers[this.typingIndex] = savedMatcher;
+      this.matcher = savedMatcher;
+      this.digitTyped = "";
+      return this.matcher.backspace();
+    }
+
+    return false;
   }
 }

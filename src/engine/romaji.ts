@@ -173,11 +173,12 @@ export interface Token {
 }
 
 const VOWEL_Y_N = new Set(["あ", "い", "う", "え", "お", "や", "ゆ", "よ", "な", "に", "ぬ", "ね", "の", "ん"]);
+const TRAILING_PUNCT_CHARS = new Set(["、", "。", "！", "？"]);
 
 /**
  * ひらがな文字列をローマ字トークン列へ分解する
  */
-export function tokenizeKana(kana: string): Token[] {
+export function tokenizeKana(kana: string, nextCharAfterSegment = ""): Token[] {
   const tokens: Token[] = [];
   let i = 0;
 
@@ -206,9 +207,11 @@ export function tokenizeKana(kana: string): Token[] {
       continue;
     }
 
-    // 「ん」: 末尾 or 次が母音/や行/な行/ん の場合は nn 推奨（ただし文末の単独 n も許容）
+    // 「ん」: 文末・句読点直前・次が母音/や行/な行/ん の場合は nn（または xn / n'）必須
     if (ch === "ん") {
-      const needsDouble = next !== "" && VOWEL_Y_N.has(next);
+      const following = next !== "" ? next : nextCharAfterSegment;
+      const needsDouble =
+        following === "" || VOWEL_Y_N.has(following) || TRAILING_PUNCT_CHARS.has(following);
       tokens.push({
         kana: "ん",
         patterns: needsDouble ? ["nn", "xn", "n'"] : ["n", "nn", "xn"],
@@ -260,8 +263,8 @@ export class RomajiMatcher {
   tokens: Token[];
   tokenIndex = 0;
 
-  constructor(kana: string) {
-    this.tokens = tokenizeKana(kana);
+  constructor(kana: string, nextCharAfterSegment = "") {
+    this.tokens = tokenizeKana(kana, nextCharAfterSegment);
   }
 
   get isComplete(): boolean {
@@ -372,5 +375,35 @@ export class RomajiMatcher {
     }
 
     return "miss";
+  }
+
+  /**
+   * 入力済みのローマ字を 1 文字巻き戻す。
+   * 先頭で戻せない場合は false を返す。
+   */
+  backspace(): boolean {
+    if (this.tokenIndex < this.tokens.length) {
+      const cur = this.tokens[this.tokenIndex];
+      if (cur.typedLen > 0) {
+        cur.typedLen -= 1;
+        if (cur.typedLen === 0) {
+          cur.activeIndex = 0;
+        }
+        return true;
+      }
+    }
+
+    if (this.tokenIndex > 0) {
+      this.tokenIndex -= 1;
+      const prev = this.tokens[this.tokenIndex];
+      const patLen = prev.patterns[prev.activeIndex]?.length ?? 1;
+      prev.typedLen = Math.max(0, patLen - 1);
+      if (prev.typedLen === 0) {
+        prev.activeIndex = 0;
+      }
+      return true;
+    }
+
+    return false;
   }
 }
