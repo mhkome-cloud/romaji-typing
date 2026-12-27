@@ -373,4 +373,34 @@ export class RomajiMatcher {
 
     return "miss";
   }
+
+  /**
+   * 入力済みのローマ字を 1 文字巻き戻す。
+   * 先頭で戻せない場合は false を返す。
+   */
+  backspace(): boolean {
+    if (this.tokenIndex < this.tokens.length) {
+      const cur = this.tokens[this.tokenIndex];
+      if (cur.typedLen > 0) {
+        cur.typedLen -= 1;
+        if (cur.typedLen === 0) {
+          cur.activeIndex = 0;
+        }
+        return true;
+      }
+    }
+
+    if (this.tokenIndex > 0) {
+      this.tokenIndex -= 1;
+      const prev = this.tokens[this.tokenIndex];
+      const patLen = prev.patterns[prev.activeIndex]?.length ?? 1;
+      prev.typedLen = Math.max(0, patLen - 1);
+      if (prev.typedLen === 0) {
+        prev.activeIndex = 0;
+      }
+      return true;
+    }
+
+    return false;
+  }
 }

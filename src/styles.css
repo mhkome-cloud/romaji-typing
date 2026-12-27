@@ -3330,3 +3330,299 @@ body {
     left: 102px;
   }
 }
+
+/* Level stepper & calibration mode */
+.level-stepper {
+  border-color: var(--accent);
+  padding: 4px 6px;
+  gap: 4px;
+  cursor: default;
+}
+
+.level-stepper-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.level-stepper-body strong {
+  color: var(--accent);
+  min-width: 3.4em;
+  text-align: center;
+}
+
+.level-stepper-arrow {
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  color: var(--text-muted);
+}
+
+.calibration-cta-panel {
+  margin-bottom: 14px;
+}
+
+.calibration-level-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 190px;
+}
+
+.calibration-level-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.calibration-level-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Classroom mode locked setting item */
+.settings-item-locked {
+  opacity: 0.56;
+}
+
+.settings-item-locked .switch,
+.settings-item-locked .toggle-chip {
+  cursor: not-allowed;
+}
+
+/* Initial setup modal (onboarding over title screen) */
+.onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.onboarding-modal {
+  width: min(680px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.28);
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.onboarding-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--ime-bg);
+  color: var(--accent);
+}
+
+.onboarding-top-skip {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.onboarding-title {
+  margin: 0;
+  font-size: 1.32rem;
+  line-height: 1.35;
+}
+
+.onboarding-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.onboarding-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.onboarding-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.onboarding-choice-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.onboarding-choice-card {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.onboarding-choice-card.compact {
+  padding: 10px 12px;
+}
+
+.onboarding-choice-card:hover {
+  border-color: var(--accent);
+}
+
+.onboarding-choice-card.selected,
+.onboarding-choice-card.onboarding-choice-accent:hover {
+  border-color: var(--accent);
+  background: var(--ime-bg);
+}
+
+.onboarding-choice-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.onboarding-choice-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.onboarding-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.onboarding-theme-card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.onboarding-theme-card:hover,
+.onboarding-theme-card.selected {
+  border-color: var(--accent);
+  background: var(--ime-bg);
+}
+
+.onboarding-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onboarding-sub-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.onboarding-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onboarding-pill-btn.selected {
+  border-color: var(--accent);
+  background: var(--ime-bg);
+  color: var(--accent);
+}
+
+.onboarding-auto-note {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.onboarding-footer-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Update available exclamation badge on title gear button */
+.gear-icon-btn {
+  position: relative;
+}
+
+.update-alert-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+  pointer-events: none;
+}
+
+/* Right-side avatar preview on hovering "キャラクター表示" in settings */
+.settings-avatar-preview {
+  position: fixed;
+  right: 18px;
+  bottom: 10px;
+  width: 240px;
+  height: 360px;
+  z-index: 80;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: settingsPreviewFadeIn 0.2s ease-out;
+}
+
+@keyframes settingsPreviewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

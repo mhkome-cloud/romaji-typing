@@ -22,16 +22,29 @@ import {
   promptTopicLabel,
   type PromptTopic,
 } from "./engine/trainer";
+import {
+  LEVEL_NUMBERS,
+  computeLevelScore,
+  getLevelRegulation,
+  getLevelScoringTargets,
+  isValidRegulationLevel,
+  levelLabel,
+  recommendLevelFromCalibration,
+} from "./engine/levels";
 import type {
   AvatarDisplayMode,
   BackspaceMode,
   ConvertMode,
+  DemoSpeedTier,
+  DemoTypoRate,
   Difficulty,
   GameSettings,
   GameStats,
   HighScoreEntry,
   Phrase,
   RabLesson,
+  RegulationLevel,
+  RegulationLevelNumber,
   ThemeId,
   TrainerSessionRecord,
   WordSet,
@@ -108,32 +121,65 @@ const TRAINER_HISTORY_KEY = "romaji_typing_trainer_history_v1";
 
 type Screen = "title" | "course" | "settings" | "editor" | "trainer" | "play" | "result";
 
+const DEMO_SPEED_TIERS: readonly DemoSpeedTier[] = [1, 2, 3, 4, 5, 6] as const;
+
+const DEMO_SPEED_PRESETS: Record<DemoSpeedTier, { kpm: number; label: string }> = {
+  1: { kpm: 60, label: "初心者" },
+  2: { kpm: 80, label: "脱初心者" },
+  3: { kpm: 100, label: "一人前" },
+  4: { kpm: 140, label: "熟練者" },
+  5: { kpm: 200, label: "達人" },
+  6: { kpm: 300, label: "超越者" },
+};
+
+const DEMO_TYPO_RATES: readonly (2 | 6 | 10 | 16 | 20)[] = [2, 6, 10, 16, 20] as const;
+
 const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
-  convertMode: "space",
-  maxConvertSkip: 99,
-  backspaceMode: "once",
+  level: 1,
+  convertMode: "none",
+  maxConvertSkip: 0,
+  backspaceMode: "none",
   wordSet: "basic",
   questionCount: 10,
-  timeLimitMinutes: 0,
+  timeLimitMinutes: 5,
   soundEnabled: true,
   showCourseMenu: true,
   endlessOptionEnabled: false,
   autoCheckUpdate: false,
   demoEnabled: false,
   demoIdleMinutes: 2,
-  demoSpeed: 3,
-  demoTypoRate: 1,
+  demoSpeed: "random",
+  demoTypoRate: "random",
   theme: "natural",
   personalTrainerEnabled: false,
   avatarMode: "no-title",
+  classroomMode: false,
+  initialSetupCompleted: false,
 };
 
+const HAS_EXISTING_SAVED_SETTINGS: boolean = (() => {
+  try {
+    return localStorage.getItem(SETTINGS_KEY) !== null;
+  } catch {
+    return false;
+  }
+})();
+
 let settings: GameSettings = loadSettings();
-// テーマは起動時に確定し、変更時はアプリ再起動後に反映する
-const ACTIVE_THEME: ThemeId = settings.theme;
-document.documentElement.dataset.theme = ACTIVE_THEME;
+// テーマは起動時に確定し、通常の設定変更時はアプリ再起動後に反映（初回セットアップ・教室モード切替時は即時反映）
+let activeTheme: ThemeId = settings.theme;
+document.documentElement.dataset.theme = activeTheme;
 let screen: Screen = "title";
+
+// 初回セットアップモーダル状態
+let onboardingOpen = !settings.initialSetupCompleted;
+let onboardingStep: 1 | 2 | 3 | 4 | 5 | 6 | 7 = 1;
+
+function applyThemeImmediately(theme: ThemeId) {
+  activeTheme = theme;
+  document.documentElement.dataset.theme = theme;
+}
 
 // ゲーム進行状態
 let queue: Phrase[] = [];
@@ -148,6 +194,10 @@ let homeLetters: string[] = [];
 let homeIdx = 0;
 // RAB キーボード講座（第01〜08講）用
 let activeRabLesson: RabLesson | null = null;
+// パーソナルトレーナー初回用・実力計測モード
+let calibrationActive = false;
+let calibrationRecommendedLevel: RegulationLevelNumber = 1;
+const CALIBRATION_DURATION_MS = 60 * 1000;
 let startTime = 0;
 let timerId: number | null = null;
 let elapsedMs = 0;
@@ -169,6 +219,8 @@ let demoConsecutiveMissCount = 0;
 let demoPrevDifficulty: Difficulty = "easy";
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
+let demoRuntimeSpeedTier: DemoSpeedTier = 3;
+let demoRuntimeTypoRate: number = 6;
 let idleTimer: number | null = null;
 
 // パーソナルトレーナー画面用
@@ -183,6 +235,9 @@ let rightAvatar: MaleAvatar | null = null;
 let trainerFemaleAvatar: FemaleAvatar | null = null;
 let trainerMaleAvatar: MaleAvatar | null = null;
 let trainerAvatarMotionTimer: number | null = null;
+let settingsPreviewAvatar: FemaleAvatar | MaleAvatar | null = null;
+let settingsPreviewNextChar: "female" | "male" = "female";
+let settingsPreviewHovering = false;
 let avatarCombo = 0;
 let avatarLightPassTimers: number[] = [];
 let avatarIdleMotionTimer: number | null = null;
@@ -192,15 +247,6 @@ let avatarTransitionRaf1: number | null = null;
 let avatarTransitionRaf2: number | null = null;
 let halfwayTriggered = false;
 let exitingApp = false;
-
-// クリア基準 KPM に合わせた 5 段階のデモ速度
-const DEMO_SPEED_KPM: Record<1 | 2 | 3 | 4 | 5, number> = {
-  1: 60,  // 基礎練習基準
-  2: 80,  // 単語・初級基準
-  3: 220, // 中級基準
-  4: 260, // 上級（問題数）基準
-  5: 300, // 上級（時間制限）基準
-};
 
 // 左右の隣キー（最優先）
 const QWERTY_SIDE_NEIGHBORS: Record<string, string> = {
@@ -261,29 +307,85 @@ function loadSettings(): GameSettings {
       const parsed = JSON.parse(saved);
       const endlessOptionEnabled =
         parsed.endlessOptionEnabled ?? DEFAULT_SETTINGS.endlessOptionEnabled;
-      const rawCount = parsed.questionCount ?? DEFAULT_SETTINGS.questionCount;
-      const allowedCounts = IS_DEV_BUILD
-        ? endlessOptionEnabled
-          ? [0, 1, 10, 15, 20]
-          : [1, 10, 15, 20]
-        : endlessOptionEnabled
-          ? [0, 10, 15, 20]
-          : [10, 15, 20];
-      const validCount = allowedCounts.includes(rawCount) ? rawCount : DEFAULT_SETTINGS.questionCount;
-      const rawMinutes = parsed.timeLimitMinutes ?? DEFAULT_SETTINGS.timeLimitMinutes;
+      const rawMinutes = parsed.timeLimitMinutes;
       const allowedMinutes: GameSettings["timeLimitMinutes"][] = IS_DEV_BUILD
-        ? [0, 0.5, 5, 8, 10]
-        : [0, 5, 8, 10];
-      const validMinutes = allowedMinutes.includes(rawMinutes)
-        ? (rawMinutes as GameSettings["timeLimitMinutes"])
+        ? endlessOptionEnabled
+          ? [0, 0.25, 3, 5, 8, 10]
+          : [0.25, 3, 5, 8, 10]
+        : endlessOptionEnabled
+          ? [0, 3, 5, 8, 10]
+          : [3, 5, 8, 10];
+      // 旧バージョンの 0.5（30秒）は開発版 0.25（15秒）へ移行、問題数モード（0かつquestionCount>0）はデフォルト5分へ移行
+      let normalizedMinutes = rawMinutes;
+      if (normalizedMinutes === 0.5 && IS_DEV_BUILD) {
+        normalizedMinutes = 0.25;
+      } else if (normalizedMinutes === 0 && parsed.questionCount !== 0) {
+        normalizedMinutes = DEFAULT_SETTINGS.timeLimitMinutes;
+      }
+      const validMinutes = allowedMinutes.includes(normalizedMinutes)
+        ? (normalizedMinutes as GameSettings["timeLimitMinutes"])
         : DEFAULT_SETTINGS.timeLimitMinutes;
+
+      const hasValidLevel = isValidRegulationLevel(parsed.level);
+      const level: RegulationLevel = hasValidLevel ? parsed.level : DEFAULT_SETTINGS.level;
+      let convertMode: ConvertMode;
+      let maxConvertSkip: GameSettings["maxConvertSkip"];
+      let backspaceMode: BackspaceMode;
+      if (level !== "custom") {
+        const reg = getLevelRegulation(level);
+        convertMode = reg.convertMode;
+        maxConvertSkip = reg.maxConvertSkip;
+        backspaceMode = reg.backspaceMode;
+      } else {
+        convertMode = parsed.convertMode ?? DEFAULT_SETTINGS.convertMode;
+        maxConvertSkip = ([0, 1, 2, 3, 99] as const).includes(parsed.maxConvertSkip)
+          ? parsed.maxConvertSkip
+          : DEFAULT_SETTINGS.maxConvertSkip;
+        backspaceMode = parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode;
+      }
+
+      const classroomMode = Boolean(parsed.classroomMode);
+      const effectiveTrainerEnabled = classroomMode
+        ? false
+        : (parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled);
+      const effectiveEndlessEnabled = classroomMode ? false : endlessOptionEnabled;
+
+      const rawDemoSpeed = parsed.demoSpeed;
+      const validDemoSpeed: GameSettings["demoSpeed"] =
+        rawDemoSpeed === "trainer" && effectiveTrainerEnabled
+          ? "trainer"
+          : rawDemoSpeed === "random"
+            ? "random"
+            : typeof rawDemoSpeed === "number" &&
+                Number.isInteger(rawDemoSpeed) &&
+                rawDemoSpeed >= 1 &&
+                rawDemoSpeed <= 6
+              ? (rawDemoSpeed as DemoSpeedTier)
+              : typeof rawDemoSpeed === "number" && rawDemoSpeed >= 7 && rawDemoSpeed <= 12
+                ? (rawDemoSpeed <= 8 ? 4 : rawDemoSpeed <= 10 ? 5 : 6)
+                : DEFAULT_SETTINGS.demoSpeed;
+
+      const rawDemoTypoRate = parsed.demoTypoRate;
+      const validDemoTypoRate: DemoTypoRate =
+        rawDemoTypoRate === "random"
+          ? "random"
+          : (DEMO_TYPO_RATES as readonly number[]).includes(rawDemoTypoRate)
+            ? (rawDemoTypoRate as DemoTypoRate)
+            : rawDemoTypoRate === 0 || rawDemoTypoRate === 1
+              ? 2
+              : DEFAULT_SETTINGS.demoTypoRate;
+
+      const safeMinutes: GameSettings["timeLimitMinutes"] =
+        !effectiveEndlessEnabled && validMinutes === 0
+          ? DEFAULT_SETTINGS.timeLimitMinutes
+          : validMinutes;
+
       return {
         difficulty: parsed.difficulty ?? DEFAULT_SETTINGS.difficulty,
-        convertMode: parsed.convertMode ?? DEFAULT_SETTINGS.convertMode,
-        maxConvertSkip: ([0, 1, 2, 3, 99] as const).includes(parsed.maxConvertSkip)
-          ? parsed.maxConvertSkip
-          : DEFAULT_SETTINGS.maxConvertSkip,
-        backspaceMode: parsed.backspaceMode ?? DEFAULT_SETTINGS.backspaceMode,
+        level,
+        convertMode,
+        maxConvertSkip,
+        backspaceMode,
         wordSet:
           (["aiueo", "dakuon", "youon", "sokuon", "katakana-choon", "basic", "joyo", "nandoku"] as const).includes(
             parsed.wordSet
@@ -295,39 +397,41 @@ function loadSettings(): GameSettings {
               : parsed.joyoWordMode
                 ? "joyo"
                 : DEFAULT_SETTINGS.wordSet,
-        questionCount: validCount,
-        timeLimitMinutes: validMinutes,
-        soundEnabled: parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled,
-        showCourseMenu: parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu,
-        endlessOptionEnabled,
-        autoCheckUpdate: parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate,
+        questionCount: safeMinutes === 0 ? 0 : DEFAULT_SETTINGS.questionCount,
+        timeLimitMinutes: safeMinutes,
+        soundEnabled: classroomMode
+          ? false
+          : (parsed.soundEnabled ?? DEFAULT_SETTINGS.soundEnabled),
+        showCourseMenu: classroomMode
+          ? true
+          : (parsed.showCourseMenu ?? DEFAULT_SETTINGS.showCourseMenu),
+        endlessOptionEnabled: effectiveEndlessEnabled,
+        autoCheckUpdate: classroomMode
+          ? false
+          : (parsed.autoCheckUpdate ?? DEFAULT_SETTINGS.autoCheckUpdate),
         demoEnabled: parsed.demoEnabled ?? DEFAULT_SETTINGS.demoEnabled,
         demoIdleMinutes: [1, 2, 3, 5, 10].includes(parsed.demoIdleMinutes)
           ? parsed.demoIdleMinutes
           : DEFAULT_SETTINGS.demoIdleMinutes,
-        demoSpeed:
-          parsed.demoSpeed === "trainer" &&
-          (parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled)
-            ? "trainer"
-            : [1, 2, 3, 4, 5].includes(parsed.demoSpeed)
-              ? parsed.demoSpeed
-              : DEFAULT_SETTINGS.demoSpeed,
-        demoTypoRate: [0, 1, 10].includes(parsed.demoTypoRate)
-          ? parsed.demoTypoRate
-          : DEFAULT_SETTINGS.demoTypoRate,
-        theme:
-          parsed.theme === "monotone"
+        demoSpeed: validDemoSpeed,
+        demoTypoRate: validDemoTypoRate,
+        theme: classroomMode
+          ? "natural"
+          : parsed.theme === "monotone"
             ? "snow"
             : (["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const).includes(
                   parsed.theme
                 )
               ? parsed.theme
               : DEFAULT_SETTINGS.theme,
-        personalTrainerEnabled:
-          parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled,
-        avatarMode: (["both", "no-title", "no-play", "off"] as const).includes(parsed.avatarMode)
-          ? parsed.avatarMode
-          : DEFAULT_SETTINGS.avatarMode,
+        personalTrainerEnabled: effectiveTrainerEnabled,
+        avatarMode: classroomMode
+          ? "no-title"
+          : (["both", "no-title", "no-play", "off"] as const).includes(parsed.avatarMode)
+            ? parsed.avatarMode
+            : DEFAULT_SETTINGS.avatarMode,
+        classroomMode,
+        initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
     }
   } catch {
@@ -626,6 +730,44 @@ function buildCountdownOverlayHtml(): string {
   `;
 }
 
+function applyLevelRegulation(level: RegulationLevel) {
+  settings.level = level;
+  if (level !== "custom") {
+    const reg = getLevelRegulation(level);
+    settings.convertMode = reg.convertMode;
+    settings.maxConvertSkip = reg.maxConvertSkip;
+    settings.backspaceMode = reg.backspaceMode;
+  }
+  saveSettings();
+}
+
+function applyClassroomMode(enabled: boolean) {
+  settings.classroomMode = enabled;
+  if (enabled) {
+    settings.showCourseMenu = true;
+    settings.personalTrainerEnabled = false;
+    settings.endlessOptionEnabled = false;
+    settings.soundEnabled = false;
+    sound.enabled = false;
+    settings.theme = "natural";
+    applyThemeImmediately("natural");
+    settings.avatarMode = "no-title";
+    settings.demoEnabled = false;
+    settings.demoSpeed = "random";
+    settings.demoTypoRate = "random";
+    settings.autoCheckUpdate = false;
+    settings.timeLimitMinutes = 5;
+    settings.questionCount = DEFAULT_SETTINGS.questionCount;
+    const lv1 = getLevelRegulation(1);
+    settings.level = 1;
+    settings.convertMode = lv1.convertMode;
+    settings.maxConvertSkip = lv1.maxConvertSkip;
+    settings.backspaceMode = lv1.backspaceMode;
+    syncAvatarStage();
+  }
+  saveSettings();
+}
+
 function startRabLesson(lessonNumber: number) {
   const lesson = rabLessons.find((l) => l.number === lessonNumber);
   if (!lesson) return;
@@ -633,6 +775,7 @@ function startRabLesson(lessonNumber: number) {
   stopDemoTimers();
   stopCountdown();
   demoActive = false;
+  calibrationActive = false;
   halfwayTriggered = false;
   activeRabLesson = lesson;
   stats = createEmptyStats();
@@ -663,6 +806,7 @@ function startRabLesson(lessonNumber: number) {
 }
 
 function isTimedMode(): boolean {
+  if (calibrationActive) return true;
   return (
     !activeRabLesson &&
     !demoActive &&
@@ -671,19 +815,24 @@ function isTimedMode(): boolean {
   );
 }
 
+function getActiveTimeLimitMs(): number {
+  if (calibrationActive) return CALIBRATION_DURATION_MS;
+  return settings.timeLimitMinutes * 60 * 1000;
+}
+
 function isEndlessMode(): boolean {
   return (
+    !calibrationActive &&
     !activeRabLesson &&
     !demoActive &&
     !isHomeMode(settings.difficulty) &&
-    settings.timeLimitMinutes === 0 &&
-    settings.questionCount === 0
+    settings.timeLimitMinutes === 0
   );
 }
 
 function getDisplayTimerText(): string {
   if (isTimedMode()) {
-    const limitMs = settings.timeLimitMinutes * 60 * 1000;
+    const limitMs = getActiveTimeLimitMs();
     return formatTime(Math.max(0, limitMs - elapsedMs));
   }
   return formatTime(elapsedMs);
@@ -691,10 +840,14 @@ function getDisplayTimerText(): string {
 
 function appendMorePhrasesIfNeeded() {
   if (!isTimedMode() && !isEndlessMode()) return;
-  const pool = getPoolForDifficulty(settings.difficulty);
+  const pool = calibrationActive
+    ? getPoolForDifficulty("normal")
+    : getPoolForDifficulty(settings.difficulty);
   if (pool.length === 0) return;
   if (phraseIdx >= queue.length - 1) {
-    queue.push(...(isAiueoMode(settings.difficulty) ? pool : shuffle(pool)));
+    queue.push(
+      ...(!calibrationActive && isAiueoMode(settings.difficulty) ? pool : shuffle(pool))
+    );
   }
 }
 
@@ -705,10 +858,52 @@ function appendMoreHomeLettersIfNeeded() {
   }
 }
 
+function startCalibration() {
+  stopDemoTimers();
+  stopCountdown();
+  demoActive = false;
+  halfwayTriggered = false;
+  activeRabLesson = null;
+  calibrationActive = true;
+  calibrationRecommendedLevel = 1;
+  stats = createEmptyStats();
+  feedbackMessage = "";
+  stageFlash = "";
+  sound.enabled = settings.soundEnabled;
+  sound.preload();
+
+  const pool = getPoolForDifficulty("normal");
+  queue = pool.length > 0 ? shuffle(pool) : [];
+  phraseIdx = 0;
+  homeLetters = [];
+  homeIdx = 0;
+  setupCurrentPhrase();
+
+  screen = "play";
+  startTime = 0;
+  elapsedMs = 0;
+  if (timerId !== null) window.clearInterval(timerId);
+  timerId = window.setInterval(() => {
+    if (screen === "play" && startTime > 0) {
+      elapsedMs = performance.now() - startTime;
+      if (elapsedMs >= getActiveTimeLimitMs()) {
+        finishGame();
+        return;
+      }
+      checkHalfwayAvatarReaction();
+      const timerEl = document.querySelector("#live-timer");
+      if (timerEl) timerEl.textContent = getDisplayTimerText();
+    }
+  }, 200);
+
+  startCountdown();
+}
+
 function startGame(overrideDiff?: Difficulty) {
   stopDemoTimers();
   stopCountdown();
   demoActive = false;
+  calibrationActive = false;
   halfwayTriggered = false;
   activeRabLesson = null;
   if (overrideDiff) {
@@ -729,10 +924,7 @@ function startGame(overrideDiff?: Difficulty) {
   } else {
     const pool = getPoolForDifficulty(settings.difficulty);
     const picked: Phrase[] = [];
-    const targetCount =
-      settings.timeLimitMinutes > 0 || settings.questionCount === 0
-        ? Math.max(pool.length, 6)
-        : settings.questionCount;
+    const targetCount = Math.max(pool.length, 6);
     const ordered = isAiueoMode(settings.difficulty);
     while (picked.length < targetCount && pool.length > 0) {
       picked.push(...(ordered ? pool : shuffle(pool)));
@@ -751,7 +943,7 @@ function startGame(overrideDiff?: Difficulty) {
   timerId = window.setInterval(() => {
     if (screen === "play" && startTime > 0) {
       elapsedMs = performance.now() - startTime;
-      if (isTimedMode() && elapsedMs >= settings.timeLimitMinutes * 60 * 1000) {
+      if (isTimedMode() && elapsedMs >= getActiveTimeLimitMs()) {
         finishGame();
         return;
       }
@@ -781,16 +973,19 @@ function getRabProfile(lessonNumber: number): {
 }
 
 function usesUserSettings(): boolean {
+  if (calibrationActive) return false;
   if (activeRabLesson) return false;
   return !isHomeMode(settings.difficulty);
 }
 
 function getActiveConvertMode(): ConvertMode {
+  if (calibrationActive) return "space";
   if (activeRabLesson) return getRabProfile(activeRabLesson.number).convertMode;
   return usesUserSettings() ? settings.convertMode : "none";
 }
 
 function getActiveBackspaceMode(): BackspaceMode {
+  if (calibrationActive) return "once";
   if (activeRabLesson) return getRabProfile(activeRabLesson.number).backspaceMode;
   return usesUserSettings() ? settings.backspaceMode : "once";
 }
@@ -807,6 +1002,7 @@ function backspaceModeLabel(mode: BackspaceMode): string {
 }
 
 function isBackspaceRequired(): boolean {
+  if (calibrationActive) return true;
   if (activeRabLesson) return getRabProfile(activeRabLesson.number).requireBackspace;
   if (!usesUserSettings()) return false;
   return settings.backspaceMode !== "none";
@@ -819,6 +1015,7 @@ function maxConvertSkipLabel(skip: GameSettings["maxConvertSkip"]): string {
 }
 
 function getActiveMaxConvertSkip(): number {
+  if (calibrationActive) return 99;
   if (activeRabLesson) return 99;
   return usesUserSettings() ? settings.maxConvertSkip : 99;
 }
@@ -864,6 +1061,47 @@ function finishGame() {
   elapsedMs = stats.elapsedMs;
   screen = "result";
 
+  if (calibrationActive) {
+    const { kpm, accuracy } = computeMetrics();
+    calibrationRecommendedLevel = recommendLevelFromCalibration(kpm, accuracy);
+    const recSpec = getLevelScoringTargets(calibrationRecommendedLevel);
+    const { score: recScore } = computeLevelScore(
+      kpm,
+      accuracy,
+      recSpec.targetKpm,
+      recSpec.minAccuracy
+    );
+    sound.finish();
+    avatarOnSessionComplete(accuracy, recScore);
+
+    if (settings.personalTrainerEnabled && !demoActive && stats.totalKeys > 0) {
+      const now = new Date();
+      const dateLabel = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      appendTrainerRecord({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        timestamp: Date.now(),
+        dateLabel,
+        modeLabel: `実力計測（推奨 ${levelLabel(calibrationRecommendedLevel)}）`,
+        difficulty: "normal",
+        level: calibrationRecommendedLevel,
+        convertMode: getActiveConvertMode(),
+        score: recScore,
+        kpm,
+        accuracy,
+        totalKeys: stats.totalKeys,
+        missKeys: stats.missKeys,
+        convertMisses: stats.convertMisses,
+        enterMisses: stats.enterMisses,
+        phrasesCompleted: stats.phrasesCompleted,
+        elapsedMs: stats.elapsedMs,
+        missedCharCounts: { ...stats.missedCharCounts },
+      });
+    }
+
+    render();
+    return;
+  }
+
   if (activeRabLesson) {
     markRabCleared(activeRabLesson.number);
   }
@@ -880,7 +1118,8 @@ function finishGame() {
     kpm,
     accuracy,
     difficulty: settings.difficulty,
-    convertMode: settings.convertMode,
+    level: usesUserSettings() ? settings.level : undefined,
+    convertMode: getActiveConvertMode(),
     questionCount: settings.questionCount,
     date: new Date().toLocaleDateString("ja-JP"),
   });
@@ -890,13 +1129,16 @@ function finishGame() {
     const dateLabel = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     const modeName = activeRabLesson
       ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}`
-      : difficultyLabel(settings.difficulty);
+      : usesUserSettings()
+        ? `${difficultyLabel(settings.difficulty)}（${levelLabel(settings.level)}）`
+        : difficultyLabel(settings.difficulty);
     appendTrainerRecord({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       timestamp: Date.now(),
       dateLabel,
       modeLabel: modeName,
       difficulty: settings.difficulty,
+      level: usesUserSettings() ? settings.level : undefined,
       convertMode: getActiveConvertMode(),
       score,
       kpm,
@@ -914,25 +1156,12 @@ function finishGame() {
   render();
 }
 
-function getSpeedTargetKpm(): number {
-  if (activeRabLesson) return 60;
-  switch (settings.difficulty) {
-    case "home-mid":
-    case "home-upper":
-    case "home-lower":
-    case "home-all":
-    case "aiueo":
-    case "sokuon":
-    case "katakana-choon":
-    case "word":
-    case "easy":
-      return 80;
-    case "normal":
-      return 220;
-    case "hard":
-      // 上級: 時間制限ありは上限目安 300 KPM、時間制限なし（問題数モード）は 260 KPM
-      return isTimedMode() ? 300 : 260;
+function getScoringTargets(): { targetKpm: number; minAccuracy: number } {
+  if (calibrationActive) return { targetKpm: 140, minAccuracy: 90 };
+  if (activeRabLesson || isHomeMode(settings.difficulty)) {
+    return getLevelScoringTargets(1);
   }
+  return getLevelScoringTargets(settings.level);
 }
 
 function computeMetrics() {
@@ -942,18 +1171,30 @@ function computeMetrics() {
     stats.totalKeys > 0
       ? Math.round((stats.correctKeys / stats.totalKeys) * 1000) / 10
       : 100;
-  const targetKpm = getSpeedTargetKpm();
-  const accuracyScore = Math.round((accuracy / 100) * 60);
-  const speedRatio = Math.min(1, kpm / targetKpm);
-  const speedScore = Math.round(speedRatio * 40);
-  const score = Math.min(100, accuracyScore + speedScore);
+  const { targetKpm, minAccuracy } = getScoringTargets();
+  const { accuracyScore, speedScore, score } = computeLevelScore(
+    kpm,
+    accuracy,
+    targetKpm,
+    minAccuracy
+  );
   const isNoMiss =
     stats.totalKeys > 0 &&
     stats.missKeys === 0 &&
     stats.convertMisses === 0 &&
     stats.enterMisses === 0;
   const isPerfect = score === 100;
-  return { kpm, accuracy, score, accuracyScore, speedScore, targetKpm, isNoMiss, isPerfect };
+  return {
+    kpm,
+    accuracy,
+    score,
+    accuracyScore,
+    speedScore,
+    targetKpm,
+    minAccuracy,
+    isNoMiss,
+    isPerfect,
+  };
 }
 
 function avatarModeLabel(mode: AvatarDisplayMode): string {
@@ -1181,16 +1422,17 @@ function syncAvatarScreenAppearance() {
   if (!stage) return;
   const isTitleScreen = screen === "title";
   const isPlayScreen = screen === "play";
+  const hideForSettings = screen === "settings";
   const hideForTrainerDetail = screen === "trainer" && loadTrainerHistory().length > 0;
   const hideForTitle = settings.avatarMode === "no-title" && isTitleScreen;
   const hideForPlay = settings.avatarMode === "no-play";
-  const dimmed = screen === "settings" || screen === "editor" || screen === "trainer";
+  const dimmed = screen === "editor" || screen === "trainer";
   stage.classList.toggle("avatar-stage-dimmed", dimmed);
   stage.classList.toggle("avatar-stage-title-duo", isTitleScreen);
   stage.classList.toggle("avatar-stage-play-kb", isPlayScreen);
   stage.classList.toggle(
     "avatar-stage-trainer-hide",
-    hideForTrainerDetail || hideForTitle || hideForPlay
+    hideForSettings || hideForTrainerDetail || hideForTitle || hideForPlay
   );
 
   // プレイ中はバストアップ固定＆マウス追従OFF（押されたキーの位置を見る）
@@ -1228,6 +1470,52 @@ function syncAvatarScreenAppearance() {
   } else {
     requestAnimationFrame(() => positionAvatarsForCurrentScreen());
   }
+}
+
+function destroySettingsAvatarPreview() {
+  settingsPreviewHovering = false;
+  if (settingsPreviewAvatar) {
+    settingsPreviewAvatar.destroy();
+    settingsPreviewAvatar = null;
+  }
+  document.getElementById("settings-avatar-preview")?.remove();
+}
+
+function showSettingsAvatarPreview() {
+  if (screen !== "settings") return;
+  if (settingsPreviewHovering && settingsPreviewAvatar) return;
+  destroySettingsAvatarPreview();
+  settingsPreviewHovering = true;
+
+  const char = settingsPreviewNextChar;
+  settingsPreviewNextChar = char === "female" ? "male" : "female";
+
+  const container = document.createElement("div");
+  container.id = "settings-avatar-preview";
+  container.className = "settings-avatar-preview";
+  container.setAttribute("aria-hidden", "true");
+  document.body.appendChild(container);
+
+  if (char === "female") {
+    settingsPreviewAvatar = new FemaleAvatar({
+      container,
+      assetBasePath: "/avatar",
+      cropMode: "bust",
+      trackMouse: true,
+      flipX: false,
+    });
+  } else {
+    settingsPreviewAvatar = new MaleAvatar({
+      container,
+      assetBasePath: "/avatar-2",
+      cropMode: "bust",
+      trackMouse: true,
+      flipX: false,
+    });
+  }
+  settingsPreviewAvatar.setScreenState("title");
+  // バイバイを再生し、終了後は自動的に待機モーションへ戻る
+  settingsPreviewAvatar.playBye(2200);
 }
 
 function destroyTrainerAvatars() {
@@ -1533,7 +1821,7 @@ function checkHalfwayAvatarReaction() {
 
   let reached = false;
   if (isTimedMode()) {
-    const halfMs = (settings.timeLimitMinutes * 60 * 1000) / 2;
+    const halfMs = getActiveTimeLimitMs() / 2;
     reached = startTime > 0 && elapsedMs >= halfMs;
   } else if (!activeRabLesson && isHomeMode(settings.difficulty)) {
     reached = homeLetters.length > 1 && homeIdx >= Math.ceil(homeLetters.length / 2);
@@ -1599,6 +1887,32 @@ function triggerFlash(kind: "miss" | "convert" | "f7" | "f10") {
 let fullscreenActive = false;
 let updateStatus = "";
 let checkingUpdate = false;
+let availableUpdateVersion: string | null = null;
+const DISMISSED_UPDATE_VERSION_KEY = "romaji_typing_dismissed_update_version_v1";
+
+function loadDismissedUpdateVersion(): string | null {
+  try {
+    return localStorage.getItem(DISMISSED_UPDATE_VERSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveDismissedUpdateVersion(version: string) {
+  try {
+    localStorage.setItem(DISMISSED_UPDATE_VERSION_KEY, version);
+  } catch {
+    // ignore
+  }
+}
+
+function clearDismissedUpdateVersion() {
+  try {
+    localStorage.removeItem(DISMISSED_UPDATE_VERSION_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 async function exitApp() {
   if (exitingApp) return;
@@ -1639,10 +1953,23 @@ async function checkForAppUpdate(manual: boolean) {
   try {
     const update = await check();
     if (!update) {
+      availableUpdateVersion = null;
+      clearDismissedUpdateVersion();
       if (manual) {
         updateStatus = `最新バージョンです（v${pkg.version}）`;
         if (screen === "settings") render();
+      } else if (screen === "title") {
+        render();
       }
+      return;
+    }
+
+    availableUpdateVersion = update.version;
+    updateStatus = `v${update.version} の更新が利用可能です`;
+
+    // 自動チェック時、すでに一度「更新しない」で閉じたバージョンならダイアログを出さず歯車バッジのみ表示
+    if (!manual && loadDismissedUpdateVersion() === update.version) {
+      if (screen === "title" || screen === "settings") render();
       return;
     }
 
@@ -1650,13 +1977,12 @@ async function checkForAppUpdate(manual: boolean) {
       `新しいバージョン v${update.version} が見つかりました。\n今すぐダウンロードして更新しますか？`
     );
     if (!ok) {
-      if (manual) {
-        updateStatus = `v${update.version} の更新が利用可能です`;
-        if (screen === "settings") render();
-      }
+      saveDismissedUpdateVersion(update.version);
+      if (screen === "title" || screen === "settings") render();
       return;
     }
 
+    clearDismissedUpdateVersion();
     updateStatus = `v${update.version} をダウンロード中...`;
     if (screen === "settings") render();
     await update.downloadAndInstall();
@@ -1708,9 +2034,9 @@ function clearIdleTimer() {
 
 function resetIdleTimer() {
   clearIdleTimer();
-  if (screen === "title" && settings.demoEnabled && !demoActive) {
+  if (screen === "title" && settings.demoEnabled && !demoActive && !onboardingOpen) {
     idleTimer = window.setTimeout(() => {
-      if (screen === "title" && settings.demoEnabled && !demoActive) {
+      if (screen === "title" && settings.demoEnabled && !demoActive && !onboardingOpen) {
         startDemo();
       }
     }, settings.demoIdleMinutes * 60 * 1000);
@@ -1754,19 +2080,38 @@ function scheduleDemoStep(delayMs: number) {
   }, Math.max(30, Math.round(delayMs)));
 }
 
-function getTrainerDemoProfile(): { hasData: boolean; kpm: number; missRatePct: number } {
+function getTrainerDemoProfile(): {
+  hasData: boolean;
+  kpm: number;
+  missRatePct: number;
+  missedTotals: Record<string, number>;
+  maxMissedCount: number;
+} {
   const history = loadTrainerHistory();
   if (history.length === 0) {
-    return { hasData: false, kpm: 80, missRatePct: settings.demoTypoRate };
+    return {
+      hasData: false,
+      kpm: 80,
+      missRatePct:
+        settings.demoTypoRate === "random" ? demoRuntimeTypoRate : settings.demoTypoRate,
+      missedTotals: {},
+      maxMissedCount: 0,
+    };
   }
   const analysis = analyzeTrainerHistory(history);
   const totalMisses = history.reduce((sum, r) => sum + r.missKeys, 0);
   const totalKeys = Math.max(1, analysis.totalKeys);
   const missRatePct = Math.min(25, Math.round((totalMisses / totalKeys) * 1000) / 10);
+  const maxMissedCount = Object.values(analysis.missedTotals).reduce(
+    (max, c) => (c > max ? c : max),
+    0
+  );
   return {
     hasData: true,
     kpm: Math.max(20, analysis.avgKpm),
     missRatePct,
+    missedTotals: analysis.missedTotals,
+    maxMissedCount,
   };
 }
 
@@ -1774,13 +2119,32 @@ function getEffectiveDemoKpm(): number {
   if (settings.demoSpeed === "trainer" && settings.personalTrainerEnabled) {
     return getTrainerDemoProfile().kpm;
   }
-  const key = settings.demoSpeed === "trainer" ? 2 : settings.demoSpeed;
-  return DEMO_SPEED_KPM[key] ?? 80;
+  if (settings.demoSpeed === "random") {
+    return DEMO_SPEED_PRESETS[demoRuntimeSpeedTier].kpm;
+  }
+  const tier: DemoSpeedTier = settings.demoSpeed === "trainer" ? 3 : settings.demoSpeed;
+  return DEMO_SPEED_PRESETS[tier].kpm;
 }
 
-function getEffectiveDemoTypoRate(): number {
+function getEffectiveDemoTypoRate(expectedChar?: string): number {
   if (settings.demoSpeed === "trainer" && settings.personalTrainerEnabled) {
-    return getTrainerDemoProfile().missRatePct;
+    const prof = getTrainerDemoProfile();
+    const baseRate = prof.missRatePct;
+    if (!expectedChar || !prof.hasData || prof.maxMissedCount <= 0 || baseRate <= 0) {
+      return baseRate;
+    }
+    const key = expectedChar.toLowerCase();
+    const missCount = prof.missedTotals[key] ?? 0;
+    if (missCount <= 0) {
+      // これまでミスしていない得意キーは平均よりかなりミスしにくくする
+      return Math.max(0.2, baseRate * 0.45);
+    }
+    // ミスが多い苦手キーほど高確率でタイポする（最苦手キーは平均の約3.2倍、上限45%）
+    const ratio = missCount / prof.maxMissedCount;
+    return Math.min(45, baseRate * (1.0 + ratio * 2.2));
+  }
+  if (settings.demoTypoRate === "random") {
+    return demoRuntimeTypoRate;
   }
   return settings.demoTypoRate;
 }
@@ -1812,22 +2176,29 @@ function demoKeyDelay(tier: 1 | 2 | 3 | 4 | 5, base: number): number {
 }
 
 function demoSpeedLabel(speed: GameSettings["demoSpeed"]): string {
-  switch (speed) {
-    case 1:
-      return "基礎（60 KPM）";
-    case 2:
-      return "初級（80 KPM）";
-    case 3:
-      return "中級（220 KPM）";
-    case 4:
-      return "上級（260 KPM）";
-    case 5:
-      return "上級・時間（300 KPM）";
-    case "trainer": {
-      const prof = getTrainerDemoProfile();
-      return prof.hasData ? `自分の記録（${prof.kpm} KPM）` : "自分の記録（未記録）";
-    }
+  if (speed === "trainer") {
+    return "あなたの実力";
   }
+  if (speed === "random") {
+    return "ランダム";
+  }
+  return DEMO_SPEED_PRESETS[speed].label;
+}
+
+function getActiveDemoSpeedTitle(): string {
+  if (settings.demoSpeed === "trainer" && settings.personalTrainerEnabled) {
+    return "あなたの実力";
+  }
+  if (settings.demoSpeed === "random") {
+    return DEMO_SPEED_PRESETS[demoRuntimeSpeedTier].label;
+  }
+  const tier: DemoSpeedTier = settings.demoSpeed === "trainer" ? 3 : settings.demoSpeed;
+  return DEMO_SPEED_PRESETS[tier].label;
+}
+
+function demoTypoRateLabel(rate: DemoTypoRate): string {
+  if (rate === "random") return "ランダム";
+  return `${rate}%`;
 }
 
 function rollDemoExtraMisses(tier: 1 | 2 | 3 | 4 | 5): number {
@@ -1852,7 +2223,6 @@ function stepDemo() {
   const kpm = getEffectiveDemoKpm();
   const tier = kpmToSpeedTier(kpm);
   const base = Math.max(90, Math.round(60000 / kpm));
-  const typoRate = getEffectiveDemoTypoRate();
   const jitter = () => demoKeyDelay(tier, base);
 
   // 1) 誤入力バッファがある場合
@@ -1930,10 +2300,11 @@ function stepDemo() {
     return;
   }
 
-  // 4) 次の1文字を入力（設定された確率でタイポを発生させる）
+  // 4) 次の1文字を入力（設定された確率・苦手キー傾向でタイポを発生させる）
   const nextChar = session.getNextExpectedChar();
   if (!nextChar) return;
 
+  const typoRate = getEffectiveDemoTypoRate(nextChar);
   const shouldTypo = typoRate > 0 && Math.random() * 100 < typoRate;
 
   if (shouldTypo) {
@@ -1999,6 +2370,8 @@ function startDemo(fromSettingsButton = false) {
   settings.difficulty = "word";
   activeRabLesson = null;
   demoActive = true;
+  demoRuntimeSpeedTier = DEMO_SPEED_TIERS[Math.floor(Math.random() * DEMO_SPEED_TIERS.length)];
+  demoRuntimeTypoRate = DEMO_TYPO_RATES[Math.floor(Math.random() * DEMO_TYPO_RATES.length)];
   demoExtraMissRemaining = 0;
   demoOverrunChars = "";
   demoConsecutiveMissCount = 0;
@@ -2079,6 +2452,7 @@ function handleKeyDown(e: KeyboardEvent) {
         window.clearInterval(timerId);
         timerId = null;
       }
+      calibrationActive = false;
       screen = "title";
       render();
       return;
@@ -2091,6 +2465,7 @@ function handleKeyDown(e: KeyboardEvent) {
       window.clearInterval(timerId);
       timerId = null;
     }
+    calibrationActive = false;
     screen = "title";
     render();
     return;
@@ -2117,7 +2492,7 @@ function handleKeyDown(e: KeyboardEvent) {
   avatarLookAtKey(e.code === "Space" ? " " : e.key);
 
   // ホームポジション 1文字練習モード（変換・確定なし）
-  if (!activeRabLesson && isHomeMode(settings.difficulty)) {
+  if (!calibrationActive && !activeRabLesson && isHomeMode(settings.difficulty)) {
     if (e.key.length !== 1) return;
     e.preventDefault();
     const expected = homeLetters[homeIdx];
@@ -2149,10 +2524,10 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (!session) return;
 
-  // Backspace キー: オプションに応じて1回で全消去 or 1文字ずつ消去
+  // Backspace キー: オプションに応じて1回で全消去 or 1文字ずつ消去（回数分モードでは押しすぎると正解文字も消えてミス扱い）
   if (e.key === "Backspace") {
+    e.preventDefault();
     if (wrongBuffer.length > 0) {
-      e.preventDefault();
       if (getActiveBackspaceMode() === "once") {
         wrongBuffer = "";
       } else {
@@ -2163,6 +2538,18 @@ function handleKeyDown(e: KeyboardEvent) {
         wrongBuffer.length > 0
           ? `あと ${wrongBuffer.length} 回 Backspace で消してください`
           : "";
+      render();
+      return;
+    }
+
+    if (getActiveBackspaceMode() === "all" && session.backspace()) {
+      stats.correctKeys = Math.max(0, stats.correctKeys - 1);
+      stats.missKeys += 1;
+      stats.totalKeys += 1;
+      missCountedAtPos = false;
+      sound.miss();
+      triggerFlash("miss");
+      feedbackMessage = "Backspace を押しすぎて正しく入力できた文字を消してしまいました";
       render();
     }
     return;
@@ -2454,8 +2841,7 @@ function formatTimeLimitLabel(minutes: number): string {
 
 function amountChipLabel(): string {
   if (settings.timeLimitMinutes > 0) return formatTimeLimitLabel(settings.timeLimitMinutes);
-  if (settings.questionCount === 0) return "エンドレス";
-  return `${settings.questionCount}問`;
+  return "エンドレス";
 }
 
 function cycleValue<T>(order: readonly T[], current: T, delta: 1 | -1): T {
@@ -2464,61 +2850,52 @@ function cycleValue<T>(order: readonly T[], current: T, delta: 1 | -1): T {
   return order[(safeIdx + delta + order.length) % order.length];
 }
 
-function bindCycleControl(el: Element | null, onStep: (delta: 1 | -1) => void) {
+function bindCycleControl(
+  el: Element | null,
+  onStep: (delta: 1 | -1) => void,
+  allowWheel = true
+) {
   if (!el) return;
   el.addEventListener("click", () => onStep(1));
   el.addEventListener("contextmenu", (ev) => {
     ev.preventDefault();
     onStep(-1);
   });
-  el.addEventListener(
-    "wheel",
-    (ev) => {
-      const we = ev as WheelEvent;
-      if (we.deltaY === 0) return;
-      ev.preventDefault();
-      onStep(we.deltaY > 0 ? 1 : -1);
-    },
-    { passive: false }
-  );
+  if (allowWheel) {
+    el.addEventListener(
+      "wheel",
+      (ev) => {
+        const we = ev as WheelEvent;
+        if (we.deltaY === 0) return;
+        ev.preventDefault();
+        onStep(we.deltaY > 0 ? 1 : -1);
+      },
+      { passive: false }
+    );
+  }
 }
 
 function cyclePracticeAmount(delta: 1 | -1 = 1) {
-  const presets: { count: number; minutes: GameSettings["timeLimitMinutes"] }[] = IS_DEV_BUILD
-    ? [
-        { count: 1, minutes: 0 },
-        { count: 10, minutes: 0 },
-        { count: 15, minutes: 0 },
-        { count: 20, minutes: 0 },
-        { count: settings.questionCount, minutes: 0.5 },
-        { count: settings.questionCount, minutes: 5 },
-        { count: settings.questionCount, minutes: 8 },
-        { count: settings.questionCount, minutes: 10 },
-      ]
-    : [
-        { count: 10, minutes: 0 },
-        { count: 15, minutes: 0 },
-        { count: 20, minutes: 0 },
-        { count: settings.questionCount, minutes: 5 },
-        { count: settings.questionCount, minutes: 8 },
-        { count: settings.questionCount, minutes: 10 },
-      ];
+  const presets: GameSettings["timeLimitMinutes"][] = IS_DEV_BUILD
+    ? [0.25, 3, 5, 8, 10]
+    : [3, 5, 8, 10];
   if (settings.endlessOptionEnabled) {
-    presets.push({ count: 0, minutes: 0 });
+    presets.push(0);
   }
-  const currentIdx = presets.findIndex(
-    (p) =>
-      p.minutes === settings.timeLimitMinutes &&
-      (p.minutes > 0 || p.count === settings.questionCount)
-  );
-  const safeIdx = currentIdx >= 0 ? currentIdx : 0;
-  const next = presets[(safeIdx + delta + presets.length) % presets.length];
-  settings.timeLimitMinutes = next.minutes;
-  if (next.minutes === 0) settings.questionCount = next.count;
+  const next = cycleValue(presets, settings.timeLimitMinutes, delta);
+  settings.timeLimitMinutes = next;
+  settings.questionCount = next === 0 ? 0 : DEFAULT_SETTINGS.questionCount;
   saveSettings();
 }
 
 function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
+  const levelTargets = getLevelScoringTargets(settings.level);
+  const levelSummary =
+    settings.level === "custom"
+      ? "最高難易度（Lv12）基準で、変換・文節飛ばし・ミス時BSを自由に設定できます。"
+      : getLevelRegulation(settings.level).summary;
+  const levelTooltip = `目標 ${levelTargets.targetKpm} KPM ／ 必要正確率 ${levelTargets.minAccuracy}%（${levelSummary}）。右クリックとスクロールで切り替えできます`;
+
   return `
         <div class="title-settings-group">
           <div class="title-block-label">タッチタイピングへの道</div>
@@ -2564,10 +2941,22 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
             </button>
           </div>
           <div class="title-bottom-row">
+            <div
+              class="toggle-chip level-stepper"
+              id="title-level-stepper"
+              data-tooltip="${escapeHtml(levelTooltip)}"
+            >
+              <button class="stepper-arrow level-stepper-arrow" id="level-prev" type="button" aria-label="前のレベル">◀</button>
+              <span class="level-stepper-body" id="level-label">
+                <span class="chip-label">Level</span>
+                <strong>${escapeHtml(levelLabel(settings.level))}</strong>
+              </span>
+              <button class="stepper-arrow level-stepper-arrow" id="level-next" type="button" aria-label="次のレベル">▶</button>
+            </div>
             <button
               class="toggle-chip"
               id="title-convert-chip"
-              data-tooltip="変換方法を選びます。通常モードは変換なし、Space 変換は Space で変換、Space + Enter は変換後に Enter で確定します。"
+              data-tooltip="変換方法を選びます。手動変更するとカスタムになります。"
             >
               <span class="chip-label">変換</span>
               <strong>${escapeHtml(modeLabel(settings.convertMode))}</strong>
@@ -2575,15 +2964,15 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
             <button
               class="toggle-chip"
               id="title-skip-chip"
-              data-tooltip="変換せずに続けて入力できる文節数の上限を選びます。毎回のときは文節ごとに Space が必要になります。"
+              data-tooltip="変換せずに続けて入力できる文節数の上限を選びます。手動変更するとカスタムになります。"
             >
               <span class="chip-label">文節飛ばし</span>
-              <strong>${escapeHtml(maxConvertSkipLabel(settings.maxConvertSkip))}</strong>
+              <strong>${escapeHtml(settings.convertMode === "none" ? "—" : maxConvertSkipLabel(settings.maxConvertSkip))}</strong>
             </button>
             <button
               class="toggle-chip"
               id="title-bs-chip"
-              data-tooltip="ミスしたときの Backspace の扱いを選びます。なしはそのまま打ち直し、1回はまとめて消去、回数分は1文字ずつ消去します。"
+              data-tooltip="ミス時の Backspace の扱いを選びます。回数分は押しすぎると正解文字も消えてミスになります。手動変更するとカスタムになります。"
             >
               <span class="chip-label">ミス時BS</span>
               <strong>${escapeHtml(backspaceModeLabel(settings.backspaceMode))}</strong>
@@ -2591,9 +2980,9 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
             <button
               class="toggle-chip"
               id="title-amount-chip"
-              data-tooltip="1回の練習で出題する問題数、または制限時間を選びます。"
+              data-tooltip="1回の練習の制限時間を選びます。"
             >
-              <span class="chip-label">練習量</span>
+              <span class="chip-label">時間</span>
               <strong>${escapeHtml(amountChipLabel())}</strong>
             </button>
             ${
@@ -2613,18 +3002,54 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
 }
 
 function bindMainModesGroupEvents() {
+  const stepLevel = (delta: 1 | -1) => {
+    const order: readonly RegulationLevel[] = [...LEVEL_NUMBERS, "custom"];
+    const next = cycleValue(order, settings.level, delta);
+    applyLevelRegulation(next);
+    render();
+  };
+  app.querySelector("#level-prev")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepLevel(-1);
+  });
+  app.querySelector("#level-next")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    stepLevel(1);
+  });
+  app.querySelector("#level-label")?.addEventListener("click", () => {
+    stepLevel(1);
+  });
+  const levelStepperEl = app.querySelector("#title-level-stepper");
+  levelStepperEl?.addEventListener("contextmenu", (ev) => {
+    ev.preventDefault();
+    stepLevel(-1);
+  });
+  levelStepperEl?.addEventListener(
+    "wheel",
+    (ev) => {
+      const we = ev as WheelEvent;
+      if (we.deltaY === 0) return;
+      ev.preventDefault();
+      stepLevel(we.deltaY > 0 ? 1 : -1);
+    },
+    { passive: false }
+  );
+
   bindCycleControl(app.querySelector("#title-convert-chip"), (delta) => {
     settings.convertMode = cycleValue(["none", "space", "space-enter"] as const, settings.convertMode, delta);
+    settings.level = "custom";
     saveSettings();
     render();
   });
   bindCycleControl(app.querySelector("#title-skip-chip"), (delta) => {
-    settings.maxConvertSkip = cycleValue([99, 0, 1, 2, 3] as const, settings.maxConvertSkip, delta);
+    settings.maxConvertSkip = cycleValue([0, 1, 2, 3, 99] as const, settings.maxConvertSkip, delta);
+    settings.level = "custom";
     saveSettings();
     render();
   });
   bindCycleControl(app.querySelector("#title-bs-chip"), (delta) => {
     settings.backspaceMode = cycleValue(["none", "once", "all"] as const, settings.backspaceMode, delta);
+    settings.level = "custom";
     saveSettings();
     render();
   });
@@ -2687,18 +3112,25 @@ function formatCourseTitleHtml(title: string): string {
 function renderTitle() {
   const showCourse = settings.showCourseMenu;
 
+  const hasPendingUpdate = Boolean(availableUpdateVersion);
+  const gearTooltip = hasPendingUpdate
+    ? `更新可能です（v${availableUpdateVersion}）`
+    : "設定";
+
   const cornerActionsHtml = `
       <div class="title-corner-actions">
         <button
-          class="toggle-chip gear-icon-btn"
+          class="toggle-chip gear-icon-btn ${hasPendingUpdate ? "has-update" : ""}"
           id="title-settings-btn"
-          title="設定"
-          aria-label="設定"
+          title="${escapeHtml(gearTooltip)}"
+          ${hasPendingUpdate ? `data-tooltip="${escapeHtml(gearTooltip)}"` : ""}
+          aria-label="${escapeHtml(gearTooltip)}"
         >
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
+          ${hasPendingUpdate ? `<span class="update-alert-badge" aria-hidden="true">!</span>` : ""}
         </button>
         <button
           class="toggle-chip exit-chip-btn"
@@ -2796,6 +3228,385 @@ function renderTitle() {
     btn.addEventListener("click", () => {
       startRabLesson(Number(btn.dataset.titleRab));
     });
+  });
+
+  if (onboardingOpen) {
+    mountOnboardingModal();
+  }
+}
+
+function mountOnboardingModal() {
+  const totalSteps = 7;
+  const canSkip = HAS_EXISTING_SAVED_SETTINGS;
+
+  let stepTitle = "";
+  let stepDesc = "";
+  let stepBodyHtml = "";
+  let footerHtml = "";
+
+  if (onboardingStep === 1) {
+    stepTitle = "利用モードを選びましょう";
+    stepDesc =
+      "パソコン教室など複数人で共用する場合は「教室モード」、ご自宅などで個人利用する場合は「個人利用で設定する」を選んでください。";
+    stepBodyHtml = `
+      <div class="onboarding-choice-grid">
+        <button class="onboarding-choice-card" id="ob-classroom-btn" type="button">
+          <div class="onboarding-choice-title">🏫 教室モードにする（これで設定完了）</div>
+          <div class="onboarding-choice-desc">
+            基礎練習 ON・効果音 OFF・トレーナー OFF・カラー固定・待機デモ OFF・自動アップデート OFF を自動適用し、共用パソコン向けに一部設定をロックします。
+          </div>
+        </button>
+        <button class="onboarding-choice-card onboarding-choice-accent" id="ob-personal-btn" type="button">
+          <div class="onboarding-choice-title">🏠 個人利用で設定を進める</div>
+          <div class="onboarding-choice-desc">
+            カラーテーマ・基礎練習・パーソナルトレーナー・キャラクター表示・効果音・待機デモ・自動アップデートを1つずつ確認しながら設定します。
+          </div>
+        </button>
+      </div>
+    `;
+    footerHtml = canSkip
+      ? `<button class="secondary-btn" id="ob-skip-btn" type="button">スキップして今の設定で始める</button>`
+      : `<span class="onboarding-footer-hint">いずれかを選んで次へ進んでください</span>`;
+  } else if (onboardingStep === 2) {
+    stepTitle = "カラーテーマを選びましょう";
+    stepDesc =
+      "画面全体の配色を選べます。選ぶとその場で画面に反映されるので、見やすい雰囲気を選んでください（あとから設定画面でも変更できます）。";
+    const themes: readonly ThemeId[] = [
+      "natural",
+      "dark",
+      "pastel",
+      "sakura",
+      "summer",
+      "autumn",
+      "snow",
+    ];
+    stepBodyHtml = `
+      <div class="onboarding-theme-grid">
+        ${themes
+          .map((t) => {
+            const meta = THEME_META[t];
+            const active = settings.theme === t;
+            return `
+              <button class="onboarding-theme-card ${active ? "selected" : ""}" data-ob-theme="${t}" type="button">
+                <div class="theme-color-bar">
+                  ${meta.swatches.map((c) => `<span class="theme-swatch" style="background: ${c}"></span>`).join("")}
+                </div>
+                <strong>${escapeHtml(meta.label)}</strong>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
+  } else if (onboardingStep === 3) {
+    stepTitle = "基礎練習メニュー（第01〜08講）を表示しますか？";
+    stepDesc =
+      "キーボードの指の位置や 50 音・濁音・変換の基本を順番に学べる全8講の講座を、タイトル画面に表示するかどうかを選びます。すでに入力に慣れている方は OFF にすると画面がすっきりします。";
+    stepBodyHtml = `
+      <div class="onboarding-choice-grid two-col">
+        <button class="onboarding-choice-card ${settings.showCourseMenu ? "selected" : ""}" id="ob-course-on" type="button">
+          <div class="onboarding-choice-title">ON（表示する）</div>
+          <div class="onboarding-choice-desc">タイトル画面に第01〜08講の基礎練習メニューを表示します。</div>
+        </button>
+        <button class="onboarding-choice-card ${!settings.showCourseMenu ? "selected" : ""}" id="ob-course-off" type="button">
+          <div class="onboarding-choice-title">OFF（隠す）</div>
+          <div class="onboarding-choice-desc">単語・初級・中級・上級のメインメニューを中心にシンプル表示します。</div>
+        </button>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
+  } else if (onboardingStep === 4) {
+    stepTitle = "パーソナルトレーナーモードを使いますか？";
+    stepDesc =
+      "毎回の練習結果を保存し、苦手キーのヒートマップ分析・成長グラフ・おすすめ練習・AI 特訓単語集のプロンプト作成が使える機能です。初回は1分間の実力計測からおすすめ開始 Level も判定できます。";
+    stepBodyHtml = `
+      <div class="onboarding-choice-grid two-col">
+        <button class="onboarding-choice-card ${settings.personalTrainerEnabled ? "selected" : ""}" id="ob-trainer-on" type="button">
+          <div class="onboarding-choice-title">ON（使う）</div>
+          <div class="onboarding-choice-desc">練習履歴を自動で記録し、苦手キー分析や実力計測を利用します。</div>
+        </button>
+        <button class="onboarding-choice-card ${!settings.personalTrainerEnabled ? "selected" : ""}" id="ob-trainer-off" type="button">
+          <div class="onboarding-choice-title">OFF（使わない）</div>
+          <div class="onboarding-choice-desc">記録や分析を使わず、シンプルにタイピング練習のみ行います。</div>
+        </button>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
+  } else if (onboardingStep === 5) {
+    stepTitle = "キャラクター表示と効果音を選びましょう";
+    stepDesc =
+      "画面左右で応援してくれるキャラクターの表示場所と、打鍵音・変換音・クリア音などの効果音を設定します。";
+    const avatarOptions: { mode: AvatarDisplayMode; label: string; desc: string }[] = [
+      { mode: "both", label: "すべて表示", desc: "タイトル・プレイ中どちらも表示" },
+      { mode: "no-title", label: "タイトル非表示", desc: "プレイ中・結果画面のみ表示" },
+      { mode: "no-play", label: "プレイ中非表示", desc: "タイトル画面のみ表示" },
+      { mode: "off", label: "非表示", desc: "キャラクターを表示しない" },
+    ];
+    stepBodyHtml = `
+      <div class="onboarding-sub-section">
+        <div class="onboarding-sub-label">キャラクター表示</div>
+        <div class="onboarding-choice-grid two-col">
+          ${avatarOptions
+            .map(
+              (opt) => `
+            <button class="onboarding-choice-card compact ${settings.avatarMode === opt.mode ? "selected" : ""}" data-ob-avatar="${opt.mode}" type="button">
+              <div class="onboarding-choice-title">${escapeHtml(opt.label)}</div>
+              <div class="onboarding-choice-desc">${escapeHtml(opt.desc)}</div>
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+      <div class="onboarding-sub-section">
+        <div class="onboarding-sub-label">効果音</div>
+        <div class="onboarding-choice-grid two-col">
+          <button class="onboarding-choice-card compact ${settings.soundEnabled ? "selected" : ""}" id="ob-sound-on" type="button">
+            <div class="onboarding-choice-title">ON（鳴らす）</div>
+            <div class="onboarding-choice-desc">打鍵音・変換音・クリア音を鳴らします</div>
+          </button>
+          <button class="onboarding-choice-card compact ${!settings.soundEnabled ? "selected" : ""}" id="ob-sound-off" type="button">
+            <div class="onboarding-choice-title">OFF（ミュート）</div>
+            <div class="onboarding-choice-desc">音を鳴らさず静かに練習します</div>
+          </button>
+        </div>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
+  } else if (onboardingStep === 6) {
+    stepTitle = "待機中の単語入力デモ再生を設定しましょう";
+    stepDesc =
+      "タイトル画面をしばらく操作せずに放置すると、自動でタイピングのお手本デモを再生します（マウスやキー操作ですぐタイトルへ戻ります）。";
+    const idleMinutesList: readonly GameSettings["demoIdleMinutes"][] = [1, 2, 3, 5, 10];
+    const autoNote = settings.personalTrainerEnabled
+      ? "※ パーソナルトレーナーが ON のため、デモの入力速度・ミス率・苦手キー傾向は「あなたの実力」を再現する設定になります。"
+      : "※ デモの入力速度とミス率は、毎回ランダムなペースで再生される設定になります。";
+    stepBodyHtml = `
+      <div class="onboarding-choice-grid two-col">
+        <button class="onboarding-choice-card ${settings.demoEnabled ? "selected" : ""}" id="ob-demo-on" type="button">
+          <div class="onboarding-choice-title">ON（自動再生する）</div>
+          <div class="onboarding-choice-desc">タイトル画面で一定時間放置するとデモを再生します。</div>
+        </button>
+        <button class="onboarding-choice-card ${!settings.demoEnabled ? "selected" : ""}" id="ob-demo-off" type="button">
+          <div class="onboarding-choice-title">OFF（自動再生しない）</div>
+          <div class="onboarding-choice-desc">放置してもデモは自動再生しません。</div>
+        </button>
+      </div>
+      ${
+        settings.demoEnabled
+          ? `<div class="onboarding-sub-section">
+              <div class="onboarding-sub-label">何分放置したら再生するか</div>
+              <div class="onboarding-pill-row">
+                ${idleMinutesList
+                  .map(
+                    (m) => `
+                  <button class="toggle-chip onboarding-pill-btn ${settings.demoIdleMinutes === m ? "selected" : ""}" data-ob-idle="${m}" type="button">
+                    <strong>${m}分</strong>
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+              <p class="onboarding-auto-note">${escapeHtml(autoNote)}</p>
+            </div>`
+          : ""
+      }
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
+  } else {
+    stepTitle = "起動時の自動アップデート確認を設定しましょう";
+    stepDesc =
+      "アプリを起動したときに新しいバージョンがないか自動でチェックします。OFF にしても、設定画面の「更新を確認」ボタンからいつでも手動で確認できます。";
+    stepBodyHtml = `
+      <div class="onboarding-choice-grid two-col">
+        <button class="onboarding-choice-card ${settings.autoCheckUpdate ? "selected" : ""}" id="ob-update-on" type="button">
+          <div class="onboarding-choice-title">ON（自動で確認する）</div>
+          <div class="onboarding-choice-desc">起動時に最新版があるか自動でチェックします。</div>
+        </button>
+        <button class="onboarding-choice-card ${!settings.autoCheckUpdate ? "selected" : ""}" id="ob-update-off" type="button">
+          <div class="onboarding-choice-title">OFF（手動で確認する）</div>
+          <div class="onboarding-choice-desc">起動時の自動確認は行わず、必要なときだけ設定画面から確認します。</div>
+        </button>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-finish-btn" type="button">設定を完了してはじめる</button>
+    `;
+  }
+
+  const modalHtml = `
+    <div class="onboarding-backdrop" role="dialog" aria-modal="true" aria-label="初期設定">
+      <div class="card onboarding-modal">
+        <div class="onboarding-header">
+          <span class="onboarding-step-badge">初期設定 ${onboardingStep} / ${totalSteps}</span>
+          ${
+            canSkip && onboardingStep > 1
+              ? `<button class="secondary-btn onboarding-top-skip" id="ob-skip-btn" type="button">スキップ</button>`
+              : ""
+          }
+        </div>
+        <h2 class="onboarding-title">${escapeHtml(stepTitle)}</h2>
+        <p class="onboarding-desc">${escapeHtml(stepDesc)}</p>
+        <div class="onboarding-body">${stepBodyHtml}</div>
+        <div class="onboarding-footer">${footerHtml}</div>
+      </div>
+    </div>
+  `;
+
+  app.insertAdjacentHTML("beforeend", modalHtml);
+
+  const finishPersonalSetup = () => {
+    settings.classroomMode = false;
+    if (settings.personalTrainerEnabled) {
+      settings.demoSpeed = "trainer";
+    } else {
+      settings.demoSpeed = "random";
+      settings.demoTypoRate = "random";
+    }
+    settings.initialSetupCompleted = true;
+    saveSettings();
+    onboardingOpen = false;
+    render();
+  };
+
+  app.querySelector("#ob-skip-btn")?.addEventListener("click", () => {
+    settings.initialSetupCompleted = true;
+    saveSettings();
+    onboardingOpen = false;
+    render();
+  });
+
+  app.querySelector("#ob-classroom-btn")?.addEventListener("click", () => {
+    applyClassroomMode(true);
+    settings.initialSetupCompleted = true;
+    saveSettings();
+    onboardingOpen = false;
+    render();
+  });
+
+  app.querySelector("#ob-personal-btn")?.addEventListener("click", () => {
+    settings.classroomMode = false;
+    onboardingStep = 2;
+    render();
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-ob-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.obTheme as ThemeId;
+      settings.theme = t;
+      applyThemeImmediately(t);
+      saveSettings();
+      render();
+    });
+  });
+
+  app.querySelector("#ob-course-on")?.addEventListener("click", () => {
+    settings.showCourseMenu = true;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#ob-course-off")?.addEventListener("click", () => {
+    settings.showCourseMenu = false;
+    saveSettings();
+    render();
+  });
+
+  app.querySelector("#ob-trainer-on")?.addEventListener("click", () => {
+    settings.personalTrainerEnabled = true;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#ob-trainer-off")?.addEventListener("click", () => {
+    settings.personalTrainerEnabled = false;
+    saveSettings();
+    render();
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-ob-avatar]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      settings.avatarMode = btn.dataset.obAvatar as AvatarDisplayMode;
+      saveSettings();
+      syncAvatarStage();
+      render();
+    });
+  });
+
+  app.querySelector("#ob-sound-on")?.addEventListener("click", () => {
+    settings.soundEnabled = true;
+    sound.enabled = true;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#ob-sound-off")?.addEventListener("click", () => {
+    settings.soundEnabled = false;
+    sound.enabled = false;
+    saveSettings();
+    render();
+  });
+
+  app.querySelector("#ob-demo-on")?.addEventListener("click", () => {
+    settings.demoEnabled = true;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#ob-demo-off")?.addEventListener("click", () => {
+    settings.demoEnabled = false;
+    saveSettings();
+    render();
+  });
+
+  app.querySelectorAll<HTMLButtonElement>("[data-ob-idle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      settings.demoIdleMinutes = Number(btn.dataset.obIdle) as GameSettings["demoIdleMinutes"];
+      saveSettings();
+      render();
+    });
+  });
+
+  app.querySelector("#ob-update-on")?.addEventListener("click", () => {
+    settings.autoCheckUpdate = true;
+    saveSettings();
+    render();
+  });
+  app.querySelector("#ob-update-off")?.addEventListener("click", () => {
+    settings.autoCheckUpdate = false;
+    saveSettings();
+    render();
+  });
+
+  app.querySelector("#ob-prev-btn")?.addEventListener("click", () => {
+    if (onboardingStep > 1) {
+      onboardingStep = (onboardingStep - 1) as typeof onboardingStep;
+      render();
+    }
+  });
+
+  app.querySelector("#ob-next-btn")?.addEventListener("click", () => {
+    if (onboardingStep < totalSteps) {
+      onboardingStep = (onboardingStep + 1) as typeof onboardingStep;
+      render();
+    }
+  });
+
+  app.querySelector("#ob-finish-btn")?.addEventListener("click", () => {
+    finishPersonalSetup();
   });
 }
 
@@ -2897,29 +3708,46 @@ function updateViewportScale() {
 function renderSettings() {
   const prevScrollTop = app.querySelector<HTMLElement>(".settings-card")?.scrollTop ?? 0;
   const selectedTheme = THEME_META[settings.theme];
-  const themeChanged = settings.theme !== ACTIVE_THEME;
   const trainerHistoryCount = loadTrainerHistory().length;
+  const locked = settings.classroomMode;
 
   app.innerHTML = `
     <div class="card settings-card">
       <div class="header">
         <div class="title-wrap">
           <h1>設定</h1>
-          <p>表示・メニュー・デモ再生・データの管理</p>
+          <p>利用モード・表示・メニュー・デモ再生・データの管理</p>
         </div>
         <span class="version-badge">v${escapeHtml(pkg.version)}</span>
       </div>
 
       <div class="settings-list">
-        <div class="settings-section-title">表示・サウンド</div>
+        <div class="settings-section-title">利用モード</div>
 
-        <label class="settings-item" for="toggle-sound">
+        <label class="settings-item" for="toggle-classroom-mode">
           <div class="settings-item-info">
-            <div class="settings-item-title">効果音</div>
-            <div class="settings-item-desc">打鍵音・変換音・確定音・演出音を鳴らします</div>
+            <div class="settings-item-title">教室モード</div>
+            <div class="settings-item-desc">
+              共用パソコン向けの設定です。ON にすると基礎練習 ON・効果音 OFF・トレーナー OFF・テーマ固定・待機デモ OFF・自動アップデート OFF へ切り替わり、一部設定がロックされます
+            </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggle-sound" ${settings.soundEnabled ? "checked" : ""} />
+            <input type="checkbox" id="toggle-classroom-mode" ${settings.classroomMode ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
+        <div class="settings-section-title">表示・サウンド</div>
+
+        <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-sound">
+          <div class="settings-item-info">
+            <div class="settings-item-title">効果音</div>
+            <div class="settings-item-desc">
+              ${locked ? "教室モード中は OFF に固定されています" : "打鍵音・変換音・確定音・演出音を鳴らします"}
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-sound" ${settings.soundEnabled ? "checked" : ""} ${locked ? "disabled" : ""} />
             <span class="switch-slider"></span>
           </span>
         </label>
@@ -2935,14 +3763,14 @@ function renderSettings() {
           </span>
         </label>
 
-        <div class="settings-item settings-item-theme">
+        <div class="settings-item settings-item-theme ${locked ? "settings-item-locked" : ""}">
           <div class="settings-item-info">
             <div class="settings-item-title">カラーテーマ</div>
-            <div class="settings-item-desc ${themeChanged ? "theme-restart-note" : ""}">
+            <div class="settings-item-desc">
               ${
-                themeChanged
-                  ? `次回アプリ再起動後に「${escapeHtml(selectedTheme.label)}」へ反映されます。`
-                  : "画面の配色を変更します（アプリ再起動後に反映）"
+                locked
+                  ? "教室モード中は「ナチュラル」に固定されています"
+                  : "画面の配色を変更します"
               }
             </div>
           </div>
@@ -2952,63 +3780,85 @@ function renderSettings() {
                 .map((c) => `<span class="theme-swatch" style="background: ${c}"></span>`)
                 .join("")}
             </div>
-            <button class="toggle-chip theme-switch-btn" id="theme-cycle-btn">
+            <button class="toggle-chip theme-switch-btn" id="theme-cycle-btn" ${locked ? "disabled" : ""}>
               <strong>${escapeHtml(selectedTheme.label)}</strong>
             </button>
           </div>
         </div>
 
-        <div class="settings-item settings-item-theme">
+        <div class="settings-item settings-item-theme ${locked ? "settings-item-locked" : ""}" id="settings-avatar-row">
           <div class="settings-item-info">
             <div class="settings-item-title">キャラクター表示</div>
-            <div class="settings-item-desc">左右に表示する応援キャラクターの表示方法を切り替えます</div>
+            <div class="settings-item-desc">
+              ${
+                locked
+                  ? "教室モード中は「タイトル非表示」に固定されています"
+                  : "左右に表示する応援キャラクターの表示方法を切り替えます"
+              }
+            </div>
           </div>
-          <button class="toggle-chip theme-switch-btn" id="avatar-mode-cycle-btn">
+          <button class="toggle-chip theme-switch-btn" id="avatar-mode-cycle-btn" ${locked ? "disabled" : ""}>
             <strong>${escapeHtml(avatarModeLabel(settings.avatarMode))}</strong>
           </button>
         </div>
 
         <div class="settings-section-title">練習メニュー・トレーナー</div>
 
-        <label class="settings-item" for="toggle-course-menu">
+        <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-course-menu">
           <div class="settings-item-info">
             <div class="settings-item-title">基礎練習メニュー表示</div>
-            <div class="settings-item-desc">OFF にするとタイトル画面から 01〜08 の基礎練習を隠します</div>
+            <div class="settings-item-desc">
+              ${
+                locked
+                  ? "教室モード中は ON に固定されています"
+                  : "OFF にするとタイトル画面から 01〜08 の基礎練習を隠します"
+              }
+            </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggle-course-menu" ${settings.showCourseMenu ? "checked" : ""} />
+            <input type="checkbox" id="toggle-course-menu" ${settings.showCourseMenu ? "checked" : ""} ${locked ? "disabled" : ""} />
             <span class="switch-slider"></span>
           </span>
         </label>
 
-        <label class="settings-item" for="toggle-endless-option">
+        <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-endless-option">
           <div class="settings-item-info">
             <div class="settings-item-title">エンドレスモード表示</div>
-            <div class="settings-item-desc">ON にすると練習量でエンドレスを選べるようになります</div>
+            <div class="settings-item-desc">
+              ${
+                locked
+                  ? "教室モード中は OFF に固定されています"
+                  : "ON にすると時間設定でエンドレスを選べるようになります"
+              }
+            </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggle-endless-option" ${settings.endlessOptionEnabled ? "checked" : ""} />
+            <input type="checkbox" id="toggle-endless-option" ${settings.endlessOptionEnabled ? "checked" : ""} ${locked ? "disabled" : ""} />
             <span class="switch-slider"></span>
           </span>
         </label>
 
-        <div class="settings-item settings-item-update">
+        <div class="settings-item settings-item-update ${locked ? "settings-item-locked" : ""}">
           <div class="settings-item-info">
             <div class="settings-item-title">パーソナルトレーナーモード</div>
             <div class="settings-item-desc">
-              苦手キー分析・成長の記録・AI特訓プロンプト作成を利用できます（保存履歴：${trainerHistoryCount}件）
+              ${
+                locked
+                  ? "教室モード中は OFF に固定されています（共用パソコンでの履歴混在を防止）"
+                  : `苦手キー分析・成長の記録・AI特訓プロンプト作成を利用できます（保存履歴：${trainerHistoryCount}件）`
+              }
             </div>
           </div>
           <div class="demo-settings-header-actions">
             <button
               class="secondary-btn exit-btn trainer-delete-btn"
               id="settings-clear-trainer-btn"
-              ${trainerHistoryCount === 0 ? "disabled" : ""}
+              ${trainerHistoryCount === 0 || locked ? "disabled" : ""}
             >
               履歴を削除
             </button>
             <label class="switch" for="toggle-personal-trainer" title="パーソナルトレーナーの ON/OFF">
-              <input type="checkbox" id="toggle-personal-trainer" ${settings.personalTrainerEnabled ? "checked" : ""} />
+              <input type="checkbox" id="toggle-personal-trainer" ${settings.personalTrainerEnabled ? "checked" : ""} ${locked ? "disabled" : ""} />
               <span class="switch-slider"></span>
             </label>
           </div>
@@ -3043,13 +3893,13 @@ function renderSettings() {
             <button
               class="toggle-chip"
               id="demo-typo-chip"
-              ${settings.demoSpeed === "trainer" && settings.personalTrainerEnabled ? "disabled data-tooltip=\"「自分の記録」選択中は、あなたの平均ミス率が自動適用されます\"" : ""}
+              ${settings.demoSpeed === "trainer" && settings.personalTrainerEnabled ? "disabled data-tooltip=\"「あなたの実力」選択中は、平均ミス率と苦手キー傾向が自動適用されます\"" : ""}
             >
               <span class="chip-label">ミス率</span>
               <strong>${
                 settings.demoSpeed === "trainer" && settings.personalTrainerEnabled
-                  ? `自分の記録（${getTrainerDemoProfile().missRatePct}%）`
-                  : `${settings.demoTypoRate}%`
+                  ? "あなたの実力"
+                  : escapeHtml(demoTypoRateLabel(settings.demoTypoRate))
               }</strong>
             </button>
           </div>
@@ -3079,10 +3929,12 @@ function renderSettings() {
               ${checkingUpdate ? "確認中..." : "更新を確認"}
             </button>
           </div>
-          <label class="settings-sub-row" for="toggle-auto-update">
-            <span class="settings-sub-label">起動時に自動で更新を確認する</span>
+          <label class="settings-sub-row ${locked ? "settings-item-locked" : ""}" for="toggle-auto-update">
+            <span class="settings-sub-label">
+              ${locked ? "起動時に自動で更新を確認する（教室モード中は OFF 固定）" : "起動時に自動で更新を確認する"}
+            </span>
             <span class="switch">
-              <input type="checkbox" id="toggle-auto-update" ${settings.autoCheckUpdate ? "checked" : ""} />
+              <input type="checkbox" id="toggle-auto-update" ${settings.autoCheckUpdate ? "checked" : ""} ${locked ? "disabled" : ""} />
               <span class="switch-slider"></span>
             </span>
           </label>
@@ -3100,69 +3952,97 @@ function renderSettings() {
     nextSettingsCard.scrollTop = prevScrollTop;
   }
 
-  app.querySelector<HTMLInputElement>("#toggle-sound")?.addEventListener("change", (ev) => {
-    settings.soundEnabled = (ev.target as HTMLInputElement).checked;
-    sound.enabled = settings.soundEnabled;
-    saveSettings();
+  const avatarRow = app.querySelector<HTMLElement>("#settings-avatar-row");
+  avatarRow?.addEventListener("mouseenter", () => {
+    showSettingsAvatarPreview();
   });
+  avatarRow?.addEventListener("mouseleave", () => {
+    destroySettingsAvatarPreview();
+  });
+
+  app.querySelector<HTMLInputElement>("#toggle-classroom-mode")?.addEventListener("change", (ev) => {
+    const enabled = (ev.target as HTMLInputElement).checked;
+    applyClassroomMode(enabled);
+    render();
+  });
+
+  if (!locked) {
+    app.querySelector<HTMLInputElement>("#toggle-sound")?.addEventListener("change", (ev) => {
+      settings.soundEnabled = (ev.target as HTMLInputElement).checked;
+      sound.enabled = settings.soundEnabled;
+      saveSettings();
+    });
+
+    bindCycleControl(
+      app.querySelector("#theme-cycle-btn"),
+      (delta) => {
+        settings.theme = cycleValue(
+          ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const,
+          settings.theme,
+          delta
+        );
+        applyThemeImmediately(settings.theme);
+        saveSettings();
+        render();
+      },
+      false
+    );
+
+    bindCycleControl(
+      app.querySelector("#avatar-mode-cycle-btn"),
+      (delta) => {
+        settings.avatarMode = cycleValue(
+          ["both", "no-title", "no-play", "off"] as const,
+          settings.avatarMode,
+          delta
+        );
+        saveSettings();
+        syncAvatarStage();
+        render();
+      },
+      false
+    );
+
+    app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
+      settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
+      saveSettings();
+    });
+
+    app.querySelector<HTMLInputElement>("#toggle-endless-option")?.addEventListener("change", (ev) => {
+      settings.endlessOptionEnabled = (ev.target as HTMLInputElement).checked;
+      if (!settings.endlessOptionEnabled && settings.timeLimitMinutes === 0) {
+        settings.timeLimitMinutes = DEFAULT_SETTINGS.timeLimitMinutes;
+        settings.questionCount = DEFAULT_SETTINGS.questionCount;
+      }
+      saveSettings();
+    });
+
+    app.querySelector<HTMLInputElement>("#toggle-personal-trainer")?.addEventListener("change", (ev) => {
+      settings.personalTrainerEnabled = (ev.target as HTMLInputElement).checked;
+      if (!settings.personalTrainerEnabled && settings.demoSpeed === "trainer") {
+        settings.demoSpeed = DEFAULT_SETTINGS.demoSpeed;
+      }
+      saveSettings();
+      render();
+    });
+
+    app.querySelector<HTMLButtonElement>("#settings-clear-trainer-btn")?.addEventListener("click", () => {
+      if (!window.confirm("パーソナルトレーナーの練習履歴をすべて削除しますか？")) return;
+      clearTrainerHistory();
+      render();
+    });
+  }
 
   app.querySelector<HTMLInputElement>("#toggle-fullscreen")?.addEventListener("change", (ev) => {
     void toggleFullscreen((ev.target as HTMLInputElement).checked);
   });
 
-  bindCycleControl(app.querySelector("#theme-cycle-btn"), (delta) => {
-    settings.theme = cycleValue(
-      ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const,
-      settings.theme,
-      delta
-    );
-    saveSettings();
-    render();
-  });
-
-  bindCycleControl(app.querySelector("#avatar-mode-cycle-btn"), (delta) => {
-    settings.avatarMode = cycleValue(
-      ["both", "no-title", "no-play", "off"] as const,
-      settings.avatarMode,
-      delta
-    );
-    saveSettings();
-    syncAvatarStage();
-    render();
-  });
-
-  app.querySelector<HTMLInputElement>("#toggle-course-menu")?.addEventListener("change", (ev) => {
-    settings.showCourseMenu = (ev.target as HTMLInputElement).checked;
-    saveSettings();
-  });
-
-  app.querySelector<HTMLInputElement>("#toggle-endless-option")?.addEventListener("change", (ev) => {
-    settings.endlessOptionEnabled = (ev.target as HTMLInputElement).checked;
-    if (!settings.endlessOptionEnabled && settings.questionCount === 0) {
-      settings.questionCount = DEFAULT_SETTINGS.questionCount;
-    }
-    saveSettings();
-  });
-
-  app.querySelector<HTMLInputElement>("#toggle-personal-trainer")?.addEventListener("change", (ev) => {
-    settings.personalTrainerEnabled = (ev.target as HTMLInputElement).checked;
-    if (!settings.personalTrainerEnabled && settings.demoSpeed === "trainer") {
-      settings.demoSpeed = 2;
-    }
-    saveSettings();
-    render();
-  });
-
-  app.querySelector<HTMLButtonElement>("#settings-clear-trainer-btn")?.addEventListener("click", () => {
-    if (!window.confirm("パーソナルトレーナーの練習履歴をすべて削除しますか？")) return;
-    clearTrainerHistory();
-    render();
-  });
-
-  app.querySelector<HTMLInputElement>("#toggle-auto-update")?.addEventListener("change", (ev) => {
-    settings.autoCheckUpdate = (ev.target as HTMLInputElement).checked;
-    saveSettings();
-  });
+  if (!locked) {
+    app.querySelector<HTMLInputElement>("#toggle-auto-update")?.addEventListener("change", (ev) => {
+      settings.autoCheckUpdate = (ev.target as HTMLInputElement).checked;
+      saveSettings();
+    });
+  }
 
   app.querySelector<HTMLInputElement>("#toggle-demo-enabled")?.addEventListener("change", (ev) => {
     settings.demoEnabled = (ev.target as HTMLInputElement).checked;
@@ -3173,27 +4053,40 @@ function renderSettings() {
     startDemo(true);
   });
 
-  bindCycleControl(app.querySelector("#demo-idle-chip"), (delta) => {
-    settings.demoIdleMinutes = cycleValue([1, 2, 3, 5, 10] as const, settings.demoIdleMinutes, delta);
-    saveSettings();
-    render();
-  });
-
-  bindCycleControl(app.querySelector("#demo-speed-chip"), (delta) => {
-    const order: readonly GameSettings["demoSpeed"][] = settings.personalTrainerEnabled
-      ? [1, 2, 3, 4, 5, "trainer"]
-      : [1, 2, 3, 4, 5];
-    settings.demoSpeed = cycleValue(order, settings.demoSpeed, delta);
-    saveSettings();
-    render();
-  });
-
-  if (!(settings.demoSpeed === "trainer" && settings.personalTrainerEnabled)) {
-    bindCycleControl(app.querySelector("#demo-typo-chip"), (delta) => {
-      settings.demoTypoRate = cycleValue([0, 1, 10] as const, settings.demoTypoRate, delta);
+  bindCycleControl(
+    app.querySelector("#demo-idle-chip"),
+    (delta) => {
+      settings.demoIdleMinutes = cycleValue([1, 2, 3, 5, 10] as const, settings.demoIdleMinutes, delta);
       saveSettings();
       render();
-    });
+    },
+    false
+  );
+
+  bindCycleControl(
+    app.querySelector("#demo-speed-chip"),
+    (delta) => {
+      const order: readonly GameSettings["demoSpeed"][] = settings.personalTrainerEnabled
+        ? [...DEMO_SPEED_TIERS, "random", "trainer"]
+        : [...DEMO_SPEED_TIERS, "random"];
+      settings.demoSpeed = cycleValue(order, settings.demoSpeed, delta);
+      saveSettings();
+      render();
+    },
+    false
+  );
+
+  if (!(settings.demoSpeed === "trainer" && settings.personalTrainerEnabled)) {
+    bindCycleControl(
+      app.querySelector("#demo-typo-chip"),
+      (delta) => {
+        const order: readonly DemoTypoRate[] = [...DEMO_TYPO_RATES, "random"];
+        settings.demoTypoRate = cycleValue(order, settings.demoTypoRate, delta);
+        saveSettings();
+        render();
+      },
+      false
+    );
   }
 
   app.querySelector<HTMLButtonElement>("#open-editor-btn")?.addEventListener("click", () => {
@@ -3521,7 +4414,7 @@ function renderKeyboard(
 function renderHomePlay() {
   const total = homeLetters.length;
   const progress = isTimedMode()
-    ? Math.min(100, Math.round((elapsedMs / (settings.timeLimitMinutes * 60 * 1000)) * 100))
+    ? Math.min(100, Math.round((elapsedMs / Math.max(1, getActiveTimeLimitMs())) * 100))
     : total > 0
       ? Math.round((homeIdx / total) * 100)
       : 0;
@@ -3580,8 +4473,16 @@ function renderHomePlay() {
 }
 
 function buildPlayOptionBadgesHtml(): string {
-  if (demoActive || (!activeRabLesson && isHomeMode(settings.difficulty))) return "";
+  if (demoActive) {
+    return `<span class="badge badge-opt">${escapeHtml(getActiveDemoSpeedTitle())}</span>`;
+  }
+  if (!calibrationActive && !activeRabLesson && isHomeMode(settings.difficulty)) return "";
   const items: string[] = [];
+  if (calibrationActive) {
+    items.push("1分間計測");
+  } else if (usesUserSettings()) {
+    items.push(levelLabel(settings.level));
+  }
   const activeConvert = getActiveConvertMode();
   if (activeConvert !== "none") {
     items.push(modeLabel(activeConvert));
@@ -3599,14 +4500,14 @@ function buildPlayOptionBadgesHtml(): string {
 }
 
 function renderPlay() {
-  if (!activeRabLesson && isHomeMode(settings.difficulty)) {
+  if (!calibrationActive && !activeRabLesson && isHomeMode(settings.difficulty)) {
     renderHomePlay();
     return;
   }
   if (!session) return;
   const phrase = queue[phraseIdx];
   const progress = isTimedMode()
-    ? Math.min(100, Math.round((elapsedMs / (settings.timeLimitMinutes * 60 * 1000)) * 100))
+    ? Math.min(100, Math.round((elapsedMs / Math.max(1, getActiveTimeLimitMs())) * 100))
     : isEndlessMode()
       ? 100
       : Math.round(((phraseIdx + session.getProgress()) / queue.length) * 100);
@@ -3650,9 +4551,11 @@ function renderPlay() {
           }>${
             demoActive
               ? "DEMO"
-              : activeRabLesson
-                ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${escapeHtml(activeRabLesson.title)}`
-                : escapeHtml(difficultyLabel(settings.difficulty))
+              : calibrationActive
+                ? "実力計測モード"
+                : activeRabLesson
+                  ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${escapeHtml(activeRabLesson.title)}`
+                  : escapeHtml(difficultyLabel(settings.difficulty))
           }</span>
           ${buildPlayOptionBadgesHtml()}
         </div>
@@ -3661,7 +4564,7 @@ function renderPlay() {
             demoActive
               ? `完了 <strong>${stats.phrasesCompleted} 語</strong>`
               : isTimedMode() || isEndlessMode()
-                ? `完了 <strong>${stats.phrasesCompleted} ${isAiueoMode(settings.difficulty) ? "行" : "問"}</strong>`
+                ? `完了 <strong>${stats.phrasesCompleted} ${!calibrationActive && isAiueoMode(settings.difficulty) ? "行" : "問"}</strong>`
                 : `進捗 <strong>${phraseIdx + 1} / ${queue.length}</strong>`
           }</span>
           <span class="pill">正確率 <strong>${accuracy}%</strong></span>
@@ -3730,17 +4633,150 @@ function renderPlay() {
       window.clearInterval(timerId);
       timerId = null;
     }
+    calibrationActive = false;
     screen = "title";
     render();
   });
 }
 
 function renderResult() {
-  const { kpm, accuracy, score, accuracyScore, speedScore, isPerfect } =
-    computeMetrics();
+  const {
+    kpm,
+    accuracy,
+    score,
+    accuracyScore,
+    speedScore,
+    targetKpm,
+    minAccuracy,
+    isPerfect,
+  } = computeMetrics();
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
+
+  const now = new Date();
+  const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
+
+  if (calibrationActive) {
+    const recReg = getLevelRegulation(calibrationRecommendedLevel);
+    const kpmPct = Math.min(100, Math.round((kpm / 300) * 100));
+    const accBarPct = Math.min(100, Math.round(accuracy));
+    const recRuleSummary = [
+      `目標 ${recReg.targetKpm} KPM`,
+      `必要正確率 ${recReg.minAccuracy}%`,
+      `変換: ${modeLabel(recReg.convertMode)}`,
+      recReg.convertMode !== "none" ? `文節飛ばし: ${maxConvertSkipLabel(recReg.maxConvertSkip)}` : null,
+      `ミス時BS: ${backspaceModeLabel(recReg.backspaceMode)}`,
+    ]
+      .filter(Boolean)
+      .join(" ／ ");
+
+    app.innerHTML = `
+      <div class="card result-card">
+        <div class="header result-header">
+          <div class="title-wrap">
+            <h1>実力計測の結果</h1>
+            <p>${escapeHtml(todayStr)} ／ パーソナルトレーナー初回計測</p>
+          </div>
+        </div>
+
+        <div class="result-score-hero rank-excellent calibration-hero">
+          <div class="score-dial-box calibration-level-box">
+            <div class="calibration-level-label">おすすめ開始レベル</div>
+            <div class="score-big-row">
+              <span class="score-big-num rainbow-score">Lv${calibrationRecommendedLevel}</span>
+            </div>
+            <div class="calibration-level-sub">${escapeHtml(recReg.summary)}</div>
+          </div>
+
+          <div class="score-breakdown">
+            <div class="breakdown-item">
+              <div class="breakdown-head">
+                <span class="breakdown-label">入力速度（KPM）</span>
+                <span class="breakdown-val accent"><strong>${kpm} KPM</strong></span>
+              </div>
+              <div class="breakdown-track">
+                <div class="breakdown-fill fill-spd" style="width: ${kpmPct}%"></div>
+              </div>
+            </div>
+
+            <div class="breakdown-item">
+              <div class="breakdown-head">
+                <span class="breakdown-label">正確率</span>
+                <span class="breakdown-val good"><strong>${accuracy}%</strong></span>
+              </div>
+              <div class="breakdown-track">
+                <div class="breakdown-fill fill-acc" style="width: ${accBarPct}%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-stepup-note achieved">
+          <span class="stepup-rainbow-text">✨ おすすめ設定（Lv${calibrationRecommendedLevel}）：${escapeHtml(recRuleSummary)}</span>
+        </div>
+
+        <div class="result-sub-grid">
+          <div class="sub-panel result-mini-panel">
+            <h3>計測詳細</h3>
+            <div class="result-detail-pills">
+              <span class="pill">完了 <strong>${stats.phrasesCompleted} 問</strong></span>
+              <span class="pill">通常ミス <strong>${stats.missKeys} 回</strong></span>
+              <span class="pill">変換・確定ミス <strong>${stats.convertMisses + stats.enterMisses} 回</strong></span>
+            </div>
+          </div>
+
+          <div class="sub-panel result-mini-panel">
+            <h3>苦手キー</h3>
+            ${
+              topMissed.length > 0
+                ? `<div class="missed-keys">
+                    ${topMissed
+                      .map(
+                        ([ch, count]) =>
+                          `<span class="missed-badge">${escapeHtml(ch.toUpperCase())} : ${count}</span>`
+                      )
+                      .join("")}
+                  </div>`
+                : `<span class="nomiss-text">タイプミスはありませんでした！すばらしい！</span>`
+            }
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="cal-apply-start-btn">Lv${calibrationRecommendedLevel} で練習を始める</button>
+          <button class="secondary-btn" id="cal-apply-title-btn">Lv${calibrationRecommendedLevel} に設定してタイトルへ</button>
+          <button class="secondary-btn" id="cal-retry-btn">もう一度計測する</button>
+          ${
+            settings.personalTrainerEnabled
+              ? `<button class="secondary-btn trainer-action-btn" id="result-trainer-btn">トレーナー分析</button>`
+              : ""
+          }
+        </div>
+      </div>
+    `;
+
+    app.querySelector("#cal-apply-start-btn")?.addEventListener("click", () => {
+      applyLevelRegulation(calibrationRecommendedLevel);
+      calibrationActive = false;
+      startGame(calibrationRecommendedLevel <= 3 ? "easy" : "normal");
+    });
+    app.querySelector("#cal-apply-title-btn")?.addEventListener("click", () => {
+      applyLevelRegulation(calibrationRecommendedLevel);
+      calibrationActive = false;
+      screen = "title";
+      render();
+    });
+    app.querySelector("#cal-retry-btn")?.addEventListener("click", () => {
+      startCalibration();
+    });
+    app.querySelector("#result-trainer-btn")?.addEventListener("click", () => {
+      applyLevelRegulation(calibrationRecommendedLevel);
+      calibrationActive = false;
+      openTrainerScreen("title");
+    });
+    return;
+  }
 
   const gradeInfo = isPerfect
     ? {
@@ -3824,14 +4860,45 @@ function renderResult() {
         .join("")}</div>`
     : "";
 
-  const now = new Date();
-  const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
-  const modeSummary = activeRabLesson
-    ? `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${activeRabLesson.title}`
-    : difficultyLabel(settings.difficulty);
+  const modeSummary = (() => {
+    if (activeRabLesson) {
+      return `基礎練習 ${String(activeRabLesson.number).padStart(2, "0")}・${activeRabLesson.title}`;
+    }
+    if (!usesUserSettings()) {
+      return difficultyLabel(settings.difficulty);
+    }
+    const isCustomOrEndless = isEndlessMode() || settings.level === "custom";
+    if (!isCustomOrEndless) {
+      return levelLabel(settings.level);
+    }
+    const parts: string[] = [difficultyLabel(settings.difficulty), levelLabel(settings.level)];
+    if (isEndlessMode()) {
+      parts.push("エンドレス");
+    }
+    const activeConvert = getActiveConvertMode();
+    parts.push(modeLabel(activeConvert));
+    if (activeConvert !== "none") {
+      parts.push(`文節飛ばし:${maxConvertSkipLabel(getActiveMaxConvertSkip() as GameSettings["maxConvertSkip"])}`);
+    }
+    parts.push(`ミス時BS:${backspaceModeLabel(getActiveBackspaceMode())}`);
+    return parts.join(" ／ ");
+  })();
 
   const accPct = Math.min(100, Math.round((accuracyScore / 60) * 100));
   const spdPct = Math.min(100, Math.round((speedScore / 40) * 100));
+
+  const stepupMessage = (() => {
+    if (!usesUserSettings()) {
+      return "✨ 85点以上クリア！ 3回連続で85点以上達成なら次のレベルに挑戦しましょう";
+    }
+    if (settings.level === "custom") {
+      return "✨ カスタム（最高難易度基準）を85点以上でクリア！すばらしい実力です！";
+    }
+    if (settings.level >= 12) {
+      return "✨ 最高レベル（Lv12）を85点以上でクリア！達人級のタイピングです！";
+    }
+    return `✨ 85点以上クリア！ 3回連続で85点以上達成なら Lv${settings.level + 1} に挑戦しましょう`;
+  })();
 
   app.innerHTML = `
     <div class="card result-card ${celebrate ? "result-celebrate" : ""}">
@@ -3857,7 +4924,7 @@ function renderResult() {
         <div class="score-breakdown">
           <div class="breakdown-item">
             <div class="breakdown-head">
-              <span class="breakdown-label">正確性</span>
+              <span class="breakdown-label">正確性（基準 ${minAccuracy}%）</span>
               <span class="breakdown-val good"><strong>${accuracy}%</strong></span>
             </div>
             <div class="breakdown-track">
@@ -3867,7 +4934,7 @@ function renderResult() {
 
           <div class="breakdown-item">
             <div class="breakdown-head">
-              <span class="breakdown-label">速さ</span>
+              <span class="breakdown-label">速さ（目標 ${targetKpm} KPM）</span>
               <span class="breakdown-val accent"><strong>${spdPct}%</strong></span>
             </div>
             <div class="breakdown-track">
@@ -3907,7 +4974,7 @@ function renderResult() {
       ${
         isClearGoal
           ? `<div class="result-stepup-note achieved">
-        <span class="stepup-rainbow-text">✨ 85点以上クリア！ 3回連続で85点以上達成なら次のレベルに挑戦しましょう</span>
+        <span class="stepup-rainbow-text">${escapeHtml(stepupMessage)}</span>
       </div>`
           : `<div class="result-stepup-note">${escapeHtml(gradeInfo.msg)}</div>`
       }
@@ -4004,11 +5071,27 @@ function renderTrainer() {
           <button class="secondary-btn" id="trainer-back-btn">戻る</button>
         </div>
 
+        <div class="sub-panel trainer-panel trainer-recommend-panel calibration-cta-panel">
+          <div class="trainer-recommend-box">
+            <div class="trainer-recommend-info">
+              <div class="trainer-recommend-label">初回おすすめ・実力計測モード</div>
+              <div class="trainer-recommend-title">まずは 1 分間の実力計測から始めましょう</div>
+              <div class="trainer-recommend-reason">
+                現在の入力速度（KPM）と正確率を計測し、スコアの代わりにあなたにぴったりの開始 Level（Lv1〜Lv12）を判定します。
+              </div>
+            </div>
+            <button class="primary-btn trainer-rec-btn" id="trainer-start-calibration-btn">実力計測をはじめる（1分間）</button>
+          </div>
+        </div>
+
         ${buildMainModesGroupHtml(false)}
       </div>
     `;
 
     bindMainModesGroupEvents();
+    app.querySelector("#trainer-start-calibration-btn")?.addEventListener("click", () => {
+      startCalibration();
+    });
     app.querySelector("#trainer-back-btn")?.addEventListener("click", () => {
       screen = trainerReturnScreen;
       render();
@@ -4239,6 +5322,9 @@ function renderTrainer() {
 function render() {
   if (screen !== "trainer") {
     destroyTrainerAvatars();
+  }
+  if (screen !== "settings") {
+    destroySettingsAvatarPreview();
   }
   if (screen === "title") {
     renderTitle();
