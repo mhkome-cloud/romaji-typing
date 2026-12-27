@@ -331,32 +331,32 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
   } else if (clearStreak >= 3) {
     if (latest.difficulty === "word" || latest.difficulty === "home-mid" || latest.difficulty === "home-upper" || latest.difficulty === "home-lower" || latest.difficulty === "home-all") {
       recommendation = {
-        title: "初級",
-        reason: "3回連続85点以上クリア！文章入力の初級へステップアップしましょう。",
+        title: "あいさつ文",
+        reason: "3回連続85点以上クリア！文章入力の「あいさつ文」へステップアップしましょう。",
         difficulty: "easy",
       };
     } else if (latest.difficulty === "easy") {
       recommendation = {
-        title: "中級",
-        reason: "初級が安定しています！中級の日常会話にチャレンジしてみましょう。",
+        title: "短い文",
+        reason: "あいさつ文が安定しています！「短い文」の日常会話にチャレンジしてみましょう。",
         difficulty: "normal",
       };
     } else if (latest.difficulty === "normal") {
       recommendation = {
-        title: "上級",
-        reason: "中級もバッチリです！仕上げの上級モードに挑戦してみましょう。",
+        title: "長い文",
+        reason: "短い文もバッチリです！仕上げの「長い文」に挑戦してみましょう。",
         difficulty: "hard",
       };
     } else {
       recommendation = {
-        title: "上級",
+        title: "長い文",
         reason: "素晴らしい実力です！さらなるスピードとノーミスを狙いましょう。",
         difficulty: "hard",
       };
     }
   } else {
     recommendation = {
-      title: "初級",
+      title: "あいさつ文",
       reason: "無理のないペースで正確性と速さのバランスを伸ばせます。",
       difficulty: "easy",
     };
