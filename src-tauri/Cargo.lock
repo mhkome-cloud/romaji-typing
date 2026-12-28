@@ -2440,7 +2440,7 @@ dependencies = [
 
 [[package]]
 name = "romaji-typing"
-version = "0.6.2"
+version = "0.6.3"
 dependencies = [
  "serde",
  "serde_json",
