@@ -4,6 +4,8 @@ import type { GameStats, GazeSensitivity, GazeState } from "../types";
 export interface GazeCalibrationBaseline {
   baselinePitch: number;
   baselineEyeDown: number;
+  /** F・J確認時に手元を見たときの下向きスコア基準（2点キャリブレーション用） */
+  keyboardDownwardRef?: number;
 }
 
 export interface GazeSnapshot {
@@ -78,6 +80,8 @@ export class GazeTracker {
   };
   private calibrated = false;
   private recentDownScores: number[] = [];
+  private keyboardSampling = false;
+  private keyboardDownSamples: number[] = [];
 
   private latestSnapshot: GazeSnapshot = {
     state: "unknown",
@@ -124,6 +128,78 @@ export class GazeTracker {
     this.calibrated = false;
     this.baseline = { baselinePitch: 0, baselineEyeDown: 0.16 };
     this.recentDownScores = [];
+    this.keyboardSampling = false;
+    this.keyboardDownSamples = [];
+  }
+
+  /**
+   * ステップ2「FとJを確認しましょう」の間、手元を見たときの下向きスコアをサンプリング開始する。
+   */
+  public beginKeyboardSampling() {
+    this.keyboardSampling = true;
+    this.keyboardDownSamples = [];
+    this.baseline.keyboardDownwardRef = undefined;
+  }
+
+  /**
+   * 手元サンプリングを終了し、2点キャリブレーション用の手元基準値を確定する。
+   * ユーザーが手元を見ずにタッチタイピングで F・J を押した場合（下向き差分が小さい場合）は
+   * 既定の感度閾値へ安全にフォールバックする。
+   */
+  public finishKeyboardSampling(): boolean {
+    this.keyboardSampling = false;
+    const samples = this.keyboardDownSamples.filter((v) => Number.isFinite(v));
+    this.keyboardDownSamples = [];
+    if (samples.length < 3) return false;
+
+    // 手元をしっかり見ていた瞬間の代表値として上位75パーセンタイルを採用
+    const sorted = [...samples].sort((a, b) => a - b);
+    const p75Idx = Math.min(sorted.length - 1, Math.floor(sorted.length * 0.75));
+    const refDown = sorted[p75Idx];
+
+    // 実際に手元を見下ろしていたとみなせる十分な差分（>= 0.14）がある場合のみ採用
+    if (refDown >= 0.14) {
+      this.baseline.keyboardDownwardRef = Math.min(1.2, refDown);
+      this.recentDownScores = [];
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * ステップ3「正面を向いたら自動カウントダウン開始」用。
+   * 画面注視（state === "screen"）が holdMs 連続したら true を返す。
+   */
+  public waitForScreenGaze(holdMs = 320, timeoutMs = 4500): Promise<boolean> {
+    if (!this.running) return Promise.resolve(false);
+    const startedAt = performance.now();
+    let screenSince = 0;
+
+    return new Promise<boolean>((resolve) => {
+      const timer = window.setInterval(() => {
+        const now = performance.now();
+        if (!this.running) {
+          window.clearInterval(timer);
+          resolve(false);
+          return;
+        }
+        const snap = this.latestSnapshot;
+        if (snap.faceDetected && snap.state === "screen") {
+          if (screenSince === 0) screenSince = now;
+          if (now - screenSince >= holdMs) {
+            window.clearInterval(timer);
+            resolve(true);
+            return;
+          }
+        } else {
+          screenSince = 0;
+        }
+        if (now - startedAt >= timeoutMs) {
+          window.clearInterval(timer);
+          resolve(false);
+        }
+      }, 70);
+    });
   }
 
   public async listVideoDevices(): Promise<MediaDeviceInfo[]> {
@@ -425,6 +501,10 @@ export class GazeTracker {
     const eyeDownDelta = eyeDownScore - this.baseline.baselineEyeDown;
     const downwardIndex = pitchDelta * 0.042 + eyeDownDelta * 1.15;
 
+    if (this.keyboardSampling) {
+      this.keyboardDownSamples.push(downwardIndex);
+    }
+
     this.recentDownScores.push(downwardIndex);
     if (this.recentDownScores.length > 3) {
       this.recentDownScores.shift();
@@ -432,7 +512,7 @@ export class GazeTracker {
     const smoothedDown =
       this.recentDownScores.reduce((sum, v) => sum + v, 0) / this.recentDownScores.length;
 
-    const threshold = sensitivityThreshold(this.sensitivity);
+    const threshold = this.computeEffectiveThreshold();
     const prevState = this.latestSnapshot.state;
     // ヒステリシスで境界付近のちらつきを抑制
     const isKeyboard =
@@ -446,6 +526,16 @@ export class GazeTracker {
       downwardIndex: smoothedDown,
     };
     this.emit();
+  }
+
+  private computeEffectiveThreshold(): number {
+    const base = sensitivityThreshold(this.sensitivity);
+    const ref = this.baseline.keyboardDownwardRef;
+    if (ref === undefined || ref < 0.14) return base;
+    // 画面(0) と 手元(ref) の間を感度別の比率で分割
+    const ratio =
+      this.sensitivity === "gentle" ? 0.62 : this.sensitivity === "strict" ? 0.36 : 0.48;
+    return Math.max(0.11, Math.min(base * 1.45, ref * ratio));
   }
 
   private emit() {

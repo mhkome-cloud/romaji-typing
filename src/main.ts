@@ -195,7 +195,7 @@ let onboardingStep: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 = 1;
 
 // Webカメラ視線チェック状態
 const gazeTracker = new GazeTracker();
-let gazeCalibrating = false;
+let gazeCalibPhase: "none" | "screen" | "fj-keyboard" | "return-screen" = "none";
 let gazeCalibToken = 0;
 let gazePlayActive = false;
 let gazeSettingsTesting = false;
@@ -947,7 +947,7 @@ function destroyGazeCalibEyeAvatar() {
 
 function mountGazeCalibEyeAvatar() {
   destroyGazeCalibEyeAvatar();
-  if (!gazeCalibrating || screen !== "play") return;
+  if (gazeCalibPhase === "none" || screen !== "play") return;
   const slot = document.getElementById("gaze-calib-eye-slot");
   if (!slot) return;
   try {
@@ -958,7 +958,13 @@ function mountGazeCalibEyeAvatar() {
       width: 170,
       height: 64,
     });
-    gazeCalibEyeAvatar.setGaze(0, 0, 10);
+    if (gazeCalibPhase === "fj-keyboard") {
+      // F・J確認ステップ：手元（下）を見るポーズ
+      gazeCalibEyeAvatar.setGaze(0, 1, 20);
+    } else {
+      // 正面確認・正面復帰ステップ：正面を見るポーズ
+      gazeCalibEyeAvatar.setGaze(0, 0, 20);
+    }
     window.setTimeout(() => {
       gazeCalibEyeAvatar?.triggerBlink(false);
     }, 350);
@@ -972,7 +978,7 @@ function mountGazeCalibEyeAvatar() {
 
 function stopAllGaze() {
   gazeCalibToken += 1;
-  gazeCalibrating = false;
+  gazeCalibPhase = "none";
   gazePlayActive = false;
   gazeSettingsTesting = false;
   destroyGazeCalibEyeAvatar();
@@ -1060,7 +1066,7 @@ function stopCountdown() {
   countdownStep = null;
   waitingForFJ = false;
   heldFJKeys.clear();
-  gazeCalibrating = false;
+  gazeCalibPhase = "none";
   destroyGazeCalibEyeAvatar();
   resetTimeUpState();
 }
@@ -1089,7 +1095,7 @@ function beginPlayStartFlow() {
 
   if (settings.gazeCheckEnabled && !demoActive) {
     const token = ++gazeCalibToken;
-    gazeCalibrating = true;
+    gazeCalibPhase = "screen";
     gazePlayActive = false;
     render();
 
@@ -1103,24 +1109,47 @@ function beginPlayStartFlow() {
         return;
       }
       if (!started) {
-        gazeCalibrating = false;
+        gazeCalibPhase = "none";
         gazePlayActive = false;
         proceedAfterGazeCalibration();
         return;
       }
-      await gazeTracker.calibrate(1500, 4200);
+      // ステップ1：正面（画面）を向いている基準姿勢をサンプリング
+      await gazeTracker.calibrate(1400, 4000);
       if (token !== gazeCalibToken || screen !== "play" || demoActive) {
         gazeTracker.stop();
         return;
       }
-      gazeCalibrating = false;
-      gazePlayActive = true;
-      proceedAfterGazeCalibration();
+      // ステップ2：手元を見て F と J を確認＆手元基準をサンプリング
+      gazeCalibPhase = "fj-keyboard";
+      waitingForFJ = true;
+      heldFJKeys.clear();
+      gazeTracker.beginKeyboardSampling();
+      render();
     })();
     return;
   }
 
   proceedAfterGazeCalibration();
+}
+
+function finishGazeFJAndWaitForFront() {
+  const token = gazeCalibToken;
+  gazeTracker.finishKeyboardSampling();
+  gazeCalibPhase = "return-screen";
+  render();
+
+  void (async () => {
+    // ステップ3：正面（画面）を向いたら自動でカウントダウン開始
+    await gazeTracker.waitForScreenGaze(320, 4500);
+    if (token !== gazeCalibToken || screen !== "play" || demoActive) {
+      return;
+    }
+    gazeCalibPhase = "none";
+    gazePlayActive = true;
+    destroyGazeCalibEyeAvatar();
+    startCountdown();
+  })();
 }
 
 function startCountdown() {
@@ -1160,13 +1189,42 @@ function startCountdown() {
 }
 
 function buildFJStartOverlayHtml(): string {
-  if (gazeCalibrating) {
+  if (gazeCalibPhase === "screen") {
     return `
       <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
-          <div class="gaze-calib-title">画面を見てください</div>
-          <div class="countdown-sub">視線の基準をあわせています...</div>
+          <div class="gaze-calib-title">正面を向いてください</div>
+          <div class="countdown-sub">画面を見るときの視線をあわせています...</div>
+        </div>
+      </div>
+    `;
+  }
+  if (gazeCalibPhase === "fj-keyboard") {
+    const fPressed = heldFJKeys.has("f");
+    const jPressed = heldFJKeys.has("j");
+    return `
+      <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
+        <div class="countdown-box gaze-calib-box">
+          <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
+          <div class="gaze-calib-title">F と J を確認しましょう</div>
+          <div class="countdown-fj-keys gaze-calib-fj-keys">
+            <span class="fj-key-badge ${fPressed ? "pressed" : ""}">F</span>
+            <span class="fj-key-plus">＋</span>
+            <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
+          </div>
+          <div class="countdown-sub">キーボードを見て F と J を押してください</div>
+        </div>
+      </div>
+    `;
+  }
+  if (gazeCalibPhase === "return-screen") {
+    return `
+      <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
+        <div class="countdown-box gaze-calib-box">
+          <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
+          <div class="gaze-calib-title">正面を向いてください</div>
+          <div class="countdown-sub">画面を向くと自動でカウントダウンが始まります</div>
         </div>
       </div>
     `;
@@ -3030,7 +3088,7 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (e.key === "Escape") {
     e.preventDefault();
-    if (gazeCalibrating || waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
+    if (gazeCalibPhase !== "none" || waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
       stopCountdown();
       stopAllGaze();
       if (timerId !== null) {
@@ -3060,13 +3118,13 @@ function handleKeyDown(e: KeyboardEvent) {
     return;
   }
 
-  // 視線キャリブレーション中は Esc 以外のキー入力を無効化
-  if (gazeCalibrating) {
+  // 視線キャリブレーションの正面待機中は Esc 以外のキー入力を無効化
+  if (gazeCalibPhase === "screen" || gazeCalibPhase === "return-screen") {
     e.preventDefault();
     return;
   }
 
-  // F・J キー押下待機中（F と J の両方が押されたらカウント開始）
+  // F・J キー押下待機中（F と J の両方が押されたらカウント開始 or 正面復帰待機）
   if (waitingForFJ) {
     e.preventDefault();
     const isF = e.code === "KeyF" || e.key.toLowerCase() === "f";
@@ -3086,7 +3144,11 @@ function handleKeyDown(e: KeyboardEvent) {
       if (heldFJKeys.has("f") && heldFJKeys.has("j")) {
         waitingForFJ = false;
         heldFJKeys.clear();
-        startCountdown();
+        if (gazeCalibPhase === "fj-keyboard") {
+          finishGazeFJAndWaitForFront();
+        } else {
+          startCountdown();
+        }
       } else {
         render();
       }

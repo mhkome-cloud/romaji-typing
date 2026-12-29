@@ -4018,6 +4018,16 @@ body {
   letter-spacing: 0.04em;
 }
 
+.gaze-calib-fj-keys {
+  margin: 2px 0;
+}
+
+.gaze-calib-fj-keys .fj-key-badge {
+  min-width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
 .gaze-mini-indicator {
   display: inline-flex;
   align-items: center;
