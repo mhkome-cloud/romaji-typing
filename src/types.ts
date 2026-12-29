@@ -65,6 +65,9 @@ export type ThemeId =
 
 export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
 
+export type GazeSensitivity = "gentle" | "normal" | "strict";
+export type GazeState = "screen" | "keyboard" | "away" | "unknown";
+
 export type RegulationLevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 export type RegulationLevel = RegulationLevelNumber | "custom";
@@ -114,6 +117,12 @@ export interface GameSettings {
   classroomMode: boolean;
   /** プレイ開始前に F と J の同時押しでカウントダウン開始するか（基礎練習は常にOFF） */
   requireFJStart: boolean;
+  /** Webカメラによる入力中の視線チェックを有効にするか（初期OFF） */
+  gazeCheckEnabled: boolean;
+  /** 使用するWebカメラの deviceId（未指定時は既定カメラ） */
+  gazeDeviceId: string;
+  /** 視線チェックの判定感度 */
+  gazeSensitivity: GazeSensitivity;
   /** 初回セットアップモーダルを完了済みか */
   initialSetupCompleted: boolean;
 }
@@ -128,6 +137,14 @@ export interface GameStats {
   phrasesCompleted: number;
   elapsedMs: number;
   missedCharCounts: Record<string, number>;
+  /** 視線判定できた有効キー入力総数 */
+  gazeCheckedKeys: number;
+  /** 画面を見て打ったキー数 */
+  gazeScreenKeys: number;
+  /** 手元（キーボード）を見て打ったキー数 */
+  gazeKeyboardKeys: number;
+  /** キー別の手元見下ろし回数 */
+  gazeKeyboardCharCounts: Record<string, number>;
 }
 
 export interface RabLesson {
@@ -168,6 +185,12 @@ export interface TrainerSessionRecord {
   phrasesCompleted: number;
   elapsedMs: number;
   missedCharCounts: Record<string, number>;
+  /** 画面注視率（0〜100%、視線チェック有効時のみ記録） */
+  gazeScreenRate?: number;
+  /** 視線判定できた入力キー数 */
+  gazeCheckedKeys?: number;
+  /** キー別の手元見下ろし回数 */
+  gazeKeyboardCharCounts?: Record<string, number>;
 }
 
 export interface TrainerSeasonRecord {
@@ -176,6 +199,10 @@ export interface TrainerSeasonRecord {
   kpmSum: number;
   avgKpm: number;
   missedTotals: Record<string, number>;
+  /** シーズン内の画面注視率合計・記録回数・平均（視線チェック有効プレイ分） */
+  gazeRateSum?: number;
+  gazeSessionCount?: number;
+  avgGazeScreenRate?: number;
 }
 
 export interface TrainerSeasonStore {

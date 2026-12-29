@@ -3992,3 +3992,201 @@ body {
     transform: translateY(0);
   }
 }
+
+/* ── Webカメラ視線チェック UI ── */
+.gaze-calib-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 28px;
+}
+
+.gaze-calib-eye-slot {
+  width: 170px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.gaze-calib-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.gaze-mini-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.gaze-mini-indicator.gaze-screen {
+  color: #16a34a;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.gaze-mini-indicator.gaze-keyboard {
+  color: #d97706;
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.gaze-mini-indicator.gaze-away {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+/* 設定画面のカメラテスト */
+.gaze-test-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.gaze-test-video {
+  width: 128px;
+  height: 96px;
+  border-radius: 8px;
+  background: #0f172a;
+  object-fit: cover;
+  transform: scaleX(-1);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.gaze-test-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.gaze-live-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text-muted);
+}
+
+.gaze-live-badge.gaze-screen {
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.gaze-live-badge.gaze-keyboard {
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.gaze-settings-status {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* リザルト画面の視線チェック・ワンポイントアドバイス */
+.result-gaze-advice {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.result-gaze-advice.tone-good {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.result-gaze-advice.tone-mid {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.result-gaze-advice.tone-warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.result-gaze-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.result-gaze-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.result-gaze-rate {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.result-gaze-rate strong {
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.result-gaze-badge {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.result-gaze-msg {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* タイトル→プレイ画面遷移時の柔らかい暗転オーバーレイ */
+.screen-fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.26s ease;
+}
+
+.screen-fade-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}

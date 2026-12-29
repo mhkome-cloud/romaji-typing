@@ -16,7 +16,9 @@ import { ImeSession } from "./engine/imeSession";
 import { sound } from "./engine/sound";
 import { Live2DAvatar as FemaleAvatar } from "./engine/live2dAvatar";
 import { Live2DAvatar as MaleAvatar } from "./engine/live2dAvatar2";
+import { Live2DEyeAvatar } from "./engine/live2dEyeAvatar";
 import {
+  PROMPT_TOPICS,
   analyzeTrainerHistory,
   appendRecordToSeasonStore,
   buildAiTrainingPrompt,
@@ -24,6 +26,11 @@ import {
   promptTopicLabel,
   type PromptTopic,
 } from "./engine/trainer";
+import {
+  GazeTracker,
+  buildGazeResultAdvice,
+  gazeSensitivityLabel,
+} from "./engine/gazeTracker";
 import {
   LEVEL_NUMBERS,
   computeLevelScore,
@@ -42,6 +49,8 @@ import type {
   Difficulty,
   GameSettings,
   GameStats,
+  GazeSensitivity,
+  GazeState,
   HighScoreEntry,
   Phrase,
   RabLesson,
@@ -160,6 +169,9 @@ const DEFAULT_SETTINGS: GameSettings = {
   avatarMode: "no-title",
   classroomMode: false,
   requireFJStart: true,
+  gazeCheckEnabled: false,
+  gazeDeviceId: "",
+  gazeSensitivity: "normal",
   initialSetupCompleted: false,
 };
 
@@ -179,7 +191,18 @@ let screen: Screen = "title";
 
 // 初回セットアップモーダル状態
 let onboardingOpen = !settings.initialSetupCompleted;
-let onboardingStep: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 = 1;
+let onboardingStep: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 = 1;
+
+// Webカメラ視線チェック状態
+const gazeTracker = new GazeTracker();
+let gazeCalibrating = false;
+let gazeCalibToken = 0;
+let gazePlayActive = false;
+let gazeSettingsTesting = false;
+let gazeSettingsStatus = "";
+let gazeVideoDevices: MediaDeviceInfo[] = [];
+let gazeCalibEyeAvatar: Live2DEyeAvatar | null = null;
+let gazeCalibBlinkTimer: number | null = null;
 
 function applyThemeImmediately(theme: ThemeId) {
   activeTheme = theme;
@@ -309,6 +332,10 @@ function createEmptyStats(): GameStats {
     phrasesCompleted: 0,
     elapsedMs: 0,
     missedCharCounts: {},
+    gazeCheckedKeys: 0,
+    gazeScreenKeys: 0,
+    gazeKeyboardKeys: 0,
+    gazeKeyboardCharCounts: {},
   };
 }
 
@@ -444,6 +471,11 @@ function loadSettings(): GameSettings {
             : DEFAULT_SETTINGS.avatarMode,
         classroomMode,
         requireFJStart: parsed.requireFJStart ?? DEFAULT_SETTINGS.requireFJStart,
+        gazeCheckEnabled: Boolean(parsed.gazeCheckEnabled),
+        gazeDeviceId: typeof parsed.gazeDeviceId === "string" ? parsed.gazeDeviceId : "",
+        gazeSensitivity: (["gentle", "normal", "strict"] as const).includes(parsed.gazeSensitivity)
+          ? parsed.gazeSensitivity
+          : DEFAULT_SETTINGS.gazeSensitivity,
         initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
     }
@@ -891,6 +923,7 @@ function triggerTimeUp() {
     ...stats,
     elapsedMs: limitMs,
     missedCharCounts: { ...stats.missedCharCounts },
+    gazeKeyboardCharCounts: { ...stats.gazeKeyboardCharCounts },
   };
   elapsedMs = limitMs;
   if (timerId !== null) {
@@ -901,6 +934,124 @@ function triggerTimeUp() {
   render();
 }
 
+function destroyGazeCalibEyeAvatar() {
+  if (gazeCalibBlinkTimer !== null) {
+    window.clearInterval(gazeCalibBlinkTimer);
+    gazeCalibBlinkTimer = null;
+  }
+  if (gazeCalibEyeAvatar) {
+    gazeCalibEyeAvatar.destroy();
+    gazeCalibEyeAvatar = null;
+  }
+}
+
+function mountGazeCalibEyeAvatar() {
+  destroyGazeCalibEyeAvatar();
+  if (!gazeCalibrating || screen !== "play") return;
+  const slot = document.getElementById("gaze-calib-eye-slot");
+  if (!slot) return;
+  try {
+    gazeCalibEyeAvatar = new Live2DEyeAvatar({
+      container: slot,
+      trackMouse: false,
+      autoGaze: false,
+      width: 170,
+      height: 64,
+    });
+    gazeCalibEyeAvatar.setGaze(0, 0, 10);
+    window.setTimeout(() => {
+      gazeCalibEyeAvatar?.triggerBlink(false);
+    }, 350);
+    gazeCalibBlinkTimer = window.setInterval(() => {
+      gazeCalibEyeAvatar?.triggerBlink(false);
+    }, 1350);
+  } catch {
+    gazeCalibEyeAvatar = null;
+  }
+}
+
+function stopAllGaze() {
+  gazeCalibToken += 1;
+  gazeCalibrating = false;
+  gazePlayActive = false;
+  gazeSettingsTesting = false;
+  destroyGazeCalibEyeAvatar();
+  gazeTracker.stop();
+}
+
+function updateGazeMiniIndicatorDom(state: GazeState) {
+  const el = document.getElementById("gaze-mini-indicator");
+  if (!el) return;
+  el.classList.remove("gaze-screen", "gaze-keyboard", "gaze-away");
+  if (state === "screen") {
+    el.classList.add("gaze-screen");
+    el.title = "視線チェック：画面を見ています";
+  } else if (state === "keyboard") {
+    el.classList.add("gaze-keyboard");
+    el.title = "視線チェック：手元（キーボード）を見ています";
+  } else {
+    el.classList.add("gaze-away");
+    el.title = "視線チェック：顔を検出中...";
+  }
+}
+
+function buildGazeMiniIndicatorHtml(): string {
+  if (!gazePlayActive || demoActive) return "";
+  const state = gazeTracker.getState();
+  const cls =
+    state === "screen" ? "gaze-screen" : state === "keyboard" ? "gaze-keyboard" : "gaze-away";
+  const title =
+    state === "screen"
+      ? "視線チェック：画面を見ています"
+      : state === "keyboard"
+        ? "視線チェック：手元（キーボード）を見ています"
+        : "視線チェック：顔を検出中...";
+  return `<span class="gaze-mini-indicator ${cls}" id="gaze-mini-indicator" title="${title}" aria-label="${title}">
+    <svg viewBox="0 0 24 16" width="16" height="11" aria-hidden="true">
+      <path d="M1.5 8C4.2 3.2 7.8 1.5 12 1.5C16.2 1.5 19.8 3.2 22.5 8C19.8 12.8 16.2 14.5 12 14.5C7.8 14.5 4.2 12.8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="12" cy="8" r="3.1" fill="currentColor" />
+    </svg>
+  </span>`;
+}
+
+function recordGazeSample(expectedKey?: string) {
+  if (!gazePlayActive || demoActive || !gazeTracker.isRunning()) return;
+  const state = gazeTracker.getState();
+  if (state !== "screen" && state !== "keyboard") return;
+  stats.gazeCheckedKeys += 1;
+  if (state === "screen") {
+    stats.gazeScreenKeys += 1;
+  } else {
+    stats.gazeKeyboardKeys += 1;
+    if (expectedKey && expectedKey.length === 1) {
+      const k = expectedKey.toLowerCase();
+      stats.gazeKeyboardCharCounts[k] = (stats.gazeKeyboardCharCounts[k] ?? 0) + 1;
+    }
+  }
+}
+
+gazeTracker.onUpdate((snap) => {
+  if (screen === "play" && gazePlayActive) {
+    updateGazeMiniIndicatorDom(snap.state);
+  }
+  if (screen === "settings" && gazeSettingsTesting) {
+    const badge = document.getElementById("settings-gaze-live-badge");
+    if (badge) {
+      badge.classList.remove("gaze-screen", "gaze-keyboard", "gaze-away");
+      if (snap.state === "screen") {
+        badge.classList.add("gaze-screen");
+        badge.textContent = "画面を見ています";
+      } else if (snap.state === "keyboard") {
+        badge.classList.add("gaze-keyboard");
+        badge.textContent = "手元を見ています";
+      } else {
+        badge.classList.add("gaze-away");
+        badge.textContent = "顔を検出しています...";
+      }
+    }
+  }
+});
+
 function stopCountdown() {
   if (countdownTimer !== null) {
     window.clearTimeout(countdownTimer);
@@ -909,6 +1060,8 @@ function stopCountdown() {
   countdownStep = null;
   waitingForFJ = false;
   heldFJKeys.clear();
+  gazeCalibrating = false;
+  destroyGazeCalibEyeAvatar();
   resetTimeUpState();
 }
 
@@ -919,8 +1072,8 @@ function shouldWaitForFJStart(): boolean {
   return settings.requireFJStart;
 }
 
-function beginPlayStartFlow() {
-  stopCountdown();
+function proceedAfterGazeCalibration() {
+  if (screen !== "play" || demoActive) return;
   if (shouldWaitForFJStart()) {
     waitingForFJ = true;
     heldFJKeys.clear();
@@ -928,6 +1081,46 @@ function beginPlayStartFlow() {
     return;
   }
   startCountdown();
+}
+
+function beginPlayStartFlow() {
+  stopCountdown();
+  stopAllGaze();
+
+  if (settings.gazeCheckEnabled && !demoActive) {
+    const token = ++gazeCalibToken;
+    gazeCalibrating = true;
+    gazePlayActive = false;
+    render();
+
+    void (async () => {
+      const started = await gazeTracker.start({
+        deviceId: settings.gazeDeviceId || undefined,
+        sensitivity: settings.gazeSensitivity,
+      });
+      if (token !== gazeCalibToken || screen !== "play" || demoActive) {
+        if (started) gazeTracker.stop();
+        return;
+      }
+      if (!started) {
+        gazeCalibrating = false;
+        gazePlayActive = false;
+        proceedAfterGazeCalibration();
+        return;
+      }
+      await gazeTracker.calibrate(1500, 4200);
+      if (token !== gazeCalibToken || screen !== "play" || demoActive) {
+        gazeTracker.stop();
+        return;
+      }
+      gazeCalibrating = false;
+      gazePlayActive = true;
+      proceedAfterGazeCalibration();
+    })();
+    return;
+  }
+
+  proceedAfterGazeCalibration();
 }
 
 function startCountdown() {
@@ -967,6 +1160,17 @@ function startCountdown() {
 }
 
 function buildFJStartOverlayHtml(): string {
+  if (gazeCalibrating) {
+    return `
+      <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
+        <div class="countdown-box gaze-calib-box">
+          <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
+          <div class="gaze-calib-title">画面を見てください</div>
+          <div class="countdown-sub">視線の基準をあわせています...</div>
+        </div>
+      </div>
+    `;
+  }
   if (waitingForFJ) {
     const fPressed = heldFJKeys.has("f");
     const jPressed = heldFJKeys.has("j");
@@ -1047,6 +1251,7 @@ function applyClassroomMode(enabled: boolean) {
     settings.demoTypoRate = "random";
     settings.autoCheckUpdate = false;
     settings.requireFJStart = true;
+    settings.gazeCheckEnabled = false;
     settings.timeLimitMinutes = 5;
     settings.questionCount = DEFAULT_SETTINGS.questionCount;
     const lv1 = getLevelRegulation(1);
@@ -1353,6 +1558,7 @@ function finishGame() {
   const frozenStats = timeUpFrozenStats;
   const frozenElapsedMs = timeUpFrozenElapsedMs;
   stopCountdown();
+  stopAllGaze();
   if (timerId !== null) {
     window.clearInterval(timerId);
     timerId = null;
@@ -1362,6 +1568,7 @@ function finishGame() {
       ...frozenStats,
       elapsedMs: frozenElapsedMs,
       missedCharCounts: { ...frozenStats.missedCharCounts },
+      gazeKeyboardCharCounts: { ...frozenStats.gazeKeyboardCharCounts },
     };
     elapsedMs = frozenElapsedMs;
   } else {
@@ -1369,6 +1576,15 @@ function finishGame() {
     elapsedMs = stats.elapsedMs;
   }
   screen = "result";
+
+  const gazeRecordFields =
+    stats.gazeCheckedKeys >= 5
+      ? {
+          gazeScreenRate: Math.round((stats.gazeScreenKeys / stats.gazeCheckedKeys) * 100),
+          gazeCheckedKeys: stats.gazeCheckedKeys,
+          gazeKeyboardCharCounts: { ...stats.gazeKeyboardCharCounts },
+        }
+      : {};
 
   if (calibrationActive) {
     const { kpm, accuracy } = computeMetrics();
@@ -1404,6 +1620,7 @@ function finishGame() {
         phrasesCompleted: stats.phrasesCompleted,
         elapsedMs: stats.elapsedMs,
         missedCharCounts: { ...stats.missedCharCounts },
+        ...gazeRecordFields,
       });
     }
 
@@ -1459,6 +1676,7 @@ function finishGame() {
       phrasesCompleted: stats.phrasesCompleted,
       elapsedMs: stats.elapsedMs,
       missedCharCounts: { ...stats.missedCharCounts },
+      ...gazeRecordFields,
     });
   }
 
@@ -2275,6 +2493,7 @@ function clearDismissedUpdateVersion() {
 async function exitApp() {
   if (exitingApp) return;
   exitingApp = true;
+  stopAllGaze();
   stopAvatarIdleMotion();
   clearAvatarLightPassTimers();
 
@@ -2811,8 +3030,9 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (e.key === "Escape") {
     e.preventDefault();
-    if (waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
+    if (gazeCalibrating || waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
       stopCountdown();
+      stopAllGaze();
       if (timerId !== null) {
         window.clearInterval(timerId);
         timerId = null;
@@ -2829,6 +3049,7 @@ function handleKeyDown(e: KeyboardEvent) {
       finishGame();
       return;
     }
+    stopAllGaze();
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
@@ -2836,6 +3057,12 @@ function handleKeyDown(e: KeyboardEvent) {
     calibrationActive = false;
     screen = "title";
     render();
+    return;
+  }
+
+  // 視線キャリブレーション中は Esc 以外のキー入力を無効化
+  if (gazeCalibrating) {
+    e.preventDefault();
     return;
   }
 
@@ -2897,6 +3124,7 @@ function handleKeyDown(e: KeyboardEvent) {
     if (!expected) return;
 
     stats.totalKeys += 1;
+    recordGazeSample(expected);
     if (e.key.toLowerCase() === expected.toLowerCase()) {
       stats.correctKeys += 1;
       sound.keyTap();
@@ -3180,6 +3408,7 @@ function handleKeyDown(e: KeyboardEvent) {
   const expected = session.getNextExpectedChar();
   const result = session.inputChar(e.key);
   stats.totalKeys += 1;
+  recordGazeSample(expected);
 
   if (result === "hit") {
     stats.correctKeys += 1;
@@ -3491,9 +3720,87 @@ function bindMainModesGroupEvents() {
   );
   app.querySelectorAll<HTMLButtonElement>("[data-quick]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      startGame(btn.dataset.quick as Difficulty);
+      transitionFromTitleToPlay(() => {
+        startGame(btn.dataset.quick as Difficulty);
+      });
     });
   });
+}
+
+let titleTransitioning = false;
+
+function isTitleAvatarVisible(): boolean {
+  const stage = document.getElementById("avatar-stage");
+  return (
+    !launchedAsEditor &&
+    screen === "title" &&
+    !exitingApp &&
+    !onboardingOpen &&
+    settings.avatarMode !== "off" &&
+    settings.avatarMode !== "no-title" &&
+    !stage?.classList.contains("avatar-stage-trainer-hide") &&
+    !stage?.classList.contains("avatar-stage-no-space") &&
+    Boolean(leftAvatar || rightAvatar)
+  );
+}
+
+function getOrCreateScreenFadeOverlay(): HTMLDivElement {
+  let el = document.getElementById("screen-fade-overlay") as HTMLDivElement | null;
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "screen-fade-overlay";
+    el.className = "screen-fade-overlay";
+    el.setAttribute("aria-hidden", "true");
+    document.body.appendChild(el);
+  }
+  return el;
+}
+
+function transitionFromTitleToPlay(action: () => void) {
+  if (titleTransitioning) return;
+  if (screen !== "title") {
+    action();
+    return;
+  }
+  titleTransitioning = true;
+  stopDemoTimers();
+
+  const showCheer = isTitleAvatarVisible();
+  if (showCheer) {
+    leftAvatar?.playGanbatte(1500);
+    rightAvatar?.playGanbatte(1500);
+  }
+
+  const overlay = getOrCreateScreenFadeOverlay();
+  const startFade = () => {
+    if (exitingApp) {
+      titleTransitioning = false;
+      return;
+    }
+    overlay.classList.add("active");
+    window.setTimeout(() => {
+      if (exitingApp) {
+        overlay.classList.remove("active");
+        titleTransitioning = false;
+        return;
+      }
+      action();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.remove("active");
+          window.setTimeout(() => {
+            titleTransitioning = false;
+          }, 260);
+        });
+      });
+    }, 260);
+  };
+
+  if (showCheer) {
+    window.setTimeout(startFade, 520);
+  } else {
+    startFade();
+  }
 }
 
 const COURSE_TITLE_BREAKS: Record<string, string> = {
@@ -3640,7 +3947,9 @@ function renderTitle() {
   });
   app.querySelectorAll<HTMLButtonElement>("[data-title-rab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      startRabLesson(Number(btn.dataset.titleRab));
+      transitionFromTitleToPlay(() => {
+        startRabLesson(Number(btn.dataset.titleRab));
+      });
     });
   });
 
@@ -3650,7 +3959,7 @@ function renderTitle() {
 }
 
 function mountOnboardingModal() {
-  const totalSteps = 8;
+  const totalSteps = 9;
   const canSkip = HAS_EXISTING_SAVED_SETTINGS;
 
   let stepTitle = "";
@@ -3810,6 +4119,23 @@ function mountOnboardingModal() {
       <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
       <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
     `;
+  } else if (onboardingStep === 8) {
+    stepTitle = "Webカメラ視線チェック";
+    stepBodyHtml = `
+      <div class="settings-item settings-item-theme">
+        <div class="settings-item-info">
+          <div class="settings-item-title">視線チェック（Webカメラ）</div>
+          <div class="settings-item-desc">入力中に画面を見ているかをチェックします。映像は保存・送信されません</div>
+        </div>
+        <button class="toggle-chip theme-switch-btn" id="ob-gaze-cycle-btn" type="button">
+          <strong>${settings.gazeCheckEnabled ? "ON" : "OFF"}</strong>
+        </button>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-next-btn" type="button">次へ</button>
+    `;
   } else {
     stepTitle = "起動時の自動アップデート確認";
     stepBodyHtml = `
@@ -3942,6 +4268,12 @@ function mountOnboardingModal() {
   bindCycleControl(app.querySelector("#ob-idle-cycle-btn"), (delta) => {
     const order: readonly GameSettings["demoIdleMinutes"][] = [1, 2, 3, 5, 10];
     settings.demoIdleMinutes = cycleValue(order, settings.demoIdleMinutes, delta);
+    saveSettings();
+    render();
+  });
+
+  bindCycleControl(app.querySelector("#ob-gaze-cycle-btn"), () => {
+    settings.gazeCheckEnabled = !settings.gazeCheckEnabled;
     saveSettings();
     render();
   });
@@ -4192,6 +4524,64 @@ function renderSettings() {
           </span>
         </label>
 
+        <div class="settings-item settings-item-demo">
+          <div class="demo-settings-header">
+            <div class="settings-item-info">
+              <div class="settings-item-title">視線チェック（Webカメラ）</div>
+              <div class="settings-item-desc">
+                プレイ中のキー入力時に画面を見ているかチェックします。映像は端末内でのみ解析され、保存・外部送信はされません
+              </div>
+            </div>
+            <div class="demo-settings-header-actions">
+              <button class="secondary-btn demo-play-btn" id="settings-gaze-test-btn" type="button">
+                ${gazeSettingsTesting ? "テスト終了" : "カメラ確認"}
+              </button>
+              <label class="switch" for="toggle-gaze-check" title="視線チェックの ON/OFF">
+                <input type="checkbox" id="toggle-gaze-check" ${settings.gazeCheckEnabled ? "checked" : ""} />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="demo-chip-row">
+            <button class="toggle-chip" id="gaze-sensitivity-chip" type="button">
+              <span class="chip-label">判定感度</span>
+              <strong>${escapeHtml(gazeSensitivityLabel(settings.gazeSensitivity))}</strong>
+            </button>
+            ${
+              gazeVideoDevices.length > 1
+                ? `<button class="toggle-chip" id="gaze-device-chip" type="button">
+                    <span class="chip-label">カメラ</span>
+                    <strong>${escapeHtml(
+                      (() => {
+                        const found = gazeVideoDevices.find((d) => d.deviceId === settings.gazeDeviceId);
+                        if (!found) return "既定のカメラ";
+                        return found.label || `カメラ ${gazeVideoDevices.indexOf(found) + 1}`;
+                      })()
+                    )}</strong>
+                  </button>`
+                : ""
+            }
+          </div>
+
+          ${
+            gazeSettingsTesting
+              ? `<div class="gaze-test-box">
+                  <video id="settings-gaze-video" class="gaze-test-video" autoplay muted playsinline></video>
+                  <div class="gaze-test-info">
+                    <span class="gaze-live-badge gaze-away" id="settings-gaze-live-badge">基準をあわせています...</span>
+                    <button class="secondary-btn" id="settings-gaze-recalib-btn" type="button">基準をあわせ直す</button>
+                  </div>
+                </div>`
+              : ""
+          }
+          ${
+            gazeSettingsStatus
+              ? `<div class="gaze-settings-status">${escapeHtml(gazeSettingsStatus)}</div>`
+              : ""
+          }
+        </div>
+
         <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-course-menu">
           <div class="settings-item-info">
             <div class="settings-item-title">基礎練習メニュー表示</div>
@@ -4422,6 +4812,88 @@ function renderSettings() {
     });
   }
 
+  app.querySelector<HTMLInputElement>("#toggle-gaze-check")?.addEventListener("change", (ev) => {
+    settings.gazeCheckEnabled = (ev.target as HTMLInputElement).checked;
+    gazeSettingsStatus = "";
+    saveSettings();
+  });
+
+  bindCycleControl(app.querySelector("#gaze-sensitivity-chip"), (delta) => {
+    const order: readonly GazeSensitivity[] = ["gentle", "normal", "strict"];
+    settings.gazeSensitivity = cycleValue(order, settings.gazeSensitivity, delta);
+    gazeTracker.setSensitivity(settings.gazeSensitivity);
+    saveSettings();
+    render();
+  });
+
+  bindCycleControl(app.querySelector("#gaze-device-chip"), (delta) => {
+    if (gazeVideoDevices.length <= 1) return;
+    const ids = ["", ...gazeVideoDevices.map((d) => d.deviceId)];
+    settings.gazeDeviceId = cycleValue(ids, settings.gazeDeviceId, delta);
+    saveSettings();
+    if (gazeSettingsTesting) {
+      stopAllGaze();
+    }
+    render();
+  });
+
+  app.querySelector<HTMLButtonElement>("#settings-gaze-test-btn")?.addEventListener("click", () => {
+    if (gazeSettingsTesting) {
+      stopAllGaze();
+      gazeSettingsStatus = "";
+      render();
+      return;
+    }
+    gazeSettingsTesting = true;
+    gazeSettingsStatus = "カメラを起動しています...";
+    render();
+    void (async () => {
+      const videoEl = document.getElementById("settings-gaze-video") as HTMLVideoElement | null;
+      const started = await gazeTracker.start({
+        deviceId: settings.gazeDeviceId || undefined,
+        videoEl,
+        sensitivity: settings.gazeSensitivity,
+      });
+      if (!gazeSettingsTesting || screen !== "settings") {
+        gazeTracker.stop();
+        return;
+      }
+      if (!started) {
+        gazeSettingsTesting = false;
+        gazeSettingsStatus = gazeTracker.getLastError() || "カメラを起動できませんでした。";
+        render();
+        return;
+      }
+      gazeVideoDevices = await gazeTracker.listVideoDevices();
+      gazeSettingsStatus = "画面を見たまま 1.5 秒ほどお待ちください...";
+      const statusEl = app.querySelector<HTMLElement>(".gaze-settings-status");
+      if (statusEl) statusEl.textContent = gazeSettingsStatus;
+      const ok = await gazeTracker.calibrate(1500, 4500);
+      if (!gazeSettingsTesting || screen !== "settings") return;
+      gazeSettingsStatus = ok
+        ? "基準あわせ完了！画面を見たりキーボードを見たりして反応を確認できます。"
+        : "顔がうまく検出できませんでした。明るい場所で正面を向いてお試しください。";
+      const statusEl2 = app.querySelector<HTMLElement>(".gaze-settings-status");
+      if (statusEl2) statusEl2.textContent = gazeSettingsStatus;
+    })();
+  });
+
+  app.querySelector<HTMLButtonElement>("#settings-gaze-recalib-btn")?.addEventListener("click", () => {
+    if (!gazeSettingsTesting || !gazeTracker.isRunning()) return;
+    gazeSettingsStatus = "画面を見たまま 1.5 秒ほどお待ちください...";
+    const statusEl = app.querySelector<HTMLElement>(".gaze-settings-status");
+    if (statusEl) statusEl.textContent = gazeSettingsStatus;
+    void (async () => {
+      const ok = await gazeTracker.calibrate(1500, 4500);
+      if (!gazeSettingsTesting || screen !== "settings") return;
+      gazeSettingsStatus = ok
+        ? "基準をあわせ直しました！"
+        : "顔がうまく検出できませんでした。正面を向いてもう一度お試しください。";
+      const statusEl2 = app.querySelector<HTMLElement>(".gaze-settings-status");
+      if (statusEl2) statusEl2.textContent = gazeSettingsStatus;
+    })();
+  });
+
   app.querySelector<HTMLInputElement>("#toggle-fullscreen")?.addEventListener("change", (ev) => {
     void toggleFullscreen((ev.target as HTMLInputElement).checked);
   });
@@ -4479,6 +4951,8 @@ function renderSettings() {
   }
 
   app.querySelector<HTMLButtonElement>("#open-editor-btn")?.addEventListener("click", () => {
+    stopAllGaze();
+    gazeSettingsStatus = "";
     openEditorScreen();
   });
 
@@ -4487,6 +4961,8 @@ function renderSettings() {
   });
 
   app.querySelector("#settings-back-btn")?.addEventListener("click", () => {
+    stopAllGaze();
+    gazeSettingsStatus = "";
     screen = "title";
     render();
   });
@@ -4850,6 +5326,7 @@ function renderHomePlay() {
           <span class="pill">${isTimedMode() ? `打った文字 <strong>${homeIdx}</strong>` : `進捗 <strong>${homeIdx + 1} / ${total}</strong>`}</span>
           <span class="pill">正確率 <strong>${accuracy}%</strong></span>
           <span class="pill">${isTimedMode() ? "残り" : "時間"} <strong id="live-timer">${getDisplayTimerText()}</strong></span>
+          ${buildGazeMiniIndicatorHtml()}
         </div>
       </div>
 
@@ -4884,6 +5361,7 @@ function renderHomePlay() {
       return;
     }
     stopCountdown();
+    stopAllGaze();
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
@@ -4891,6 +5369,8 @@ function renderHomePlay() {
     screen = "title";
     render();
   });
+
+  mountGazeCalibEyeAvatar();
 }
 
 function buildPlayOptionBadgesHtml(): string {
@@ -4987,6 +5467,7 @@ function renderPlay() {
           }</span>
           <span class="pill">正確率 <strong>${accuracy}%</strong></span>
           <span class="pill">${isTimedMode() ? "残り" : "時間"} <strong id="live-timer">${getDisplayTimerText()}</strong></span>
+          ${buildGazeMiniIndicatorHtml()}
         </div>
       </div>
 
@@ -5052,6 +5533,7 @@ function renderPlay() {
       return;
     }
     stopCountdown();
+    stopAllGaze();
     if (demoActive) {
       stopDemoAndReturnToTitle();
       return;
@@ -5068,6 +5550,8 @@ function renderPlay() {
     screen = "title";
     render();
   });
+
+  mountGazeCalibEyeAvatar();
 }
 
 function renderResult() {
@@ -5083,6 +5567,18 @@ function renderResult() {
   const topMissed = Object.entries(stats.missedCharCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
+
+  const gazeAdvice = buildGazeResultAdvice(stats);
+  const gazeAdviceHtml = gazeAdvice
+    ? `<div class="result-gaze-advice tone-${gazeAdvice.badgeTone}">
+        <div class="result-gaze-head">
+          <span class="result-gaze-title">視線チェック・ワンポイント</span>
+          <span class="result-gaze-rate">画面注視率 <strong>${gazeAdvice.screenRate}%</strong></span>
+          <span class="result-gaze-badge">${escapeHtml(gazeAdvice.badgeLabel)}</span>
+        </div>
+        <div class="result-gaze-msg">${escapeHtml(gazeAdvice.message)}</div>
+      </div>`
+    : "";
 
   const now = new Date();
   const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
@@ -5172,6 +5668,8 @@ function renderResult() {
             }
           </div>
         </div>
+
+        ${gazeAdviceHtml}
 
         <div class="result-actions">
           <button class="primary-btn" id="cal-apply-start-btn">レベル${calibrationRecommendedLevel} で練習を始める</button>
@@ -5411,6 +5909,8 @@ function renderResult() {
       </div>`
           : `<div class="result-stepup-note">${escapeHtml(gradeInfo.msg)}</div>`
       }
+
+      ${gazeAdviceHtml}
 
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
@@ -5683,7 +6183,7 @@ function renderTrainer() {
           <div>
             <h3>🤖 AI特訓単語集の作成プロンプト</h3>
             <p class="trainer-prompt-desc">
-              下のプロンプトをコピーして ChatGPT や Gemini に貼り付けると、苦手キー特訓用の CSV 単語集を作ってくれます。できた CSV は「お題エディタ」へドラッグ＆ドロップするとすぐ練習できます。
+              下のプロンプトをコピーして ChatGPT や Gemini に貼り付けると、苦手キー特訓用のファイル（.csv / .txt）を作ってくれます。できたファイルは「お題エディタ」へドラッグ＆ドロップするとすぐ追加できます。
             </p>
           </div>
           <div class="trainer-prompt-controls">
@@ -5741,11 +6241,7 @@ function renderTrainer() {
   });
 
   bindCycleControl(app.querySelector("#trainer-prompt-topic-chip"), (delta) => {
-    trainerPromptTopic = cycleValue(
-      ["daily", "pc", "business", "food"] as const,
-      trainerPromptTopic,
-      delta
-    );
+    trainerPromptTopic = cycleValue(PROMPT_TOPICS, trainerPromptTopic, delta);
     trainerCopyFeedback = "";
     render();
   });
@@ -5964,18 +6460,7 @@ async function showMainWindowReady() {
 
 function triggerStartupAvatarWave() {
   window.setTimeout(() => {
-    const stage = document.getElementById("avatar-stage");
-    const avatarVisibleOnTitle =
-      !launchedAsEditor &&
-      screen === "title" &&
-      !exitingApp &&
-      !onboardingOpen &&
-      settings.avatarMode !== "off" &&
-      settings.avatarMode !== "no-title" &&
-      !stage?.classList.contains("avatar-stage-trainer-hide") &&
-      !stage?.classList.contains("avatar-stage-no-space") &&
-      Boolean(leftAvatar || rightAvatar);
-    if (!avatarVisibleOnTitle) return;
+    if (!isTitleAvatarVisible()) return;
     leftAvatar?.playBye(1800);
     rightAvatar?.playBye(1800);
   }, 350);

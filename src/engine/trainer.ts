@@ -32,6 +32,11 @@ export function appendRecordToSeasonStore(
   cur.sessionCount += 1;
   cur.kpmSum = (cur.kpmSum ?? 0) + record.kpm;
   cur.avgKpm = Math.round(cur.kpmSum / cur.sessionCount);
+  if (typeof record.gazeScreenRate === "number" && (record.gazeCheckedKeys ?? 0) >= 5) {
+    cur.gazeRateSum = (cur.gazeRateSum ?? 0) + record.gazeScreenRate;
+    cur.gazeSessionCount = (cur.gazeSessionCount ?? 0) + 1;
+    cur.avgGazeScreenRate = Math.round(cur.gazeRateSum / cur.gazeSessionCount);
+  }
 
   for (const [rawKey, count] of Object.entries(record.missedCharCounts)) {
     if (count <= 0) continue;
@@ -145,13 +150,31 @@ export interface TrainerAnalysis {
   rowMisses: { number: number; upper: number; home: number; lower: number };
   fingerMisses: { pinky: number; ring: number; middle: number; index: number };
   totalConvertMisses: number;
+  gazeSessionCount: number;
+  avgGazeScreenRate: number | null;
+  topGazeKeyboardKeys: [string, number][];
   praises: string[];
   advices: string[];
   recommendation: TrainerRecommendation | null;
   seasonStore?: TrainerSeasonStore | null;
 }
 
-export type PromptTopic = "daily" | "pc" | "business" | "food";
+export const PROMPT_TOPICS = [
+  "daily",
+  "pc",
+  "business",
+  "food",
+  "travel",
+  "hobby",
+  "nature",
+  "school",
+  "health",
+  "news",
+  "proverb",
+  "mix",
+] as const;
+
+export type PromptTopic = (typeof PROMPT_TOPICS)[number];
 
 export function promptTopicLabel(topic: PromptTopic): string {
   switch (topic) {
@@ -162,7 +185,23 @@ export function promptTopicLabel(topic: PromptTopic): string {
     case "business":
       return "ビジネス・事務";
     case "food":
-      return "食べ物・趣味";
+      return "食べ物・料理";
+    case "travel":
+      return "旅行・地理";
+    case "hobby":
+      return "趣味・エンタメ";
+    case "nature":
+      return "自然・季節";
+    case "school":
+      return "学校・勉強";
+    case "health":
+      return "健康・スポーツ";
+    case "news":
+      return "ニュース・時事";
+    case "proverb":
+      return "ことわざ・四字熟語";
+    case "mix":
+      return "おまかせミックス";
   }
 }
 
@@ -192,6 +231,9 @@ export function analyzeTrainerHistory(
       rowMisses: { number: 0, upper: 0, home: 0, lower: 0 },
       fingerMisses: { pinky: 0, ring: 0, middle: 0, index: 0 },
       totalConvertMisses: 0,
+      gazeSessionCount: 0,
+      avgGazeScreenRate: null,
+      topGazeKeyboardKeys: [],
       praises: [],
       advices: [],
       recommendation: null,
@@ -206,8 +248,11 @@ export function analyzeTrainerHistory(
   let bestScore = 0;
   let bestKpm = 0;
   let totalConvertMisses = 0;
+  let gazeSessionCount = 0;
+  let gazeRateSum = 0;
 
   const missedTotals: Record<string, number> = {};
+  const gazeKeyboardTotals: Record<string, number> = {};
   const handMisses = { left: 0, right: 0 };
   const rowMisses = { number: 0, upper: 0, home: 0, lower: 0 };
   const fingerMisses = { pinky: 0, ring: 0, middle: 0, index: 0 };
@@ -220,6 +265,18 @@ export function analyzeTrainerHistory(
     if (r.score > bestScore) bestScore = r.score;
     if (r.kpm > bestKpm) bestKpm = r.kpm;
     totalConvertMisses += r.convertMisses + r.enterMisses;
+
+    if (typeof r.gazeScreenRate === "number" && (r.gazeCheckedKeys ?? 0) >= 5) {
+      gazeSessionCount += 1;
+      gazeRateSum += r.gazeScreenRate;
+    }
+    if (r.gazeKeyboardCharCounts) {
+      for (const [rawKey, count] of Object.entries(r.gazeKeyboardCharCounts)) {
+        if (count <= 0) continue;
+        const k = rawKey.toLowerCase();
+        gazeKeyboardTotals[k] = (gazeKeyboardTotals[k] ?? 0) + count;
+      }
+    }
 
     for (const [rawKey, count] of Object.entries(r.missedCharCounts)) {
       const k = rawKey.toLowerCase();
@@ -243,9 +300,14 @@ export function analyzeTrainerHistory(
   const avgScore = Math.round(scoreSum / sessionCount);
   const avgKpm = Math.round(kpmSum / sessionCount);
   const avgAccuracy = Math.round(accSum / sessionCount);
+  const avgGazeScreenRate =
+    gazeSessionCount > 0 ? Math.round(gazeRateSum / gazeSessionCount) : null;
   const topMissedKeys = Object.entries(missedTotals)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
+  const topGazeKeyboardKeys = Object.entries(gazeKeyboardTotals)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
 
   const recentRecords = records.slice(-12);
   const latest = records[records.length - 1];
@@ -407,6 +469,35 @@ export function analyzeTrainerHistory(
     praises.push(`これまで合計 ${sessionCount} 回（累計 ${totalKeys.toLocaleString()} キー）練習を積み上げています。継続は力なりです！`);
   }
 
+  // ── 視線チェック（画面注視率）のほめコメント ──
+  let praisedGaze = false;
+  if (seasonStore && seasonStore.pastSeasons.length > 0) {
+    const curS = seasonStore.currentSeason;
+    const prevS = seasonStore.pastSeasons[seasonStore.pastSeasons.length - 1];
+    if (
+      typeof curS.avgGazeScreenRate === "number" &&
+      (curS.gazeSessionCount ?? 0) >= 3 &&
+      typeof prevS.avgGazeScreenRate === "number" &&
+      (prevS.gazeSessionCount ?? 0) >= 3 &&
+      curS.avgGazeScreenRate - prevS.avgGazeScreenRate >= 8
+    ) {
+      praises.unshift(
+        `キーボードを見ずに画面を見て打てる割合（画面注視率 ${curS.avgGazeScreenRate}%）が、以前より +${curS.avgGazeScreenRate - prevS.avgGazeScreenRate}% 伸びています！`
+      );
+      praisedGaze = true;
+    }
+  }
+  if (
+    !praisedGaze &&
+    typeof latest.gazeScreenRate === "number" &&
+    (latest.gazeCheckedKeys ?? 0) >= 5 &&
+    latest.gazeScreenRate >= 90
+  ) {
+    praises.unshift(
+      `最新の練習では画面注視率 ${latest.gazeScreenRate}% と、ほとんど手元を見ずに素晴らしいタッチタイピングができています！`
+    );
+  }
+
   if (praises.length === 0) {
     praises.push(`最新の正確率は ${latest.accuracy}%、速さは ${latest.kpm} KPM です。コツコツ練習を続けていて素晴らしいです！`);
   }
@@ -479,6 +570,22 @@ export function analyzeTrainerHistory(
   // 変換・確定ミス傾向
   if (totalConvertMisses >= Math.max(3, sessionCount * 2)) {
     advices.push("変換（Space）や確定（Enter）のミスがやや多めです。文節の区切りで一拍置いて Space を押すリズムを意識してみましょう。");
+  }
+
+  // 視線チェック（手元見下ろし）傾向
+  const notableGazeKeys = topGazeKeyboardKeys.filter(([, count]) => count >= 3);
+  if (notableGazeKeys.length > 0) {
+    const gazeKeyLabels = notableGazeKeys
+      .slice(0, 3)
+      .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
+      .join("・");
+    advices.push(
+      `「${gazeKeyLabels}」キーを打つときに手元（キーボード）を見やすい傾向があります。画面を見たまま打つ意識を持つとさらに安定します。`
+    );
+  } else if (avgGazeScreenRate !== null && avgGazeScreenRate < 75) {
+    advices.push(
+      `平均の画面注視率が ${avgGazeScreenRate}% と、入力時にキーボードを見下ろす場面が多めです。ホームポジション練習で指の位置を覚えるとぐっと楽になります。`
+    );
   }
 
   // ── おすすめ練習メニュー ──
@@ -559,6 +666,9 @@ export function analyzeTrainerHistory(
     rowMisses,
     fingerMisses,
     totalConvertMisses,
+    gazeSessionCount,
+    avgGazeScreenRate,
+    topGazeKeyboardKeys,
     praises: praises.slice(0, 3),
     advices: advices.slice(0, 3),
     recommendation,
@@ -581,25 +691,44 @@ export function buildAiTrainingPrompt(
 
   const hasChoonWeak = (analysis.missedTotals["-"] ?? 0) > 0;
   const topicDesc = promptTopicLabel(topic);
+  const now = new Date();
+  const yyyymmdd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const suggestedFileName = `特別メニュー_${yyyymmdd}.csv`;
+
+  const gazeWeakKeys = analysis.topGazeKeyboardKeys
+    .filter(([, c]) => c >= 2)
+    .slice(0, 4)
+    .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
+    .join("・");
+  const gazeLine = gazeWeakKeys
+    ? `\n- 入力時に手元を見やすいキー：${gazeWeakKeys}`
+    : "";
 
   return `あなたは親切な日本語タイピングのパーソナルトレーナーです。
-以下の私のタイピング練習データをもとに、苦手キーを楽しく克服できる「特訓用単語集」を CSV 形式で作成してください。
+以下の私のタイピング練習データをもとに、苦手キーを楽しく克服できる「特訓用単語集」のファイルを作成してください。
 
 【私の練習データ】
 - 練習回数：${analysis.sessionCount}回
 - 平均スコア：${analysis.avgScore}点 / 最高スコア：${analysis.bestScore}点
 - 平均入力速度：${analysis.avgKpm} KPM / 最高速度：${analysis.bestKpm} KPM
 - 平均正確率：${analysis.avgAccuracy}%
-- よく間違えるキー（多い順）：${weakKeysText}
+- よく間違えるキー（多い順）：${weakKeysText}${gazeLine}
 - 希望する単語のテーマ：${topicDesc}
 - 作成してほしい問題数：${count}問
 
-【出力のルール（厳守）】
-1. 1行に「よみがな,表示」の形式で、ちょうど${count}行の CSV データをコードブロック内に出力してください（ヘッダー行や番号は不要です）。
-2. 「よみがな」は必ずすべて「ひらがな」と「ー（長音）」のみにしてください。カタカナ・漢字・英字・数字・スペースは絶対に入れないでください。
+【ファイル作成と出力のルール（厳守）】
+1. ファイル名を「${suggestedFileName}」（または拡張子 .txt の「${suggestedFileName.replace(/\.csv$/, ".txt")}」）として、そのままダウンロードできる CSV またはテキストファイル（UTF-8）を作成してください。
+   ※ファイル作成機能が使えない環境の場合は、同じ内容・ファイル名で保存できるようコードブロック内に出力してください。
+2. ファイルの中身は 1行に「よみがな,表示」の形式で、ちょうど${count}行にしてください（ヘッダー行や番号は不要です）。
+3. 「よみがな」は必ずすべて「ひらがな」と「ー（長音）」のみにしてください。カタカナ・漢字・英字・数字・スペースは絶対に入れないでください。
    - 良い例：ぱそこん,パソコン / いんたーねっと,インターネット / ありがとう,ありがとう
    - 悪い例：PC,パソコン / インターネット,インターネット
-3. よく間違えるキーをローマ字入力で自然かつ多く打つことになる日本語の単語・短いフレーズを中心にしてください。${hasChoonWeak ? "長音「ー」を含むカタカナ語も多めに入れてください。" : ""}
-4. 同じ単語は重複させず、シニアや初心者でも馴染みのある自然な言葉を選んでください。
-5. CSV のあとに、私の練習データに対する「良かった点・成長ポイントのほめコメント」と「苦手キー克服のワンポイントアドバイス」を3行程度でやさしく添えてください。`;
+4. よく間違えるキー${gazeWeakKeys ? "や手元を見やすいキー" : ""}をローマ字入力で自然かつ多く打つことになる日本語の単語・短いフレーズを中心にしてください。${hasChoonWeak ? "長音「ー」を含むカタカナ語も多めに入れてください。" : ""}
+5. 同じ単語は重複させず、シニアや初心者でも馴染みのある自然な言葉を選んでください。
+6. ファイル作成のあとに、私の練習データに対する「良かった点・成長ポイントのほめコメント」と「苦手キー克服のワンポイントアドバイス」を3行程度でやさしく添えてください。
+7. 最後に、作成した特訓ファイルをアプリ（「日本語入力マスター」）へ適用する手順を、初心者にも分かりやすく以下の流れで簡潔に案内してください：
+   ① 作成したファイル（.csv または .txt）をパソコン（デスクトップなど）に保存する
+   ② アプリの「設定」または「パーソナルトレーナー」画面から「お題エディタ」を開く
+   ③ 保存したファイルを「お題エディタ」の画面へドラッグ＆ドロップする（そのまま自動で追加されます）
+   ④ タイトル画面の「単語」モードで追加した特訓セットを選んで練習を始める`;
 }
