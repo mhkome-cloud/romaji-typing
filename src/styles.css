@@ -1076,6 +1076,15 @@ body {
   border-color: var(--border);
 }
 
+.badge-opt.badge-level {
+  padding: 4px 12px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--ime-bg);
+}
+
 /* 設定グリッド */
 .settings-card {
   max-width: 700px;
@@ -1370,6 +1379,10 @@ body {
 .editor-card {
   max-width: 820px;
   margin: 0 auto;
+  max-height: calc((100vh / var(--ui-scale, 1)) - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1378,17 +1391,46 @@ body {
   box-shadow: 0 0 0 3px var(--ime-bg), var(--card-shadow);
 }
 
+.editor-card .header {
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+}
+
+.editor-card .title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.editor-card .title-wrap p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .editor-top-actions {
   display: inline-flex;
+  align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.editor-top-actions .secondary-btn {
+  white-space: nowrap;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  flex-shrink: 0;
 }
 
 .editor-layout {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 14px;
-  min-height: 390px;
-  max-height: 440px;
+  height: 430px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .editor-sidebar {
@@ -1399,6 +1441,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -1406,6 +1449,7 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .editor-set-list {
@@ -1414,6 +1458,7 @@ body {
   gap: 6px;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
 }
 
 .editor-set-item {
@@ -1430,6 +1475,14 @@ body {
   font-weight: 600;
   cursor: pointer;
   text-align: left;
+  flex-shrink: 0;
+}
+
+.editor-set-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .editor-set-item:hover,
@@ -1441,6 +1494,7 @@ body {
 .editor-set-item small {
   color: var(--text-muted);
   font-size: 0.72rem;
+  flex-shrink: 0;
 }
 
 .editor-main {
@@ -1448,12 +1502,14 @@ body {
   flex-direction: column;
   gap: 10px;
   min-height: 0;
+  overflow: hidden;
 }
 
 .editor-name-row {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .editor-name-row label {
@@ -1467,6 +1523,7 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .editor-input {
@@ -1486,10 +1543,13 @@ body {
 
 .editor-add-btn {
   padding: 8px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .editor-entries-list {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1508,27 +1568,36 @@ body {
   border-radius: 7px;
   background: var(--bg-soft);
   font-size: 0.86rem;
+  flex-shrink: 0;
 }
 
 .editor-entry-num {
   color: var(--text-muted);
   font-size: 0.76rem;
-  min-width: 24px;
+  min-width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .editor-entry-kana {
   color: var(--accent);
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .editor-entry-arrow {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 
 .editor-entry-disp {
   color: var(--text);
   font-weight: 700;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .editor-del-row-btn {
@@ -1540,6 +1609,7 @@ body {
   cursor: pointer;
   padding: 0 6px;
   border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .editor-del-row-btn:hover {
@@ -1559,11 +1629,49 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--success);
+  flex-shrink: 0;
 }
 
 .editor-footer-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.editor-footer-actions .primary-btn {
+  flex: 1;
+  width: auto;
+  padding: 10px 18px;
+  font-size: 0.94rem;
+}
+
+.editor-footer-actions .secondary-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 10px 18px;
+}
+
+[data-tooltip].tooltip-below::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+  left: auto;
+  right: 0;
+  transform: translateY(-4px);
+}
+
+[data-tooltip].tooltip-below:hover::after {
+  transform: translateY(0);
+}
+
+[data-tooltip].tooltip-right::after {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+
+[data-tooltip].tooltip-right:hover::after {
+  transform: translateY(0);
 }
 
 .settings-grid {
@@ -2634,6 +2742,14 @@ body {
   flex-wrap: wrap;
 }
 
+.result-header .title-wrap p {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 6px;
+  letter-spacing: 0.02em;
+}
+
 .result-wipe {
   background: var(--wipe-bg);
   border: 1px solid var(--group-border);
@@ -2983,26 +3099,34 @@ body {
 
 /* ヒートマップ用コンパクトキーボード */
 .hm-keyboard {
-  padding: 8px 6px;
+  padding: 8px 4px;
   gap: 4px;
   margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .hm-keyboard .kb-row {
-  gap: 3px;
+  gap: 2px;
+  width: 100%;
+  justify-content: center;
 }
 
 .hm-key {
-  min-width: 28px;
-  height: 30px;
-  font-size: 0.72rem;
+  min-width: 0;
+  width: clamp(20px, calc((100% - 22px) / 11), 26px);
+  height: 28px;
+  font-size: 0.68rem;
   position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  padding: 2px;
+  padding: 2px 1px;
+  box-sizing: border-box;
+  flex-shrink: 1;
 }
 
 .hm-count {
@@ -3291,6 +3415,26 @@ body {
 .countdown-box.countdown-start .countdown-text {
   font-size: 2.3rem;
   background: linear-gradient(90deg, var(--accent), var(--success));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.timeup-overlay {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.countdown-box.countdown-timeup {
+  border-color: var(--warning);
+  padding: 18px 40px;
+  gap: 6px;
+  animation: none;
+}
+
+.countdown-box.countdown-timeup .countdown-text {
+  font-size: 2.55rem;
+  background: linear-gradient(90deg, var(--warning), var(--danger));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

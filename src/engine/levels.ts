@@ -152,7 +152,7 @@ export function getLevelScoringTargets(level: RegulationLevel): {
 }
 
 export function levelLabel(level: RegulationLevel): string {
-  return level === "custom" ? "カスタム" : `Lv${level}`;
+  return level === "custom" ? "カスタム" : `レベル${level}`;
 }
 
 export function isValidRegulationLevel(v: unknown): v is RegulationLevel {

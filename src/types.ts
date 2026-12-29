@@ -169,3 +169,18 @@ export interface TrainerSessionRecord {
   elapsedMs: number;
   missedCharCounts: Record<string, number>;
 }
+
+export interface TrainerSeasonRecord {
+  seasonNumber: number;
+  sessionCount: number;
+  kpmSum: number;
+  avgKpm: number;
+  missedTotals: Record<string, number>;
+}
+
+export interface TrainerSeasonStore {
+  seasonSize: number;
+  currentSeason: TrainerSeasonRecord;
+  /** 完了済みの過去シーズン（直近 5 シーズン分を保持） */
+  pastSeasons: TrainerSeasonRecord[];
+}

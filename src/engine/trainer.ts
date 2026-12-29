@@ -1,4 +1,73 @@
-import type { Difficulty, TrainerSessionRecord, WordSet } from "../types";
+import type {
+  Difficulty,
+  TrainerSeasonRecord,
+  TrainerSeasonStore,
+  TrainerSessionRecord,
+  WordSet,
+} from "../types";
+
+export const TRAINER_SEASON_SIZE = 20;
+export const TRAINER_MAX_PAST_SEASONS = 5;
+
+export function createEmptySeason(seasonNumber: number): TrainerSeasonRecord {
+  return {
+    seasonNumber,
+    sessionCount: 0,
+    kpmSum: 0,
+    avgKpm: 0,
+    missedTotals: {},
+  };
+}
+
+export function appendRecordToSeasonStore(
+  store: TrainerSeasonStore | null,
+  record: TrainerSessionRecord
+): TrainerSeasonStore {
+  const seasonSize = store?.seasonSize ?? TRAINER_SEASON_SIZE;
+  const pastSeasons = store ? store.pastSeasons.map((s) => ({ ...s, missedTotals: { ...s.missedTotals } })) : [];
+  const cur: TrainerSeasonRecord = store
+    ? { ...store.currentSeason, missedTotals: { ...store.currentSeason.missedTotals } }
+    : createEmptySeason(1);
+
+  cur.sessionCount += 1;
+  cur.kpmSum = (cur.kpmSum ?? 0) + record.kpm;
+  cur.avgKpm = Math.round(cur.kpmSum / cur.sessionCount);
+
+  for (const [rawKey, count] of Object.entries(record.missedCharCounts)) {
+    if (count <= 0) continue;
+    const k = rawKey.toLowerCase();
+    cur.missedTotals[k] = (cur.missedTotals[k] ?? 0) + count;
+  }
+
+  if (cur.sessionCount >= seasonSize) {
+    const nextPast = [...pastSeasons, cur].slice(-TRAINER_MAX_PAST_SEASONS);
+    return {
+      seasonSize,
+      currentSeason: createEmptySeason(cur.seasonNumber + 1),
+      pastSeasons: nextPast,
+    };
+  }
+
+  return {
+    seasonSize,
+    currentSeason: cur,
+    pastSeasons: pastSeasons.slice(-TRAINER_MAX_PAST_SEASONS),
+  };
+}
+
+export function buildSeasonStoreFromHistory(records: TrainerSessionRecord[]): TrainerSeasonStore {
+  let store: TrainerSeasonStore | null = null;
+  for (const r of records) {
+    store = appendRecordToSeasonStore(store, r);
+  }
+  return (
+    store ?? {
+      seasonSize: TRAINER_SEASON_SIZE,
+      currentSeason: createEmptySeason(1),
+      pastSeasons: [],
+    }
+  );
+}
 
 export interface KeyMeta {
   hand: "left" | "right";
@@ -79,6 +148,7 @@ export interface TrainerAnalysis {
   praises: string[];
   advices: string[];
   recommendation: TrainerRecommendation | null;
+  seasonStore?: TrainerSeasonStore | null;
 }
 
 export type PromptTopic = "daily" | "pc" | "business" | "food";
@@ -96,7 +166,14 @@ export function promptTopicLabel(topic: PromptTopic): string {
   }
 }
 
-export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerAnalysis {
+function formatKeyDisplay(key: string): string {
+  return key === "-" ? "ー（長音）" : key.toUpperCase();
+}
+
+export function analyzeTrainerHistory(
+  records: TrainerSessionRecord[],
+  seasonStore?: TrainerSeasonStore | null
+): TrainerAnalysis {
   const sessionCount = records.length;
   if (sessionCount === 0) {
     return {
@@ -118,6 +195,7 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
       praises: [],
       advices: [],
       recommendation: null,
+      seasonStore: seasonStore ?? null,
     };
   }
 
@@ -202,17 +280,120 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
       praises.push(`正確率 ${latest.accuracy}% ととても丁寧な入力ができています！ミスが少ないのは大きな強みです。`);
     }
 
-    // 過去によく間違えていたキーが最新回で 0 ミスになっていたら褒める
-    const prevMissed: Record<string, number> = {};
-    for (const r of prevRecords) {
-      for (const [k, c] of Object.entries(r.missedCharCounts)) {
-        prevMissed[k.toLowerCase()] = (prevMissed[k.toLowerCase()] ?? 0) + c;
+    // ── シーズン間の平均 KPM 成長を褒める ──
+    if (seasonStore && seasonStore.pastSeasons.length > 0 && seasonStore.currentSeason.sessionCount >= 3) {
+      const curSeason = seasonStore.currentSeason;
+      const prevSeason = seasonStore.pastSeasons[seasonStore.pastSeasons.length - 1];
+      const oldestSeason = seasonStore.pastSeasons[0];
+      if (prevSeason.avgKpm > 0 && curSeason.avgKpm - prevSeason.avgKpm >= 5) {
+        praises.push(
+          `最近の平均スピード（${curSeason.avgKpm} KPM）が、以前より +${curSeason.avgKpm - prevSeason.avgKpm} KPM 伸びています！着実に地力がついていますね！`
+        );
+      } else if (
+        oldestSeason.seasonNumber !== prevSeason.seasonNumber &&
+        oldestSeason.avgKpm > 0 &&
+        curSeason.avgKpm - oldestSeason.avgKpm >= 10
+      ) {
+        praises.push(
+          `以前と比べて平均スピードが +${curSeason.avgKpm - oldestSeason.avgKpm} KPM（${oldestSeason.avgKpm} → ${curSeason.avgKpm} KPM）アップしています！継続の成果ですね！`
+        );
       }
     }
-    const prevWorst = Object.entries(prevMissed).sort((a, b) => b[1] - a[1])[0];
-    if (prevWorst && prevWorst[1] >= 3 && !(latest.missedCharCounts[prevWorst[0]] > 0)) {
-      const displayKey = prevWorst[0] === "-" ? "ー（長音）" : prevWorst[0].toUpperCase();
-      praises.push(`これまで苦手だった「${displayKey}」キーを最新回ではノーミスでクリアできました！`);
+
+    // ── 苦手キーのタイプミス減少を褒める ──
+    let praisedMissReduction = false;
+
+    // 1) 過去シーズン（直近優先、なければ過去最大5シーズン） vs 今シーズン比較
+    if (seasonStore && seasonStore.pastSeasons.length > 0 && seasonStore.currentSeason.sessionCount >= 3) {
+      const curSeason = seasonStore.currentSeason;
+      // 新しい過去シーズンから順に確認
+      for (let idx = seasonStore.pastSeasons.length - 1; idx >= 0; idx--) {
+        const refSeason = seasonStore.pastSeasons[idx];
+        if (refSeason.sessionCount <= 0) continue;
+        let bestImproved: { key: string; prevRate: number; curRate: number; curMiss: number; drop: number } | null = null;
+        for (const [k, prevMiss] of Object.entries(refSeason.missedTotals)) {
+          if (prevMiss < 3) continue;
+          const prevRate = prevMiss / refSeason.sessionCount;
+          const curMiss = curSeason.missedTotals[k] ?? 0;
+          const curRate = curMiss / curSeason.sessionCount;
+          const drop = prevRate - curRate;
+          const reducedEnough = curMiss === 0 ? curSeason.sessionCount >= 5 : curRate <= prevRate * 0.55 && drop >= 0.12;
+          if (reducedEnough && (!bestImproved || drop > bestImproved.drop)) {
+            bestImproved = { key: k, prevRate, curRate, curMiss, drop };
+          }
+        }
+        if (bestImproved) {
+          const displayKey = formatKeyDisplay(bestImproved.key);
+          if (bestImproved.curMiss === 0) {
+            praises.push(
+              `以前苦手だった「${displayKey}」キーが、ここ最近はノーミスで打てています！しっかり克服できていますね！`
+            );
+          } else {
+            praises.push(
+              `以前ミスが多かった「${displayKey}」キーのミスが大きく減っています（1回あたり ${bestImproved.prevRate.toFixed(2)} → ${bestImproved.curRate.toFixed(2)}回）！着実に上達しています！`
+            );
+          }
+          praisedMissReduction = true;
+          break;
+        }
+      }
+    }
+
+    // 2) 直近5回 vs その前の練習でのタイプミス減少比較（シーズン1の途中でも効く）
+    if (!praisedMissReduction && records.length >= 6) {
+      const recentWindow = records.slice(-5);
+      const earlierWindow = records.slice(Math.max(0, records.length - 15), -5);
+      if (earlierWindow.length >= 1) {
+        const earlierMissed: Record<string, number> = {};
+        const recentMissed: Record<string, number> = {};
+        for (const r of earlierWindow) {
+          for (const [k, c] of Object.entries(r.missedCharCounts)) {
+            earlierMissed[k.toLowerCase()] = (earlierMissed[k.toLowerCase()] ?? 0) + c;
+          }
+        }
+        for (const r of recentWindow) {
+          for (const [k, c] of Object.entries(r.missedCharCounts)) {
+            recentMissed[k.toLowerCase()] = (recentMissed[k.toLowerCase()] ?? 0) + c;
+          }
+        }
+        let bestImproved: { key: string; drop: number; recentCount: number } | null = null;
+        for (const [k, prevCount] of Object.entries(earlierMissed)) {
+          if (prevCount < 3) continue;
+          const prevRate = prevCount / earlierWindow.length;
+          const recCount = recentMissed[k] ?? 0;
+          const recRate = recCount / recentWindow.length;
+          const drop = prevRate - recRate;
+          if ((recCount === 0 || recRate <= prevRate * 0.5) && drop >= 0.15) {
+            if (!bestImproved || drop > bestImproved.drop) {
+              bestImproved = { key: k, drop, recentCount: recCount };
+            }
+          }
+        }
+        if (bestImproved) {
+          const displayKey = formatKeyDisplay(bestImproved.key);
+          if (bestImproved.recentCount === 0) {
+            praises.push(`以前ミスが多かった「${displayKey}」キーを、直近5回の練習ではノーミスで打てています！指がしっかり覚えてきましたね。`);
+          } else {
+            praises.push(`ミスしやすかった「${displayKey}」キーのタイプミスが直近で減ってきています！丁寧な入力の成果が出ていますね。`);
+          }
+          praisedMissReduction = true;
+        }
+      }
+    }
+
+    // 3) フォールバック：過去によく間違えていたキーが最新回で 0 ミスになっていたら褒める
+    if (!praisedMissReduction) {
+      const prevMissed: Record<string, number> = {};
+      for (const r of prevRecords) {
+        for (const [k, c] of Object.entries(r.missedCharCounts)) {
+          prevMissed[k.toLowerCase()] = (prevMissed[k.toLowerCase()] ?? 0) + c;
+        }
+      }
+      const prevWorst = Object.entries(prevMissed).sort((a, b) => b[1] - a[1])[0];
+      if (prevWorst && prevWorst[1] >= 3 && !(latest.missedCharCounts[prevWorst[0]] > 0)) {
+        const displayKey = formatKeyDisplay(prevWorst[0]);
+        praises.push(`これまで苦手だった「${displayKey}」キーを最新回ではノーミスでクリアできました！`);
+      }
     }
   } else {
     if (latest.accuracy >= 95) {
@@ -381,6 +562,7 @@ export function analyzeTrainerHistory(records: TrainerSessionRecord[]): TrainerA
     praises: praises.slice(0, 3),
     advices: advices.slice(0, 3),
     recommendation,
+    seasonStore: seasonStore ?? null,
   };
 }
 
