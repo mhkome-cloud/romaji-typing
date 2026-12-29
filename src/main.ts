@@ -18,7 +18,9 @@ import { Live2DAvatar as FemaleAvatar } from "./engine/live2dAvatar";
 import { Live2DAvatar as MaleAvatar } from "./engine/live2dAvatar2";
 import {
   analyzeTrainerHistory,
+  appendRecordToSeasonStore,
   buildAiTrainingPrompt,
+  buildSeasonStoreFromHistory,
   promptTopicLabel,
   type PromptTopic,
 } from "./engine/trainer";
@@ -46,6 +48,7 @@ import type {
   RegulationLevel,
   RegulationLevelNumber,
   ThemeId,
+  TrainerSeasonStore,
   TrainerSessionRecord,
   WordSet,
 } from "./types";
@@ -118,6 +121,7 @@ function isAiueoMode(diff: Difficulty): boolean {
 const HIGHSCORE_KEY = "romaji_typing_highscores_v1";
 const SETTINGS_KEY = "romaji_typing_settings_v1";
 const TRAINER_HISTORY_KEY = "romaji_typing_trainer_history_v1";
+const TRAINER_SEASONS_KEY = "romaji_typing_trainer_seasons_v1";
 
 type Screen = "title" | "course" | "settings" | "editor" | "trainer" | "play" | "result";
 
@@ -209,6 +213,9 @@ let countdownStep: "3" | "2" | "1" | "スタート！" | null = null;
 let countdownTimer: number | null = null;
 let waitingForFJ = false;
 const heldFJKeys = new Set<"f" | "j">();
+let timeUpActive = false;
+let timeUpFrozenStats: GameStats | null = null;
+let timeUpFrozenElapsedMs = 0;
 let stats: GameStats = createEmptyStats();
 
 // デモ再生モード用
@@ -488,21 +495,211 @@ function loadTrainerHistory(): TrainerSessionRecord[] {
   return [];
 }
 
-function appendTrainerRecord(record: TrainerSessionRecord) {
-  const list = [...loadTrainerHistory(), record].slice(-100);
+function loadTrainerSeasons(fallbackHistory?: TrainerSessionRecord[]): TrainerSeasonStore {
   try {
-    localStorage.setItem(TRAINER_HISTORY_KEY, JSON.stringify(list));
+    const saved = localStorage.getItem(TRAINER_SEASONS_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved) as Partial<TrainerSeasonStore>;
+      if (
+        parsed &&
+        parsed.currentSeason &&
+        typeof parsed.currentSeason.avgKpm === "number" &&
+        Array.isArray(parsed.pastSeasons) &&
+        typeof parsed.seasonSize === "number"
+      ) {
+        return parsed as TrainerSeasonStore;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  const history = fallbackHistory ?? loadTrainerHistory();
+  const built = buildSeasonStoreFromHistory(history);
+  if (history.length > 0) {
+    saveTrainerSeasons(built);
+  }
+  return built;
+}
+
+function saveTrainerSeasons(store: TrainerSeasonStore) {
+  try {
+    localStorage.setItem(TRAINER_SEASONS_KEY, JSON.stringify(store));
   } catch {
     // ignore
   }
 }
 
-function clearTrainerHistory() {
+function appendTrainerRecord(record: TrainerSessionRecord) {
+  const history = loadTrainerHistory();
+  const list = [...history, record].slice(-100);
   try {
-    localStorage.removeItem(TRAINER_HISTORY_KEY);
+    localStorage.setItem(TRAINER_HISTORY_KEY, JSON.stringify(list));
   } catch {
     // ignore
   }
+  const currentSeasons = loadTrainerSeasons(history);
+  const nextSeasons = appendRecordToSeasonStore(currentSeasons, record);
+  saveTrainerSeasons(nextSeasons);
+}
+
+function clearTrainerHistory() {
+  try {
+    localStorage.removeItem(TRAINER_HISTORY_KEY);
+    localStorage.removeItem(TRAINER_SEASONS_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+function injectDummyTrainerSeasonData() {
+  const now = Date.now();
+  const dayMs = 24 * 60 * 60 * 1000;
+  const randInt = (min: number, max: number) =>
+    Math.floor(Math.random() * (max - min + 1)) + min;
+
+  const keyPool = shuffle([
+    "a", "s", "d", "f", "g", "h", "j", "k", "l",
+    "q", "w", "e", "r", "t", "y", "u", "i", "o", "p",
+    "z", "x", "c", "v", "b", "n", "m", "-", ",", ".", "1", "0",
+  ]);
+
+  // 前シーズンで特によく間違えていて、今シーズンで大幅に改善するキー（1〜2個）
+  const improvedKeys = keyPool.slice(0, randInt(1, 2));
+  // シーズンをまたいで増減しつつ今もやや苦手なキー（2〜3個）
+  const ongoingWeakKeys = keyPool.slice(2, 2 + randInt(2, 3));
+  // ランダムに出現・増減するキー（5〜8個）
+  const occasionalKeys = keyPool.slice(5, 5 + randInt(5, 8));
+
+  const pastSeasons: TrainerSeasonStore["pastSeasons"] = [];
+  let kpmCursor = randInt(68, 92);
+
+  for (let s = 1; s <= 5; s++) {
+    if (s > 1) {
+      kpmCursor += randInt(2, 11);
+    }
+    const missedTotals: Record<string, number> = {};
+
+    // 大幅改善予定キー：過去シーズンでは多め（特に前シーズン5ではしっかり多め）
+    for (const k of improvedKeys) {
+      missedTotals[k] = s === 5 ? randInt(6, 11) : randInt(4, 10);
+    }
+    // 継続キー：シーズンごとに増えたり減ったり
+    for (const k of ongoingWeakKeys) {
+      const cnt = randInt(1, 7);
+      if (cnt > 0) missedTotals[k] = cnt;
+    }
+    // ランダム出現キー：毎回バラバラに増減
+    for (const k of occasionalKeys) {
+      if (Math.random() < 0.65) {
+        missedTotals[k] = randInt(1, 4);
+      }
+    }
+
+    pastSeasons.push({
+      seasonNumber: s,
+      sessionCount: 20,
+      kpmSum: kpmCursor * 20,
+      avgKpm: kpmCursor,
+      missedTotals,
+    });
+  }
+
+  // 今シーズン（進行中 6〜12 回）：平均KPMアップ＆前シーズンの苦手キーが大幅改善
+  const curSessions = randInt(6, 12);
+  const curAvgKpm = kpmCursor + randInt(6, 15);
+  const curMissedTotals: Record<string, number> = {};
+
+  for (let i = 0; i < improvedKeys.length; i++) {
+    const k = improvedKeys[i];
+    // 1つ目は確実に0回（ノーミス克服）か1回（大幅減）に
+    const cnt = i === 0 ? (Math.random() < 0.65 ? 0 : 1) : randInt(0, 1);
+    if (cnt > 0) curMissedTotals[k] = cnt;
+  }
+  for (const k of ongoingWeakKeys) {
+    curMissedTotals[k] = randInt(3, 6);
+  }
+  for (const k of occasionalKeys) {
+    if (Math.random() < 0.5) {
+      curMissedTotals[k] = randInt(1, 2);
+    }
+  }
+  // 1回ミス表示確認用にランダムで1キーだけ1回を入れておく
+  const singleKey = occasionalKeys[occasionalKeys.length - 1];
+  if (singleKey && !curMissedTotals[singleKey]) {
+    curMissedTotals[singleKey] = 1;
+  }
+
+  const dummySeasons: TrainerSeasonStore = {
+    seasonSize: 20,
+    pastSeasons,
+    currentSeason: {
+      seasonNumber: 6,
+      sessionCount: curSessions,
+      kpmSum: curAvgKpm * curSessions,
+      avgKpm: curAvgKpm,
+      missedTotals: curMissedTotals,
+    },
+  };
+
+  // 直近12回分の標準履歴もランダムに増減させながら生成
+  const dummyHistory: TrainerSessionRecord[] = [];
+  const totalRecent = 12;
+  const prevTailCount = Math.max(2, totalRecent - curSessions);
+
+  for (let i = 0; i < totalRecent; i++) {
+    const isPrevTail = i < prevTailCount;
+    const progress = i / (totalRecent - 1);
+    const baseKpm = isPrevTail ? kpmCursor : curAvgKpm;
+    const kpm = Math.max(40, Math.round(baseKpm + randInt(-6, 7) + (progress - 0.5) * 8));
+    const accuracy = Math.min(100, Math.max(85, Math.round(91 + progress * 7 + randInt(-2, 2))));
+    const score = Math.min(100, Math.max(65, Math.round(74 + progress * 20 + randInt(-4, 4))));
+
+    const missed: Record<string, number> = {};
+    if (isPrevTail) {
+      // 前半（前シーズン末尾側）では改善予定キーをよく間違える
+      for (const k of improvedKeys) {
+        if (Math.random() < 0.85) missed[k] = (missed[k] ?? 0) + randInt(1, 2);
+      }
+    }
+    // 継続苦手キーやランダムキーを散らす
+    for (const k of ongoingWeakKeys) {
+      if (Math.random() < 0.45) missed[k] = (missed[k] ?? 0) + 1;
+    }
+    for (const k of occasionalKeys) {
+      if (Math.random() < 0.14) missed[k] = (missed[k] ?? 0) + 1;
+    }
+
+    const ts = now - (totalRecent - i) * dayMs;
+    const d = new Date(ts);
+    const dateLabel = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const missKeys = Object.values(missed).reduce((s, n) => s + n, 0);
+    dummyHistory.push({
+      id: `dummy-${ts}-${i}`,
+      timestamp: ts,
+      dateLabel,
+      modeLabel: "短い文（レベル5）",
+      difficulty: "normal",
+      level: 5,
+      convertMode: "space",
+      score,
+      kpm,
+      accuracy,
+      totalKeys: randInt(140, 210),
+      missKeys,
+      convertMisses: Math.random() < 0.2 ? 1 : 0,
+      enterMisses: 0,
+      phrasesCompleted: 10,
+      elapsedMs: randInt(75000, 105000),
+      missedCharCounts: missed,
+    });
+  }
+
+  try {
+    localStorage.setItem(TRAINER_HISTORY_KEY, JSON.stringify(dummyHistory));
+  } catch {
+    // ignore
+  }
+  saveTrainerSeasons(dummySeasons);
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -679,6 +876,31 @@ function markRabCleared(lessonNumber: number) {
   }
 }
 
+function resetTimeUpState() {
+  timeUpActive = false;
+  timeUpFrozenStats = null;
+  timeUpFrozenElapsedMs = 0;
+}
+
+function triggerTimeUp() {
+  if (timeUpActive || screen !== "play" || demoActive) return;
+  const limitMs = getActiveTimeLimitMs();
+  timeUpActive = true;
+  timeUpFrozenElapsedMs = limitMs;
+  timeUpFrozenStats = {
+    ...stats,
+    elapsedMs: limitMs,
+    missedCharCounts: { ...stats.missedCharCounts },
+  };
+  elapsedMs = limitMs;
+  if (timerId !== null) {
+    window.clearInterval(timerId);
+    timerId = null;
+  }
+  sound.countdownStart();
+  render();
+}
+
 function stopCountdown() {
   if (countdownTimer !== null) {
     window.clearTimeout(countdownTimer);
@@ -687,6 +909,7 @@ function stopCountdown() {
   countdownStep = null;
   waitingForFJ = false;
   heldFJKeys.clear();
+  resetTimeUpState();
 }
 
 function shouldWaitForFJStart(): boolean {
@@ -776,6 +999,16 @@ function buildFJStartOverlayHtml(): string {
 }
 
 function buildCountdownOverlayHtml(): string {
+  if (timeUpActive) {
+    return `
+      <div class="countdown-overlay timeup-overlay" aria-live="polite">
+        <div class="countdown-box countdown-timeup">
+          <div class="countdown-text">タイムアップ！</div>
+          <div class="countdown-sub">表示中の文字を最後まで入力すると結果へ進みます</div>
+        </div>
+      </div>
+    `;
+  }
   if (!countdownStep) return "";
   const isStart = countdownStep === "スタート！";
   return `
@@ -945,7 +1178,7 @@ function startCalibration() {
     if (screen === "play" && startTime > 0) {
       elapsedMs = performance.now() - startTime;
       if (elapsedMs >= getActiveTimeLimitMs()) {
-        finishGame();
+        triggerTimeUp();
         return;
       }
       checkHalfwayAvatarReaction();
@@ -1002,7 +1235,7 @@ function startGame(overrideDiff?: Difficulty) {
     if (screen === "play" && startTime > 0) {
       elapsedMs = performance.now() - startTime;
       if (isTimedMode() && elapsedMs >= getActiveTimeLimitMs()) {
-        finishGame();
+        triggerTimeUp();
         return;
       }
       if (isTimedMode()) {
@@ -1087,6 +1320,13 @@ function setupCurrentPhrase() {
 }
 
 function advancePhrase() {
+  if (timeUpActive) {
+    sound.phraseClear();
+    avatarOnWordComplete();
+    finishGame();
+    return;
+  }
+
   stats.phrasesCompleted += 1;
   phraseIdx += 1;
   sound.phraseClear();
@@ -1110,13 +1350,24 @@ function advancePhrase() {
 }
 
 function finishGame() {
+  const frozenStats = timeUpFrozenStats;
+  const frozenElapsedMs = timeUpFrozenElapsedMs;
   stopCountdown();
   if (timerId !== null) {
     window.clearInterval(timerId);
     timerId = null;
   }
-  stats.elapsedMs = startTime > 0 ? performance.now() - startTime : 0;
-  elapsedMs = stats.elapsedMs;
+  if (frozenStats) {
+    stats = {
+      ...frozenStats,
+      elapsedMs: frozenElapsedMs,
+      missedCharCounts: { ...frozenStats.missedCharCounts },
+    };
+    elapsedMs = frozenElapsedMs;
+  } else {
+    stats.elapsedMs = startTime > 0 ? performance.now() - startTime : 0;
+    elapsedMs = stats.elapsedMs;
+  }
   screen = "result";
 
   if (calibrationActive) {
@@ -1223,11 +1474,12 @@ function getScoringTargets(): { targetKpm: number; minAccuracy: number } {
 }
 
 function computeMetrics() {
-  const minutes = Math.max(stats.elapsedMs / 60000, 1 / 60);
-  const kpm = Math.round(stats.correctKeys / minutes);
+  const srcStats = timeUpFrozenStats ?? stats;
+  const minutes = Math.max(srcStats.elapsedMs / 60000, 1 / 60);
+  const kpm = Math.round(srcStats.correctKeys / minutes);
   const accuracy =
-    stats.totalKeys > 0
-      ? Math.round((stats.correctKeys / stats.totalKeys) * 1000) / 10
+    srcStats.totalKeys > 0
+      ? Math.round((srcStats.correctKeys / srcStats.totalKeys) * 1000) / 10
       : 100;
   const { targetKpm, minAccuracy } = getScoringTargets();
   const { accuracyScore, speedScore, score } = computeLevelScore(
@@ -1237,10 +1489,10 @@ function computeMetrics() {
     minAccuracy
   );
   const isNoMiss =
-    stats.totalKeys > 0 &&
-    stats.missKeys === 0 &&
-    stats.convertMisses === 0 &&
-    stats.enterMisses === 0;
+    srcStats.totalKeys > 0 &&
+    srcStats.missKeys === 0 &&
+    srcStats.convertMisses === 0 &&
+    srcStats.enterMisses === 0;
   const isPerfect = score === 100;
   return {
     kpm,
@@ -2573,7 +2825,7 @@ function handleKeyDown(e: KeyboardEvent) {
     if (countdownStep === "スタート！") {
       stopCountdown();
     }
-    if (isEndlessMode()) {
+    if (timeUpActive || isEndlessMode()) {
       finishGame();
       return;
     }
@@ -2649,6 +2901,10 @@ function handleKeyDown(e: KeyboardEvent) {
       stats.correctKeys += 1;
       sound.keyTap();
       avatarOnKeyHit();
+      if (timeUpActive) {
+        finishGame();
+        return;
+      }
       homeIdx += 1;
       stats.phrasesCompleted = homeIdx;
       if (isTimedMode()) {
@@ -4267,8 +4523,15 @@ function renderEditor() {
           <p>保存先: ${escapeHtml(wordsetsDirPath || "実行ファイル配下の wordsets フォルダ")}</p>
         </div>
         <div class="editor-top-actions">
-          <button class="secondary-btn" id="editor-new-btn">＋ 新規セット</button>
-          <button class="secondary-btn" id="editor-back-btn">${launchedAsEditor ? "本編へ" : "戻る"}</button>
+          <button
+            class="secondary-btn tooltip-below"
+            id="editor-new-btn"
+            data-tooltip="入力欄をクリアして新しい単語セットを作成します。.csv / .txt / .json のドラッグ＆ドロップでも追加できます"
+          >＋ 新規セット</button>
+          <button
+            class="secondary-btn"
+            id="editor-back-btn"
+          >${launchedAsEditor ? "本編へ" : "戻る"}</button>
         </div>
       </div>
 
@@ -4281,7 +4544,11 @@ function renderEditor() {
                 ? externalWordSets
                     .map(
                       (s) => `
-                  <button class="editor-set-item ${editorSelectedName === s.name ? "active" : ""}" data-edit-set="${escapeHtml(s.name)}">
+                  <button
+                    class="editor-set-item ${editorSelectedName === s.name ? "active" : ""}"
+                    data-edit-set="${escapeHtml(s.name)}"
+                    title="クリックして「${escapeHtml(s.name)}」を読み込みます"
+                  >
                     <span>${escapeHtml(s.name)}</span>
                     <small>${s.phrases.length}問</small>
                   </button>`
@@ -4317,7 +4584,11 @@ function renderEditor() {
               class="editor-input"
               placeholder="表示（例：クリック）"
             />
-            <button class="secondary-btn editor-add-btn" id="editor-add-btn">追加</button>
+            <button
+              class="secondary-btn editor-add-btn tooltip-right"
+              id="editor-add-btn"
+              data-tooltip="入力したよみがなと表示を一覧に追加します"
+            >追加</button>
           </div>
 
           <div class="editor-entries-list">
@@ -4331,7 +4602,7 @@ function renderEditor() {
                     <span class="editor-entry-kana">${escapeHtml(e.kana)}</span>
                     <span class="editor-entry-arrow">→</span>
                     <span class="editor-entry-disp">${escapeHtml(e.display)}</span>
-                    <button class="editor-del-row-btn" data-del-entry="${idx}" title="削除">×</button>
+                    <button class="editor-del-row-btn" data-del-entry="${idx}" title="この単語を一覧から削除します">×</button>
                   </div>`
                     )
                     .join("")
@@ -4342,10 +4613,18 @@ function renderEditor() {
           ${editorStatus ? `<div class="editor-status">${escapeHtml(editorStatus)}</div>` : ""}
 
           <div class="editor-footer-actions">
-            <button class="primary-btn" id="editor-save-btn">wordsets に保存（${editorEntries.length}問）</button>
+            <button
+              class="primary-btn"
+              id="editor-save-btn"
+              data-tooltip="現在の単語セットを保存し、単語モードで使えるようにします"
+            >wordsets に保存（${editorEntries.length}問）</button>
             ${
               editorSelectedName
-                ? `<button class="secondary-btn exit-btn" id="editor-delete-set-btn">削除</button>`
+                ? `<button
+              class="secondary-btn exit-btn tooltip-right"
+              id="editor-delete-set-btn"
+              data-tooltip="選択中の単語セットを wordsets フォルダから削除します"
+            >削除</button>`
                 : ""
             }
           </div>
@@ -4593,13 +4872,17 @@ function renderHomePlay() {
       ${renderKeyboard(current ? [current] : [])}
 
       <div class="play-footer">
-        <span>ミス: ${stats.missKeys} 回</span>
-        <button class="secondary-btn" id="quit-btn">Esc でタイトルへ</button>
+        <span>ミス: ${(timeUpFrozenStats ?? stats).missKeys} 回</span>
+        <button class="secondary-btn" id="quit-btn">${timeUpActive ? "Esc でリザルトへ" : "Esc でタイトルへ"}</button>
       </div>
     </div>
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    if (timeUpActive) {
+      finishGame();
+      return;
+    }
     stopCountdown();
     if (timerId !== null) {
       window.clearInterval(timerId);
@@ -4615,26 +4898,24 @@ function buildPlayOptionBadgesHtml(): string {
     return `<span class="badge badge-opt">${escapeHtml(getActiveDemoSpeedTitle())}</span>`;
   }
   if (!calibrationActive && !activeRabLesson && isHomeMode(settings.difficulty)) return "";
-  const items: string[] = [];
+  const badges: string[] = [];
   if (calibrationActive) {
-    items.push("1分間計測");
+    badges.push(`<span class="badge badge-opt badge-level">1分間計測</span>`);
   } else if (usesUserSettings()) {
-    items.push(levelLabel(settings.level));
+    badges.push(`<span class="badge badge-opt badge-level">${escapeHtml(levelLabel(settings.level))}</span>`);
   }
   const activeConvert = getActiveConvertMode();
   if (activeConvert !== "none") {
-    items.push(modeLabel(activeConvert));
+    badges.push(`<span class="badge badge-opt">${escapeHtml(modeLabel(activeConvert))}</span>`);
     const activeSkip = getActiveMaxConvertSkip();
     if (activeSkip < 99) {
-      items.push(`文節飛ばし:${maxConvertSkipLabel(activeSkip as GameSettings["maxConvertSkip"])}`);
+      badges.push(`<span class="badge badge-opt">${escapeHtml(`文節:${maxConvertSkipLabel(activeSkip as GameSettings["maxConvertSkip"])}`)}</span>`);
     }
   }
   if (isBackspaceRequired()) {
-    items.push(`ミス時BS:${backspaceModeLabel(getActiveBackspaceMode())}`);
+    badges.push(`<span class="badge badge-opt">${escapeHtml(`BS:${backspaceModeLabel(getActiveBackspaceMode())}`)}</span>`);
   }
-  return items
-    .map((label) => `<span class="badge badge-opt">${escapeHtml(label)}</span>`)
-    .join("");
+  return badges.join("");
 }
 
 function renderPlay() {
@@ -4748,22 +5029,28 @@ function renderPlay() {
         <span>${
           demoActive
             ? `デモ再生中：マウス操作 または いずれかのキーで${demoReturnScreen === "settings" ? "設定" : "タイトル"}へ戻ります`
-            : `変換回数: ${stats.convertCount} 回 / 変換・確定ミス: ${stats.convertMisses + stats.enterMisses} 回 / 通常ミス: ${stats.missKeys} 回`
+            : `変換回数: ${(timeUpFrozenStats ?? stats).convertCount} 回 / 変換・確定ミス: ${(timeUpFrozenStats ?? stats).convertMisses + (timeUpFrozenStats ?? stats).enterMisses} 回 / 通常ミス: ${(timeUpFrozenStats ?? stats).missKeys} 回`
         }</span>
         <button class="secondary-btn" id="quit-btn">${
           demoActive
             ? demoReturnScreen === "settings"
               ? "設定へ戻る"
               : "タイトルへ戻る"
-            : isEndlessMode()
-              ? "Esc で結果を見る"
-              : "Esc でタイトルへ"
+            : timeUpActive
+              ? "Esc でリザルトへ"
+              : isEndlessMode()
+                ? "Esc で結果を見る"
+                : "Esc でタイトルへ"
         }</button>
       </div>
     </div>
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    if (timeUpActive) {
+      finishGame();
+      return;
+    }
     stopCountdown();
     if (demoActive) {
       stopDemoAndReturnToTitle();
@@ -4827,7 +5114,7 @@ function renderResult() {
           <div class="score-dial-box calibration-level-box">
             <div class="calibration-level-label">おすすめ開始レベル</div>
             <div class="score-big-row">
-              <span class="score-big-num rainbow-score">Lv${calibrationRecommendedLevel}</span>
+              <span class="score-big-num rainbow-score">レベル${calibrationRecommendedLevel}</span>
             </div>
             <div class="calibration-level-sub">${escapeHtml(recReg.summary)}</div>
           </div>
@@ -4856,7 +5143,7 @@ function renderResult() {
         </div>
 
         <div class="result-stepup-note achieved">
-          <span class="stepup-rainbow-text">✨ おすすめ設定 Lv${calibrationRecommendedLevel}：${escapeHtml(recRuleSummary)}</span>
+          <span class="stepup-rainbow-text">✨ おすすめ設定 レベル${calibrationRecommendedLevel}：${escapeHtml(recRuleSummary)}</span>
         </div>
 
         <div class="result-sub-grid">
@@ -4887,8 +5174,8 @@ function renderResult() {
         </div>
 
         <div class="result-actions">
-          <button class="primary-btn" id="cal-apply-start-btn">Lv${calibrationRecommendedLevel} で練習を始める</button>
-          <button class="secondary-btn" id="cal-apply-title-btn">Lv${calibrationRecommendedLevel} に設定してタイトルへ</button>
+          <button class="primary-btn" id="cal-apply-start-btn">レベル${calibrationRecommendedLevel} で練習を始める</button>
+          <button class="secondary-btn" id="cal-apply-title-btn">レベル${calibrationRecommendedLevel} に設定してタイトルへ</button>
           <button class="secondary-btn" id="cal-retry-btn">もう一度計測する</button>
           ${
             settings.personalTrainerEnabled
@@ -5038,9 +5325,9 @@ function renderResult() {
       return "✨ カスタムを85点以上でクリア！すばらしい実力です！";
     }
     if (settings.level >= 12) {
-      return "✨ 最高レベル Lv12 を85点以上でクリア！達人級のタイピングです！";
+      return "✨ 最高レベル レベル12 を85点以上でクリア！達人級のタイピングです！";
     }
-    return `✨ 85点以上クリア！ 3回連続で85点以上達成なら Lv${settings.level + 1} に挑戦しましょう`;
+    return `✨ 85点以上クリア！ 3回連続で85点以上達成なら レベル${settings.level + 1} に挑戦しましょう`;
   })();
 
   app.innerHTML = `
@@ -5173,14 +5460,15 @@ function renderTrainerHeatmap(missedTotals: Record<string, number>): string {
   const renderKey = (ch: string) => {
     const count = missedTotals[ch] ?? 0;
     const ratio = count > 0 ? count / maxCount : 0;
-    const heatClass =
-      count === 0
-        ? ""
-        : ratio >= 0.65
-          ? "heat-high"
-          : ratio >= 0.3
-            ? "heat-mid"
-            : "heat-low";
+    let heatClass = "";
+    if (count === 1) {
+      // 1回目のミスでは「要注意」にせず「少し」に抑える
+      heatClass = "heat-low";
+    } else if (count === 2) {
+      heatClass = ratio >= 0.3 ? "heat-mid" : "heat-low";
+    } else if (count >= 3) {
+      heatClass = ratio >= 0.65 ? "heat-high" : ratio >= 0.3 ? "heat-mid" : "heat-low";
+    }
     const label = ch === "-" ? "ー" : ch.toUpperCase();
     return `<span class="kb-key hm-key ${heatClass}" title="${escapeHtml(label)}: ミス ${count} 回">
       <span>${escapeHtml(label)}</span>
@@ -5203,7 +5491,8 @@ function renderTrainer() {
   destroyTrainerAvatars();
   const prevScrollTop = app.querySelector<HTMLElement>(".trainer-card")?.scrollTop ?? 0;
   const history = loadTrainerHistory();
-  const analysis = analyzeTrainerHistory(history);
+  const seasonStore = loadTrainerSeasons(history);
+  const analysis = analyzeTrainerHistory(history, seasonStore);
   const promptText = buildAiTrainingPrompt(analysis, trainerPromptCount, trainerPromptTopic);
 
   if (analysis.sessionCount === 0) {
@@ -5214,7 +5503,14 @@ function renderTrainer() {
             <h1>パーソナルトレーナー</h1>
             <p>まだ練習記録がありません</p>
           </div>
-          <button class="secondary-btn" id="trainer-back-btn">戻る</button>
+          <div class="trainer-header-actions">
+            ${
+              IS_DEV_BUILD
+                ? `<button class="secondary-btn" id="trainer-dummy-btn" data-tooltip="過去5シーズン＋今シーズンの確認用ダミーデータを投入します">ダミーデータ</button>`
+                : ""
+            }
+            <button class="secondary-btn" id="trainer-back-btn">戻る</button>
+          </div>
         </div>
 
         <div class="sub-panel trainer-panel trainer-recommend-panel calibration-cta-panel">
@@ -5238,6 +5534,10 @@ function renderTrainer() {
     app.querySelector("#trainer-start-calibration-btn")?.addEventListener("click", () => {
       startCalibration();
     });
+    app.querySelector("#trainer-dummy-btn")?.addEventListener("click", () => {
+      injectDummyTrainerSeasonData();
+      render();
+    });
     app.querySelector("#trainer-back-btn")?.addEventListener("click", () => {
       screen = trainerReturnScreen;
       render();
@@ -5255,9 +5555,13 @@ function renderTrainer() {
       <div class="header trainer-header">
         <div class="title-wrap">
           <h1>パーソナルトレーナー</h1>
-          <p>累計 ${analysis.sessionCount} 回（${analysis.totalKeys.toLocaleString()} キー）の練習データをもとに分析しています</p>
         </div>
         <div class="trainer-header-actions">
+          ${
+            IS_DEV_BUILD
+              ? `<button class="secondary-btn" id="trainer-dummy-btn" data-tooltip="過去5シーズン＋今シーズンの確認用ダミーデータを投入します">ダミーデータ</button>`
+              : ""
+          }
           <button class="secondary-btn" id="trainer-editor-btn">お題エディタ</button>
           <button class="secondary-btn" id="trainer-back-btn">${trainerReturnScreen === "result" ? "結果へ戻る" : "タイトルへ戻る"}</button>
         </div>
@@ -5412,6 +5716,11 @@ function renderTrainer() {
   }
 
   mountTrainerPanelAvatars();
+
+  app.querySelector("#trainer-dummy-btn")?.addEventListener("click", () => {
+    injectDummyTrainerSeasonData();
+    render();
+  });
 
   app.querySelector("#trainer-back-btn")?.addEventListener("click", () => {
     screen = trainerReturnScreen;
@@ -5576,28 +5885,10 @@ async function handleEditorDroppedFiles(paths: string[]) {
     return;
   }
 
-  if (validFiles.length === 1) {
-    const f = validFiles[0];
-    const parsed = parseExternalWordSetFile(f);
-    if (parsed.length === 0) {
-      editorStatus = `「${f.name}」から有効な単語を読み込めませんでした。`;
-      render();
-      return;
-    }
-    editorSelectedName = "";
-    editorSetName = f.name;
-    editorEntries = parsed.map((p) => ({
-      kana: p.chunks.map((c) => c.kana).join(""),
-      display: p.chunks.map((c) => c.display).join(""),
-    }));
-    editorStatus = `「${f.name}」を読み込みました（${editorEntries.length}問）。確認して保存を押してください。`;
-    render();
-    return;
-  }
-
-  // 複数ファイルの場合はまとめて wordsets へ保存
+  // 1件・複数件ともドロップした瞬間に即座に wordsets へ保存・追加する
   let savedCount = 0;
   let lastSaved = "";
+  let lastEntryCount = 0;
   for (const f of validFiles) {
     const parsed = parseExternalWordSetFile(f);
     if (parsed.length === 0) continue;
@@ -5612,6 +5903,7 @@ async function handleEditorDroppedFiles(paths: string[]) {
       await invoke<string>("save_external_wordset", { name: f.name, content: csv });
       savedCount += 1;
       lastSaved = f.name;
+      lastEntryCount = parsed.length;
     } catch {
       // ignore individual error
     }
@@ -5619,7 +5911,10 @@ async function handleEditorDroppedFiles(paths: string[]) {
   await tryLoadExternalWordSets();
   if (savedCount > 0) {
     openEditorScreen(lastSaved);
-    editorStatus = `${savedCount}件のファイルを wordsets へ追加しました！`;
+    editorStatus =
+      savedCount === 1
+        ? `「${lastSaved}」を追加しました（${lastEntryCount}問）！`
+        : `${savedCount}件のファイルを追加しました！`;
     render();
   } else {
     editorStatus = "有効な単語データを読み込めませんでした。";
@@ -5667,6 +5962,25 @@ async function showMainWindowReady() {
   }
 }
 
+function triggerStartupAvatarWave() {
+  window.setTimeout(() => {
+    const stage = document.getElementById("avatar-stage");
+    const avatarVisibleOnTitle =
+      !launchedAsEditor &&
+      screen === "title" &&
+      !exitingApp &&
+      !onboardingOpen &&
+      settings.avatarMode !== "off" &&
+      settings.avatarMode !== "no-title" &&
+      !stage?.classList.contains("avatar-stage-trainer-hide") &&
+      !stage?.classList.contains("avatar-stage-no-space") &&
+      Boolean(leftAvatar || rightAvatar);
+    if (!avatarVisibleOnTitle) return;
+    leftAvatar?.playBye(1800);
+    rightAvatar?.playBye(1800);
+  }, 350);
+}
+
 async function initApp() {
   await tryLoadExternalWordSets();
   void setupEditorDragDrop();
@@ -5684,7 +5998,8 @@ async function initApp() {
       void checkForAppUpdate(false);
     }
   }
-  void showMainWindowReady();
+  await showMainWindowReady();
+  triggerStartupAvatarWave();
 }
 
 document.title = APP_WINDOW_TITLE;
