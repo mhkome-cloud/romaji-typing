@@ -3309,13 +3309,74 @@ body {
 
 /* ヒートマップ用コンパクトキーボード */
 .hm-keyboard {
-  padding: 12px 10px;
+  position: relative;
+  padding: 22px 10px 12px;
   gap: 5px;
   margin: 0;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
   isolation: isolate;
+}
+
+.hm-timeline-controls {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hm-timeline-play-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding-left: 1px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.hm-timeline-play-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--ime-bg);
+  transform: scale(1.06);
+}
+
+.hm-timeline-play-btn.playing {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.hm-timeline-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  opacity: 0;
+  transform: translateX(-4px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hm-timeline-badge.visible {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .hm-keyboard .kb-row {
@@ -3339,7 +3400,16 @@ body {
   box-sizing: border-box;
   flex-shrink: 1;
   z-index: 1;
-  transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* 推移再生中はグラデーションのようにじんわり溶け変わるトランジションへ */
+.hm-keyboard.hm-timeline-active .hm-key {
+  transition: background-color 0.72s ease-in-out, border-color 0.72s ease-in-out, opacity 0.45s ease, box-shadow 0.72s ease-in-out;
+}
+
+.hm-keyboard.hm-timeline-active .hm-key::before {
+  transition: opacity 0.72s ease-in-out, transform 0.72s ease-in-out;
 }
 
 .hm-key-label {
@@ -3354,6 +3424,11 @@ body {
   font-weight: 800;
   opacity: 0.92;
   margin-top: 1px;
+  transition: opacity 0.25s ease;
+}
+
+.hm-count.is-empty {
+  display: none;
 }
 
 .hm-count-gaze {
@@ -3380,47 +3455,39 @@ body {
   font-weight: 800;
 }
 
-/* 視線（チラ見・下見）の周囲温度分布サーモグラフィ風ハロー */
-.hm-key.gaze-low::before,
-.hm-key.gaze-mid::before,
-.hm-key.gaze-high::before {
+/* 視線（チラ見・下見）の周囲温度分布サーモグラフィ風ハロー（常に常駐させてopacity/scaleで滑らかにグラデーション補間） */
+.hm-key::before {
   content: "";
   position: absolute;
-  inset: -11px;
+  inset: -14px;
   border-radius: 50%;
   pointer-events: none;
   z-index: -1;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-
-.hm-key.gaze-low::before {
+  opacity: 0;
+  transform: scale(0.65);
   background: radial-gradient(
     circle,
-    rgba(56, 189, 248, 0.44) 0%,
-    rgba(56, 189, 248, 0.18) 52%,
-    rgba(56, 189, 248, 0) 76%
-  );
-}
-
-.hm-key.gaze-mid::before {
-  inset: -13px;
-  background: radial-gradient(
-    circle,
-    rgba(14, 165, 233, 0.62) 0%,
-    rgba(56, 189, 248, 0.32) 48%,
-    rgba(56, 189, 248, 0) 78%
-  );
-}
-
-.hm-key.gaze-high::before {
-  inset: -15px;
-  background: radial-gradient(
-    circle,
-    rgba(37, 99, 235, 0.78) 0%,
+    rgba(37, 99, 235, 0.76) 0%,
     rgba(14, 165, 233, 0.46) 44%,
     rgba(56, 189, 248, 0.18) 68%,
     rgba(56, 189, 248, 0) 86%
   );
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hm-key.gaze-low::before {
+  opacity: 0.48;
+  transform: scale(0.84);
+}
+
+.hm-key.gaze-mid::before {
+  opacity: 0.74;
+  transform: scale(0.98);
+}
+
+.hm-key.gaze-high::before {
+  opacity: 1;
+  transform: scale(1.12);
 }
 
 .hm-key.gaze-low {
@@ -3437,7 +3504,7 @@ body {
 
 /* 凡例ホバー時のレイヤー分離表示 */
 .hm-keyboard[data-layer^="miss-"] .hm-key::before {
-  opacity: 0;
+  opacity: 0 !important;
 }
 
 .hm-keyboard[data-layer^="miss-"] .hm-key.gaze-low,
@@ -3487,7 +3554,7 @@ body {
   display: none;
 }
 
-.hm-keyboard[data-layer="gaze"] .hm-count-gaze {
+.hm-keyboard[data-layer="gaze"] .hm-count-gaze:not(.is-empty) {
   display: inline;
 }
 
@@ -4884,6 +4951,14 @@ body {
 .growth-lane-done span {
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.growth-target-toggle-btn {
+  width: auto;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
 /* Classroom mode USB personal storage modal & result retry banner */

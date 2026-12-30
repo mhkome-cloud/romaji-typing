@@ -10,15 +10,50 @@ import { levelLabel, recommendLevelFromCalibration } from "./levels";
 import { tokenizeKana } from "./romaji";
 
 export const TRAINER_SEASON_SIZE = 20;
-export const TRAINER_MAX_PAST_SEASONS = 5;
+/** 今月 + 過去11ヶ月 = 最大1年間（12ヶ月分）を保持 */
+export const TRAINER_MAX_PAST_SEASONS = 11;
 
-export function createEmptySeason(seasonNumber: number): TrainerSeasonRecord {
+export function toLocalMonthKey(ts: number): string {
+  const d = new Date(ts);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  return `${y}-${m}`;
+}
+
+export function toLocalDateKey(ts: number): string {
+  const d = new Date(ts);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+export function createEmptySeason(seasonNumber: number, monthKey?: string): TrainerSeasonRecord {
   return {
     seasonNumber,
+    monthKey: monthKey ?? toLocalMonthKey(Date.now()),
     sessionCount: 0,
     kpmSum: 0,
     avgKpm: 0,
+    avgScore: 0,
+    dailyBest: {},
     missedTotals: {},
+    gazeTotals: {},
+  };
+}
+
+function cloneSeason(s: TrainerSeasonRecord): TrainerSeasonRecord {
+  const clonedDaily: Record<string, { score: number; kpm: number }> = {};
+  if (s.dailyBest) {
+    for (const [k, v] of Object.entries(s.dailyBest)) {
+      clonedDaily[k] = { score: v.score, kpm: v.kpm };
+    }
+  }
+  return {
+    ...s,
+    dailyBest: clonedDaily,
+    missedTotals: { ...s.missedTotals },
+    gazeTotals: s.gazeTotals ? { ...s.gazeTotals } : {},
   };
 }
 
@@ -27,14 +62,49 @@ export function appendRecordToSeasonStore(
   record: TrainerSessionRecord
 ): TrainerSeasonStore {
   const seasonSize = store?.seasonSize ?? TRAINER_SEASON_SIZE;
-  const pastSeasons = store ? store.pastSeasons.map((s) => ({ ...s, missedTotals: { ...s.missedTotals } })) : [];
-  const cur: TrainerSeasonRecord = store
-    ? { ...store.currentSeason, missedTotals: { ...store.currentSeason.missedTotals } }
-    : createEmptySeason(1);
+  const recMonth = toLocalMonthKey(record.timestamp);
+  const recDate = toLocalDateKey(record.timestamp);
 
+  let pastSeasons = store ? store.pastSeasons.map(cloneSeason) : [];
+  let cur: TrainerSeasonRecord = store
+    ? cloneSeason(store.currentSeason)
+    : createEmptySeason(1, recMonth);
+
+  // 月が変わったら、データがある前月シーズンを過去リスト（最大11ヶ月分）へ確定移動
+  if (!cur.monthKey) {
+    cur.monthKey = recMonth;
+  } else if (cur.monthKey !== recMonth) {
+    if (cur.sessionCount > 0) {
+      pastSeasons = [...pastSeasons, cur].slice(-TRAINER_MAX_PAST_SEASONS);
+      cur = createEmptySeason(cur.seasonNumber + 1, recMonth);
+    } else {
+      cur.monthKey = recMonth;
+    }
+  }
+
+  // ハイブリッド集計①：KPM・スコアは「その日のベスト回」を記録して月平均を算出
+  const dailyBest = cur.dailyBest ?? {};
+  const existingDay = dailyBest[recDate];
+  if (
+    !existingDay ||
+    record.score > existingDay.score ||
+    (record.score === existingDay.score && record.kpm > existingDay.kpm)
+  ) {
+    dailyBest[recDate] = { score: record.score, kpm: record.kpm };
+  }
+  cur.dailyBest = dailyBest;
+
+  const dayEntries = Object.values(dailyBest);
+  if (dayEntries.length > 0) {
+    const bestKpmSum = dayEntries.reduce((s, d) => s + d.kpm, 0);
+    const bestScoreSum = dayEntries.reduce((s, d) => s + d.score, 0);
+    cur.kpmSum = bestKpmSum;
+    cur.avgKpm = Math.round(bestKpmSum / dayEntries.length);
+    cur.avgScore = Math.round(bestScoreSum / dayEntries.length);
+  }
+
+  // ハイブリッド集計②：総プレイ回数・苦手キー・画面注視率は全プレイ分を合算
   cur.sessionCount += 1;
-  cur.kpmSum = (cur.kpmSum ?? 0) + record.kpm;
-  cur.avgKpm = Math.round(cur.kpmSum / cur.sessionCount);
   if (typeof record.gazeScreenRate === "number" && (record.gazeCheckedKeys ?? 0) >= 5) {
     cur.gazeRateSum = (cur.gazeRateSum ?? 0) + record.gazeScreenRate;
     cur.gazeSessionCount = (cur.gazeSessionCount ?? 0) + 1;
@@ -47,14 +117,22 @@ export function appendRecordToSeasonStore(
     cur.missedTotals[k] = (cur.missedTotals[k] ?? 0) + count;
   }
 
-  if (cur.sessionCount >= seasonSize) {
-    const nextPast = [...pastSeasons, cur].slice(-TRAINER_MAX_PAST_SEASONS);
-    return {
-      seasonSize,
-      currentSeason: createEmptySeason(cur.seasonNumber + 1),
-      pastSeasons: nextPast,
-    };
+  const gazeTotals = cur.gazeTotals ?? {};
+  if (record.gazePeekedCharCounts) {
+    for (const [rawKey, count] of Object.entries(record.gazePeekedCharCounts)) {
+      if (count <= 0) continue;
+      const k = rawKey.toLowerCase();
+      gazeTotals[k] = (gazeTotals[k] ?? 0) + count;
+    }
   }
+  if (record.gazeKeyboardCharCounts) {
+    for (const [rawKey, count] of Object.entries(record.gazeKeyboardCharCounts)) {
+      if (count <= 0) continue;
+      const k = rawKey.toLowerCase();
+      gazeTotals[k] = (gazeTotals[k] ?? 0) + count;
+    }
+  }
+  cur.gazeTotals = gazeTotals;
 
   return {
     seasonSize,

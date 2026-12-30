@@ -222,12 +222,27 @@ export interface TrainerSessionRecord {
   avgReactionMs?: number;
 }
 
+export interface TrainerDailyBest {
+  score: number;
+  kpm: number;
+}
+
 export interface TrainerSeasonRecord {
   seasonNumber: number;
+  /** 対象年月（例: "2026-12"） */
+  monthKey?: string;
   sessionCount: number;
+  /** 日別ベストの KPM 合計（旧データ互換あり） */
   kpmSum: number;
+  /** 日別ベストの平均 KPM */
   avgKpm: number;
+  /** 日別ベストの平均スコア */
+  avgScore?: number;
+  /** 日別のベストスコア記録（YYYY-MM-DD -> ベスト回の score/kpm） */
+  dailyBest?: Record<string, TrainerDailyBest>;
   missedTotals: Record<string, number>;
+  /** その月のキー別手元確認＋下見の合計回数（ヒートマップ推移用） */
+  gazeTotals?: Record<string, number>;
   /** シーズン内の平均画面注視率の集計（視線チェック有効プレイ分） */
   gazeRateSum?: number;
   gazeSessionCount?: number;
@@ -237,7 +252,7 @@ export interface TrainerSeasonRecord {
 export interface TrainerSeasonStore {
   seasonSize: number;
   currentSeason: TrainerSeasonRecord;
-  /** 完了済みの過去シーズン（直近 5 シーズン分を保持） */
+  /** 完了済みの過去月シーズン（直近 11 ヶ月分を保持、今月含め最大 1 年間） */
   pastSeasons: TrainerSeasonRecord[];
 }
 

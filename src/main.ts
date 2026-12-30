@@ -1527,19 +1527,35 @@ function injectDummyTrainerSeasonData() {
   const occasionalKeys = keyPool.slice(5, 5 + randInt(5, 8));
 
   const pastSeasons: TrainerSeasonStore["pastSeasons"] = [];
-  let kpmCursor = randInt(68, 92);
+  let kpmCursor = randInt(58, 78);
+  const nowDate = new Date(now);
+  const makeMonthKey = (monthsAgo: number) => {
+    const d = new Date(nowDate.getFullYear(), nowDate.getMonth() - monthsAgo, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  };
+  const makeDailyBest = (monthKey: string, avgKpm: number, days: number) => {
+    const out: Record<string, { score: number; kpm: number }> = {};
+    for (let i = 0; i < days; i++) {
+      const dayNum = String(Math.min(28, 2 + i * 3)).padStart(2, "0");
+      const k = Math.max(30, avgKpm + randInt(-6, 6));
+      const sc = Math.min(100, Math.max(68, Math.round(72 + (k - 55) * 0.35 + randInt(-4, 4))));
+      out[`${monthKey}-${dayNum}`] = { score: sc, kpm: k };
+    }
+    return out;
+  };
 
-  for (let s = 1; s <= 5; s++) {
+  // 過去11ヶ月分（今月と合わせて1年間分）のダミー月別シーズンを生成
+  for (let s = 1; s <= 11; s++) {
     if (s > 1) {
-      kpmCursor += randInt(2, 11);
+      kpmCursor += randInt(2, 6);
     }
     const missedTotals: Record<string, number> = {};
 
-    // 大幅改善予定キー：過去シーズンでは多め（特に前シーズン5ではしっかり多め）
+    // 大幅改善予定キー：過去シーズンでは多め（特に先月 s===11 ではしっかり多め）
     for (const k of improvedKeys) {
-      missedTotals[k] = s === 5 ? randInt(6, 11) : randInt(4, 10);
+      missedTotals[k] = s === 11 ? randInt(6, 11) : randInt(4, 10);
     }
-    // 継続キー：シーズンごとに増えたり減ったり
+    // 継続キー：月ごとに増えたり減ったり
     for (const k of ongoingWeakKeys) {
       const cnt = randInt(1, 7);
       if (cnt > 0) missedTotals[k] = cnt;
@@ -1551,24 +1567,54 @@ function injectDummyTrainerSeasonData() {
       }
     }
 
-    const screenRate = Math.min(88, 58 + s * 5 + randInt(-2, 2));
+    const monthKey = makeMonthKey(12 - s);
+    const dailyBest = makeDailyBest(monthKey, kpmCursor, randInt(6, 9));
+    const dayVals = Object.values(dailyBest);
+    const kpmSum = dayVals.reduce((acc, v) => acc + v.kpm, 0);
+    const avgKpm = Math.round(kpmSum / dayVals.length);
+    const avgScore = Math.round(dayVals.reduce((acc, v) => acc + v.score, 0) / dayVals.length);
+    const screenRate = Math.min(89, 54 + Math.round(s * 2.8) + randInt(-2, 2));
+    const sessions = randInt(12, 22);
+    const gazeTotals: Record<string, number> = {};
+    for (const k of improvedKeys) {
+      const g = Math.max(1, Math.round((13 - s) * 0.7) + randInt(0, 2));
+      gazeTotals[k] = g;
+    }
+    for (const k of ongoingWeakKeys) {
+      const g = Math.max(1, Math.round((12 - s) * 0.45) + randInt(0, 3));
+      gazeTotals[k] = g;
+    }
+    for (const k of occasionalKeys) {
+      if (Math.random() < 0.4) gazeTotals[k] = randInt(1, 3);
+    }
     pastSeasons.push({
       seasonNumber: s,
-      sessionCount: 20,
-      kpmSum: kpmCursor * 20,
-      avgKpm: kpmCursor,
+      monthKey,
+      sessionCount: sessions,
+      kpmSum,
+      avgKpm,
+      avgScore,
+      dailyBest,
       missedTotals,
-      gazeRateSum: screenRate * 20,
-      gazeSessionCount: 20,
+      gazeTotals,
+      gazeRateSum: screenRate * sessions,
+      gazeSessionCount: sessions,
       avgGazeScreenRate: screenRate,
     });
   }
 
-  // 今シーズン（進行中 6〜12 回）：平均KPMアップ＆前シーズンの苦手キーが大幅改善＆画面注視率もアップ
+  // 今月（進行中 6〜12 回）：平均ベストKPMアップ＆先月の苦手キーが大幅改善＆画面注視率もアップ
+  const curMonthKey = makeMonthKey(0);
   const curSessions = randInt(6, 12);
-  const curAvgKpm = kpmCursor + randInt(6, 15);
-  const curScreenRate = Math.min(97, (pastSeasons[pastSeasons.length - 1]?.avgGazeScreenRate ?? 80) + randInt(7, 13));
+  const curTargetKpm = kpmCursor + randInt(6, 14);
+  const curDailyBest = makeDailyBest(curMonthKey, curTargetKpm, Math.min(6, Math.max(3, Math.floor(curSessions / 2))));
+  const curDayVals = Object.values(curDailyBest);
+  const curKpmSum = curDayVals.reduce((acc, v) => acc + v.kpm, 0);
+  const curAvgKpm = Math.round(curKpmSum / curDayVals.length);
+  const curAvgScore = Math.round(curDayVals.reduce((acc, v) => acc + v.score, 0) / curDayVals.length);
+  const curScreenRate = Math.min(97, (pastSeasons[pastSeasons.length - 1]?.avgGazeScreenRate ?? 80) + randInt(6, 12));
   const curMissedTotals: Record<string, number> = {};
+  const curGazeTotals: Record<string, number> = {};
 
   for (let i = 0; i < improvedKeys.length; i++) {
     const k = improvedKeys[i];
@@ -1578,6 +1624,7 @@ function injectDummyTrainerSeasonData() {
   }
   for (const k of ongoingWeakKeys) {
     curMissedTotals[k] = randInt(3, 6);
+    if (Math.random() < 0.6) curGazeTotals[k] = randInt(1, 3);
   }
   for (const k of occasionalKeys) {
     if (Math.random() < 0.5) {
@@ -1594,11 +1641,15 @@ function injectDummyTrainerSeasonData() {
     seasonSize: 20,
     pastSeasons,
     currentSeason: {
-      seasonNumber: 6,
+      seasonNumber: 12,
+      monthKey: curMonthKey,
       sessionCount: curSessions,
-      kpmSum: curAvgKpm * curSessions,
+      kpmSum: curKpmSum,
       avgKpm: curAvgKpm,
+      avgScore: curAvgScore,
+      dailyBest: curDailyBest,
       missedTotals: curMissedTotals,
+      gazeTotals: curGazeTotals,
       gazeRateSum: curScreenRate * curSessions,
       gazeSessionCount: curSessions,
       avgGazeScreenRate: curScreenRate,
@@ -1649,7 +1700,7 @@ function injectDummyTrainerSeasonData() {
     }
     const sessionScreenRate = Math.min(
       100,
-      Math.max(55, Math.round((isPrevTail ? (pastSeasons[4]?.avgGazeScreenRate ?? 80) : curScreenRate) + randInt(-4, 4)))
+      Math.max(55, Math.round((isPrevTail ? (pastSeasons[pastSeasons.length - 1]?.avgGazeScreenRate ?? 80) : curScreenRate) + randInt(-4, 4)))
     );
 
     dummyHistory.push({
@@ -7579,10 +7630,85 @@ function openTrainerScreen(from: "title" | "result") {
   render();
 }
 
+let hmTimelineTimer: number | null = null;
+let hmTimelinePlaying = false;
+
+function stopHeatmapTimeline() {
+  if (hmTimelineTimer !== null) {
+    window.clearTimeout(hmTimelineTimer);
+    hmTimelineTimer = null;
+  }
+  hmTimelinePlaying = false;
+}
+
+function computeHeatmapClasses(
+  count: number,
+  maxCount: number,
+  totalGaze: number,
+  maxGaze: number
+): { heatClass: string; gazeClass: string } {
+  const ratio = count > 0 ? count / maxCount : 0;
+  let heatClass = "";
+  if (count === 1) {
+    heatClass = "heat-low";
+  } else if (count === 2) {
+    heatClass = ratio >= 0.3 ? "heat-mid" : "heat-low";
+  } else if (count >= 3) {
+    heatClass = ratio >= 0.65 ? "heat-high" : ratio >= 0.3 ? "heat-mid" : "heat-low";
+  }
+
+  const gazeRatio = totalGaze > 0 ? totalGaze / maxGaze : 0;
+  let gazeClass = "";
+  if (totalGaze === 1) {
+    gazeClass = "gaze-low";
+  } else if (totalGaze === 2) {
+    gazeClass = gazeRatio >= 0.45 ? "gaze-mid" : "gaze-low";
+  } else if (totalGaze >= 3) {
+    gazeClass = gazeRatio >= 0.65 ? "gaze-high" : gazeRatio >= 0.3 ? "gaze-mid" : "gaze-low";
+  }
+  return { heatClass, gazeClass };
+}
+
+function applyHeatmapFrameToDom(
+  boardEl: HTMLElement,
+  missedTotals: Record<string, number>,
+  gazeTotals: Record<string, number>,
+  labelText: string
+) {
+  const maxCount = Math.max(1, ...Object.values(missedTotals));
+  const maxGaze = Math.max(1, ...Object.values(gazeTotals));
+  const badgeEl = boardEl.querySelector<HTMLElement>("#hm-timeline-badge");
+  if (badgeEl) {
+    badgeEl.textContent = labelText;
+    badgeEl.classList.toggle("visible", labelText.length > 0);
+  }
+  boardEl.querySelectorAll<HTMLElement>(".hm-key[data-hm-key]").forEach((keyEl) => {
+    const ch = keyEl.dataset.hmKey ?? "";
+    const count = missedTotals[ch] ?? 0;
+    const totalGaze = gazeTotals[ch] ?? 0;
+    const { heatClass, gazeClass } = computeHeatmapClasses(count, maxCount, totalGaze, maxGaze);
+    keyEl.classList.remove("heat-low", "heat-mid", "heat-high", "gaze-low", "gaze-mid", "gaze-high");
+    if (heatClass) keyEl.classList.add(heatClass);
+    if (gazeClass) keyEl.classList.add(gazeClass);
+
+    const missEl = keyEl.querySelector<HTMLElement>(".hm-count-miss");
+    if (missEl) {
+      missEl.textContent = count > 0 ? String(count) : "";
+      missEl.classList.toggle("is-empty", count <= 0);
+    }
+    const gazeEl = keyEl.querySelector<HTMLElement>(".hm-count-gaze");
+    if (gazeEl) {
+      gazeEl.textContent = totalGaze > 0 ? String(totalGaze) : "";
+      gazeEl.classList.toggle("is-empty", totalGaze <= 0);
+    }
+  });
+}
+
 function renderTrainerHeatmap(
   missedTotals: Record<string, number>,
   gazeKeyboardTotals: Record<string, number> = {},
-  gazePeekedTotals: Record<string, number> = {}
+  gazePeekedTotals: Record<string, number> = {},
+  canPlayTimeline = false
 ): string {
   const maxCount = Math.max(1, ...Object.values(missedTotals));
   const rows = [
@@ -7605,41 +7731,36 @@ function renderTrainerHeatmap(
     const kbCount = gazeKeyboardTotals[ch] ?? 0;
     const peekCount = gazePeekedTotals[ch] ?? 0;
     const totalGaze = kbCount + peekCount;
-    const ratio = count > 0 ? count / maxCount : 0;
-    let heatClass = "";
-    if (count === 1) {
-      // 1回目のミスでは「要注意」にせず「少し」に抑える
-      heatClass = "heat-low";
-    } else if (count === 2) {
-      heatClass = ratio >= 0.3 ? "heat-mid" : "heat-low";
-    } else if (count >= 3) {
-      heatClass = ratio >= 0.65 ? "heat-high" : ratio >= 0.3 ? "heat-mid" : "heat-low";
-    }
-
-    const gazeRatio = totalGaze > 0 ? totalGaze / maxGaze : 0;
-    let gazeClass = "";
-    if (totalGaze === 1) {
-      gazeClass = "gaze-low";
-    } else if (totalGaze === 2) {
-      gazeClass = gazeRatio >= 0.45 ? "gaze-mid" : "gaze-low";
-    } else if (totalGaze >= 3) {
-      gazeClass = gazeRatio >= 0.65 ? "gaze-high" : gazeRatio >= 0.3 ? "gaze-mid" : "gaze-low";
-    }
+    const { heatClass, gazeClass } = computeHeatmapClasses(count, maxCount, totalGaze, maxGaze);
 
     const label = ch === "-" ? "ー" : ch.toUpperCase();
     const titleParts = [`${label}: ミス ${count} 回`];
     if (peekCount > 0) titleParts.push(`押す前に確認 ${peekCount} 回`);
     if (kbCount > 0) titleParts.push(`下を見ながら ${kbCount} 回`);
     const titleText = titleParts.join(" ／ ");
-    return `<span class="kb-key hm-key ${heatClass} ${gazeClass}" title="${escapeHtml(titleText)}">
+    return `<span class="kb-key hm-key ${heatClass} ${gazeClass}" data-hm-key="${escapeHtml(ch)}" title="${escapeHtml(titleText)}">
       <span class="hm-key-label">${escapeHtml(label)}</span>
-      ${count > 0 ? `<small class="hm-count hm-count-miss">${count}</small>` : ""}
-      ${totalGaze > 0 ? `<small class="hm-count hm-count-gaze">${totalGaze}</small>` : ""}
+      <small class="hm-count hm-count-miss ${count <= 0 ? "is-empty" : ""}">${count > 0 ? count : ""}</small>
+      <small class="hm-count hm-count-gaze ${totalGaze <= 0 ? "is-empty" : ""}">${totalGaze > 0 ? totalGaze : ""}</small>
     </span>`;
   };
 
   return `
     <div class="keyboard hm-keyboard" id="trainer-hm-keyboard">
+      ${
+        canPlayTimeline
+          ? `<div class="hm-timeline-controls">
+              <button
+                class="hm-timeline-play-btn"
+                id="hm-timeline-play-btn"
+                type="button"
+                title="月ごとの苦手キー推移を再生（ヒートマップ上からマウスを外すと元に戻ります）"
+                aria-label="月ごとの推移を再生"
+              >▶</button>
+              <span class="hm-timeline-badge" id="hm-timeline-badge" aria-live="polite"></span>
+            </div>`
+          : ""
+      }
       ${rows
         .map(
           (row) => `<div class="kb-row">${row.map((c) => renderKey(c)).join("")}</div>`
@@ -7815,7 +7936,10 @@ function checkGrowthDemoCompletion() {
   }
 }
 
-function startGrowthComparisonDemo() {
+let growthDemoTarget: "oldest" | "middle" = "oldest";
+let growthDemoCanToggleMiddle = false;
+
+function startGrowthComparisonDemo(target: "oldest" | "middle" = "oldest") {
   const history = loadTrainerHistory();
   if (history.length < 2) return;
   const seasonStore = loadTrainerSeasons(history);
@@ -7827,16 +7951,25 @@ function startGrowthComparisonDemo() {
   sound.enabled = settings.soundEnabled;
   sound.preload();
 
-  // 昔の自分（一番古い保持シーズン。過去シーズンがない場合は履歴の前半）
+  growthDemoCanToggleMiddle = seasonStore.pastSeasons.length >= 2;
+  growthDemoTarget = growthDemoCanToggleMiddle ? target : "oldest";
+
+  // 比較対象（一番古い保持シーズン または 中間シーズン。過去シーズンがない場合は履歴の前半）
   let pastKpm = 60;
   let pastMissed: Record<string, number> = {};
   let pastMissRate = 6;
+  let refSeasonMonthKey: string | undefined;
   if (seasonStore.pastSeasons.length > 0) {
-    const oldest = seasonStore.pastSeasons[0];
-    pastKpm = oldest.avgKpm || 60;
-    pastMissed = { ...oldest.missedTotals };
+    const midIdx = Math.floor(seasonStore.pastSeasons.length / 2);
+    const refSeason =
+      growthDemoTarget === "middle" && growthDemoCanToggleMiddle
+        ? seasonStore.pastSeasons[midIdx]
+        : seasonStore.pastSeasons[0];
+    refSeasonMonthKey = refSeason.monthKey;
+    pastKpm = refSeason.avgKpm || 60;
+    pastMissed = { ...refSeason.missedTotals };
     const totalMiss = Object.values(pastMissed).reduce((s, n) => s + n, 0);
-    const estKeys = Math.max(100, oldest.sessionCount * 160);
+    const estKeys = Math.max(100, refSeason.sessionCount * 160);
     pastMissRate = Math.min(18, Math.max(1.5, (totalMiss / estKeys) * 100));
   } else {
     const half = history.slice(0, Math.max(1, Math.floor(history.length / 2)));
@@ -7895,9 +8028,23 @@ function startGrowthComparisonDemo() {
     }
   }
 
+  const formatMonthSuffix = (monthKey?: string, compareYear?: string): string => {
+    if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return "";
+    const [y, m] = monthKey.split("-");
+    const monthNum = Number(m);
+    if (compareYear && y !== compareYear) {
+      return `（${y}年${monthNum}月）`;
+    }
+    return `（${monthNum}月）`;
+  };
+  const curYear = seasonStore.currentSeason.monthKey?.slice(0, 4);
+  const pastBaseTitle = growthDemoTarget === "middle" ? "中間の自分" : "昔の自分";
+  const pastLabel = `${pastBaseTitle}${formatMonthSuffix(refSeasonMonthKey, curYear)}`;
+  const curLabel = `今の自分${formatMonthSuffix(seasonStore.currentSeason.monthKey, curYear)}`;
+
   growthDemoPhrases = picked.length > 0 ? picked : normalPool.slice(0, 5);
-  growthDemoPastLane = buildGrowthDemoLaneProfile("昔の自分", pastKpm, pastMissed, pastMissRate);
-  growthDemoCurrentLane = buildGrowthDemoLaneProfile("今の自分", curKpm, curMissed, curMissRate);
+  growthDemoPastLane = buildGrowthDemoLaneProfile(pastLabel, pastKpm, pastMissed, pastMissRate);
+  growthDemoCurrentLane = buildGrowthDemoLaneProfile(curLabel, curKpm, curMissed, curMissRate);
   setupGrowthLanePhrase(growthDemoPastLane);
   setupGrowthLanePhrase(growthDemoCurrentLane);
 
@@ -7991,6 +8138,13 @@ function renderGrowthDemo() {
           <span class="badge badge-opt">${escapeHtml(diffLabel)}</span>
         </div>
         <div class="stats-pills">
+          ${
+            growthDemoCanToggleMiddle
+              ? `<button class="secondary-btn growth-target-toggle-btn" id="growth-demo-toggle-target-btn" type="button">${
+                  growthDemoTarget === "oldest" ? "中間の記録に切替" : "一番古い記録に戻す"
+                }</button>`
+              : ""
+          }
           <span class="pill">出題数 <strong>${total} 問</strong></span>
         </div>
       </div>
@@ -8003,13 +8157,18 @@ function renderGrowthDemo() {
       <div class="play-footer">
         <span>${
           growthDemoEnded
-            ? `完了：昔の自分 ${growthDemoPastLane.completed} / ${total} 問 ／ 今の自分 ${growthDemoCurrentLane.completed} / ${total} 問`
-            : "昔の自分と今の自分を見比べています ・ Esc で戻る"
+            ? `完了：${escapeHtml(growthDemoPastLane.label)} ${growthDemoPastLane.completed} / ${total} 問 ／ ${escapeHtml(growthDemoCurrentLane.label)} ${growthDemoCurrentLane.completed} / ${total} 問`
+            : `${growthDemoTarget === "middle" ? "中間の自分" : "昔の自分"}と今の自分を見比べています ・ Esc で戻る`
         }</span>
         <button class="secondary-btn" id="growth-demo-back-btn">Esc で戻る</button>
       </div>
     </div>
   `;
+
+  app.querySelector("#growth-demo-toggle-target-btn")?.addEventListener("click", () => {
+    const nextTarget: "oldest" | "middle" = growthDemoTarget === "oldest" ? "middle" : "oldest";
+    startGrowthComparisonDemo(nextTarget);
+  });
 
   app.querySelector("#growth-demo-back-btn")?.addEventListener("click", () => {
     stopGrowthDemoAndReturnToTrainer();
@@ -8178,7 +8337,7 @@ function renderTrainer() {
       </div>
 
       <div class="trainer-two-col">
-        <div class="sub-panel trainer-panel">
+        <div class="sub-panel trainer-panel" id="trainer-hm-panel">
           <div class="trainer-panel-head">
             <h3>⌨️ 苦手キーヒートマップ</h3>
             ${
@@ -8187,7 +8346,12 @@ function renderTrainer() {
                 : `<span class="trainer-mini-meta">ミスなし！</span>`
             }
           </div>
-          ${renderTrainerHeatmap(analysis.missedTotals, analysis.gazeKeyboardTotals, analysis.gazePeekedTotals)}
+          ${renderTrainerHeatmap(
+            analysis.missedTotals,
+            analysis.gazeKeyboardTotals,
+            analysis.gazePeekedTotals,
+            seasonStore.pastSeasons.length >= 1
+          )}
           <div class="trainer-hm-legend" id="trainer-hm-legend">
             <span class="hm-legend-item" data-hm-layer="miss-low"><i class="hm-dot low"></i>少し</span>
             <span class="hm-legend-item" data-hm-layer="miss-mid"><i class="hm-dot mid"></i>やや多い</span>
@@ -8195,7 +8359,8 @@ function renderTrainer() {
             ${
               Object.values(analysis.gazeKeyboardTotals).some((v) => v >= 1) ||
               Object.values(analysis.gazePeekedTotals).some((v) => v >= 1) ||
-              analysis.topGazeKeyboardKeys.some(([, v]) => v >= 1)
+              analysis.topGazeKeyboardKeys.some(([, v]) => v >= 1) ||
+              seasonStore.pastSeasons.some((s) => Object.values(s.gazeTotals ?? {}).some((v) => v >= 1))
                 ? `<span class="hm-legend-item" data-hm-layer="gaze"><i class="hm-dot gaze"></i>手元見がち</span>`
                 : ""
             }
@@ -8362,7 +8527,90 @@ function renderTrainer() {
     })();
   });
 
+  stopHeatmapTimeline();
+  const hmPanelEl = app.querySelector<HTMLElement>("#trainer-hm-panel");
   const hmBoardEl = app.querySelector<HTMLElement>("#trainer-hm-keyboard");
+  const hmPlayBtn = app.querySelector<HTMLButtonElement>("#hm-timeline-play-btn");
+
+  const latestGazeTotals: Record<string, number> = {};
+  for (const [k, v] of Object.entries(analysis.gazeKeyboardTotals)) {
+    latestGazeTotals[k] = (latestGazeTotals[k] ?? 0) + v;
+  }
+  for (const [k, v] of Object.entries(analysis.gazePeekedTotals)) {
+    latestGazeTotals[k] = (latestGazeTotals[k] ?? 0) + v;
+  }
+
+  const formatTimelineLabel = (monthKey?: string, isCurrent = false): string => {
+    if (monthKey && /^\d{4}-\d{2}$/.test(monthKey)) {
+      const [y, m] = monthKey.split("-");
+      return isCurrent ? `${y}年${Number(m)}月（今月）` : `${y}年${Number(m)}月`;
+    }
+    return isCurrent ? "今月" : "過去";
+  };
+
+  const restoreLatestHeatmap = () => {
+    if (!hmTimelinePlaying) return;
+    stopHeatmapTimeline();
+    hmBoardEl?.classList.remove("hm-timeline-active");
+    hmPlayBtn?.classList.remove("playing");
+    if (hmBoardEl) {
+      applyHeatmapFrameToDom(hmBoardEl, analysis.missedTotals, latestGazeTotals, "");
+    }
+  };
+
+  if (hmPlayBtn && hmBoardEl && seasonStore.pastSeasons.length >= 1) {
+    const frames: { label: string; missed: Record<string, number>; gaze: Record<string, number> }[] =
+      seasonStore.pastSeasons.map((s) => ({
+        label: formatTimelineLabel(s.monthKey, false),
+        missed: s.missedTotals,
+        gaze: s.gazeTotals ?? {},
+      }));
+    if (seasonStore.currentSeason.sessionCount > 0) {
+      frames.push({
+        label: formatTimelineLabel(seasonStore.currentSeason.monthKey, true),
+        missed: seasonStore.currentSeason.missedTotals,
+        gaze:
+          Object.keys(seasonStore.currentSeason.gazeTotals ?? {}).length > 0
+            ? (seasonStore.currentSeason.gazeTotals ?? {})
+            : latestGazeTotals,
+      });
+    }
+
+    const startTimelinePlayback = () => {
+      if (frames.length === 0 || hmTimelinePlaying) return;
+      hmTimelinePlaying = true;
+      hmBoardEl.classList.add("hm-timeline-active");
+      hmPlayBtn.classList.add("playing");
+      let frameIdx = 0;
+
+      const step = () => {
+        if (!hmTimelinePlaying || screen !== "trainer") {
+          stopHeatmapTimeline();
+          return;
+        }
+        const f = frames[frameIdx];
+        applyHeatmapFrameToDom(hmBoardEl, f.missed, f.gaze, f.label);
+        const isLast = frameIdx === frames.length - 1;
+        frameIdx = (frameIdx + 1) % frames.length;
+        hmTimelineTimer = window.setTimeout(step, isLast ? 1600 : 950);
+      };
+      step();
+    };
+
+    hmPlayBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      if (hmTimelinePlaying) {
+        restoreLatestHeatmap();
+      } else {
+        startTimelinePlayback();
+      }
+    });
+
+    hmPanelEl?.addEventListener("mouseleave", () => {
+      restoreLatestHeatmap();
+    });
+  }
+
   app.querySelectorAll<HTMLElement>("#trainer-hm-legend .hm-legend-item").forEach((item) => {
     item.addEventListener("mouseenter", () => {
       if (!hmBoardEl) return;
@@ -8408,6 +8656,7 @@ function renderTrainer() {
 
 function render() {
   if (screen !== "trainer") {
+    stopHeatmapTimeline();
     destroyTrainerAvatars();
   }
   if (screen !== "settings") {
