@@ -102,6 +102,89 @@ fn save_external_wordset(name: String, content: String) -> Result<String, String
 }
 
 #[tauri::command]
+fn save_external_wordset_json(name: String, content: String) -> Result<String, String> {
+    let safe_name = sanitize_wordset_name(&name)?;
+    let dir = wordsets_dir().ok_or_else(|| "保存先フォルダを取得できませんでした".to_string())?;
+    fs::create_dir_all(&dir).map_err(|e| format!("wordsets フォルダを作成できませんでした: {e}"))?;
+    let target = dir.join(format!("{safe_name}.json"));
+    fs::write(&target, content.as_bytes())
+        .map_err(|e| format!("JSON ファイルの保存に失敗しました: {e}"))?;
+    Ok(target.to_string_lossy().to_string())
+}
+
+#[tauri::command]
+fn open_windows_camera_settings() -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", "ms-settings:privacy-webcam"])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("Windows のカメラ設定を開けませんでした: {e}"))?;
+        return Ok(());
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Err("Windows 環境でのみ利用できます".to_string())
+    }
+}
+
+#[tauri::command]
+fn reset_camera_permission(app: tauri::AppHandle, origin: String) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        use tauri::Manager;
+        use webview2_com::Microsoft::Web::WebView2::Win32::{
+            ICoreWebView2Controller3, ICoreWebView2Profile4, ICoreWebView2_13,
+            COREWEBVIEW2_PERMISSION_KIND_CAMERA, COREWEBVIEW2_PERMISSION_STATE_DEFAULT,
+        };
+        use windows_core::{Interface, HSTRING};
+
+        let window = app
+            .get_webview_window("main")
+            .ok_or_else(|| "メインウィンドウが見つかりませんでした".to_string())?;
+
+        let target_origin = if origin.trim().is_empty() {
+            "http://tauri.localhost".to_string()
+        } else {
+            origin
+        };
+
+        window
+            .with_webview(move |webview| {
+                if let Ok(controller3) = webview.controller().cast::<ICoreWebView2Controller3>() {
+                    if let Ok(webview2) = unsafe { controller3.CoreWebView2() } {
+                        if let Ok(webview13) = webview2.cast::<ICoreWebView2_13>() {
+                            if let Ok(profile) = unsafe { webview13.Profile() } {
+                                if let Ok(profile4) = profile.cast::<ICoreWebView2Profile4>() {
+                                    let uri = HSTRING::from(target_origin);
+                                    unsafe {
+                                        let _ = profile4.SetPermissionState(
+                                            COREWEBVIEW2_PERMISSION_KIND_CAMERA,
+                                            &uri,
+                                            COREWEBVIEW2_PERMISSION_STATE_DEFAULT,
+                                            None,
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            })
+            .map_err(|e| format!("カメラ権限のリセットに失敗しました: {e}"))?;
+        return Ok(());
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = (app, origin);
+        Err("Windows 環境でのみ利用できます".to_string())
+    }
+}
+
+#[tauri::command]
 fn read_wordset_file(path: String) -> Result<ExternalWordSetFile, String> {
     let p = PathBuf::from(&path);
     if !p.is_file() {
@@ -148,8 +231,11 @@ pub fn run() {
             get_wordsets_dir,
             load_external_wordsets,
             save_external_wordset,
+            save_external_wordset_json,
             read_wordset_file,
-            delete_external_wordset
+            delete_external_wordset,
+            open_windows_camera_settings,
+            reset_camera_permission
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

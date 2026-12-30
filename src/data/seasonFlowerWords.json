@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "sf001",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "さくら",
+        "display": "桜"
+      }
+    ]
+  },
+  {
+    "id": "sf002",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うめ",
+        "display": "梅"
+      }
+    ]
+  },
+  {
+    "id": "sf003",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "もも",
+        "display": "桃"
+      }
+    ]
+  },
+  {
+    "id": "sf004",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "なのはな",
+        "display": "菜の花"
+      }
+    ]
+  },
+  {
+    "id": "sf005",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "たんぽぽ",
+        "display": "たんぽぽ"
+      }
+    ]
+  },
+  {
+    "id": "sf006",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ちゅーりっぷ",
+        "display": "チューリップ"
+      }
+    ]
+  },
+  {
+    "id": "sf007",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すみれ",
+        "display": "すみれ"
+      }
+    ]
+  },
+  {
+    "id": "sf008",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "れんげ",
+        "display": "蓮華"
+      }
+    ]
+  },
+  {
+    "id": "sf009",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふじ",
+        "display": "藤"
+      }
+    ]
+  },
+  {
+    "id": "sf010",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つつじ",
+        "display": "躑躅"
+      }
+    ]
+  },
+  {
+    "id": "sf011",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぼたん",
+        "display": "牡丹"
+      }
+    ]
+  },
+  {
+    "id": "sf012",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しゃくやく",
+        "display": "芍薬"
+      }
+    ]
+  },
+  {
+    "id": "sf013",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すずらん",
+        "display": "すずらん"
+      }
+    ]
+  },
+  {
+    "id": "sf014",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぱんじー",
+        "display": "パンジー"
+      }
+    ]
+  },
+  {
+    "id": "sf015",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "びおら",
+        "display": "ビオラ"
+      }
+    ]
+  },
+  {
+    "id": "sf016",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ねもふぃら",
+        "display": "ネモフィラ"
+      }
+    ]
+  },
+  {
+    "id": "sf017",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "なでしこ",
+        "display": "撫子"
+      }
+    ]
+  },
+  {
+    "id": "sf018",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かーねーしょん",
+        "display": "カーネーション"
+      }
+    ]
+  },
+  {
+    "id": "sf019",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まーがれっと",
+        "display": "マーガレット"
+      }
+    ]
+  },
+  {
+    "id": "sf020",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すいーとぴー",
+        "display": "スイートピー"
+      }
+    ]
+  },
+  {
+    "id": "sf021",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふりーじあ",
+        "display": "フリージア"
+      }
+    ]
+  },
+  {
+    "id": "sf022",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ひやしんす",
+        "display": "ヒヤシンス"
+      }
+    ]
+  },
+  {
+    "id": "sf023",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "くろっかす",
+        "display": "クロッカス"
+      }
+    ]
+  },
+  {
+    "id": "sf024",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すいせん",
+        "display": "水仙"
+      }
+    ]
+  },
+  {
+    "id": "sf025",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つばき",
+        "display": "椿"
+      }
+    ]
+  },
+  {
+    "id": "sf026",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "さざんか",
+        "display": "山茶花"
+      }
+    ]
+  },
+  {
+    "id": "sf027",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "もくれん",
+        "display": "木蓮"
+      }
+    ]
+  },
+  {
+    "id": "sf028",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こぶし",
+        "display": "辛夷"
+      }
+    ]
+  },
+  {
+    "id": "sf029",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "やまぶき",
+        "display": "山吹"
+      }
+    ]
+  },
+  {
+    "id": "sf030",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなみずき",
+        "display": "ハナミズキ"
+      }
+    ]
+  },
+  {
+    "id": "sf031",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あじさい",
+        "display": "紫陽花"
+      }
+    ]
+  },
+  {
+    "id": "sf032",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しょうぶ",
+        "display": "菖蒲"
+      }
+    ]
+  },
+  {
+    "id": "sf033",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あやめ",
+        "display": "菖蒲"
+      }
+    ]
+  },
+  {
+    "id": "sf034",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かきつばた",
+        "display": "杜若"
+      }
+    ]
+  },
+  {
+    "id": "sf035",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はす",
+        "display": "蓮"
+      }
+    ]
+  },
+  {
+    "id": "sf036",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すいれん",
+        "display": "睡蓮"
+      }
+    ]
+  },
+  {
+    "id": "sf037",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あさがお",
+        "display": "朝顔"
+      }
+    ]
+  },
+  {
+    "id": "sf038",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ひまわり",
+        "display": "向日葵"
+      }
+    ]
+  },
+  {
+    "id": "sf039",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆり",
+        "display": "百合"
+      }
+    ]
+  },
+  {
+    "id": "sf040",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ばら",
+        "display": "薔薇"
+      }
+    ]
+  },
+  {
+    "id": "sf041",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はいびすかす",
+        "display": "ハイビスカス"
+      }
+    ]
+  },
+  {
+    "id": "sf042",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぷるめりあ",
+        "display": "プルメリア"
+      }
+    ]
+  },
+  {
+    "id": "sf043",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "さるすべり",
+        "display": "百日紅"
+      }
+    ]
+  },
+  {
+    "id": "sf044",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "きょうちくとう",
+        "display": "夾竹桃"
+      }
+    ]
+  },
+  {
+    "id": "sf045",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ほうせんか",
+        "display": "鳳仙花"
+      }
+    ]
+  },
+  {
+    "id": "sf046",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まりーごーるど",
+        "display": "マリーゴールド"
+      }
+    ]
+  },
+  {
+    "id": "sf047",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぺちゅにあ",
+        "display": "ペチュニア"
+      }
+    ]
+  },
+  {
+    "id": "sf048",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "べごにあ",
+        "display": "ベゴニア"
+      }
+    ]
+  },
+  {
+    "id": "sf049",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "さるびあ",
+        "display": "サルビア"
+      }
+    ]
+  },
+  {
+    "id": "sf050",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "らべんだー",
+        "display": "ラベンダー"
+      }
+    ]
+  },
+  {
+    "id": "sf051",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かんな",
+        "display": "カンナ"
+      }
+    ]
+  },
+  {
+    "id": "sf052",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "だりあ",
+        "display": "ダリア"
+      }
+    ]
+  },
+  {
+    "id": "sf053",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぐらじおらす",
+        "display": "グラジオラス"
+      }
+    ]
+  },
+  {
+    "id": "sf054",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ひゃくにちそう",
+        "display": "百日草"
+      }
+    ]
+  },
+  {
+    "id": "sf055",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おしろいばな",
+        "display": "おしろい花"
+      }
+    ]
+  },
+  {
+    "id": "sf056",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つきみそう",
+        "display": "月見草"
+      }
+    ]
+  },
+  {
+    "id": "sf057",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こすもす",
+        "display": "コスモス"
+      }
+    ]
+  },
+  {
+    "id": "sf058",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "きく",
+        "display": "菊"
+      }
+    ]
+  },
+  {
+    "id": "sf059",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "きんもくせい",
+        "display": "金木犀"
+      }
+    ]
+  },
+  {
+    "id": "sf060",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぎんもくせい",
+        "display": "銀木犀"
+      }
+    ]
+  },
+  {
+    "id": "sf061",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ひがんばな",
+        "display": "彼岸花"
+      }
+    ]
+  },
+  {
+    "id": "sf062",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まんじゅしゃげ",
+        "display": "曼珠沙華"
+      }
+    ]
+  },
+  {
+    "id": "sf063",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はぎ",
+        "display": "萩"
+      }
+    ]
+  },
+  {
+    "id": "sf064",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すすき",
+        "display": "薄"
+      }
+    ]
+  },
+  {
+    "id": "sf065",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ききょう",
+        "display": "桔梗"
+      }
+    ]
+  },
+  {
+    "id": "sf066",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おみなえし",
+        "display": "女郎花"
+      }
+    ]
+  },
+  {
+    "id": "sf067",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふじばかま",
+        "display": "藤袴"
+      }
+    ]
+  },
+  {
+    "id": "sf068",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "くず",
+        "display": "葛"
+      }
+    ]
+  },
+  {
+    "id": "sf069",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "りんどう",
+        "display": "竜胆"
+      }
+    ]
+  },
+  {
+    "id": "sf070",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しゅうめいぎく",
+        "display": "秋明菊"
+      }
+    ]
+  },
+  {
+    "id": "sf071",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "けいとう",
+        "display": "鶏頭"
+      }
+    ]
+  },
+  {
+    "id": "sf072",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ほととぎす",
+        "display": "杜鵑草"
+      }
+    ]
+  },
+  {
+    "id": "sf073",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぽいんせちあ",
+        "display": "ポインセチア"
+      }
+    ]
+  },
+  {
+    "id": "sf074",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しくらめん",
+        "display": "シクラメン"
+      }
+    ]
+  },
+  {
+    "id": "sf075",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "くりすますろーず",
+        "display": "クリスマスローズ"
+      }
+    ]
+  },
+  {
+    "id": "sf076",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふくじゅそう",
+        "display": "福寿草"
+      }
+    ]
+  },
+  {
+    "id": "sf077",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ろうばい",
+        "display": "蝋梅"
+      }
+    ]
+  },
+  {
+    "id": "sf078",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "なんてん",
+        "display": "南天"
+      }
+    ]
+  },
+  {
+    "id": "sf079",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "せんりょう",
+        "display": "千両"
+      }
+    ]
+  },
+  {
+    "id": "sf080",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まんりょう",
+        "display": "万両"
+      }
+    ]
+  },
+  {
+    "id": "sf081",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ねこやなぎ",
+        "display": "猫柳"
+      }
+    ]
+  },
+  {
+    "id": "sf082",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かすみそう",
+        "display": "かすみ草"
+      }
+    ]
+  },
+  {
+    "id": "sf083",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "がーべら",
+        "display": "ガーベラ"
+      }
+    ]
+  },
+  {
+    "id": "sf084",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "とるこききょう",
+        "display": "トルコ桔梗"
+      }
+    ]
+  },
+  {
+    "id": "sf085",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こちょうらん",
+        "display": "胡蝶蘭"
+      }
+    ]
+  },
+  {
+    "id": "sf086",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "らん",
+        "display": "蘭"
+      }
+    ]
+  },
+  {
+    "id": "sf087",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あねもね",
+        "display": "アネモネ"
+      }
+    ]
+  },
+  {
+    "id": "sf088",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "らなんきゅらす",
+        "display": "ラナンキュラス"
+      }
+    ]
+  },
+  {
+    "id": "sf089",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "みもざ",
+        "display": "ミモザ"
+      }
+    ]
+  },
+  {
+    "id": "sf090",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "らいらっく",
+        "display": "ライラック"
+      }
+    ]
+  },
+  {
+    "id": "sf091",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "じゃすみん",
+        "display": "ジャスミン"
+      }
+    ]
+  },
+  {
+    "id": "sf092",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "くちなし",
+        "display": "梔子"
+      }
+    ]
+  },
+  {
+    "id": "sf093",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あじさいでら",
+        "display": "紫陽花寺"
+      }
+    ]
+  },
+  {
+    "id": "sf094",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "さくらなみき",
+        "display": "桜並木"
+      }
+    ]
+  },
+  {
+    "id": "sf095",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなみ",
+        "display": "花見"
+      }
+    ]
+  },
+  {
+    "id": "sf096",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "よざくら",
+        "display": "夜桜"
+      }
+    ]
+  },
+  {
+    "id": "sf097",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなふぶき",
+        "display": "花吹雪"
+      }
+    ]
+  },
+  {
+    "id": "sf098",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うめばやし",
+        "display": "梅林"
+      }
+    ]
+  },
+  {
+    "id": "sf099",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなばたけ",
+        "display": "花畑"
+      }
+    ]
+  },
+  {
+    "id": "sf100",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなたば",
+        "display": "花束"
+      }
+    ]
+  },
+  {
+    "id": "sf101",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "いけばな",
+        "display": "生け花"
+      }
+    ]
+  },
+  {
+    "id": "sf102",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かだん",
+        "display": "花壇"
+      }
+    ]
+  },
+  {
+    "id": "sf103",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はちうえ",
+        "display": "鉢植え"
+      }
+    ]
+  },
+  {
+    "id": "sf104",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うえきばち",
+        "display": "植木鉢"
+      }
+    ]
+  },
+  {
+    "id": "sf105",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つぼみ",
+        "display": "蕾"
+      }
+    ]
+  },
+  {
+    "id": "sf106",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まんかい",
+        "display": "満開"
+      }
+    ]
+  },
+  {
+    "id": "sf107",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ごぶざき",
+        "display": "五分咲き"
+      }
+    ]
+  },
+  {
+    "id": "sf108",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ちりぎわ",
+        "display": "散り際"
+      }
+    ]
+  },
+  {
+    "id": "sf109",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "わかば",
+        "display": "若葉"
+      }
+    ]
+  },
+  {
+    "id": "sf110",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しんりょく",
+        "display": "新緑"
+      }
+    ]
+  },
+  {
+    "id": "sf111",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あおぞら",
+        "display": "青空"
+      }
+    ]
+  },
+  {
+    "id": "sf112",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はるかぜ",
+        "display": "春風"
+      }
+    ]
+  },
+  {
+    "id": "sf113",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はるうらら",
+        "display": "春うらら"
+      }
+    ]
+  },
+  {
+    "id": "sf114",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はるやすみ",
+        "display": "春休み"
+      }
+    ]
+  },
+  {
+    "id": "sf115",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "にゅうがくしき",
+        "display": "入学式"
+      }
+    ]
+  },
+  {
+    "id": "sf116",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "そつぎょうしき",
+        "display": "卒業式"
+      }
+    ]
+  },
+  {
+    "id": "sf117",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ひなまつり",
+        "display": "ひな祭り"
+      }
+    ]
+  },
+  {
+    "id": "sf118",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こどものひ",
+        "display": "こどもの日"
+      }
+    ]
+  },
+  {
+    "id": "sf119",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ははのひ",
+        "display": "母の日"
+      }
+    ]
+  },
+  {
+    "id": "sf120",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ちちのひ",
+        "display": "父の日"
+      }
+    ]
+  },
+  {
+    "id": "sf121",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つゆ",
+        "display": "梅雨"
+      }
+    ]
+  },
+  {
+    "id": "sf122",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つゆあけ",
+        "display": "梅雨明け"
+      }
+    ]
+  },
+  {
+    "id": "sf123",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "なつやすみ",
+        "display": "夏休み"
+      }
+    ]
+  },
+  {
+    "id": "sf124",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "なつまつり",
+        "display": "夏祭り"
+      }
+    ]
+  },
+  {
+    "id": "sf125",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなびたいかい",
+        "display": "花火大会"
+      }
+    ]
+  },
+  {
+    "id": "sf126",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "たなばた",
+        "display": "七夕"
+      }
+    ]
+  },
+  {
+    "id": "sf127",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おぼん",
+        "display": "お盆"
+      }
+    ]
+  },
+  {
+    "id": "sf128",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うみびらき",
+        "display": "海開き"
+      }
+    ]
+  },
+  {
+    "id": "sf129",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "やまびらき",
+        "display": "山開き"
+      }
+    ]
+  },
+  {
+    "id": "sf130",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "にゅうどうぐも",
+        "display": "入道雲"
+      }
+    ]
+  },
+  {
+    "id": "sf131",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆうだち",
+        "display": "夕立"
+      }
+    ]
+  },
+  {
+    "id": "sf132",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふうりん",
+        "display": "風鈴"
+      }
+    ]
+  },
+  {
+    "id": "sf133",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うちわ",
+        "display": "うちわ"
+      }
+    ]
+  },
+  {
+    "id": "sf134",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "せんす",
+        "display": "扇子"
+      }
+    ]
+  },
+  {
+    "id": "sf135",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "すだれ",
+        "display": "すだれ"
+      }
+    ]
+  },
+  {
+    "id": "sf136",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆかた",
+        "display": "浴衣"
+      }
+    ]
+  },
+  {
+    "id": "sf137",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "きんぎょすくい",
+        "display": "金魚すくい"
+      }
+    ]
+  },
+  {
+    "id": "sf138",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ほたる",
+        "display": "蛍"
+      }
+    ]
+  },
+  {
+    "id": "sf139",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "せみしぐれ",
+        "display": "蝉時雨"
+      }
+    ]
+  },
+  {
+    "id": "sf140",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あきかぜ",
+        "display": "秋風"
+      }
+    ]
+  },
+  {
+    "id": "sf141",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あきばれ",
+        "display": "秋晴れ"
+      }
+    ]
+  },
+  {
+    "id": "sf142",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こうよう",
+        "display": "紅葉"
+      }
+    ]
+  },
+  {
+    "id": "sf143",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "もみじがり",
+        "display": "紅葉狩り"
+      }
+    ]
+  },
+  {
+    "id": "sf144",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "いちょうなみき",
+        "display": "銀杏並木"
+      }
+    ]
+  },
+  {
+    "id": "sf145",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おつきみ",
+        "display": "お月見"
+      }
+    ]
+  },
+  {
+    "id": "sf146",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "じゅうごや",
+        "display": "十五夜"
+      }
+    ]
+  },
+  {
+    "id": "sf147",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あきのななくさ",
+        "display": "秋の七草"
+      }
+    ]
+  },
+  {
+    "id": "sf148",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "どんぐり",
+        "display": "どんぐり"
+      }
+    ]
+  },
+  {
+    "id": "sf149",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まつぼっくり",
+        "display": "松ぼっくり"
+      }
+    ]
+  },
+  {
+    "id": "sf150",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "みのりのあき",
+        "display": "実りの秋"
+      }
+    ]
+  },
+  {
+    "id": "sf151",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "いねかり",
+        "display": "稲刈り"
+      }
+    ]
+  },
+  {
+    "id": "sf152",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しんまい",
+        "display": "新米"
+      }
+    ]
+  },
+  {
+    "id": "sf153",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "うんどうかい",
+        "display": "運動会"
+      }
+    ]
+  },
+  {
+    "id": "sf154",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぶんかさい",
+        "display": "文化祭"
+      }
+    ]
+  },
+  {
+    "id": "sf155",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "どくしょのあき",
+        "display": "読書の秋"
+      }
+    ]
+  },
+  {
+    "id": "sf156",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しょくよくのあき",
+        "display": "食欲の秋"
+      }
+    ]
+  },
+  {
+    "id": "sf157",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ふゆじたく",
+        "display": "冬支度"
+      }
+    ]
+  },
+  {
+    "id": "sf158",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こがらし",
+        "display": "木枯らし"
+      }
+    ]
+  },
+  {
+    "id": "sf159",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はつゆき",
+        "display": "初雪"
+      }
+    ]
+  },
+  {
+    "id": "sf160",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こなゆき",
+        "display": "粉雪"
+      }
+    ]
+  },
+  {
+    "id": "sf161",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ぼたんゆき",
+        "display": "牡丹雪"
+      }
+    ]
+  },
+  {
+    "id": "sf162",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆきだるま",
+        "display": "雪だるま"
+      }
+    ]
+  },
+  {
+    "id": "sf163",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かまくら",
+        "display": "かまくら"
+      }
+    ]
+  },
+  {
+    "id": "sf164",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "つらら",
+        "display": "つらら"
+      }
+    ]
+  },
+  {
+    "id": "sf165",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しもばしら",
+        "display": "霜柱"
+      }
+    ]
+  },
+  {
+    "id": "sf166",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こおり",
+        "display": "氷"
+      }
+    ]
+  },
+  {
+    "id": "sf167",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "こたつ",
+        "display": "こたつ"
+      }
+    ]
+  },
+  {
+    "id": "sf168",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "だんろ",
+        "display": "暖炉"
+      }
+    ]
+  },
+  {
+    "id": "sf169",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆずゆ",
+        "display": "柚子湯"
+      }
+    ]
+  },
+  {
+    "id": "sf170",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "とうじ",
+        "display": "冬至"
+      }
+    ]
+  },
+  {
+    "id": "sf171",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "くりすます",
+        "display": "クリスマス"
+      }
+    ]
+  },
+  {
+    "id": "sf172",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おおみそか",
+        "display": "大晦日"
+      }
+    ]
+  },
+  {
+    "id": "sf173",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "じょやのかね",
+        "display": "除夜の鐘"
+      }
+    ]
+  },
+  {
+    "id": "sf174",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おしょうがつ",
+        "display": "お正月"
+      }
+    ]
+  },
+  {
+    "id": "sf175",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はつひので",
+        "display": "初日の出"
+      }
+    ]
+  },
+  {
+    "id": "sf176",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はつもうで",
+        "display": "初詣"
+      }
+    ]
+  },
+  {
+    "id": "sf177",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おせちりょうり",
+        "display": "おせち料理"
+      }
+    ]
+  },
+  {
+    "id": "sf178",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かがみもち",
+        "display": "鏡餅"
+      }
+    ]
+  },
+  {
+    "id": "sf179",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しめなわ",
+        "display": "しめ縄"
+      }
+    ]
+  },
+  {
+    "id": "sf180",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "かどまつ",
+        "display": "門松"
+      }
+    ]
+  },
+  {
+    "id": "sf181",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ねんがじょう",
+        "display": "年賀状"
+      }
+    ]
+  },
+  {
+    "id": "sf182",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "おとしだま",
+        "display": "お年玉"
+      }
+    ]
+  },
+  {
+    "id": "sf183",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "せつぶん",
+        "display": "節分"
+      }
+    ]
+  },
+  {
+    "id": "sf184",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "まめまき",
+        "display": "豆まき"
+      }
+    ]
+  },
+  {
+    "id": "sf185",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "りっしゅん",
+        "display": "立春"
+      }
+    ]
+  },
+  {
+    "id": "sf186",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "りっか",
+        "display": "立夏"
+      }
+    ]
+  },
+  {
+    "id": "sf187",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "りっしゅう",
+        "display": "立秋"
+      }
+    ]
+  },
+  {
+    "id": "sf188",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "りっとう",
+        "display": "立冬"
+      }
+    ]
+  },
+  {
+    "id": "sf189",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しゅんぶん",
+        "display": "春分"
+      }
+    ]
+  },
+  {
+    "id": "sf190",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "げし",
+        "display": "夏至"
+      }
+    ]
+  },
+  {
+    "id": "sf191",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しゅうぶん",
+        "display": "秋分"
+      }
+    ]
+  },
+  {
+    "id": "sf192",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "しきおりおり",
+        "display": "四季折々"
+      }
+    ]
+  },
+  {
+    "id": "sf193",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "きせつのかわりめ",
+        "display": "季節の変わり目"
+      }
+    ]
+  },
+  {
+    "id": "sf194",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "はなのかおり",
+        "display": "花の香り"
+      }
+    ]
+  },
+  {
+    "id": "sf195",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "みどりのかぜ",
+        "display": "緑の風"
+      }
+    ]
+  },
+  {
+    "id": "sf196",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あさつゆ",
+        "display": "朝露"
+      }
+    ]
+  },
+  {
+    "id": "sf197",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ゆうやけ",
+        "display": "夕焼け"
+      }
+    ]
+  },
+  {
+    "id": "sf198",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "あさやけ",
+        "display": "朝焼け"
+      }
+    ]
+  },
+  {
+    "id": "sf199",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "にじ",
+        "display": "虹"
+      }
+    ]
+  },
+  {
+    "id": "sf200",
+    "difficulty": "word",
+    "category": "季節と花",
+    "chunks": [
+      {
+        "kana": "ほしぞら",
+        "display": "星空"
+      }
+    ]
+  }
+]

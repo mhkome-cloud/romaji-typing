@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "pv001",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いちごいちえ",
+        "display": "一期一会"
+      }
+    ]
+  },
+  {
+    "id": "pv002",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いしんでんしん",
+        "display": "以心伝心"
+      }
+    ]
+  },
+  {
+    "id": "pv003",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "おんこちしん",
+        "display": "温故知新"
+      }
+    ]
+  },
+  {
+    "id": "pv004",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "りんきおうへん",
+        "display": "臨機応変"
+      }
+    ]
+  },
+  {
+    "id": "pv005",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっせきにちょう",
+        "display": "一石二鳥"
+      }
+    ]
+  },
+  {
+    "id": "pv006",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じごうじとく",
+        "display": "自業自得"
+      }
+    ]
+  },
+  {
+    "id": "pv007",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっしょうけんめい",
+        "display": "一生懸命"
+      }
+    ]
+  },
+  {
+    "id": "pv008",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しちてんはっき",
+        "display": "七転八起"
+      }
+    ]
+  },
+  {
+    "id": "pv009",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しこうさくご",
+        "display": "試行錯誤"
+      }
+    ]
+  },
+  {
+    "id": "pv010",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "たんとうちょくにゅう",
+        "display": "単刀直入"
+      }
+    ]
+  },
+  {
+    "id": "pv011",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぜんじんみとう",
+        "display": "前人未到"
+      }
+    ]
+  },
+  {
+    "id": "pv012",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しんきいってん",
+        "display": "心機一転"
+      }
+    ]
+  },
+  {
+    "id": "pv013",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっきいちゆう",
+        "display": "一喜一憂"
+      }
+    ]
+  },
+  {
+    "id": "pv014",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっしんどうたい",
+        "display": "一心同体"
+      }
+    ]
+  },
+  {
+    "id": "pv015",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "うおうさおう",
+        "display": "右往左往"
+      }
+    ]
+  },
+  {
+    "id": "pv016",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "えいこせいすい",
+        "display": "栄枯盛衰"
+      }
+    ]
+  },
+  {
+    "id": "pv017",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かちょうふうげつ",
+        "display": "花鳥風月"
+      }
+    ]
+  },
+  {
+    "id": "pv018",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "がでんいんすい",
+        "display": "我田引水"
+      }
+    ]
+  },
+  {
+    "id": "pv019",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ききいっぱつ",
+        "display": "危機一髪"
+      }
+    ]
+  },
+  {
+    "id": "pv020",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きどあいらく",
+        "display": "喜怒哀楽"
+      }
+    ]
+  },
+  {
+    "id": "pv021",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぎしんあんき",
+        "display": "疑心暗鬼"
+      }
+    ]
+  },
+  {
+    "id": "pv022",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "くうぜんぜつご",
+        "display": "空前絶後"
+      }
+    ]
+  },
+  {
+    "id": "pv023",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "くんしひょうへん",
+        "display": "君子豹変"
+      }
+    ]
+  },
+  {
+    "id": "pv024",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "けいぞくはちからなり",
+        "display": "継続は力なり"
+      }
+    ]
+  },
+  {
+    "id": "pv025",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "けんこんいってき",
+        "display": "乾坤一擲"
+      }
+    ]
+  },
+  {
+    "id": "pv026",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "げんこういっち",
+        "display": "言行一致"
+      }
+    ]
+  },
+  {
+    "id": "pv027",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "こうめいせいだい",
+        "display": "公明正大"
+      }
+    ]
+  },
+  {
+    "id": "pv028",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "こぐんふんとう",
+        "display": "孤軍奮闘"
+      }
+    ]
+  },
+  {
+    "id": "pv029",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ごりむちゅう",
+        "display": "五里霧中"
+      }
+    ]
+  },
+  {
+    "id": "pv030",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "さいしゅうてき",
+        "display": "最終的"
+      }
+    ]
+  },
+  {
+    "id": "pv031",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "さんみいったい",
+        "display": "三位一体"
+      }
+    ]
+  },
+  {
+    "id": "pv032",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しめんそか",
+        "display": "四面楚歌"
+      }
+    ]
+  },
+  {
+    "id": "pv033",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じゃくにくきょうしょく",
+        "display": "弱肉強食"
+      }
+    ]
+  },
+  {
+    "id": "pv034",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じゅうにんといろ",
+        "display": "十人十色"
+      }
+    ]
+  },
+  {
+    "id": "pv035",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じゅんぷうまんぱん",
+        "display": "順風満帆"
+      }
+    ]
+  },
+  {
+    "id": "pv036",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しょうしんしょうめい",
+        "display": "正真正銘"
+      }
+    ]
+  },
+  {
+    "id": "pv037",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しんらばんしょう",
+        "display": "森羅万象"
+      }
+    ]
+  },
+  {
+    "id": "pv038",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "すいぎょのまじわり",
+        "display": "水魚の交わり"
+      }
+    ]
+  },
+  {
+    "id": "pv039",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せいせいどうどう",
+        "display": "正々堂々"
+      }
+    ]
+  },
+  {
+    "id": "pv040",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せっさたくま",
+        "display": "切磋琢磨"
+      }
+    ]
+  },
+  {
+    "id": "pv041",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぜったいぜつめい",
+        "display": "絶体絶命"
+      }
+    ]
+  },
+  {
+    "id": "pv042",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぜんごふかく",
+        "display": "前後不覚"
+      }
+    ]
+  },
+  {
+    "id": "pv043",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "そうしそうあい",
+        "display": "相思相愛"
+      }
+    ]
+  },
+  {
+    "id": "pv044",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "たいきばんせい",
+        "display": "大器晩成"
+      }
+    ]
+  },
+  {
+    "id": "pv045",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "たさいたげい",
+        "display": "多才多芸"
+      }
+    ]
+  },
+  {
+    "id": "pv046",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちみもうりょう",
+        "display": "魑魅魍魎"
+      }
+    ]
+  },
+  {
+    "id": "pv047",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちゅうおうしゅうけん",
+        "display": "中央集権"
+      }
+    ]
+  },
+  {
+    "id": "pv048",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちょうれいぼかい",
+        "display": "朝令暮改"
+      }
+    ]
+  },
+  {
+    "id": "pv049",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "てきざいてきしょ",
+        "display": "適材適所"
+      }
+    ]
+  },
+  {
+    "id": "pv050",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "てんしんらんまん",
+        "display": "天真爛漫"
+      }
+    ]
+  },
+  {
+    "id": "pv051",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "てんちかいびゃく",
+        "display": "天地開闢"
+      }
+    ]
+  },
+  {
+    "id": "pv052",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "どうしょういむ",
+        "display": "同床異夢"
+      }
+    ]
+  },
+  {
+    "id": "pv053",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "どくりつどっぽ",
+        "display": "独立独歩"
+      }
+    ]
+  },
+  {
+    "id": "pv054",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ないゆうがいかん",
+        "display": "内憂外患"
+      }
+    ]
+  },
+  {
+    "id": "pv055",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "にそくさんもん",
+        "display": "二束三文"
+      }
+    ]
+  },
+  {
+    "id": "pv056",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "にっちもさっちも",
+        "display": "二進も三進も"
+      }
+    ]
+  },
+  {
+    "id": "pv057",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ねんじゅうむきゅう",
+        "display": "年中無休"
+      }
+    ]
+  },
+  {
+    "id": "pv058",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "はくしゅかっさい",
+        "display": "拍手喝采"
+      }
+    ]
+  },
+  {
+    "id": "pv059",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "はらんばんじょう",
+        "display": "波乱万丈"
+      }
+    ]
+  },
+  {
+    "id": "pv060",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "はんしんはんぎ",
+        "display": "半信半疑"
+      }
+    ]
+  },
+  {
+    "id": "pv061",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ひゃくぶんはいっけんにしかず",
+        "display": "百聞は一見に如かず"
+      }
+    ]
+  },
+  {
+    "id": "pv062",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ひゃくせんれんま",
+        "display": "百戦錬磨"
+      }
+    ]
+  },
+  {
+    "id": "pv063",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ふうりんかざん",
+        "display": "風林火山"
+      }
+    ]
+  },
+  {
+    "id": "pv064",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ふとうふくつ",
+        "display": "不屈不撓"
+      }
+    ]
+  },
+  {
+    "id": "pv065",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぶんぶりょうどう",
+        "display": "文武両道"
+      }
+    ]
+  },
+  {
+    "id": "pv066",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "へいおんぶじ",
+        "display": "平穏無事"
+      }
+    ]
+  },
+  {
+    "id": "pv067",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "へんげんじざい",
+        "display": "変幻自在"
+      }
+    ]
+  },
+  {
+    "id": "pv068",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぼうじゃくぶじん",
+        "display": "傍若無人"
+      }
+    ]
+  },
+  {
+    "id": "pv069",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "まんじょういっち",
+        "display": "満場一致"
+      }
+    ]
+  },
+  {
+    "id": "pv070",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "みぞうゆう",
+        "display": "未曾有"
+      }
+    ]
+  },
+  {
+    "id": "pv071",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "むがむちゅう",
+        "display": "無我夢中"
+      }
+    ]
+  },
+  {
+    "id": "pv072",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "むびょうそくさい",
+        "display": "無病息災"
+      }
+    ]
+  },
+  {
+    "id": "pv073",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "めいきょうしすい",
+        "display": "明鏡止水"
+      }
+    ]
+  },
+  {
+    "id": "pv074",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "もうもく",
+        "display": "盲目"
+      }
+    ]
+  },
+  {
+    "id": "pv075",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ゆいがどくそん",
+        "display": "唯我独尊"
+      }
+    ]
+  },
+  {
+    "id": "pv076",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ゆうげんじっこう",
+        "display": "有言実行"
+      }
+    ]
+  },
+  {
+    "id": "pv077",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ゆうじゅうふだん",
+        "display": "優柔不断"
+      }
+    ]
+  },
+  {
+    "id": "pv078",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ようとうくにく",
+        "display": "羊頭狗肉"
+      }
+    ]
+  },
+  {
+    "id": "pv079",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "らいめい",
+        "display": "雷鳴"
+      }
+    ]
+  },
+  {
+    "id": "pv080",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "りゅうとうだび",
+        "display": "竜頭蛇尾"
+      }
+    ]
+  },
+  {
+    "id": "pv081",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "れいせいちんちゃく",
+        "display": "冷静沈着"
+      }
+    ]
+  },
+  {
+    "id": "pv082",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "わこんようさい",
+        "display": "和魂洋才"
+      }
+    ]
+  },
+  {
+    "id": "pv083",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "あさおきはさんもんのとく",
+        "display": "早起きは三文の徳"
+      }
+    ]
+  },
+  {
+    "id": "pv084",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いしのうえにもさんねん",
+        "display": "石の上にも三年"
+      }
+    ]
+  },
+  {
+    "id": "pv085",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いそがばまわれ",
+        "display": "急がば回れ"
+      }
+    ]
+  },
+  {
+    "id": "pv086",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いぬもあるけばぼうにあたる",
+        "display": "犬も歩けば棒に当たる"
+      }
+    ]
+  },
+  {
+    "id": "pv087",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "うそからでたまこと",
+        "display": "嘘から出た実"
+      }
+    ]
+  },
+  {
+    "id": "pv088",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "うみのものともやまのものとも",
+        "display": "海のものとも山のものとも"
+      }
+    ]
+  },
+  {
+    "id": "pv089",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "うりふたつ",
+        "display": "瓜二つ"
+      }
+    ]
+  },
+  {
+    "id": "pv090",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "えびでたいをつる",
+        "display": "海老で鯛を釣る"
+      }
+    ]
+  },
+  {
+    "id": "pv091",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "おににかなぼう",
+        "display": "鬼に金棒"
+      }
+    ]
+  },
+  {
+    "id": "pv092",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "おぼれるものはわらをもつかむ",
+        "display": "溺れる者は藁をも掴む"
+      }
+    ]
+  },
+  {
+    "id": "pv093",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かえるのこはかえる",
+        "display": "蛙の子は蛙"
+      }
+    ]
+  },
+  {
+    "id": "pv094",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かべにみみありしょうじにめあり",
+        "display": "壁に耳あり障子に目あり"
+      }
+    ]
+  },
+  {
+    "id": "pv095",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かっぱのかわながれ",
+        "display": "河童の川流れ"
+      }
+    ]
+  },
+  {
+    "id": "pv096",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きいてごくらくみてじごく",
+        "display": "聞いて極楽見て地獄"
+      }
+    ]
+  },
+  {
+    "id": "pv097",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きゅうそねこをかむ",
+        "display": "窮鼠猫を噛む"
+      }
+    ]
+  },
+  {
+    "id": "pv098",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "くちはわざわいのもと",
+        "display": "口は災いの元"
+      }
+    ]
+  },
+  {
+    "id": "pv099",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "くるしいときのかみだのみ",
+        "display": "苦しい時の神頼み"
+      }
+    ]
+  },
+  {
+    "id": "pv100",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "けがのこうみょう",
+        "display": "怪我の功名"
+      }
+    ]
+  },
+  {
+    "id": "pv101",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "こうかいさきにたたず",
+        "display": "後悔先に立たず"
+      }
+    ]
+  },
+  {
+    "id": "pv102",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "こうぼうもふでのあやまり",
+        "display": "弘法も筆の誤り"
+      }
+    ]
+  },
+  {
+    "id": "pv103",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ごうにいってはごうにしたがえ",
+        "display": "郷に入っては郷に従え"
+      }
+    ]
+  },
+  {
+    "id": "pv104",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ころばぬさきのつえ",
+        "display": "転ばぬ先の杖"
+      }
+    ]
+  },
+  {
+    "id": "pv105",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "さるもきからおちる",
+        "display": "猿も木から落ちる"
+      }
+    ]
+  },
+  {
+    "id": "pv106",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "さんにんよればもんじゅのちえ",
+        "display": "三人寄れば文殊の知恵"
+      }
+    ]
+  },
+  {
+    "id": "pv107",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "したしきなかにもれいぎあり",
+        "display": "親しき仲にも礼儀あり"
+      }
+    ]
+  },
+  {
+    "id": "pv108",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しっぱいせいこうのもと",
+        "display": "失敗は成功の元"
+      }
+    ]
+  },
+  {
+    "id": "pv109",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "すずめひゃくまでおどりわすれず",
+        "display": "雀百まで踊り忘れず"
+      }
+    ]
+  },
+  {
+    "id": "pv110",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "すめばみやこ",
+        "display": "住めば都"
+      }
+    ]
+  },
+  {
+    "id": "pv111",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せははらにかえられぬ",
+        "display": "背に腹は代えられぬ"
+      }
+    ]
+  },
+  {
+    "id": "pv112",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せんりのみちもいっぽから",
+        "display": "千里の道も一歩から"
+      }
+    ]
+  },
+  {
+    "id": "pv113",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぜんはいそげ",
+        "display": "善は急げ"
+      }
+    ]
+  },
+  {
+    "id": "pv114",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "たでくうむしもすきずき",
+        "display": "蓼食う虫も好き好き"
+      }
+    ]
+  },
+  {
+    "id": "pv115",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちりもつもればやまとなる",
+        "display": "塵も積もれば山となる"
+      }
+    ]
+  },
+  {
+    "id": "pv116",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "つきとすっぽん",
+        "display": "月とすっぽん"
+      }
+    ]
+  },
+  {
+    "id": "pv117",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "てつはあついうちにうて",
+        "display": "鉄は熱いうちに打て"
+      }
+    ]
+  },
+  {
+    "id": "pv118",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "でるくいはうたれる",
+        "display": "出る杭は打たれる"
+      }
+    ]
+  },
+  {
+    "id": "pv119",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "とうだいもとくらし",
+        "display": "灯台下暗し"
+      }
+    ]
+  },
+  {
+    "id": "pv120",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ときのうじがみ",
+        "display": "時の氏神"
+      }
+    ]
+  },
+  {
+    "id": "pv121",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ところかわればしなかわる",
+        "display": "所変われば品変わる"
+      }
+    ]
+  },
+  {
+    "id": "pv122",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "とらぬたぬきのかわざんよう",
+        "display": "捕らぬ狸の皮算用"
+      }
+    ]
+  },
+  {
+    "id": "pv123",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "とんびがたかをうむ",
+        "display": "鳶が鷹を産む"
+      }
+    ]
+  },
+  {
+    "id": "pv124",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ないそではふれぬ",
+        "display": "無い袖は振れぬ"
+      }
+    ]
+  },
+  {
+    "id": "pv125",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ながいものにはまかれろ",
+        "display": "長い物には巻かれろ"
+      }
+    ]
+  },
+  {
+    "id": "pv126",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ななころびやおき",
+        "display": "七転び八起き"
+      }
+    ]
+  },
+  {
+    "id": "pv127",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ならうよりなれろ",
+        "display": "習うより慣れろ"
+      }
+    ]
+  },
+  {
+    "id": "pv128",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "にがいりょうやく",
+        "display": "良薬口に苦し"
+      }
+    ]
+  },
+  {
+    "id": "pv129",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "にげあしがはやい",
+        "display": "逃げ足が速い"
+      }
+    ]
+  },
+  {
+    "id": "pv130",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "にとをおうものはいっとをもえず",
+        "display": "二兎を追う者は一兎をも得ず"
+      }
+    ]
+  },
+  {
+    "id": "pv131",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぬかにくぎ",
+        "display": "糠に釘"
+      }
+    ]
+  },
+  {
+    "id": "pv132",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぬれぎぬをきせる",
+        "display": "濡れ衣を着せる"
+      }
+    ]
+  },
+  {
+    "id": "pv133",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ねこにこばん",
+        "display": "猫に小判"
+      }
+    ]
+  },
+  {
+    "id": "pv134",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ねこにまたたび",
+        "display": "猫にマタタビ"
+      }
+    ]
+  },
+  {
+    "id": "pv135",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ねこのてもかりたい",
+        "display": "猫の手も借りたい"
+      }
+    ]
+  },
+  {
+    "id": "pv136",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ねみみにみず",
+        "display": "寝耳に水"
+      }
+    ]
+  },
+  {
+    "id": "pv137",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "のうあるたかはつめをかくす",
+        "display": "能ある鷹は爪を隠す"
+      }
+    ]
+  },
+  {
+    "id": "pv138",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "のどもとすぎればあつさをわすれる",
+        "display": "喉元過ぎれば熱さを忘れる"
+      }
+    ]
+  },
+  {
+    "id": "pv139",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "はなよりだんご",
+        "display": "花より団子"
+      }
+    ]
+  },
+  {
+    "id": "pv140",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ひとのふりみてわがふりなおせ",
+        "display": "人の振り見て我が振り直せ"
+      }
+    ]
+  },
+  {
+    "id": "pv141",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ひのないところにけむりはたたぬ",
+        "display": "火の無い所に煙は立たぬ"
+      }
+    ]
+  },
+  {
+    "id": "pv142",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ぶたにしんじゅ",
+        "display": "豚に真珠"
+      }
+    ]
+  },
+  {
+    "id": "pv143",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "へたなてっぽうもかずうちゃあたる",
+        "display": "下手な鉄砲も数撃ちゃ当たる"
+      }
+    ]
+  },
+  {
+    "id": "pv144",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ほとけのかおもさんどまで",
+        "display": "仏の顔も三度まで"
+      }
+    ]
+  },
+  {
+    "id": "pv145",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "まかぬたねははえぬ",
+        "display": "蒔かぬ種は生えぬ"
+      }
+    ]
+  },
+  {
+    "id": "pv146",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "まごにもいしょう",
+        "display": "馬子にも衣装"
+      }
+    ]
+  },
+  {
+    "id": "pv147",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "まてばかいろのひよりあり",
+        "display": "待てば海路の日和あり"
+      }
+    ]
+  },
+  {
+    "id": "pv148",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "みからでたさび",
+        "display": "身から出た錆"
+      }
+    ]
+  },
+  {
+    "id": "pv149",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "みずにながす",
+        "display": "水に流す"
+      }
+    ]
+  },
+  {
+    "id": "pv150",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "みのほどをしる",
+        "display": "身の程を知る"
+      }
+    ]
+  },
+  {
+    "id": "pv151",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "みみにより",
+        "display": "耳寄り"
+      }
+    ]
+  },
+  {
+    "id": "pv152",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "めからうろこがおちる",
+        "display": "目から鱗が落ちる"
+      }
+    ]
+  },
+  {
+    "id": "pv153",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "めはくちほどにものをいう",
+        "display": "目は口ほどに物を言う"
+      }
+    ]
+  },
+  {
+    "id": "pv154",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "もちはもちや",
+        "display": "餅は餅屋"
+      }
+    ]
+  },
+  {
+    "id": "pv155",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ものもいいよう",
+        "display": "物も言いよう"
+      }
+    ]
+  },
+  {
+    "id": "pv156",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "もものくりさんねんかきはちねん",
+        "display": "桃栗三年柿八年"
+      }
+    ]
+  },
+  {
+    "id": "pv157",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "やけいしにみず",
+        "display": "焼け石に水"
+      }
+    ]
+  },
+  {
+    "id": "pv158",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "やすものかいのぜにうしない",
+        "display": "安物買いの銭失い"
+      }
+    ]
+  },
+  {
+    "id": "pv159",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "やぶからぼう",
+        "display": "藪から棒"
+      }
+    ]
+  },
+  {
+    "id": "pv160",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "やぶをつついてへびをだす",
+        "display": "藪をつついて蛇を出す"
+      }
+    ]
+  },
+  {
+    "id": "pv161",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ゆだんたいてき",
+        "display": "油断大敵"
+      }
+    ]
+  },
+  {
+    "id": "pv162",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "よのなかはもちつもたれつ",
+        "display": "世の中は持ちつ持たれつ"
+      }
+    ]
+  },
+  {
+    "id": "pv163",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "らくてんか",
+        "display": "楽天家"
+      }
+    ]
+  },
+  {
+    "id": "pv164",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "りょうやくくちににがし",
+        "display": "良薬は口に苦し"
+      }
+    ]
+  },
+  {
+    "id": "pv165",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "るいはともをよぶ",
+        "display": "類は友を呼ぶ"
+      }
+    ]
+  },
+  {
+    "id": "pv166",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "れんしゅうあるのみ",
+        "display": "練習あるのみ"
+      }
+    ]
+  },
+  {
+    "id": "pv167",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ろんよりしょうこ",
+        "display": "論より証拠"
+      }
+    ]
+  },
+  {
+    "id": "pv168",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "わらうかどにはふくきたる",
+        "display": "笑う門には福来る"
+      }
+    ]
+  },
+  {
+    "id": "pv169",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっぴょう",
+        "display": "一票"
+      }
+    ]
+  },
+  {
+    "id": "pv170",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっしん",
+        "display": "一心"
+      }
+    ]
+  },
+  {
+    "id": "pv171",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっき",
+        "display": "一気"
+      }
+    ]
+  },
+  {
+    "id": "pv172",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いってん",
+        "display": "一点"
+      }
+    ]
+  },
+  {
+    "id": "pv173",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "いっぽ",
+        "display": "一歩"
+      }
+    ]
+  },
+  {
+    "id": "pv174",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かんしゃ",
+        "display": "感謝"
+      }
+    ]
+  },
+  {
+    "id": "pv175",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きぼう",
+        "display": "希望"
+      }
+    ]
+  },
+  {
+    "id": "pv176",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きょうりょく",
+        "display": "協力"
+      }
+    ]
+  },
+  {
+    "id": "pv177",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "どりょく",
+        "display": "努力"
+      }
+    ]
+  },
+  {
+    "id": "pv178",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せいこう",
+        "display": "成功"
+      }
+    ]
+  },
+  {
+    "id": "pv179",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しんぽ",
+        "display": "進歩"
+      }
+    ]
+  },
+  {
+    "id": "pv180",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちょうせん",
+        "display": "挑戦"
+      }
+    ]
+  },
+  {
+    "id": "pv181",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ゆうき",
+        "display": "勇気"
+      }
+    ]
+  },
+  {
+    "id": "pv182",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ちえ",
+        "display": "知恵"
+      }
+    ]
+  },
+  {
+    "id": "pv183",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "けいけん",
+        "display": "経験"
+      }
+    ]
+  },
+  {
+    "id": "pv184",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せいちょう",
+        "display": "成長"
+      }
+    ]
+  },
+  {
+    "id": "pv185",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しんねん",
+        "display": "信念"
+      }
+    ]
+  },
+  {
+    "id": "pv186",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "せいじつ",
+        "display": "誠実"
+      }
+    ]
+  },
+  {
+    "id": "pv187",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "けんきょ",
+        "display": "謙虚"
+      }
+    ]
+  },
+  {
+    "id": "pv188",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "かんよう",
+        "display": "寛容"
+      }
+    ]
+  },
+  {
+    "id": "pv189",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じょうねつ",
+        "display": "情熱"
+      }
+    ]
+  },
+  {
+    "id": "pv190",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "しゅうちゅう",
+        "display": "集中"
+      }
+    ]
+  },
+  {
+    "id": "pv191",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "こんき",
+        "display": "根気"
+      }
+    ]
+  },
+  {
+    "id": "pv192",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きほん",
+        "display": "基本"
+      }
+    ]
+  },
+  {
+    "id": "pv193",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "おうよう",
+        "display": "応用"
+      }
+    ]
+  },
+  {
+    "id": "pv194",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "じっせん",
+        "display": "実践"
+      }
+    ]
+  },
+  {
+    "id": "pv195",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "くふう",
+        "display": "工夫"
+      }
+    ]
+  },
+  {
+    "id": "pv196",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "はっけん",
+        "display": "発見"
+      }
+    ]
+  },
+  {
+    "id": "pv197",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "そうぞう",
+        "display": "創造"
+      }
+    ]
+  },
+  {
+    "id": "pv198",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "ひょうげん",
+        "display": "表現"
+      }
+    ]
+  },
+  {
+    "id": "pv199",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "りかい",
+        "display": "理解"
+      }
+    ]
+  },
+  {
+    "id": "pv200",
+    "difficulty": "word",
+    "category": "ことわざ・熟語",
+    "chunks": [
+      {
+        "kana": "きょうかん",
+        "display": "共感"
+      }
+    ]
+  }
+]

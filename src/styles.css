@@ -39,6 +39,18 @@
   --joyo-active-text: #fef3c7;
   --demo-play-text: #a7f3d0;
   --demo-badge-text: #fde68a;
+  --finger-pinky-bg: rgba(244, 114, 182, 0.22);
+  --finger-pinky-border: rgba(244, 114, 182, 0.55);
+  --finger-ring-bg: rgba(251, 146, 60, 0.22);
+  --finger-ring-border: rgba(251, 146, 60, 0.55);
+  --finger-middle-bg: rgba(250, 204, 21, 0.2);
+  --finger-middle-border: rgba(250, 204, 21, 0.52);
+  --finger-index-l-bg: rgba(52, 211, 153, 0.2);
+  --finger-index-l-border: rgba(52, 211, 153, 0.52);
+  --finger-index-r-bg: rgba(56, 189, 248, 0.22);
+  --finger-index-r-border: rgba(56, 189, 248, 0.55);
+  --finger-thumb-bg: rgba(167, 139, 250, 0.22);
+  --finger-thumb-border: rgba(167, 139, 250, 0.55);
   --radius: 16px;
 }
 
@@ -82,6 +94,18 @@
   --joyo-active-text: #92400e;
   --demo-play-text: #047857;
   --demo-badge-text: #b45309;
+  --finger-pinky-bg: rgba(236, 72, 153, 0.13);
+  --finger-pinky-border: rgba(236, 72, 153, 0.42);
+  --finger-ring-bg: rgba(249, 115, 22, 0.13);
+  --finger-ring-border: rgba(249, 115, 22, 0.42);
+  --finger-middle-bg: rgba(234, 179, 8, 0.15);
+  --finger-middle-border: rgba(202, 138, 4, 0.45);
+  --finger-index-l-bg: rgba(16, 185, 129, 0.13);
+  --finger-index-l-border: rgba(5, 150, 105, 0.42);
+  --finger-index-r-bg: rgba(14, 165, 233, 0.14);
+  --finger-index-r-border: rgba(2, 132, 199, 0.42);
+  --finger-thumb-bg: rgba(139, 92, 246, 0.13);
+  --finger-thumb-border: rgba(124, 58, 237, 0.42);
 }
 
 /* 淡い暖色系でカラフルなパステル */
@@ -292,6 +316,180 @@
   --joyo-active-text: #3730a3;
   --demo-play-text: #0f766e;
   --demo-badge-text: #3b82c4;
+  --finger-pinky-bg: rgba(236, 72, 153, 0.12);
+  --finger-pinky-border: rgba(236, 72, 153, 0.4);
+  --finger-ring-bg: rgba(249, 115, 22, 0.12);
+  --finger-ring-border: rgba(249, 115, 22, 0.4);
+  --finger-middle-bg: rgba(234, 179, 8, 0.14);
+  --finger-middle-border: rgba(202, 138, 4, 0.42);
+  --finger-index-l-bg: rgba(16, 185, 129, 0.12);
+  --finger-index-l-border: rgba(5, 150, 105, 0.4);
+  --finger-index-r-bg: rgba(14, 165, 233, 0.13);
+  --finger-index-r-border: rgba(2, 132, 199, 0.42);
+  --finger-thumb-bg: rgba(139, 92, 246, 0.12);
+  --finger-thumb-border: rgba(124, 58, 237, 0.4);
+}
+
+/* 落ち着いた和風の抹茶 */
+:root[data-theme="matcha"] {
+  --page-bg: linear-gradient(135deg, #f4f8f1 0%, #e7f0e2 58%, #f6f4eb 100%);
+  --bg: #f7faf3;
+  --bg-soft: #e6f0e2;
+  --card: #fcfdf9;
+  --border: #bfd3b8;
+  --text: #223729;
+  --text-muted: #587260;
+  --accent: #3f7a4c;
+  --accent-strong: #2f683c;
+  --primary-end: #65a36e;
+  --success: #2f855a;
+  --warning: #c27803;
+  --danger: #c53030;
+  --ime-bg: rgba(63, 122, 76, 0.13);
+  --ime-converted-bg: rgba(47, 133, 90, 0.15);
+  --card-shadow: 0 18px 44px rgba(45, 71, 57, 0.12);
+  --heading-gradient: linear-gradient(90deg, #2d5a37 0%, #4d7c4f 55%, #84a98c 100%);
+  --group-bg: rgba(231, 240, 226, 0.78);
+  --group-border: rgba(77, 124, 79, 0.36);
+  --quick-bg: rgba(77, 124, 79, 0.07);
+  --quick-border: rgba(77, 124, 79, 0.3);
+  --quick-hover: rgba(77, 124, 79, 0.16);
+  --home-bg: rgba(132, 169, 140, 0.14);
+  --home-border: rgba(77, 124, 79, 0.38);
+  --home-hover: rgba(132, 169, 140, 0.24);
+  --item-hover-bg: #ebf3e7;
+  --wipe-bg: linear-gradient(135deg, #f7faf3, #e7f0e2);
+  --pending-text: #627b6a;
+  --active-typing-text: #1c3123;
+  --unconverted-bg: rgba(194, 120, 3, 0.14);
+  --unconverted-text: #7c4a03;
+  --await-enter-text: #22543d;
+  --wrong-text: #9b2c2c;
+  --wrong-bg: rgba(197, 48, 48, 0.15);
+  --key-active-text: #ffffff;
+  --joyo-active-text: #7c4a03;
+  --demo-play-text: #22543d;
+  --demo-badge-text: #975a16;
+  --finger-pinky-bg: rgba(219, 39, 119, 0.11);
+  --finger-pinky-border: rgba(219, 39, 119, 0.36);
+  --finger-ring-bg: rgba(217, 119, 6, 0.12);
+  --finger-ring-border: rgba(217, 119, 6, 0.38);
+  --finger-middle-bg: rgba(161, 98, 7, 0.12);
+  --finger-middle-border: rgba(161, 98, 7, 0.38);
+  --finger-index-l-bg: rgba(47, 133, 90, 0.14);
+  --finger-index-l-border: rgba(47, 133, 90, 0.42);
+  --finger-index-r-bg: rgba(13, 148, 136, 0.14);
+  --finger-index-r-border: rgba(13, 148, 136, 0.42);
+  --finger-thumb-bg: rgba(107, 114, 128, 0.14);
+  --finger-thumb-border: rgba(107, 114, 128, 0.4);
+}
+
+/* やさしい薄紫のラベンダー */
+:root[data-theme="lavender"] {
+  --page-bg: linear-gradient(135deg, #faf7ff 0%, #f3e8ff 54%, #ede9fe 100%);
+  --bg: #faf7ff;
+  --bg-soft: #f0e7fe;
+  --card: #ffffff;
+  --border: #d8b4fe;
+  --text: #351c54;
+  --text-muted: #6d558a;
+  --accent: #7c3aed;
+  --accent-strong: #6d28d9;
+  --primary-end: #a855f7;
+  --success: #0d9488;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --ime-bg: rgba(124, 58, 237, 0.12);
+  --ime-converted-bg: rgba(13, 148, 136, 0.14);
+  --card-shadow: 0 18px 44px rgba(109, 40, 217, 0.12);
+  --heading-gradient: linear-gradient(90deg, #6d28d9 0%, #9333ea 55%, #ec4899 100%);
+  --group-bg: rgba(243, 232, 255, 0.72);
+  --group-border: rgba(139, 92, 246, 0.38);
+  --quick-bg: rgba(139, 92, 246, 0.07);
+  --quick-border: rgba(139, 92, 246, 0.3);
+  --quick-hover: rgba(139, 92, 246, 0.16);
+  --home-bg: rgba(13, 148, 136, 0.08);
+  --home-border: rgba(13, 148, 136, 0.34);
+  --home-hover: rgba(13, 148, 136, 0.16);
+  --item-hover-bg: #f3e8ff;
+  --wipe-bg: linear-gradient(135deg, #faf7ff, #f3e8ff);
+  --pending-text: #7c6799;
+  --active-typing-text: #2e1065;
+  --unconverted-bg: rgba(217, 119, 6, 0.14);
+  --unconverted-text: #92400e;
+  --await-enter-text: #0f766e;
+  --wrong-text: #9f1239;
+  --wrong-bg: rgba(225, 29, 72, 0.15);
+  --key-active-text: #ffffff;
+  --joyo-active-text: #92400e;
+  --demo-play-text: #0f766e;
+  --demo-badge-text: #7c3aed;
+  --finger-pinky-bg: rgba(236, 72, 153, 0.13);
+  --finger-pinky-border: rgba(236, 72, 153, 0.42);
+  --finger-ring-bg: rgba(249, 115, 22, 0.12);
+  --finger-ring-border: rgba(249, 115, 22, 0.4);
+  --finger-middle-bg: rgba(234, 179, 8, 0.14);
+  --finger-middle-border: rgba(202, 138, 4, 0.42);
+  --finger-index-l-bg: rgba(16, 185, 129, 0.13);
+  --finger-index-l-border: rgba(5, 150, 105, 0.4);
+  --finger-index-r-bg: rgba(56, 189, 248, 0.15);
+  --finger-index-r-border: rgba(2, 132, 199, 0.42);
+  --finger-thumb-bg: rgba(139, 92, 246, 0.16);
+  --finger-thumb-border: rgba(124, 58, 237, 0.45);
+}
+
+/* 深い海とエメラルドのオーシャン（ダーク系） */
+:root[data-theme="ocean"] {
+  --page-bg: radial-gradient(circle at top, #0f3554 0%, #0a1f36 58%, #071525 100%);
+  --bg: #0a1f36;
+  --bg-soft: #122d4a;
+  --card: #0e2640;
+  --border: #1e476e;
+  --text: #e0f2fe;
+  --text-muted: #7dd3fc;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --primary-end: #0284c7;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --ime-bg: rgba(45, 212, 191, 0.16);
+  --ime-converted-bg: rgba(56, 189, 248, 0.18);
+  --card-shadow: 0 24px 60px rgba(0, 12, 28, 0.45);
+  --heading-gradient: linear-gradient(90deg, #e0f2fe 0%, #38bdf8 52%, #2dd4bf 100%);
+  --group-bg: rgba(7, 21, 37, 0.58);
+  --group-border: rgba(45, 212, 191, 0.38);
+  --quick-bg: rgba(56, 189, 248, 0.1);
+  --quick-border: rgba(56, 189, 248, 0.36);
+  --quick-hover: rgba(56, 189, 248, 0.2);
+  --home-bg: rgba(45, 212, 191, 0.1);
+  --home-border: rgba(45, 212, 191, 0.38);
+  --home-hover: rgba(45, 212, 191, 0.2);
+  --item-hover-bg: rgba(18, 45, 74, 0.78);
+  --wipe-bg: linear-gradient(135deg, rgba(18, 45, 74, 0.96), rgba(10, 31, 54, 0.96));
+  --pending-text: #bae6fd;
+  --active-typing-text: #ffffff;
+  --unconverted-bg: rgba(251, 191, 36, 0.16);
+  --unconverted-text: #fef3c7;
+  --await-enter-text: #ccfbf1;
+  --wrong-text: #fecdd3;
+  --wrong-bg: rgba(251, 113, 133, 0.28);
+  --key-active-text: #042f2e;
+  --joyo-active-text: #fef3c7;
+  --demo-play-text: #99f6e4;
+  --demo-badge-text: #fde68a;
+  --finger-pinky-bg: rgba(244, 114, 182, 0.22);
+  --finger-pinky-border: rgba(244, 114, 182, 0.55);
+  --finger-ring-bg: rgba(251, 146, 60, 0.22);
+  --finger-ring-border: rgba(251, 146, 60, 0.55);
+  --finger-middle-bg: rgba(250, 204, 21, 0.2);
+  --finger-middle-border: rgba(250, 204, 21, 0.52);
+  --finger-index-l-bg: rgba(45, 212, 191, 0.22);
+  --finger-index-l-border: rgba(45, 212, 191, 0.55);
+  --finger-index-r-bg: rgba(56, 189, 248, 0.24);
+  --finger-index-r-border: rgba(56, 189, 248, 0.58);
+  --finger-thumb-bg: rgba(167, 139, 250, 0.22);
+  --finger-thumb-border: rgba(167, 139, 250, 0.55);
 }
 
 * {
@@ -4229,4 +4427,143 @@ body {
 .screen-fade-overlay.active {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* タイトル画面の一時カメラ ON/OFF ボタン */
+.camera-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.camera-toggle-btn .camera-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-toggle-btn.camera-on {
+  color: var(--success);
+  border-color: var(--success);
+  background: var(--home-bg);
+}
+
+.camera-toggle-btn.camera-off {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.gaze-aux-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+
+.gaze-aux-btn {
+  font-size: 0.76rem;
+  padding: 5px 10px;
+}
+
+/* ライト系テーマ共通の指色分けパレット（pastel / sakura / summer / autumn） */
+:root[data-theme="pastel"],
+:root[data-theme="sakura"],
+:root[data-theme="summer"],
+:root[data-theme="autumn"] {
+  --finger-pinky-bg: rgba(236, 72, 153, 0.13);
+  --finger-pinky-border: rgba(236, 72, 153, 0.42);
+  --finger-ring-bg: rgba(249, 115, 22, 0.13);
+  --finger-ring-border: rgba(249, 115, 22, 0.42);
+  --finger-middle-bg: rgba(234, 179, 8, 0.15);
+  --finger-middle-border: rgba(202, 138, 4, 0.44);
+  --finger-index-l-bg: rgba(16, 185, 129, 0.13);
+  --finger-index-l-border: rgba(5, 150, 105, 0.42);
+  --finger-index-r-bg: rgba(14, 165, 233, 0.14);
+  --finger-index-r-border: rgba(2, 132, 199, 0.42);
+  --finger-thumb-bg: rgba(139, 92, 246, 0.13);
+  --finger-thumb-border: rgba(124, 58, 237, 0.42);
+}
+
+/* キーボード指ごと色分け（アクティブ時は通常ハイライトを優先） */
+.keyboard-finger-colored .kb-key.finger-pinky:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-pinky-bg);
+  border-color: var(--finger-pinky-border);
+}
+
+.keyboard-finger-colored .kb-key.finger-ring:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-ring-bg);
+  border-color: var(--finger-ring-border);
+}
+
+.keyboard-finger-colored .kb-key.finger-middle:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-middle-bg);
+  border-color: var(--finger-middle-border);
+}
+
+.keyboard-finger-colored .kb-key.finger-index-l:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-index-l-bg);
+  border-color: var(--finger-index-l-border);
+}
+
+.keyboard-finger-colored .kb-key.finger-index-r:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-index-r-bg);
+  border-color: var(--finger-index-r-border);
+}
+
+.keyboard-finger-colored .kb-key.finger-thumb:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
+  background: var(--finger-thumb-bg);
+  border-color: var(--finger-thumb-border);
+}
+
+.kb-finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.kb-finger-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fl-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.fl-dot.fl-pinky {
+  background: var(--finger-pinky-bg);
+  border-color: var(--finger-pinky-border);
+}
+.fl-dot.fl-ring {
+  background: var(--finger-ring-bg);
+  border-color: var(--finger-ring-border);
+}
+.fl-dot.fl-middle {
+  background: var(--finger-middle-bg);
+  border-color: var(--finger-middle-border);
+}
+.fl-dot.fl-index-l {
+  background: var(--finger-index-l-bg);
+  border-color: var(--finger-index-l-border);
+}
+.fl-dot.fl-index-r {
+  background: var(--finger-index-r-bg);
+  border-color: var(--finger-index-r-border);
+}
+.fl-dot.fl-thumb {
+  background: var(--finger-thumb-bg);
+  border-color: var(--finger-thumb-border);
 }

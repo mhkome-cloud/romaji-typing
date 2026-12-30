@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "kg001",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつはる",
+        "display": "初春"
+      }
+    ]
+  },
+  {
+    "id": "kg002",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "がんたん",
+        "display": "元旦"
+      }
+    ]
+  },
+  {
+    "id": "kg003",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつゆめ",
+        "display": "初夢"
+      }
+    ]
+  },
+  {
+    "id": "kg004",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつがま",
+        "display": "初釜"
+      }
+    ]
+  },
+  {
+    "id": "kg005",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かきぞめ",
+        "display": "書き初め"
+      }
+    ]
+  },
+  {
+    "id": "kg006",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はねつき",
+        "display": "羽根突き"
+      }
+    ]
+  },
+  {
+    "id": "kg007",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たこあげ",
+        "display": "凧揚げ"
+      }
+    ]
+  },
+  {
+    "id": "kg008",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こままわし",
+        "display": "独楽回し"
+      }
+    ]
+  },
+  {
+    "id": "kg009",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "とそ",
+        "display": "屠蘇"
+      }
+    ]
+  },
+  {
+    "id": "kg010",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぞうに",
+        "display": "雑煮"
+      }
+    ]
+  },
+  {
+    "id": "kg011",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ななくさがゆ",
+        "display": "七草粥"
+      }
+    ]
+  },
+  {
+    "id": "kg012",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かがみびらき",
+        "display": "鏡開き"
+      }
+    ]
+  },
+  {
+    "id": "kg013",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつごよみ",
+        "display": "初暦"
+      }
+    ]
+  },
+  {
+    "id": "kg014",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつすずめ",
+        "display": "初雀"
+      }
+    ]
+  },
+  {
+    "id": "kg015",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつがらす",
+        "display": "初鴉"
+      }
+    ]
+  },
+  {
+    "id": "kg016",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつに",
+        "display": "初荷"
+      }
+    ]
+  },
+  {
+    "id": "kg017",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うぐいす",
+        "display": "鶯"
+      }
+    ]
+  },
+  {
+    "id": "kg018",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひばり",
+        "display": "雲雀"
+      }
+    ]
+  },
+  {
+    "id": "kg019",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "つばめ",
+        "display": "燕"
+      }
+    ]
+  },
+  {
+    "id": "kg020",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ちょう",
+        "display": "蝶"
+      }
+    ]
+  },
+  {
+    "id": "kg021",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かえる",
+        "display": "蛙"
+      }
+    ]
+  },
+  {
+    "id": "kg022",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おたまじゃくし",
+        "display": "おたまじゃくし"
+      }
+    ]
+  },
+  {
+    "id": "kg023",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "めだか",
+        "display": "めだか"
+      }
+    ]
+  },
+  {
+    "id": "kg024",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しじみ",
+        "display": "蜆"
+      }
+    ]
+  },
+  {
+    "id": "kg025",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はまぐり",
+        "display": "蛤"
+      }
+    ]
+  },
+  {
+    "id": "kg026",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たい",
+        "display": "鯛"
+      }
+    ]
+  },
+  {
+    "id": "kg027",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "わかさぎ",
+        "display": "公魚"
+      }
+    ]
+  },
+  {
+    "id": "kg028",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たけのこ",
+        "display": "筍"
+      }
+    ]
+  },
+  {
+    "id": "kg029",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "つくし",
+        "display": "土筆"
+      }
+    ]
+  },
+  {
+    "id": "kg030",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふきのとう",
+        "display": "蕗の薹"
+      }
+    ]
+  },
+  {
+    "id": "kg031",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たらのめ",
+        "display": "たらの芽"
+      }
+    ]
+  },
+  {
+    "id": "kg032",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "わらび",
+        "display": "蕨"
+      }
+    ]
+  },
+  {
+    "id": "kg033",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぜんまい",
+        "display": "薇"
+      }
+    ]
+  },
+  {
+    "id": "kg034",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "よもぎ",
+        "display": "蓬"
+      }
+    ]
+  },
+  {
+    "id": "kg035",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "せり",
+        "display": "芹"
+      }
+    ]
+  },
+  {
+    "id": "kg036",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "なずな",
+        "display": "薺"
+      }
+    ]
+  },
+  {
+    "id": "kg037",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はるがすみ",
+        "display": "春霞"
+      }
+    ]
+  },
+  {
+    "id": "kg038",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おぼろづき",
+        "display": "朧月"
+      }
+    ]
+  },
+  {
+    "id": "kg039",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かげろう",
+        "display": "陽炎"
+      }
+    ]
+  },
+  {
+    "id": "kg040",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はるいちばん",
+        "display": "春一番"
+      }
+    ]
+  },
+  {
+    "id": "kg041",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "とうふう",
+        "display": "東風"
+      }
+    ]
+  },
+  {
+    "id": "kg042",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こち",
+        "display": "東風"
+      }
+    ]
+  },
+  {
+    "id": "kg043",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はなびえ",
+        "display": "花冷え"
+      }
+    ]
+  },
+  {
+    "id": "kg044",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うららか",
+        "display": "麗らか"
+      }
+    ]
+  },
+  {
+    "id": "kg045",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "のどか",
+        "display": "長閑"
+      }
+    ]
+  },
+  {
+    "id": "kg046",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あたたか",
+        "display": "暖か"
+      }
+    ]
+  },
+  {
+    "id": "kg047",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ゆきどけ",
+        "display": "雪解け"
+      }
+    ]
+  },
+  {
+    "id": "kg048",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うすらい",
+        "display": "薄氷"
+      }
+    ]
+  },
+  {
+    "id": "kg049",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みずぬるむ",
+        "display": "水温む"
+      }
+    ]
+  },
+  {
+    "id": "kg050",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "やまわらう",
+        "display": "山笑う"
+      }
+    ]
+  },
+  {
+    "id": "kg051",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はるのうみ",
+        "display": "春の海"
+      }
+    ]
+  },
+  {
+    "id": "kg052",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はるのよい",
+        "display": "春の宵"
+      }
+    ]
+  },
+  {
+    "id": "kg053",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひなが",
+        "display": "日永"
+      }
+    ]
+  },
+  {
+    "id": "kg054",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おそび",
+        "display": "遅日"
+      }
+    ]
+  },
+  {
+    "id": "kg055",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひがん",
+        "display": "彼岸"
+      }
+    ]
+  },
+  {
+    "id": "kg056",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "せいめい",
+        "display": "清明"
+      }
+    ]
+  },
+  {
+    "id": "kg057",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こくう",
+        "display": "穀雨"
+      }
+    ]
+  },
+  {
+    "id": "kg058",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はちじゅうはちや",
+        "display": "八十八夜"
+      }
+    ]
+  },
+  {
+    "id": "kg059",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ちゃつみ",
+        "display": "茶摘み"
+      }
+    ]
+  },
+  {
+    "id": "kg060",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たうえ",
+        "display": "田植え"
+      }
+    ]
+  },
+  {
+    "id": "kg061",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しろかき",
+        "display": "代掻き"
+      }
+    ]
+  },
+  {
+    "id": "kg062",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "なえしろ",
+        "display": "苗代"
+      }
+    ]
+  },
+  {
+    "id": "kg063",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たねまき",
+        "display": "種蒔き"
+      }
+    ]
+  },
+  {
+    "id": "kg064",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くさもち",
+        "display": "草餅"
+      }
+    ]
+  },
+  {
+    "id": "kg065",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "さくらもち",
+        "display": "桜餅"
+      }
+    ]
+  },
+  {
+    "id": "kg066",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はなぐもり",
+        "display": "花曇り"
+      }
+    ]
+  },
+  {
+    "id": "kg067",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はなあかり",
+        "display": "花明かり"
+      }
+    ]
+  },
+  {
+    "id": "kg068",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はないかだ",
+        "display": "花筏"
+      }
+    ]
+  },
+  {
+    "id": "kg069",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おそざくら",
+        "display": "遅桜"
+      }
+    ]
+  },
+  {
+    "id": "kg070",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はざくら",
+        "display": "葉桜"
+      }
+    ]
+  },
+  {
+    "id": "kg071",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぼけ",
+        "display": "木瓜"
+      }
+    ]
+  },
+  {
+    "id": "kg072",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あんず",
+        "display": "杏"
+      }
+    ]
+  },
+  {
+    "id": "kg073",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ころもがえ",
+        "display": "衣替え"
+      }
+    ]
+  },
+  {
+    "id": "kg074",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くんぷう",
+        "display": "薫風"
+      }
+    ]
+  },
+  {
+    "id": "kg075",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あおば",
+        "display": "青葉"
+      }
+    ]
+  },
+  {
+    "id": "kg076",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "わかあゆ",
+        "display": "若鮎"
+      }
+    ]
+  },
+  {
+    "id": "kg077",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かつお",
+        "display": "鰹"
+      }
+    ]
+  },
+  {
+    "id": "kg078",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あじ",
+        "display": "鯵"
+      }
+    ]
+  },
+  {
+    "id": "kg079",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はも",
+        "display": "鱧"
+      }
+    ]
+  },
+  {
+    "id": "kg080",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うなぎ",
+        "display": "鰻"
+      }
+    ]
+  },
+  {
+    "id": "kg081",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かぶとむし",
+        "display": "カブトムシ"
+      }
+    ]
+  },
+  {
+    "id": "kg082",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くわがた",
+        "display": "鍬形"
+      }
+    ]
+  },
+  {
+    "id": "kg083",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "とんぼ",
+        "display": "蜻蛉"
+      }
+    ]
+  },
+  {
+    "id": "kg084",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "せみ",
+        "display": "蝉"
+      }
+    ]
+  },
+  {
+    "id": "kg085",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あぶらぜみ",
+        "display": "油蝉"
+      }
+    ]
+  },
+  {
+    "id": "kg086",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みんみんぜみ",
+        "display": "ミンミンゼミ"
+      }
+    ]
+  },
+  {
+    "id": "kg087",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひぐらし",
+        "display": "蜩"
+      }
+    ]
+  },
+  {
+    "id": "kg088",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "つくつくぼうし",
+        "display": "法師蝉"
+      }
+    ]
+  },
+  {
+    "id": "kg089",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かとりせんこう",
+        "display": "蚊取り線香"
+      }
+    ]
+  },
+  {
+    "id": "kg090",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かや",
+        "display": "蚊帳"
+      }
+    ]
+  },
+  {
+    "id": "kg091",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "すずしい",
+        "display": "涼しい"
+      }
+    ]
+  },
+  {
+    "id": "kg092",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "すずみ",
+        "display": "涼み"
+      }
+    ]
+  },
+  {
+    "id": "kg093",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ゆうすずみ",
+        "display": "夕涼み"
+      }
+    ]
+  },
+  {
+    "id": "kg094",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うちみず",
+        "display": "打ち水"
+      }
+    ]
+  },
+  {
+    "id": "kg095",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぎょうずい",
+        "display": "行水"
+      }
+    ]
+  },
+  {
+    "id": "kg096",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "えんてん",
+        "display": "炎天"
+      }
+    ]
+  },
+  {
+    "id": "kg097",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "もうしょ",
+        "display": "猛暑"
+      }
+    ]
+  },
+  {
+    "id": "kg098",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こくしょ",
+        "display": "酷暑"
+      }
+    ]
+  },
+  {
+    "id": "kg099",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ざんしょ",
+        "display": "残暑"
+      }
+    ]
+  },
+  {
+    "id": "kg100",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ねったいや",
+        "display": "熱帯夜"
+      }
+    ]
+  },
+  {
+    "id": "kg101",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひでり",
+        "display": "日照り"
+      }
+    ]
+  },
+  {
+    "id": "kg102",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しろはえ",
+        "display": "白南風"
+      }
+    ]
+  },
+  {
+    "id": "kg103",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くろはえ",
+        "display": "黒南風"
+      }
+    ]
+  },
+  {
+    "id": "kg104",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ゆうなぎ",
+        "display": "夕凪"
+      }
+    ]
+  },
+  {
+    "id": "kg105",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あさなぎ",
+        "display": "朝凪"
+      }
+    ]
+  },
+  {
+    "id": "kg106",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "らいう",
+        "display": "雷雨"
+      }
+    ]
+  },
+  {
+    "id": "kg107",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いなずま",
+        "display": "稲妻"
+      }
+    ]
+  },
+  {
+    "id": "kg108",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かみなり",
+        "display": "雷"
+      }
+    ]
+  },
+  {
+    "id": "kg109",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "にじ",
+        "display": "虹"
+      }
+    ]
+  },
+  {
+    "id": "kg110",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くものみね",
+        "display": "雲の峰"
+      }
+    ]
+  },
+  {
+    "id": "kg111",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みじかよ",
+        "display": "短夜"
+      }
+    ]
+  },
+  {
+    "id": "kg112",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あけやすし",
+        "display": "明け易し"
+      }
+    ]
+  },
+  {
+    "id": "kg113",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "むぎあき",
+        "display": "麦秋"
+      }
+    ]
+  },
+  {
+    "id": "kg114",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うめぼし",
+        "display": "梅干し"
+      }
+    ]
+  },
+  {
+    "id": "kg115",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うめしごと",
+        "display": "梅仕事"
+      }
+    ]
+  },
+  {
+    "id": "kg116",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ところてん",
+        "display": "心太"
+      }
+    ]
+  },
+  {
+    "id": "kg117",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みずようかん",
+        "display": "水羊羹"
+      }
+    ]
+  },
+  {
+    "id": "kg118",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひややっこ",
+        "display": "冷奴"
+      }
+    ]
+  },
+  {
+    "id": "kg119",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひやしちゅうか",
+        "display": "冷やし中華"
+      }
+    ]
+  },
+  {
+    "id": "kg120",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "そうめん",
+        "display": "素麺"
+      }
+    ]
+  },
+  {
+    "id": "kg121",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "えだまめ",
+        "display": "枝豆"
+      }
+    ]
+  },
+  {
+    "id": "kg122",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "とうもろこし",
+        "display": "とうもろこし"
+      }
+    ]
+  },
+  {
+    "id": "kg123",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "すいか",
+        "display": "西瓜"
+      }
+    ]
+  },
+  {
+    "id": "kg124",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うり",
+        "display": "瓜"
+      }
+    ]
+  },
+  {
+    "id": "kg125",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "きゅうり",
+        "display": "胡瓜"
+      }
+    ]
+  },
+  {
+    "id": "kg126",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "なす",
+        "display": "茄子"
+      }
+    ]
+  },
+  {
+    "id": "kg127",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "とまと",
+        "display": "トマト"
+      }
+    ]
+  },
+  {
+    "id": "kg128",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おくら",
+        "display": "オクラ"
+      }
+    ]
+  },
+  {
+    "id": "kg129",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みょうが",
+        "display": "茗荷"
+      }
+    ]
+  },
+  {
+    "id": "kg130",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しそ",
+        "display": "紫蘇"
+      }
+    ]
+  },
+  {
+    "id": "kg131",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あおいまつり",
+        "display": "葵祭"
+      }
+    ]
+  },
+  {
+    "id": "kg132",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぎおんまつり",
+        "display": "祇園祭"
+      }
+    ]
+  },
+  {
+    "id": "kg133",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつあき",
+        "display": "初秋"
+      }
+    ]
+  },
+  {
+    "id": "kg134",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あきさめ",
+        "display": "秋雨"
+      }
+    ]
+  },
+  {
+    "id": "kg135",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あきさめぜんせん",
+        "display": "秋雨前線"
+      }
+    ]
+  },
+  {
+    "id": "kg136",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たいふう",
+        "display": "台風"
+      }
+    ]
+  },
+  {
+    "id": "kg137",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "のわき",
+        "display": "野分"
+      }
+    ]
+  },
+  {
+    "id": "kg138",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いわしぐも",
+        "display": "鰯雲"
+      }
+    ]
+  },
+  {
+    "id": "kg139",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "うろこぐも",
+        "display": "鱗雲"
+      }
+    ]
+  },
+  {
+    "id": "kg140",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ひつじぐも",
+        "display": "羊雲"
+      }
+    ]
+  },
+  {
+    "id": "kg141",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たかきそら",
+        "display": "天高し"
+      }
+    ]
+  },
+  {
+    "id": "kg142",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あきさむ",
+        "display": "秋寒"
+      }
+    ]
+  },
+  {
+    "id": "kg143",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "よさむ",
+        "display": "夜寒"
+      }
+    ]
+  },
+  {
+    "id": "kg144",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はださむ",
+        "display": "肌寒"
+      }
+    ]
+  },
+  {
+    "id": "kg145",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "つゆけし",
+        "display": "露けし"
+      }
+    ]
+  },
+  {
+    "id": "kg146",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しらつゆ",
+        "display": "白露"
+      }
+    ]
+  },
+  {
+    "id": "kg147",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あさぎり",
+        "display": "朝霧"
+      }
+    ]
+  },
+  {
+    "id": "kg148",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "きり",
+        "display": "霧"
+      }
+    ]
+  },
+  {
+    "id": "kg149",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "よなが",
+        "display": "夜長"
+      }
+    ]
+  },
+  {
+    "id": "kg150",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あきのくれ",
+        "display": "秋の暮"
+      }
+    ]
+  },
+  {
+    "id": "kg151",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いりあい",
+        "display": "入相"
+      }
+    ]
+  },
+  {
+    "id": "kg152",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いざよい",
+        "display": "十六夜"
+      }
+    ]
+  },
+  {
+    "id": "kg153",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "たちまちづき",
+        "display": "立待月"
+      }
+    ]
+  },
+  {
+    "id": "kg154",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いまちづき",
+        "display": "居待月"
+      }
+    ]
+  },
+  {
+    "id": "kg155",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "めいげつ",
+        "display": "名月"
+      }
+    ]
+  },
+  {
+    "id": "kg156",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "つきみ",
+        "display": "月見"
+      }
+    ]
+  },
+  {
+    "id": "kg157",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こおろぎ",
+        "display": "蟋蟀"
+      }
+    ]
+  },
+  {
+    "id": "kg158",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "すずむし",
+        "display": "鈴虫"
+      }
+    ]
+  },
+  {
+    "id": "kg159",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "まつむし",
+        "display": "松虫"
+      }
+    ]
+  },
+  {
+    "id": "kg160",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くつわむし",
+        "display": "轡虫"
+      }
+    ]
+  },
+  {
+    "id": "kg161",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "きりぎりす",
+        "display": "螽斯"
+      }
+    ]
+  },
+  {
+    "id": "kg162",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ばった",
+        "display": "飛蝗"
+      }
+    ]
+  },
+  {
+    "id": "kg163",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "あかとんぼ",
+        "display": "赤蜻蛉"
+      }
+    ]
+  },
+  {
+    "id": "kg164",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みのむし",
+        "display": "蓑虫"
+      }
+    ]
+  },
+  {
+    "id": "kg165",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かり",
+        "display": "雁"
+      }
+    ]
+  },
+  {
+    "id": "kg166",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "もず",
+        "display": "百舌"
+      }
+    ]
+  },
+  {
+    "id": "kg167",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しか",
+        "display": "鹿"
+      }
+    ]
+  },
+  {
+    "id": "kg168",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "さんま",
+        "display": "秋刀魚"
+      }
+    ]
+  },
+  {
+    "id": "kg169",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "さけ",
+        "display": "鮭"
+      }
+    ]
+  },
+  {
+    "id": "kg170",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いわし",
+        "display": "鰯"
+      }
+    ]
+  },
+  {
+    "id": "kg171",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "まつたけ",
+        "display": "松茸"
+      }
+    ]
+  },
+  {
+    "id": "kg172",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "くり",
+        "display": "栗"
+      }
+    ]
+  },
+  {
+    "id": "kg173",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かき",
+        "display": "柿"
+      }
+    ]
+  },
+  {
+    "id": "kg174",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "なし",
+        "display": "梨"
+      }
+    ]
+  },
+  {
+    "id": "kg175",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぶどう",
+        "display": "葡萄"
+      }
+    ]
+  },
+  {
+    "id": "kg176",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いちじく",
+        "display": "無花果"
+      }
+    ]
+  },
+  {
+    "id": "kg177",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ざくろ",
+        "display": "柘榴"
+      }
+    ]
+  },
+  {
+    "id": "kg178",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ぎんなん",
+        "display": "銀杏"
+      }
+    ]
+  },
+  {
+    "id": "kg179",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "さつまいも",
+        "display": "薩摩芋"
+      }
+    ]
+  },
+  {
+    "id": "kg180",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "さといも",
+        "display": "里芋"
+      }
+    ]
+  },
+  {
+    "id": "kg181",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かぼちゃ",
+        "display": "南瓜"
+      }
+    ]
+  },
+  {
+    "id": "kg182",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "しんそば",
+        "display": "新蕎麦"
+      }
+    ]
+  },
+  {
+    "id": "kg183",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かかし",
+        "display": "案山子"
+      }
+    ]
+  },
+  {
+    "id": "kg184",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "なるこ",
+        "display": "鳴子"
+      }
+    ]
+  },
+  {
+    "id": "kg185",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "いなほ",
+        "display": "稲穂"
+      }
+    ]
+  },
+  {
+    "id": "kg186",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "おちば",
+        "display": "落ち葉"
+      }
+    ]
+  },
+  {
+    "id": "kg187",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かれたくさ",
+        "display": "枯草"
+      }
+    ]
+  },
+  {
+    "id": "kg188",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "かれの",
+        "display": "枯野"
+      }
+    ]
+  },
+  {
+    "id": "kg189",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "はつふゆ",
+        "display": "初冬"
+      }
+    ]
+  },
+  {
+    "id": "kg190",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "こはるびより",
+        "display": "小春日和"
+      }
+    ]
+  },
+  {
+    "id": "kg191",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆばれ",
+        "display": "冬晴れ"
+      }
+    ]
+  },
+  {
+    "id": "kg192",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆぞら",
+        "display": "冬空"
+      }
+    ]
+  },
+  {
+    "id": "kg193",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆがれ",
+        "display": "冬枯れ"
+      }
+    ]
+  },
+  {
+    "id": "kg194",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆこだち",
+        "display": "冬木立"
+      }
+    ]
+  },
+  {
+    "id": "kg195",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆのかわ",
+        "display": "冬の川"
+      }
+    ]
+  },
+  {
+    "id": "kg196",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふゆのうみ",
+        "display": "冬の海"
+      }
+    ]
+  },
+  {
+    "id": "kg197",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "きたかぜ",
+        "display": "北風"
+      }
+    ]
+  },
+  {
+    "id": "kg198",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "からっかぜ",
+        "display": "空っ風"
+      }
+    ]
+  },
+  {
+    "id": "kg199",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "ふぶき",
+        "display": "吹雪"
+      }
+    ]
+  },
+  {
+    "id": "kg200",
+    "difficulty": "word",
+    "category": "季語",
+    "chunks": [
+      {
+        "kana": "みぞれ",
+        "display": "霙"
+      }
+    ]
+  }
+]

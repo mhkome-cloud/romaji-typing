@@ -20,6 +20,14 @@ export type WordSet =
   | "basic"
   | "joyo"
   | "nandoku"
+  | "pc-office"
+  | "business"
+  | "life"
+  | "food"
+  | "proverb"
+  | "katakana-hard"
+  | "season-flower"
+  | "kigo"
   | `ext:${string}`;
 
 /**
@@ -61,7 +69,10 @@ export type ThemeId =
   | "sakura"
   | "summer"
   | "autumn"
-  | "snow";
+  | "snow"
+  | "matcha"
+  | "lavender"
+  | "ocean";
 
 export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
 
@@ -123,6 +134,8 @@ export interface GameSettings {
   gazeDeviceId: string;
   /** 視線チェックの判定感度 */
   gazeSensitivity: GazeSensitivity;
+  /** キーボードUIを担当指ごとに色分け表示するか */
+  fingerColorKeyboard: boolean;
   /** 初回セットアップモーダルを完了済みか */
   initialSetupCompleted: boolean;
 }

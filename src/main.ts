@@ -10,6 +10,14 @@ import rawSokuonPhrases from "./data/sokuonPhrases.json";
 import rawKatakanaChoonPhrases from "./data/katakanaChoonPhrases.json";
 import rawJoyoWords from "./data/joyoWords.json";
 import rawNandokuWords from "./data/nandokuWords.json";
+import rawPcOfficeWords from "./data/pcOfficeWords.json";
+import rawBusinessWords from "./data/businessWords.json";
+import rawLifeWords from "./data/lifeWords.json";
+import rawFoodWords from "./data/foodWords.json";
+import rawProverbWords from "./data/proverbWords.json";
+import rawKatakanaHardWords from "./data/katakanaHardWords.json";
+import rawSeasonFlowerWords from "./data/seasonFlowerWords.json";
+import rawKigoWords from "./data/kigoWords.json";
 import rawDakuonWords from "./data/dakuonWords.json";
 import rawYouonWords from "./data/youonWords.json";
 import { ImeSession } from "./engine/imeSession";
@@ -22,6 +30,7 @@ import {
   analyzeTrainerHistory,
   appendRecordToSeasonStore,
   buildAiTrainingPrompt,
+  buildLocalTrainingJson,
   buildSeasonStoreFromHistory,
   promptTopicLabel,
   type PromptTopic,
@@ -68,6 +77,14 @@ const sokuonPhrases: Phrase[] = rawSokuonPhrases as Phrase[];
 const katakanaChoonPhrases: Phrase[] = rawKatakanaChoonPhrases as Phrase[];
 const joyoWords: Phrase[] = rawJoyoWords as Phrase[];
 const nandokuWords: Phrase[] = rawNandokuWords as Phrase[];
+const pcOfficeWords: Phrase[] = rawPcOfficeWords as Phrase[];
+const businessWords: Phrase[] = rawBusinessWords as Phrase[];
+const lifeWords: Phrase[] = rawLifeWords as Phrase[];
+const foodWords: Phrase[] = rawFoodWords as Phrase[];
+const proverbWords: Phrase[] = rawProverbWords as Phrase[];
+const katakanaHardWords: Phrase[] = rawKatakanaHardWords as Phrase[];
+const seasonFlowerWords: Phrase[] = rawSeasonFlowerWords as Phrase[];
+const kigoWords: Phrase[] = rawKigoWords as Phrase[];
 const dakuonWords: Phrase[] = rawDakuonWords as Phrase[];
 const youonWords: Phrase[] = rawYouonWords as Phrase[];
 
@@ -172,6 +189,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   gazeCheckEnabled: false,
   gazeDeviceId: "",
   gazeSensitivity: "normal",
+  fingerColorKeyboard: true,
   initialSetupCompleted: false,
 };
 
@@ -200,6 +218,7 @@ let gazeCalibToken = 0;
 let gazePlayActive = false;
 let gazeSettingsTesting = false;
 let gazeSettingsStatus = "";
+let obGazeStatus = "";
 let gazeVideoDevices: MediaDeviceInfo[] = [];
 let gazeCalibEyeAvatar: Live2DEyeAvatar | null = null;
 let gazeCalibBlinkTimer: number | null = null;
@@ -429,9 +448,26 @@ function loadSettings(): GameSettings {
         maxConvertSkip,
         backspaceMode,
         wordSet:
-          (["aiueo", "dakuon", "youon", "sokuon", "katakana-choon", "basic", "joyo", "nandoku"] as const).includes(
-            parsed.wordSet
-          ) ||
+          (
+            [
+              "aiueo",
+              "dakuon",
+              "youon",
+              "sokuon",
+              "katakana-choon",
+              "basic",
+              "joyo",
+              "nandoku",
+              "pc-office",
+              "business",
+              "life",
+              "food",
+              "proverb",
+              "katakana-hard",
+              "season-flower",
+              "kigo",
+            ] as const
+          ).includes(parsed.wordSet) ||
           (typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("ext:"))
             ? parsed.wordSet
             : typeof parsed.wordSet === "string" && parsed.wordSet.startsWith("nandoku")
@@ -461,9 +497,20 @@ function loadSettings(): GameSettings {
           ? "natural"
           : parsed.theme === "monotone"
             ? "snow"
-            : (["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const).includes(
-                  parsed.theme
-                )
+            : (
+                  [
+                    "natural",
+                    "dark",
+                    "pastel",
+                    "sakura",
+                    "summer",
+                    "autumn",
+                    "snow",
+                    "matcha",
+                    "lavender",
+                    "ocean",
+                  ] as const
+                ).includes(parsed.theme)
               ? parsed.theme
               : DEFAULT_SETTINGS.theme,
         personalTrainerEnabled: effectiveTrainerEnabled,
@@ -479,6 +526,7 @@ function loadSettings(): GameSettings {
         gazeSensitivity: (["gentle", "normal", "strict"] as const).includes(parsed.gazeSensitivity)
           ? parsed.gazeSensitivity
           : DEFAULT_SETTINGS.gazeSensitivity,
+        fingerColorKeyboard: parsed.fingerColorKeyboard ?? DEFAULT_SETTINGS.fingerColorKeyboard,
         initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
     }
@@ -796,6 +844,14 @@ function getAvailableWordSets(): WordSet[] {
     "katakana-choon",
     "joyo",
     "nandoku",
+    "pc-office",
+    "business",
+    "life",
+    "food",
+    "proverb",
+    "katakana-hard",
+    "season-flower",
+    "kigo",
     ...externalWordSets.map((s) => `ext:${s.name}` as WordSet),
   ];
 }
@@ -818,6 +874,22 @@ function wordSetLabel(set: WordSet): string {
       return "常用漢字";
     case "nandoku":
       return "難読漢字";
+    case "pc-office":
+      return "パソコン用語";
+    case "business":
+      return "ビジネス・事務";
+    case "life":
+      return "暮らし・手続き";
+    case "food":
+      return "食べ物グルメ";
+    case "proverb":
+      return "ことわざ・熟語";
+    case "katakana-hard":
+      return "カタカナ語(難)";
+    case "season-flower":
+      return "季節と花";
+    case "kigo":
+      return "季語";
     default:
       return set.startsWith("ext:") ? set.slice(4) : set;
   }
@@ -881,6 +953,30 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
     }
     if (settings.wordSet === "nandoku") {
       return nandokuWords;
+    }
+    if (settings.wordSet === "pc-office") {
+      return pcOfficeWords;
+    }
+    if (settings.wordSet === "business") {
+      return businessWords;
+    }
+    if (settings.wordSet === "life") {
+      return lifeWords;
+    }
+    if (settings.wordSet === "food") {
+      return foodWords;
+    }
+    if (settings.wordSet === "proverb") {
+      return proverbWords;
+    }
+    if (settings.wordSet === "katakana-hard") {
+      return katakanaHardWords;
+    }
+    if (settings.wordSet === "season-flower") {
+      return seasonFlowerWords;
+    }
+    if (settings.wordSet === "kigo") {
+      return kigoWords;
     }
     if (settings.wordSet.startsWith("ext:")) {
       const targetName = settings.wordSet.slice(4);
@@ -1007,6 +1103,47 @@ function mountGazeCalibEyeAvatar() {
   } catch {
     gazeCalibEyeAvatar = null;
   }
+}
+
+async function handleResetCameraPermission(target: "settings" | "onboarding") {
+  try {
+    await invoke("reset_camera_permission", { origin: window.location.origin || "http://tauri.localhost" });
+    const msg = "カメラ権限をリセットしました。次回カメラ起動時に許可ダイアログが表示されます。";
+    if (target === "settings") gazeSettingsStatus = msg;
+    else obGazeStatus = msg;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "カメラ権限のリセットに失敗しました。";
+    if (target === "settings") gazeSettingsStatus = msg;
+    else obGazeStatus = msg;
+  }
+  render();
+}
+
+async function handleOpenWindowsCameraSettings(target: "settings" | "onboarding") {
+  try {
+    await invoke("open_windows_camera_settings");
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Windowsのカメラ設定を開けませんでした。";
+    if (target === "settings") gazeSettingsStatus = msg;
+    else obGazeStatus = msg;
+    render();
+  }
+}
+
+function skipGazeCalibrationToPlay() {
+  gazeCalibToken += 1;
+  gazeCalibPhase = "none";
+  waitingForFJ = false;
+  heldFJKeys.clear();
+  destroyGazeCalibEyeAvatar();
+  if (gazeTracker.isRunning()) {
+    gazeTracker.finishKeyboardSampling();
+    gazePlayActive = true;
+  } else {
+    gazePlayActive = false;
+    gazeTracker.stop();
+  }
+  startCountdown();
 }
 
 function stopAllGaze() {
@@ -1255,7 +1392,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">画面を見るときの視線をあわせています...</div>
+          <div class="countdown-sub">画面を見るときの視線をあわせています...（Esc でスキップ）</div>
         </div>
       </div>
     `;
@@ -1274,7 +1411,7 @@ function buildFJStartOverlayHtml(): string {
               <span class="fj-key-plus">＋</span>
               <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
             </div>
-            <div class="countdown-sub">キーボードを見て F と J を押してください</div>
+            <div class="countdown-sub">キーボードを見て F と J を押してください（Esc でスキップ）</div>
           </div>
         </div>
       `;
@@ -1284,7 +1421,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">F と J を確認しましょう</div>
-          <div class="countdown-sub">手元のホームポジションを確認してください</div>
+          <div class="countdown-sub">手元のホームポジションを確認してください（Esc でスキップ）</div>
         </div>
       </div>
     `;
@@ -1295,7 +1432,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">画面を向くと自動でカウントダウンが始まります</div>
+          <div class="countdown-sub">画面を向くと自動でカウントダウンが始まります（Esc でスキップ）</div>
         </div>
       </div>
     `;
@@ -3163,7 +3300,12 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (e.key === "Escape") {
     e.preventDefault();
-    if (gazeCalibPhase !== "none" || waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
+    if (gazeCalibPhase !== "none") {
+      // キャリブレーション中は Esc でスキップしてそのままカウントダウンへ進む
+      skipGazeCalibrationToPlay();
+      return;
+    }
+    if (waitingForFJ || (countdownStep !== null && countdownStep !== "スタート！")) {
       stopCountdown();
       stopAllGaze();
       if (timerId !== null) {
@@ -3962,9 +4104,28 @@ function renderTitle() {
   const gearTooltip = hasPendingUpdate
     ? `更新可能です（v${availableUpdateVersion}）`
     : "設定";
+  const cameraTooltip = settings.gazeCheckEnabled
+    ? "視線チェック（カメラ）：ON（クリックで一時OFF）"
+    : "視線チェック（カメラ）：OFF（クリックでON）";
 
   const cornerActionsHtml = `
       <div class="title-corner-actions">
+        <button
+          class="toggle-chip camera-toggle-btn ${settings.gazeCheckEnabled ? "camera-on" : "camera-off"}"
+          id="title-camera-toggle-btn"
+          data-tooltip="${escapeHtml(cameraTooltip)}"
+          aria-label="${escapeHtml(cameraTooltip)}"
+          aria-pressed="${settings.gazeCheckEnabled ? "true" : "false"}"
+        >
+          <span class="camera-btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 7l-7 5 7 5V7z"></path>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              ${settings.gazeCheckEnabled ? "" : `<line x1="2" y1="2" x2="22" y2="22" stroke-width="2.4"></line>`}
+            </svg>
+          </span>
+          <span class="camera-btn-text">カメラ</span>
+        </button>
         <button
           class="toggle-chip gear-icon-btn ${hasPendingUpdate ? "has-update" : ""}"
           id="title-settings-btn"
@@ -4079,6 +4240,11 @@ function renderTitle() {
   }
 
   bindMainModesGroupEvents();
+  app.querySelector("#title-camera-toggle-btn")?.addEventListener("click", () => {
+    settings.gazeCheckEnabled = !settings.gazeCheckEnabled;
+    saveSettings();
+    render();
+  });
   app.querySelector("#title-settings-btn")?.addEventListener("click", () => {
     screen = "settings";
     render();
@@ -4272,6 +4438,15 @@ function mountOnboardingModal() {
           <strong>${settings.gazeCheckEnabled ? "ON" : "OFF"}</strong>
         </button>
       </div>
+      <div class="gaze-aux-actions">
+        <button class="secondary-btn" id="ob-gaze-reset-perm-btn" type="button">権限をリセット</button>
+        <button class="secondary-btn" id="ob-gaze-win-settings-btn" type="button">Windowsのカメラ設定</button>
+      </div>
+      ${
+        obGazeStatus
+          ? `<div class="gaze-settings-status">${escapeHtml(obGazeStatus)}</div>`
+          : ""
+      }
     `;
     footerHtml = `
       <button class="secondary-btn" id="ob-prev-btn" type="button">戻る</button>
@@ -4360,6 +4535,9 @@ function mountOnboardingModal() {
       "summer",
       "autumn",
       "snow",
+      "matcha",
+      "lavender",
+      "ocean",
     ];
     settings.theme = cycleValue(order, settings.theme, delta);
     applyThemeImmediately(settings.theme);
@@ -4415,8 +4593,17 @@ function mountOnboardingModal() {
 
   bindCycleControl(app.querySelector("#ob-gaze-cycle-btn"), () => {
     settings.gazeCheckEnabled = !settings.gazeCheckEnabled;
+    obGazeStatus = "";
     saveSettings();
     render();
+  });
+
+  app.querySelector("#ob-gaze-reset-perm-btn")?.addEventListener("click", () => {
+    void handleResetCameraPermission("onboarding");
+  });
+
+  app.querySelector("#ob-gaze-win-settings-btn")?.addEventListener("click", () => {
+    void handleOpenWindowsCameraSettings("onboarding");
   });
 
   bindCycleControl(app.querySelector("#ob-update-cycle-btn"), () => {
@@ -4529,6 +4716,18 @@ const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, st
   snow: {
     label: "スノー",
     swatches: ["#ffffff", "#edf3fa", "#cbd8e6", "#4f8fd0", "#0d9488"],
+  },
+  matcha: {
+    label: "抹茶",
+    swatches: ["#f7faf3", "#e3efe0", "#4d7c4f", "#84a98c", "#2d4739"],
+  },
+  lavender: {
+    label: "ラベンダー",
+    swatches: ["#faf7ff", "#ede9fe", "#8b5cf6", "#c084fc", "#4c1d95"],
+  },
+  ocean: {
+    label: "オーシャン",
+    swatches: ["#0c1f36", "#163354", "#38bdf8", "#2dd4bf", "#e0f2fe"],
   },
 };
 
@@ -4652,6 +4851,19 @@ function renderSettings() {
 
         <div class="settings-section-title">練習メニュー・トレーナー</div>
 
+        <label class="settings-item" for="toggle-finger-color-kb">
+          <div class="settings-item-info">
+            <div class="settings-item-title">キーボードの指ごと色分け</div>
+            <div class="settings-item-desc">
+              プレイ画面のキーボードを担当する指ごとに色分けして表示します
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-finger-color-kb" ${settings.fingerColorKeyboard ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
         <label class="settings-item" for="toggle-fj-start">
           <div class="settings-item-info">
             <div class="settings-item-title">F・J キーでスタート</div>
@@ -4703,6 +4915,12 @@ function renderSettings() {
                   </button>`
                 : ""
             }
+            <button class="secondary-btn gaze-aux-btn" id="settings-gaze-reset-perm-btn" type="button">
+              権限をリセット
+            </button>
+            <button class="secondary-btn gaze-aux-btn" id="settings-gaze-win-settings-btn" type="button">
+              Windowsのカメラ設定
+            </button>
           </div>
 
           ${
@@ -4892,7 +5110,18 @@ function renderSettings() {
       app.querySelector("#theme-cycle-btn"),
       (delta) => {
         settings.theme = cycleValue(
-          ["natural", "dark", "pastel", "sakura", "summer", "autumn", "snow"] as const,
+          [
+            "natural",
+            "dark",
+            "pastel",
+            "sakura",
+            "summer",
+            "autumn",
+            "snow",
+            "matcha",
+            "lavender",
+            "ocean",
+          ] as const,
           settings.theme,
           delta
         );
@@ -4952,6 +5181,11 @@ function renderSettings() {
       render();
     });
   }
+
+  app.querySelector<HTMLInputElement>("#toggle-finger-color-kb")?.addEventListener("change", (ev) => {
+    settings.fingerColorKeyboard = (ev.target as HTMLInputElement).checked;
+    saveSettings();
+  });
 
   app.querySelector<HTMLInputElement>("#toggle-gaze-check")?.addEventListener("change", (ev) => {
     settings.gazeCheckEnabled = (ev.target as HTMLInputElement).checked;
@@ -5033,6 +5267,14 @@ function renderSettings() {
       const statusEl2 = app.querySelector<HTMLElement>(".gaze-settings-status");
       if (statusEl2) statusEl2.textContent = gazeSettingsStatus;
     })();
+  });
+
+  app.querySelector<HTMLButtonElement>("#settings-gaze-reset-perm-btn")?.addEventListener("click", () => {
+    void handleResetCameraPermission("settings");
+  });
+
+  app.querySelector<HTMLButtonElement>("#settings-gaze-win-settings-btn")?.addEventListener("click", () => {
+    void handleOpenWindowsCameraSettings("settings");
   });
 
   app.querySelector<HTMLInputElement>("#toggle-fullscreen")?.addEventListener("change", (ev) => {
@@ -5399,6 +5641,28 @@ function buildActionHint(s: ImeSession): string {
   }</span>`;
 }
 
+const FINGER_CLASS_BY_KEY: Record<string, string> = {
+  // 小指
+  "1": "finger-pinky", q: "finger-pinky", a: "finger-pinky", z: "finger-pinky",
+  "0": "finger-pinky", "-": "finger-pinky", p: "finger-pinky", "/": "finger-pinky",
+  // 薬指
+  "2": "finger-ring", w: "finger-ring", s: "finger-ring", x: "finger-ring",
+  "9": "finger-ring", o: "finger-ring", l: "finger-ring", ".": "finger-ring",
+  // 中指
+  "3": "finger-middle", e: "finger-middle", d: "finger-middle", c: "finger-middle",
+  "8": "finger-middle", i: "finger-middle", k: "finger-middle", ",": "finger-middle",
+  // 左手人差し指
+  "4": "finger-index-l", "5": "finger-index-l",
+  r: "finger-index-l", t: "finger-index-l",
+  f: "finger-index-l", g: "finger-index-l",
+  v: "finger-index-l", b: "finger-index-l",
+  // 右手人差し指
+  "6": "finger-index-r", "7": "finger-index-r",
+  y: "finger-index-r", u: "finger-index-r",
+  h: "finger-index-r", j: "finger-index-r",
+  n: "finger-index-r", m: "finger-index-r",
+};
+
 function renderKeyboard(
   activeKeys: string[],
   special: { space?: boolean; enter?: boolean; backspace?: boolean } = {}
@@ -5408,21 +5672,45 @@ function renderKeyboard(
     : activeKeys;
   const effectiveSpecial = waitingForFJ ? {} : special;
   const activeSet = new Set(effectiveActiveKeys.map((k) => k.toLowerCase()));
+  const useFingerColors = settings.fingerColorKeyboard;
   const key = (ch: string, label?: string, extraClass = "") => {
-    const isHit = activeSet.has(ch.toLowerCase());
-    const isHomeAnchor = ch === "f" || ch === "j";
-    const cls = ["kb-key", extraClass, isHit ? "active" : "", isHomeAnchor ? "home-anchor" : ""]
+    const lower = ch.toLowerCase();
+    const isHit = activeSet.has(lower);
+    const isHomeAnchor = lower === "f" || lower === "j";
+    const fingerCls = useFingerColors ? (FINGER_CLASS_BY_KEY[lower] ?? "") : "";
+    const cls = ["kb-key", fingerCls, extraClass, isHit ? "active" : "", isHomeAnchor ? "home-anchor" : ""]
       .filter(Boolean)
       .join(" ");
-    return `<span class="${cls}" data-key="${escapeHtml(ch.toLowerCase())}">${escapeHtml(label ?? ch.toUpperCase())}</span>`;
+    return `<span class="${cls}" data-key="${escapeHtml(lower)}">${escapeHtml(label ?? ch.toUpperCase())}</span>`;
   };
 
-  const spaceCls = ["kb-key", "kb-space", effectiveSpecial.space ? "active-space" : ""].filter(Boolean).join(" ");
-  const enterCls = ["kb-key", "kb-enter", effectiveSpecial.enter ? "active-enter" : ""].filter(Boolean).join(" ");
-  const bkspCls = ["kb-key", "kb-bksp", effectiveSpecial.backspace ? "active-bksp" : ""].filter(Boolean).join(" ");
+  const spaceCls = [
+    "kb-key",
+    "kb-space",
+    useFingerColors ? "finger-thumb" : "",
+    effectiveSpecial.space ? "active-space" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const enterCls = [
+    "kb-key",
+    "kb-enter",
+    useFingerColors ? "finger-pinky" : "",
+    effectiveSpecial.enter ? "active-enter" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const bkspCls = [
+    "kb-key",
+    "kb-bksp",
+    useFingerColors ? "finger-pinky" : "",
+    effectiveSpecial.backspace ? "active-bksp" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return `
-    <div class="keyboard">
+    <div class="keyboard ${useFingerColors ? "keyboard-finger-colored" : ""}">
       ${buildCountdownOverlayHtml()}
       <div class="kb-row">
         ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-"].map((c) => key(c)).join("")}
@@ -5441,6 +5729,18 @@ function renderKeyboard(
       <div class="kb-row">
         <span class="${spaceCls}" data-key="space">Space</span>
       </div>
+      ${
+        useFingerColors
+          ? `<div class="kb-finger-legend" aria-hidden="true">
+              <span><i class="fl-dot fl-pinky"></i>小指</span>
+              <span><i class="fl-dot fl-ring"></i>薬指</span>
+              <span><i class="fl-dot fl-middle"></i>中指</span>
+              <span><i class="fl-dot fl-index-l"></i>左人差し指</span>
+              <span><i class="fl-dot fl-index-r"></i>右人差し指</span>
+              <span><i class="fl-dot fl-thumb"></i>親指</span>
+            </div>`
+          : ""
+      }
     </div>
   `;
 }
@@ -6362,6 +6662,7 @@ function renderTrainer() {
               <span class="chip-label">問題数</span>
               <strong>${trainerPromptCount}問</strong>
             </button>
+            <button class="secondary-btn trainer-local-json-btn" id="trainer-create-local-json-btn" data-tooltip="内蔵辞書から苦手キー・手元を見やすいキーを含む単語を抽出し、特訓用JSONを作成してすぐ追加します">内蔵辞書で特訓JSON作成</button>
             <button class="primary-btn trainer-copy-btn" id="trainer-copy-prompt-btn">プロンプトをコピー</button>
           </div>
         </div>
@@ -6405,6 +6706,55 @@ function renderTrainer() {
       saveSettings();
     }
     startGame(analysis.recommendation.difficulty);
+  });
+
+  app.querySelector("#trainer-create-local-json-btn")?.addEventListener("click", () => {
+    const allBuiltInWords: Phrase[] = [
+      ...phrases.filter((p) => p.difficulty === "word"),
+      ...joyoWords,
+      ...nandokuWords,
+      ...pcOfficeWords,
+      ...businessWords,
+      ...lifeWords,
+      ...foodWords,
+      ...proverbWords,
+      ...katakanaHardWords,
+      ...seasonFlowerWords,
+      ...kigoWords,
+      ...dakuonWords,
+      ...youonWords,
+      ...sokuonPhrases,
+      ...katakanaChoonPhrases,
+    ];
+    const generated = buildLocalTrainingJson(analysis, allBuiltInWords, trainerPromptCount);
+    void (async () => {
+      try {
+        await invoke<string>("save_external_wordset_json", {
+          name: generated.setName,
+          content: generated.jsonText,
+        });
+        await tryLoadExternalWordSets();
+        const keyInfo =
+          generated.targetKeys.length > 0
+            ? `（対象キー：${generated.targetKeys
+                .slice(0, 5)
+                .map((k) => (k === "-" ? "ー" : k.toUpperCase()))
+                .join("・")}）`
+            : "";
+        trainerCopyFeedback = `「${generated.fileName}」（${generated.pickedCount}問）を作成して追加しました！${keyInfo} 単語モードやお題エディタからすぐ練習できます。`;
+      } catch {
+        // ブラウザ環境フォールバック：JSON ファイルとしてダウンロード
+        const blob = new Blob([generated.jsonText], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = generated.fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        trainerCopyFeedback = `「${generated.fileName}」（${generated.pickedCount}問）をダウンロードしました！`;
+      }
+      render();
+    })();
   });
 
   bindCycleControl(app.querySelector("#trainer-prompt-topic-chip"), (delta) => {

@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "kh001",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "まりとっつぉ",
+        "display": "マリトッツォ"
+      }
+    ]
+  },
+  {
+    "id": "kh002",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぴっつぁ",
+        "display": "ピッツァ"
+      }
+    ]
+  },
+  {
+    "id": "kh003",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぴっつぇりあ",
+        "display": "ピッツェリア"
+      }
+    ]
+  },
+  {
+    "id": "kh004",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "もっつぁれら",
+        "display": "モッツァレラ"
+      }
+    ]
+  },
+  {
+    "id": "kh005",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇっとちーね",
+        "display": "フェットチーネ"
+      }
+    ]
+  },
+  {
+    "id": "kh006",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "かぷちーの",
+        "display": "カプチーノ"
+      }
+    ]
+  },
+  {
+    "id": "kh007",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "えすぷれっそ",
+        "display": "エスプレッソ"
+      }
+    ]
+  },
+  {
+    "id": "kh008",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "てぃらみす",
+        "display": "ティラミス"
+      }
+    ]
+  },
+  {
+    "id": "kh009",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぱんなこった",
+        "display": "パンナコッタ"
+      }
+    ]
+  },
+  {
+    "id": "kh010",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぶるすけった",
+        "display": "ブルスケッタ"
+      }
+    ]
+  },
+  {
+    "id": "kh011",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "かるぱっちょ",
+        "display": "カルパッチョ"
+      }
+    ]
+  },
+  {
+    "id": "kh012",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "りぞっと",
+        "display": "リゾット"
+      }
+    ]
+  },
+  {
+    "id": "kh013",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "にょっき",
+        "display": "ニョッキ"
+      }
+    ]
+  },
+  {
+    "id": "kh014",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "らびおり",
+        "display": "ラビオリ"
+      }
+    ]
+  },
+  {
+    "id": "kh015",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "とるてぃーや",
+        "display": "トルティーヤ"
+      }
+    ]
+  },
+  {
+    "id": "kh016",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "けさでぃーや",
+        "display": "ケサディーヤ"
+      }
+    ]
+  },
+  {
+    "id": "kh017",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぷろしゅっと",
+        "display": "プロシュット"
+      }
+    ]
+  },
+  {
+    "id": "kh018",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "さらみぴっつぁ",
+        "display": "サラミピッツァ"
+      }
+    ]
+  },
+  {
+    "id": "kh019",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぁとろふぉるまっじ",
+        "display": "クァトロフォルマッジ"
+      }
+    ]
+  },
+  {
+    "id": "kh020",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉかっちゃ",
+        "display": "フォカッチャ"
+      }
+    ]
+  },
+  {
+    "id": "kh021",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちゃばった",
+        "display": "チャバッタ"
+      }
+    ]
+  },
+  {
+    "id": "kh022",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ばげっと",
+        "display": "バゲット"
+      }
+    ]
+  },
+  {
+    "id": "kh023",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くろわっさん",
+        "display": "クロワッサン"
+      }
+    ]
+  },
+  {
+    "id": "kh024",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぶりおっしゅ",
+        "display": "ブリオッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh025",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "きっしゅ",
+        "display": "キッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh026",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぐらっせ",
+        "display": "グラッセ"
+      }
+    ]
+  },
+  {
+    "id": "kh027",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "むっしゅ",
+        "display": "ムッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh028",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "まどむあぜる",
+        "display": "マドモアゼル"
+      }
+    ]
+  },
+  {
+    "id": "kh029",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁいおりん",
+        "display": "ヴァイオリン"
+      }
+    ]
+  },
+  {
+    "id": "kh030",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃおら",
+        "display": "ヴィオラ"
+      }
+    ]
+  },
+  {
+    "id": "kh031",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃおろんちぇろ",
+        "display": "ヴィオロンチェロ"
+      }
+    ]
+  },
+  {
+    "id": "kh032",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぉーかる",
+        "display": "ヴォーカル"
+      }
+    ]
+  },
+  {
+    "id": "kh033",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぉりゅーむ",
+        "display": "ボリューム"
+      }
+    ]
+  },
+  {
+    "id": "kh034",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃんてーじ",
+        "display": "ヴィンテージ"
+      }
+    ]
+  },
+  {
+    "id": "kh035",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃじゅある",
+        "display": "ビジュアル"
+      }
+    ]
+  },
+  {
+    "id": "kh036",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃじょん",
+        "display": "ビジョン"
+      }
+    ]
+  },
+  {
+    "id": "kh037",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁりえーしょん",
+        "display": "ヴァリエーション"
+      }
+    ]
+  },
+  {
+    "id": "kh038",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁんぱいあ",
+        "display": "ヴァンパイア"
+      }
+    ]
+  },
+  {
+    "id": "kh039",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぇねつぃあ",
+        "display": "ヴェネツィア"
+      }
+    ]
+  },
+  {
+    "id": "kh040",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃえんな",
+        "display": "ヴィエンナ"
+      }
+    ]
+  },
+  {
+    "id": "kh041",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぇるさいゆ",
+        "display": "ヴェルサイユ"
+      }
+    ]
+  },
+  {
+    "id": "kh042",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁちかん",
+        "display": "ヴァチカン"
+      }
+    ]
+  },
+  {
+    "id": "kh043",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぉるてーじ",
+        "display": "ヴォルテージ"
+      }
+    ]
+  },
+  {
+    "id": "kh044",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃら",
+        "display": "ヴィラ"
+      }
+    ]
+  },
+  {
+    "id": "kh045",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぇーる",
+        "display": "ヴェール"
+      }
+    ]
+  },
+  {
+    "id": "kh046",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぃーがん",
+        "display": "ヴィーガン"
+      }
+    ]
+  },
+  {
+    "id": "kh047",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁーちゃる",
+        "display": "ヴァーチャル"
+      }
+    ]
+  },
+  {
+    "id": "kh048",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぇくたー",
+        "display": "ヴェクター"
+      }
+    ]
+  },
+  {
+    "id": "kh049",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぁるきゅーれ",
+        "display": "ヴァルキューレ"
+      }
+    ]
+  },
+  {
+    "id": "kh050",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ゔぉーぐ",
+        "display": "ヴォーグ"
+      }
+    ]
+  },
+  {
+    "id": "kh051",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぉりてぃ",
+        "display": "クォリティ"
+      }
+    ]
+  },
+  {
+    "id": "kh052",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぉーたー",
+        "display": "クォーター"
+      }
+    ]
+  },
+  {
+    "id": "kh053",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぉーてーしょん",
+        "display": "クォーテーション"
+      }
+    ]
+  },
+  {
+    "id": "kh054",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぉーつ",
+        "display": "クォーツ"
+      }
+    ]
+  },
+  {
+    "id": "kh055",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぁるてっと",
+        "display": "クァルテット"
+      }
+    ]
+  },
+  {
+    "id": "kh056",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぁんたむ",
+        "display": "クァンタム"
+      }
+    ]
+  },
+  {
+    "id": "kh057",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "すくぁっと",
+        "display": "スクァット"
+      }
+    ]
+  },
+  {
+    "id": "kh058",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "あくぁりうむ",
+        "display": "アクァリウム"
+      }
+    ]
+  },
+  {
+    "id": "kh059",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "いこらいざー",
+        "display": "イコライザー"
+      }
+    ]
+  },
+  {
+    "id": "kh060",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぃっく",
+        "display": "クィック"
+      }
+    ]
+  },
+  {
+    "id": "kh061",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぃーん",
+        "display": "クィーン"
+      }
+    ]
+  },
+  {
+    "id": "kh062",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぃず",
+        "display": "クィズ"
+      }
+    ]
+  },
+  {
+    "id": "kh063",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くぇすちょん",
+        "display": "クェスチョン"
+      }
+    ]
+  },
+  {
+    "id": "kh064",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぐぁば",
+        "display": "グァバ"
+      }
+    ]
+  },
+  {
+    "id": "kh065",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぐぁてまら",
+        "display": "グァテマラ"
+      }
+    ]
+  },
+  {
+    "id": "kh066",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "つぁーり",
+        "display": "ツァーリ"
+      }
+    ]
+  },
+  {
+    "id": "kh067",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "もーつぁると",
+        "display": "モーツァルト"
+      }
+    ]
+  },
+  {
+    "id": "kh068",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "かんつぉーね",
+        "display": "カンツォーネ"
+      }
+    ]
+  },
+  {
+    "id": "kh069",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぱぱらっつぃ",
+        "display": "パパラッツィ"
+      }
+    ]
+  },
+  {
+    "id": "kh070",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "すけるつぉ",
+        "display": "スケルツォ"
+      }
+    ]
+  },
+  {
+    "id": "kh071",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "いんてるめっつぉ",
+        "display": "インテルメッツォ"
+      }
+    ]
+  },
+  {
+    "id": "kh072",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "めっつぉそぷらの",
+        "display": "メッツォソプラノ"
+      }
+    ]
+  },
+  {
+    "id": "kh073",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぴあっつぁ",
+        "display": "ピアッツァ"
+      }
+    ]
+  },
+  {
+    "id": "kh074",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぱらっつぉ",
+        "display": "パラッツォ"
+      }
+    ]
+  },
+  {
+    "id": "kh075",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "りっつ",
+        "display": "リッツ"
+      }
+    ]
+  },
+  {
+    "id": "kh076",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぷれっつぇる",
+        "display": "プレッツェル"
+      }
+    ]
+  },
+  {
+    "id": "kh077",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しゅにっつぇる",
+        "display": "シュニッツェル"
+      }
+    ]
+  },
+  {
+    "id": "kh078",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "つぇっぺりん",
+        "display": "ツェッペリン"
+      }
+    ]
+  },
+  {
+    "id": "kh079",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "つぃーげん",
+        "display": "ツィーゲン"
+      }
+    ]
+  },
+  {
+    "id": "kh080",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "つぃったー",
+        "display": "ツィッター"
+      }
+    ]
+  },
+  {
+    "id": "kh081",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "てぃーたいむ",
+        "display": "ティータイム"
+      }
+    ]
+  },
+  {
+    "id": "kh082",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "てぃっしゅ",
+        "display": "ティッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh083",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "てぃーんえいじゃー",
+        "display": "ティーンエイジャー"
+      }
+    ]
+  },
+  {
+    "id": "kh084",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぱーてぃー",
+        "display": "パーティー"
+      }
+    ]
+  },
+  {
+    "id": "kh085",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "せきゅりてぃ",
+        "display": "セキュリティ"
+      }
+    ]
+  },
+  {
+    "id": "kh086",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "こみゅにてぃ",
+        "display": "コミュニティ"
+      }
+    ]
+  },
+  {
+    "id": "kh087",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "あくてぃびてぃ",
+        "display": "アクティビティ"
+      }
+    ]
+  },
+  {
+    "id": "kh088",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "くりえいてぃぶ",
+        "display": "クリエイティブ"
+      }
+    ]
+  },
+  {
+    "id": "kh089",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "あいでんてぃてぃ",
+        "display": "アイデンティティ"
+      }
+    ]
+  },
+  {
+    "id": "kh090",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぼらんてぃあ",
+        "display": "ボランティア"
+      }
+    ]
+  },
+  {
+    "id": "kh091",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "あめにてぃ",
+        "display": "アメニティ"
+      }
+    ]
+  },
+  {
+    "id": "kh092",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぷらいおりてぃ",
+        "display": "プライオリティ"
+      }
+    ]
+  },
+  {
+    "id": "kh093",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃーくえんど",
+        "display": "ウィークエンド"
+      }
+    ]
+  },
+  {
+    "id": "kh094",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃんどぶれーかー",
+        "display": "ウィンドブレーカー"
+      }
+    ]
+  },
+  {
+    "id": "kh095",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃすきー",
+        "display": "ウィスキー"
+      }
+    ]
+  },
+  {
+    "id": "kh096",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃるす",
+        "display": "ウィルス"
+      }
+    ]
+  },
+  {
+    "id": "kh097",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃっしゅ",
+        "display": "ウィッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh098",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃんく",
+        "display": "ウィンク"
+      }
+    ]
+  },
+  {
+    "id": "kh099",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃっぐ",
+        "display": "ウィッグ"
+      }
+    ]
+  },
+  {
+    "id": "kh100",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぃんたー",
+        "display": "ウィンター"
+      }
+    ]
+  },
+  {
+    "id": "kh101",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇぶさいと",
+        "display": "ウェブサイト"
+      }
+    ]
+  },
+  {
+    "id": "kh102",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇでぃんぐ",
+        "display": "ウェディング"
+      }
+    ]
+  },
+  {
+    "id": "kh103",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇるかむ",
+        "display": "ウェルカム"
+      }
+    ]
+  },
+  {
+    "id": "kh104",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇーぶ",
+        "display": "ウェーブ"
+      }
+    ]
+  },
+  {
+    "id": "kh105",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇすと",
+        "display": "ウェスト"
+      }
+    ]
+  },
+  {
+    "id": "kh106",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇざー",
+        "display": "ウェザー"
+      }
+    ]
+  },
+  {
+    "id": "kh107",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇいとれす",
+        "display": "ウェイトレス"
+      }
+    ]
+  },
+  {
+    "id": "kh108",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぇるねす",
+        "display": "ウェルネス"
+      }
+    ]
+  },
+  {
+    "id": "kh109",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉーきんぐ",
+        "display": "ウォーキング"
+      }
+    ]
+  },
+  {
+    "id": "kh110",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉーみんぐあっぷ",
+        "display": "ウォーミングアップ"
+      }
+    ]
+  },
+  {
+    "id": "kh111",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉーたー",
+        "display": "ウォーター"
+      }
+    ]
+  },
+  {
+    "id": "kh112",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉれっと",
+        "display": "ウォレット"
+      }
+    ]
+  },
+  {
+    "id": "kh113",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉっち",
+        "display": "ウォッチ"
+      }
+    ]
+  },
+  {
+    "id": "kh114",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "うぉっしゅ",
+        "display": "ウォッシュ"
+      }
+    ]
+  },
+  {
+    "id": "kh115",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃすぷれい",
+        "display": "ディスプレイ"
+      }
+    ]
+  },
+  {
+    "id": "kh116",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃれくたー",
+        "display": "ディレクター"
+      }
+    ]
+  },
+  {
+    "id": "kh117",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃすかっしょん",
+        "display": "ディスカッション"
+      }
+    ]
+  },
+  {
+    "id": "kh118",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃなー",
+        "display": "ディナー"
+      }
+    ]
+  },
+  {
+    "id": "kh119",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃすかうんと",
+        "display": "ディスカウント"
+      }
+    ]
+  },
+  {
+    "id": "kh120",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃべろっぱー",
+        "display": "ディベロッパー"
+      }
+    ]
+  },
+  {
+    "id": "kh121",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃーぷ",
+        "display": "ディープ"
+      }
+    ]
+  },
+  {
+    "id": "kh122",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃてーる",
+        "display": "ディテール"
+      }
+    ]
+  },
+  {
+    "id": "kh123",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃふぇんす",
+        "display": "ディフェンス"
+      }
+    ]
+  },
+  {
+    "id": "kh124",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃすく",
+        "display": "ディスク"
+      }
+    ]
+  },
+  {
+    "id": "kh125",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃじたる",
+        "display": "ディジタル"
+      }
+    ]
+  },
+  {
+    "id": "kh126",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃくしょなりー",
+        "display": "ディクショナリー"
+      }
+    ]
+  },
+  {
+    "id": "kh127",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃぱーちゃー",
+        "display": "ディパーチャー"
+      }
+    ]
+  },
+  {
+    "id": "kh128",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でぃすとぴあ",
+        "display": "ディストピア"
+      }
+    ]
+  },
+  {
+    "id": "kh129",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でゅえっと",
+        "display": "デュエット"
+      }
+    ]
+  },
+  {
+    "id": "kh130",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でゅある",
+        "display": "デュアル"
+      }
+    ]
+  },
+  {
+    "id": "kh131",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぷろでゅーさー",
+        "display": "プロデューサー"
+      }
+    ]
+  },
+  {
+    "id": "kh132",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "いんとろでゅーす",
+        "display": "イントロデュース"
+      }
+    ]
+  },
+  {
+    "id": "kh133",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "でゅーでりじぇんす",
+        "display": "デューデリジェンス"
+      }
+    ]
+  },
+  {
+    "id": "kh134",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "てゅーば",
+        "display": "テューバ"
+      }
+    ]
+  },
+  {
+    "id": "kh135",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "こすちゅーむ",
+        "display": "コスチューム"
+      }
+    ]
+  },
+  {
+    "id": "kh136",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちゅーりっぷ",
+        "display": "チューリップ"
+      }
+    ]
+  },
+  {
+    "id": "kh137",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "とぅでい",
+        "display": "トゥデイ"
+      }
+    ]
+  },
+  {
+    "id": "kh138",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "とぅもろー",
+        "display": "トゥモロー"
+      }
+    ]
+  },
+  {
+    "id": "kh139",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "とぅいんくる",
+        "display": "トゥインクル"
+      }
+    ]
+  },
+  {
+    "id": "kh140",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "とぅーしゅーず",
+        "display": "トゥーシューズ"
+      }
+    ]
+  },
+  {
+    "id": "kh141",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぶるーとぅーす",
+        "display": "Bluetooth"
+      }
+    ]
+  },
+  {
+    "id": "kh142",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "どぅー",
+        "display": "ドゥー"
+      }
+    ]
+  },
+  {
+    "id": "kh143",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉんでゅ",
+        "display": "フォンデュ"
+      }
+    ]
+  },
+  {
+    "id": "kh144",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁっしょん",
+        "display": "ファッション"
+      }
+    ]
+  },
+  {
+    "id": "kh145",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁみりー",
+        "display": "ファミリー"
+      }
+    ]
+  },
+  {
+    "id": "kh146",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁんたじー",
+        "display": "ファンタジー"
+      }
+    ]
+  },
+  {
+    "id": "kh147",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁしりてーたー",
+        "display": "ファシリテーター"
+      }
+    ]
+  },
+  {
+    "id": "kh148",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁいなる",
+        "display": "ファイナル"
+      }
+    ]
+  },
+  {
+    "id": "kh149",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁくたー",
+        "display": "ファクター"
+      }
+    ]
+  },
+  {
+    "id": "kh150",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁーすと",
+        "display": "ファースト"
+      }
+    ]
+  },
+  {
+    "id": "kh151",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁんだめんたる",
+        "display": "ファンダメンタル"
+      }
+    ]
+  },
+  {
+    "id": "kh152",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぁんふぁーれ",
+        "display": "ファンファーレ"
+      }
+    ]
+  },
+  {
+    "id": "kh153",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃぎゅあ",
+        "display": "フィギュア"
+      }
+    ]
+  },
+  {
+    "id": "kh154",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃるたー",
+        "display": "フィルター"
+      }
+    ]
+  },
+  {
+    "id": "kh155",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃーどばっく",
+        "display": "フィードバック"
+      }
+    ]
+  },
+  {
+    "id": "kh156",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃくしょん",
+        "display": "フィクション"
+      }
+    ]
+  },
+  {
+    "id": "kh157",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃなーれ",
+        "display": "フィナーレ"
+      }
+    ]
+  },
+  {
+    "id": "kh158",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃっとねす",
+        "display": "フィットネス"
+      }
+    ]
+  },
+  {
+    "id": "kh159",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃーりんぐ",
+        "display": "フィーリング"
+      }
+    ]
+  },
+  {
+    "id": "kh160",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぃっしんぐ",
+        "display": "フィッシング"
+      }
+    ]
+  },
+  {
+    "id": "kh161",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇすてぃばる",
+        "display": "フェスティバル"
+      }
+    ]
+  },
+  {
+    "id": "kh162",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇありー",
+        "display": "フェアリー"
+      }
+    ]
+  },
+  {
+    "id": "kh163",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇざー",
+        "display": "フェザー"
+      }
+    ]
+  },
+  {
+    "id": "kh164",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇいばりっと",
+        "display": "フェイバリット"
+      }
+    ]
+  },
+  {
+    "id": "kh165",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇりー",
+        "display": "フェリー"
+      }
+    ]
+  },
+  {
+    "id": "kh166",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇんしんぐ",
+        "display": "フェンシング"
+      }
+    ]
+  },
+  {
+    "id": "kh167",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぇーず",
+        "display": "フェーズ"
+      }
+    ]
+  },
+  {
+    "id": "kh168",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉーかす",
+        "display": "フォーカス"
+      }
+    ]
+  },
+  {
+    "id": "kh169",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉーまっと",
+        "display": "フォーマット"
+      }
+    ]
+  },
+  {
+    "id": "kh170",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉろわー",
+        "display": "フォロワー"
+      }
+    ]
+  },
+  {
+    "id": "kh171",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉれすと",
+        "display": "フォレスト"
+      }
+    ]
+  },
+  {
+    "id": "kh172",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉーちゅん",
+        "display": "フォーチュン"
+      }
+    ]
+  },
+  {
+    "id": "kh173",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉとぐらふぁー",
+        "display": "フォトグラファー"
+      }
+    ]
+  },
+  {
+    "id": "kh174",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふぉーむ",
+        "display": "フォーム"
+      }
+    ]
+  },
+  {
+    "id": "kh175",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふゅーじょん",
+        "display": "フュージョン"
+      }
+    ]
+  },
+  {
+    "id": "kh176",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ふゅーちゃー",
+        "display": "フューチャー"
+      }
+    ]
+  },
+  {
+    "id": "kh177",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇっくいん",
+        "display": "チェックイン"
+      }
+    ]
+  },
+  {
+    "id": "kh178",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇっくあうと",
+        "display": "チェックアウト"
+      }
+    ]
+  },
+  {
+    "id": "kh179",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇんじ",
+        "display": "チェンジ"
+      }
+    ]
+  },
+  {
+    "id": "kh180",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇす",
+        "display": "チェス"
+      }
+    ]
+  },
+  {
+    "id": "kh181",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇりー",
+        "display": "チェリー"
+      }
+    ]
+  },
+  {
+    "id": "kh182",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇろ",
+        "display": "チェロ"
+      }
+    ]
+  },
+  {
+    "id": "kh183",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ちぇーん",
+        "display": "チェーン"
+      }
+    ]
+  },
+  {
+    "id": "kh184",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "すけっちぶっく",
+        "display": "スケッチブック"
+      }
+    ]
+  },
+  {
+    "id": "kh185",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しぇあはうす",
+        "display": "シェアハウス"
+      }
+    ]
+  },
+  {
+    "id": "kh186",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しぇふ",
+        "display": "シェフ"
+      }
+    ]
+  },
+  {
+    "id": "kh187",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しぇるたー",
+        "display": "シェルター"
+      }
+    ]
+  },
+  {
+    "id": "kh188",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しぇーど",
+        "display": "シェード"
+      }
+    ]
+  },
+  {
+    "id": "kh189",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "しぇいく",
+        "display": "シェイク"
+      }
+    ]
+  },
+  {
+    "id": "kh190",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "みるくしぇーき",
+        "display": "ミルクシェーキ"
+      }
+    ]
+  },
+  {
+    "id": "kh191",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇらーと",
+        "display": "ジェラート"
+      }
+    ]
+  },
+  {
+    "id": "kh192",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇねれーしょん",
+        "display": "ジェネレーション"
+      }
+    ]
+  },
+  {
+    "id": "kh193",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇんとるまん",
+        "display": "ジェントルマン"
+      }
+    ]
+  },
+  {
+    "id": "kh194",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇすちゃー",
+        "display": "ジェスチャー"
+      }
+    ]
+  },
+  {
+    "id": "kh195",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇっとこーすたー",
+        "display": "ジェットコースター"
+      }
+    ]
+  },
+  {
+    "id": "kh196",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "じぇりーびーんず",
+        "display": "ジェリービーンズ"
+      }
+    ]
+  },
+  {
+    "id": "kh197",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "おぶじぇくと",
+        "display": "オブジェクト"
+      }
+    ]
+  },
+  {
+    "id": "kh198",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "ぷろじぇくと",
+        "display": "プロジェクト"
+      }
+    ]
+  },
+  {
+    "id": "kh199",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "えっせんす",
+        "display": "エッセンス"
+      }
+    ]
+  },
+  {
+    "id": "kh200",
+    "difficulty": "word",
+    "category": "カタカナ語(難)",
+    "chunks": [
+      {
+        "kana": "まっさーじ",
+        "display": "マッサージ"
+      }
+    ]
+  }
+]

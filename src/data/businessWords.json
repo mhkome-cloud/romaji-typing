@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "bz001",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おつかれさま",
+        "display": "お疲れ様"
+      }
+    ]
+  },
+  {
+    "id": "bz002",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おせわになります",
+        "display": "お世話になります"
+      }
+    ]
+  },
+  {
+    "id": "bz003",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "よろしくおねがいします",
+        "display": "よろしくお願いします"
+      }
+    ]
+  },
+  {
+    "id": "bz004",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "もうしわけありません",
+        "display": "申し訳ありません"
+      }
+    ]
+  },
+  {
+    "id": "bz005",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうちしました",
+        "display": "承知しました"
+      }
+    ]
+  },
+  {
+    "id": "bz006",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かしこまりました",
+        "display": "かしこまりました"
+      }
+    ]
+  },
+  {
+    "id": "bz007",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごかくにん",
+        "display": "ご確認"
+      }
+    ]
+  },
+  {
+    "id": "bz008",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごれんらく",
+        "display": "ご連絡"
+      }
+    ]
+  },
+  {
+    "id": "bz009",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごそうだん",
+        "display": "ご相談"
+      }
+    ]
+  },
+  {
+    "id": "bz010",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごいらい",
+        "display": "ご依頼"
+      }
+    ]
+  },
+  {
+    "id": "bz011",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごあんない",
+        "display": "ご案内"
+      }
+    ]
+  },
+  {
+    "id": "bz012",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごほうこく",
+        "display": "ご報告"
+      }
+    ]
+  },
+  {
+    "id": "bz013",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごきょうりょく",
+        "display": "ご協力"
+      }
+    ]
+  },
+  {
+    "id": "bz014",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごりょうしょう",
+        "display": "ご了承"
+      }
+    ]
+  },
+  {
+    "id": "bz015",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごけんとう",
+        "display": "ご検討"
+      }
+    ]
+  },
+  {
+    "id": "bz016",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ごじあい",
+        "display": "ご自愛"
+      }
+    ]
+  },
+  {
+    "id": "bz017",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かいぎ",
+        "display": "会議"
+      }
+    ]
+  },
+  {
+    "id": "bz018",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "うちあわせ",
+        "display": "打ち合わせ"
+      }
+    ]
+  },
+  {
+    "id": "bz019",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぎじろく",
+        "display": "議事録"
+      }
+    ]
+  },
+  {
+    "id": "bz020",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しりょう",
+        "display": "資料"
+      }
+    ]
+  },
+  {
+    "id": "bz021",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ほうこくしょ",
+        "display": "報告書"
+      }
+    ]
+  },
+  {
+    "id": "bz022",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きかくしょ",
+        "display": "企画書"
+      }
+    ]
+  },
+  {
+    "id": "bz023",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ていあんしょ",
+        "display": "提案書"
+      }
+    ]
+  },
+  {
+    "id": "bz024",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "みつもりしょ",
+        "display": "見積書"
+      }
+    ]
+  },
+  {
+    "id": "bz025",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せいきゅうしょ",
+        "display": "請求書"
+      }
+    ]
+  },
+  {
+    "id": "bz026",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "のうひんしょ",
+        "display": "納品書"
+      }
+    ]
+  },
+  {
+    "id": "bz027",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "はっちゅうしょ",
+        "display": "発注書"
+      }
+    ]
+  },
+  {
+    "id": "bz028",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "りょうしゅうしょ",
+        "display": "領収書"
+      }
+    ]
+  },
+  {
+    "id": "bz029",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けいやくしょ",
+        "display": "契約書"
+      }
+    ]
+  },
+  {
+    "id": "bz030",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "りんぎしょ",
+        "display": "稟議書"
+      }
+    ]
+  },
+  {
+    "id": "bz031",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しんせいしょ",
+        "display": "申請書"
+      }
+    ]
+  },
+  {
+    "id": "bz032",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "とどけで",
+        "display": "届出"
+      }
+    ]
+  },
+  {
+    "id": "bz033",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうにん",
+        "display": "承認"
+      }
+    ]
+  },
+  {
+    "id": "bz034",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けっさい",
+        "display": "決裁"
+      }
+    ]
+  },
+  {
+    "id": "bz035",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おういん",
+        "display": "押印"
+      }
+    ]
+  },
+  {
+    "id": "bz036",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "はんこ",
+        "display": "判子"
+      }
+    ]
+  },
+  {
+    "id": "bz037",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しめきり",
+        "display": "締め切り"
+      }
+    ]
+  },
+  {
+    "id": "bz038",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "のうき",
+        "display": "納期"
+      }
+    ]
+  },
+  {
+    "id": "bz039",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きげん",
+        "display": "期限"
+      }
+    ]
+  },
+  {
+    "id": "bz040",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "よてい",
+        "display": "予定"
+      }
+    ]
+  },
+  {
+    "id": "bz041",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "すけじゅーる",
+        "display": "スケジュール"
+      }
+    ]
+  },
+  {
+    "id": "bz042",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "にっていちょうせい",
+        "display": "日程調整"
+      }
+    ]
+  },
+  {
+    "id": "bz043",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっせき",
+        "display": "出席"
+      }
+    ]
+  },
+  {
+    "id": "bz044",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けっせき",
+        "display": "欠席"
+      }
+    ]
+  },
+  {
+    "id": "bz045",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ちこく",
+        "display": "遅刻"
+      }
+    ]
+  },
+  {
+    "id": "bz046",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "そうたい",
+        "display": "早退"
+      }
+    ]
+  },
+  {
+    "id": "bz047",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ゆうきゅうきゅうか",
+        "display": "有給休暇"
+      }
+    ]
+  },
+  {
+    "id": "bz048",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっちょう",
+        "display": "出張"
+      }
+    ]
+  },
+  {
+    "id": "bz049",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きんたい",
+        "display": "勤怠"
+      }
+    ]
+  },
+  {
+    "id": "bz050",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっきん",
+        "display": "出勤"
+      }
+    ]
+  },
+  {
+    "id": "bz051",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たいきん",
+        "display": "退勤"
+      }
+    ]
+  },
+  {
+    "id": "bz052",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ざんぎょう",
+        "display": "残業"
+      }
+    ]
+  },
+  {
+    "id": "bz053",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きゅうけい",
+        "display": "休憩"
+      }
+    ]
+  },
+  {
+    "id": "bz054",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ていじ",
+        "display": "定時"
+      }
+    ]
+  },
+  {
+    "id": "bz055",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ざいたくきんむ",
+        "display": "在宅勤務"
+      }
+    ]
+  },
+  {
+    "id": "bz056",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "てれわーく",
+        "display": "テレワーク"
+      }
+    ]
+  },
+  {
+    "id": "bz057",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "めいし",
+        "display": "名刺"
+      }
+    ]
+  },
+  {
+    "id": "bz058",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "めいしこうかん",
+        "display": "名刺交換"
+      }
+    ]
+  },
+  {
+    "id": "bz059",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "うけつけ",
+        "display": "受付"
+      }
+    ]
+  },
+  {
+    "id": "bz060",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "らいきゃく",
+        "display": "来客"
+      }
+    ]
+  },
+  {
+    "id": "bz061",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おうせつしつ",
+        "display": "応接室"
+      }
+    ]
+  },
+  {
+    "id": "bz062",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かいぎしつ",
+        "display": "会議室"
+      }
+    ]
+  },
+  {
+    "id": "bz063",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゃない",
+        "display": "社内"
+      }
+    ]
+  },
+  {
+    "id": "bz064",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゃがい",
+        "display": "社外"
+      }
+    ]
+  },
+  {
+    "id": "bz065",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "とりひきさき",
+        "display": "取引先"
+      }
+    ]
+  },
+  {
+    "id": "bz066",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こきゃく",
+        "display": "顧客"
+      }
+    ]
+  },
+  {
+    "id": "bz067",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たんとうしゃ",
+        "display": "担当者"
+      }
+    ]
+  },
+  {
+    "id": "bz068",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せきにんしゃ",
+        "display": "責任者"
+      }
+    ]
+  },
+  {
+    "id": "bz069",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "じょうし",
+        "display": "上司"
+      }
+    ]
+  },
+  {
+    "id": "bz070",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぶか",
+        "display": "部下"
+      }
+    ]
+  },
+  {
+    "id": "bz071",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "どうりょう",
+        "display": "同僚"
+      }
+    ]
+  },
+  {
+    "id": "bz072",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せんぱい",
+        "display": "先輩"
+      }
+    ]
+  },
+  {
+    "id": "bz073",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こうはい",
+        "display": "後輩"
+      }
+    ]
+  },
+  {
+    "id": "bz074",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゃちょう",
+        "display": "社長"
+      }
+    ]
+  },
+  {
+    "id": "bz075",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぶちょう",
+        "display": "部長"
+      }
+    ]
+  },
+  {
+    "id": "bz076",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かちょう",
+        "display": "課長"
+      }
+    ]
+  },
+  {
+    "id": "bz077",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かかりちょう",
+        "display": "係長"
+      }
+    ]
+  },
+  {
+    "id": "bz078",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "じむしょ",
+        "display": "事務所"
+      }
+    ]
+  },
+  {
+    "id": "bz079",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ほんしゃ",
+        "display": "本社"
+      }
+    ]
+  },
+  {
+    "id": "bz080",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "してん",
+        "display": "支店"
+      }
+    ]
+  },
+  {
+    "id": "bz081",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "えいぎょうしょ",
+        "display": "営業所"
+      }
+    ]
+  },
+  {
+    "id": "bz082",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "そうむ",
+        "display": "総務"
+      }
+    ]
+  },
+  {
+    "id": "bz083",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "じんじ",
+        "display": "人事"
+      }
+    ]
+  },
+  {
+    "id": "bz084",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けいり",
+        "display": "経理"
+      }
+    ]
+  },
+  {
+    "id": "bz085",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "えいぎょう",
+        "display": "営業"
+      }
+    ]
+  },
+  {
+    "id": "bz086",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きかく",
+        "display": "企画"
+      }
+    ]
+  },
+  {
+    "id": "bz087",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かいはつ",
+        "display": "開発"
+      }
+    ]
+  },
+  {
+    "id": "bz088",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こうほう",
+        "display": "広報"
+      }
+    ]
+  },
+  {
+    "id": "bz089",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ほうむ",
+        "display": "法務"
+      }
+    ]
+  },
+  {
+    "id": "bz090",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かんり",
+        "display": "管理"
+      }
+    ]
+  },
+  {
+    "id": "bz091",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "うりあげ",
+        "display": "売上"
+      }
+    ]
+  },
+  {
+    "id": "bz092",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "りえき",
+        "display": "利益"
+      }
+    ]
+  },
+  {
+    "id": "bz093",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けいひ",
+        "display": "経費"
+      }
+    ]
+  },
+  {
+    "id": "bz094",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "よさん",
+        "display": "予算"
+      }
+    ]
+  },
+  {
+    "id": "bz095",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けっさん",
+        "display": "決算"
+      }
+    ]
+  },
+  {
+    "id": "bz096",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しはらい",
+        "display": "支払い"
+      }
+    ]
+  },
+  {
+    "id": "bz097",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ふりこみ",
+        "display": "振込"
+      }
+    ]
+  },
+  {
+    "id": "bz098",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こうざ",
+        "display": "口座"
+      }
+    ]
+  },
+  {
+    "id": "bz099",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "にゅうきん",
+        "display": "入金"
+      }
+    ]
+  },
+  {
+    "id": "bz100",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっきんぼ",
+        "display": "出勤簿"
+      }
+    ]
+  },
+  {
+    "id": "bz101",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ざいこ",
+        "display": "在庫"
+      }
+    ]
+  },
+  {
+    "id": "bz102",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たなおろし",
+        "display": "棚卸し"
+      }
+    ]
+  },
+  {
+    "id": "bz103",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅうし",
+        "display": "収支"
+      }
+    ]
+  },
+  {
+    "id": "bz104",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "でんぴょう",
+        "display": "伝票"
+      }
+    ]
+  },
+  {
+    "id": "bz105",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ちょうぼ",
+        "display": "帳簿"
+      }
+    ]
+  },
+  {
+    "id": "bz106",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しわけ",
+        "display": "仕訳"
+      }
+    ]
+  },
+  {
+    "id": "bz107",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぜいこみ",
+        "display": "税込"
+      }
+    ]
+  },
+  {
+    "id": "bz108",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぜいぬき",
+        "display": "税抜"
+      }
+    ]
+  },
+  {
+    "id": "bz109",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうひぜい",
+        "display": "消費税"
+      }
+    ]
+  },
+  {
+    "id": "bz110",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "げんせんちょうしゅう",
+        "display": "源泉徴収"
+      }
+    ]
+  },
+  {
+    "id": "bz111",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ねんまつちょうせい",
+        "display": "年末調整"
+      }
+    ]
+  },
+  {
+    "id": "bz112",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きゅうよめいさい",
+        "display": "給与明細"
+      }
+    ]
+  },
+  {
+    "id": "bz113",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうよ",
+        "display": "賞与"
+      }
+    ]
+  },
+  {
+    "id": "bz114",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こうつうひ",
+        "display": "交通費"
+      }
+    ]
+  },
+  {
+    "id": "bz115",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せいさん",
+        "display": "精算"
+      }
+    ]
+  },
+  {
+    "id": "bz116",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たてかえ",
+        "display": "立替"
+      }
+    ]
+  },
+  {
+    "id": "bz117",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "でんわおうたい",
+        "display": "電話応対"
+      }
+    ]
+  },
+  {
+    "id": "bz118",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ないせん",
+        "display": "内線"
+      }
+    ]
+  },
+  {
+    "id": "bz119",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "がいせん",
+        "display": "外線"
+      }
+    ]
+  },
+  {
+    "id": "bz120",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おりかえし",
+        "display": "折り返し"
+      }
+    ]
+  },
+  {
+    "id": "bz121",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "でんごん",
+        "display": "伝言"
+      }
+    ]
+  },
+  {
+    "id": "bz122",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "めも",
+        "display": "メモ"
+      }
+    ]
+  },
+  {
+    "id": "bz123",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ひきつぎ",
+        "display": "引き継ぎ"
+      }
+    ]
+  },
+  {
+    "id": "bz124",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けんしゅう",
+        "display": "研修"
+      }
+    ]
+  },
+  {
+    "id": "bz125",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "まにゅある",
+        "display": "マニュアル"
+      }
+    ]
+  },
+  {
+    "id": "bz126",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぎょうむ",
+        "display": "業務"
+      }
+    ]
+  },
+  {
+    "id": "bz127",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぎょうむかいぜん",
+        "display": "業務改善"
+      }
+    ]
+  },
+  {
+    "id": "bz128",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こうりつか",
+        "display": "効率化"
+      }
+    ]
+  },
+  {
+    "id": "bz129",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しんちょく",
+        "display": "進捗"
+      }
+    ]
+  },
+  {
+    "id": "bz130",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かだい",
+        "display": "課題"
+      }
+    ]
+  },
+  {
+    "id": "bz131",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たいさく",
+        "display": "対策"
+      }
+    ]
+  },
+  {
+    "id": "bz132",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かいけつ",
+        "display": "解決"
+      }
+    ]
+  },
+  {
+    "id": "bz133",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "もくひょう",
+        "display": "目標"
+      }
+    ]
+  },
+  {
+    "id": "bz134",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たっせい",
+        "display": "達成"
+      }
+    ]
+  },
+  {
+    "id": "bz135",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せいか",
+        "display": "成果"
+      }
+    ]
+  },
+  {
+    "id": "bz136",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ひょうか",
+        "display": "評価"
+      }
+    ]
+  },
+  {
+    "id": "bz137",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ひんしつ",
+        "display": "品質"
+      }
+    ]
+  },
+  {
+    "id": "bz138",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ひんしつかんり",
+        "display": "品質管理"
+      }
+    ]
+  },
+  {
+    "id": "bz139",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "あんぜんかんり",
+        "display": "安全管理"
+      }
+    ]
+  },
+  {
+    "id": "bz140",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "じょうほうかんり",
+        "display": "情報管理"
+      }
+    ]
+  },
+  {
+    "id": "bz141",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きみつほじ",
+        "display": "機密保持"
+      }
+    ]
+  },
+  {
+    "id": "bz142",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こじんじょうほう",
+        "display": "個人情報"
+      }
+    ]
+  },
+  {
+    "id": "bz143",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こんぷらいあんす",
+        "display": "コンプライアンス"
+      }
+    ]
+  },
+  {
+    "id": "bz144",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "りすくかんり",
+        "display": "リスク管理"
+      }
+    ]
+  },
+  {
+    "id": "bz145",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ぷろじぇくと",
+        "display": "プロジェクト"
+      }
+    ]
+  },
+  {
+    "id": "bz146",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ちーむわーく",
+        "display": "チームワーク"
+      }
+    ]
+  },
+  {
+    "id": "bz147",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "れんけい",
+        "display": "連携"
+      }
+    ]
+  },
+  {
+    "id": "bz148",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きょうゆう",
+        "display": "共有"
+      }
+    ]
+  },
+  {
+    "id": "bz149",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "そうしんさき",
+        "display": "送信先"
+      }
+    ]
+  },
+  {
+    "id": "bz150",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "あてさき",
+        "display": "宛先"
+      }
+    ]
+  },
+  {
+    "id": "bz151",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けんめい",
+        "display": "件名"
+      }
+    ]
+  },
+  {
+    "id": "bz152",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ほんぶん",
+        "display": "本文"
+      }
+    ]
+  },
+  {
+    "id": "bz153",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "てんぷ",
+        "display": "添付"
+      }
+    ]
+  },
+  {
+    "id": "bz154",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しーしー",
+        "display": "CC"
+      }
+    ]
+  },
+  {
+    "id": "bz155",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "びーしーしー",
+        "display": "BCC"
+      }
+    ]
+  },
+  {
+    "id": "bz156",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "いっせいそうしん",
+        "display": "一斉送信"
+      }
+    ]
+  },
+  {
+    "id": "bz157",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ふぁっくす",
+        "display": "FAX"
+      }
+    ]
+  },
+  {
+    "id": "bz158",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ゆうびん",
+        "display": "郵便"
+      }
+    ]
+  },
+  {
+    "id": "bz159",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たくはいびん",
+        "display": "宅配便"
+      }
+    ]
+  },
+  {
+    "id": "bz160",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ふうとう",
+        "display": "封筒"
+      }
+    ]
+  },
+  {
+    "id": "bz161",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きって",
+        "display": "切手"
+      }
+    ]
+  },
+  {
+    "id": "bz162",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "そくたつ",
+        "display": "速達"
+      }
+    ]
+  },
+  {
+    "id": "bz163",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かきとめ",
+        "display": "書留"
+      }
+    ]
+  },
+  {
+    "id": "bz164",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょるい",
+        "display": "書類"
+      }
+    ]
+  },
+  {
+    "id": "bz165",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ふぁいりんぐ",
+        "display": "ファイリング"
+      }
+    ]
+  },
+  {
+    "id": "bz166",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅれっだー",
+        "display": "シュレッダー"
+      }
+    ]
+  },
+  {
+    "id": "bz167",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "びひん",
+        "display": "備品"
+      }
+    ]
+  },
+  {
+    "id": "bz168",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうもうひん",
+        "display": "消耗品"
+      }
+    ]
+  },
+  {
+    "id": "bz169",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "はっちゅう",
+        "display": "発注"
+      }
+    ]
+  },
+  {
+    "id": "bz170",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けんしゅういん",
+        "display": "研修員"
+      }
+    ]
+  },
+  {
+    "id": "bz171",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっぴん",
+        "display": "出品"
+      }
+    ]
+  },
+  {
+    "id": "bz172",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうだん",
+        "display": "商談"
+      }
+    ]
+  },
+  {
+    "id": "bz173",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "せいやく",
+        "display": "成約"
+      }
+    ]
+  },
+  {
+    "id": "bz174",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "けいやくこうしん",
+        "display": "契約更新"
+      }
+    ]
+  },
+  {
+    "id": "bz175",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "かいやく",
+        "display": "解約"
+      }
+    ]
+  },
+  {
+    "id": "bz176",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "くれーむ",
+        "display": "クレーム"
+      }
+    ]
+  },
+  {
+    "id": "bz177",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たいおう",
+        "display": "対応"
+      }
+    ]
+  },
+  {
+    "id": "bz178",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゃざい",
+        "display": "謝罪"
+      }
+    ]
+  },
+  {
+    "id": "bz179",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "おれい",
+        "display": "お礼"
+      }
+    ]
+  },
+  {
+    "id": "bz180",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "あいさつ",
+        "display": "挨拶"
+      }
+    ]
+  },
+  {
+    "id": "bz181",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ねんがじょう",
+        "display": "年賀状"
+      }
+    ]
+  },
+  {
+    "id": "bz182",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょちゅうみまい",
+        "display": "暑中見舞い"
+      }
+    ]
+  },
+  {
+    "id": "bz183",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "てんしょく",
+        "display": "転職"
+      }
+    ]
+  },
+  {
+    "id": "bz184",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "さいよう",
+        "display": "採用"
+      }
+    ]
+  },
+  {
+    "id": "bz185",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "めんせつ",
+        "display": "面接"
+      }
+    ]
+  },
+  {
+    "id": "bz186",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "りれきしょ",
+        "display": "履歴書"
+      }
+    ]
+  },
+  {
+    "id": "bz187",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょくむけいれきしょ",
+        "display": "職務経歴書"
+      }
+    ]
+  },
+  {
+    "id": "bz188",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "にゅうしゃ",
+        "display": "入社"
+      }
+    ]
+  },
+  {
+    "id": "bz189",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "たいしゃ",
+        "display": "退社"
+      }
+    ]
+  },
+  {
+    "id": "bz190",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "いどう",
+        "display": "異動"
+      }
+    ]
+  },
+  {
+    "id": "bz191",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しょうしん",
+        "display": "昇進"
+      }
+    ]
+  },
+  {
+    "id": "bz192",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "てんきん",
+        "display": "転勤"
+      }
+    ]
+  },
+  {
+    "id": "bz193",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ていねん",
+        "display": "定年"
+      }
+    ]
+  },
+  {
+    "id": "bz194",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "こよう",
+        "display": "雇用"
+      }
+    ]
+  },
+  {
+    "id": "bz195",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゃかいほけん",
+        "display": "社会保険"
+      }
+    ]
+  },
+  {
+    "id": "bz196",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "ろうさい",
+        "display": "労災"
+      }
+    ]
+  },
+  {
+    "id": "bz197",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅっきんび",
+        "display": "出勤日"
+      }
+    ]
+  },
+  {
+    "id": "bz198",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "きゅうじつ",
+        "display": "休日"
+      }
+    ]
+  },
+  {
+    "id": "bz199",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "だいきゅう",
+        "display": "代休"
+      }
+    ]
+  },
+  {
+    "id": "bz200",
+    "difficulty": "word",
+    "category": "ビジネス・事務",
+    "chunks": [
+      {
+        "kana": "しゅうぎょうきそく",
+        "display": "就業規則"
+      }
+    ]
+  }
+]

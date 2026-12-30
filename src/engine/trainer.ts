@@ -1,11 +1,13 @@
 import type {
   Difficulty,
+  Phrase,
   TrainerSeasonRecord,
   TrainerSeasonStore,
   TrainerSessionRecord,
   WordSet,
 } from "../types";
 import { levelLabel, recommendLevelFromCalibration } from "./levels";
+import { tokenizeKana } from "./romaji";
 
 export const TRAINER_SEASON_SIZE = 20;
 export const TRAINER_MAX_PAST_SEASONS = 5;
@@ -783,4 +785,101 @@ export function buildAiTrainingPrompt(
    ② アプリの「設定」または「パーソナルトレーナー」画面から「お題エディタ」を開く
    ③ 保存したファイルを「お題エディタ」の画面へドラッグ＆ドロップする（そのまま自動で追加されます）
    ④ タイトル画面の「単語」モードで追加した特訓セットを選んで練習を始める`;
+}
+
+export interface LocalTrainingJsonResult {
+  setName: string;
+  fileName: string;
+  jsonText: string;
+  pickedCount: number;
+  targetKeys: string[];
+}
+
+/**
+ * 内蔵辞書（単語・短文など）から、苦手キーおよび手元を見るキー（押す前確認・下を見ながら）を
+ * 多く含む単語を優先抽出して、お題エディタ／wordsets 互換の特訓用 JSON を生成する。
+ */
+export function buildLocalTrainingJson(
+  analysis: TrainerAnalysis,
+  dictionaryPhrases: Phrase[],
+  count: 30 | 50 | 100
+): LocalTrainingJsonResult {
+  // 各キーの重みを算出（苦手ミス＋下を見ながら押した＋押す前に手元確認）
+  const keyWeights: Record<string, number> = {};
+  for (const [k, c] of Object.entries(analysis.missedTotals)) {
+    if (c > 0) keyWeights[k.toLowerCase()] = (keyWeights[k.toLowerCase()] ?? 0) + c * 3.0;
+  }
+  for (const [k, c] of Object.entries(analysis.gazeKeyboardTotals)) {
+    if (c > 0) keyWeights[k.toLowerCase()] = (keyWeights[k.toLowerCase()] ?? 0) + c * 2.5;
+  }
+  for (const [k, c] of Object.entries(analysis.gazePeekedTotals)) {
+    if (c > 0) keyWeights[k.toLowerCase()] = (keyWeights[k.toLowerCase()] ?? 0) + c * 2.0;
+  }
+
+  const targetKeys = Object.entries(keyWeights)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([k]) => k);
+
+  // 重複を除外してスコアリング
+  const seen = new Set<string>();
+  const scored: { kana: string; display: string; score: number; rand: number }[] = [];
+
+  for (const p of dictionaryPhrases) {
+    const kana = p.chunks.map((c) => c.kana).join("").trim();
+    const display = p.chunks.map((c) => c.display).join("").trim() || kana;
+    if (!kana || seen.has(kana)) continue;
+    seen.add(kana);
+
+    let romaji = "";
+    try {
+      romaji = tokenizeKana(kana)
+        .map((t) => t.patterns[0] ?? "")
+        .join("")
+        .toLowerCase();
+    } catch {
+      romaji = "";
+    }
+
+    let score = 0;
+    const hitKinds = new Set<string>();
+    for (const ch of romaji) {
+      const w = keyWeights[ch];
+      if (w) {
+        score += w;
+        hitKinds.add(ch);
+      }
+    }
+    // 複数のターゲットキーを含む単語に少しボーナス
+    if (hitKinds.size >= 2) {
+      score += hitKinds.size * 2.5;
+    }
+
+    scored.push({ kana, display, score, rand: Math.random() });
+  }
+
+  // スコア降順（同点はランダム）で上位 count 問を抽出
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.rand - b.rand;
+  });
+
+  const picked = scored.slice(0, Math.min(count, scored.length)).map(({ kana, display }) => ({
+    kana,
+    display,
+  }));
+
+  const now = new Date();
+  const yyyymmdd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const setName = `特別メニュー_${yyyymmdd}`;
+  const fileName = `${setName}.json`;
+  const jsonText = JSON.stringify(picked, null, 2) + "\n";
+
+  return {
+    setName,
+    fileName,
+    jsonText,
+    pickedCount: picked.length,
+    targetKeys,
+  };
 }

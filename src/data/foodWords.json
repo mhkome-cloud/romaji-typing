@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "fd001",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おすし",
+        "display": "お寿司"
+      }
+    ]
+  },
+  {
+    "id": "fd002",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "てんぷら",
+        "display": "天ぷら"
+      }
+    ]
+  },
+  {
+    "id": "fd003",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さしみ",
+        "display": "刺身"
+      }
+    ]
+  },
+  {
+    "id": "fd004",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "うなぎ",
+        "display": "うなぎ"
+      }
+    ]
+  },
+  {
+    "id": "fd005",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すきやき",
+        "display": "すき焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd006",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しゃぶしゃぶ",
+        "display": "しゃぶしゃぶ"
+      }
+    ]
+  },
+  {
+    "id": "fd007",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "とんかつ",
+        "display": "とんかつ"
+      }
+    ]
+  },
+  {
+    "id": "fd008",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かつどん",
+        "display": "カツ丼"
+      }
+    ]
+  },
+  {
+    "id": "fd009",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おやこどん",
+        "display": "親子丼"
+      }
+    ]
+  },
+  {
+    "id": "fd010",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぎゅうどん",
+        "display": "牛丼"
+      }
+    ]
+  },
+  {
+    "id": "fd011",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "てんどん",
+        "display": "天丼"
+      }
+    ]
+  },
+  {
+    "id": "fd012",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かいせんどん",
+        "display": "海鮮丼"
+      }
+    ]
+  },
+  {
+    "id": "fd013",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おにぎり",
+        "display": "おにぎり"
+      }
+    ]
+  },
+  {
+    "id": "fd014",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "みそしる",
+        "display": "味噌汁"
+      }
+    ]
+  },
+  {
+    "id": "fd015",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "とんじる",
+        "display": "豚汁"
+      }
+    ]
+  },
+  {
+    "id": "fd016",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちゃわんむし",
+        "display": "茶碗蒸し"
+      }
+    ]
+  },
+  {
+    "id": "fd017",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たまごやき",
+        "display": "卵焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd018",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "だしまき",
+        "display": "だし巻き"
+      }
+    ]
+  },
+  {
+    "id": "fd019",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "やきとり",
+        "display": "焼き鳥"
+      }
+    ]
+  },
+  {
+    "id": "fd020",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "からあげ",
+        "display": "唐揚げ"
+      }
+    ]
+  },
+  {
+    "id": "fd021",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しょうがやき",
+        "display": "生姜焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd022",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "にくじゃが",
+        "display": "肉じゃが"
+      }
+    ]
+  },
+  {
+    "id": "fd023",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さばのみそに",
+        "display": "鯖の味噌煮"
+      }
+    ]
+  },
+  {
+    "id": "fd024",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぶりのてりやき",
+        "display": "鰤の照り焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd025",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "やきざかな",
+        "display": "焼き魚"
+      }
+    ]
+  },
+  {
+    "id": "fd026",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おでん",
+        "display": "おでん"
+      }
+    ]
+  },
+  {
+    "id": "fd027",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "よせなべ",
+        "display": "寄せ鍋"
+      }
+    ]
+  },
+  {
+    "id": "fd028",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "もつなべ",
+        "display": "もつ鍋"
+      }
+    ]
+  },
+  {
+    "id": "fd029",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "うどん",
+        "display": "うどん"
+      }
+    ]
+  },
+  {
+    "id": "fd030",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "そば",
+        "display": "そば"
+      }
+    ]
+  },
+  {
+    "id": "fd031",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "そうめん",
+        "display": "そうめん"
+      }
+    ]
+  },
+  {
+    "id": "fd032",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "やきそば",
+        "display": "焼きそば"
+      }
+    ]
+  },
+  {
+    "id": "fd033",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おこのみやき",
+        "display": "お好み焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd034",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たこやき",
+        "display": "たこ焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd035",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "もんじゃやき",
+        "display": "もんじゃ焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd036",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "らーめん",
+        "display": "ラーメン"
+      }
+    ]
+  },
+  {
+    "id": "fd037",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "つけめん",
+        "display": "つけ麺"
+      }
+    ]
+  },
+  {
+    "id": "fd038",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちゃんぽん",
+        "display": "ちゃんぽん"
+      }
+    ]
+  },
+  {
+    "id": "fd039",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぎょうざ",
+        "display": "餃子"
+      }
+    ]
+  },
+  {
+    "id": "fd040",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しゅうまい",
+        "display": "焼売"
+      }
+    ]
+  },
+  {
+    "id": "fd041",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちゃーはん",
+        "display": "チャーハン"
+      }
+    ]
+  },
+  {
+    "id": "fd042",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まーぼーどうふ",
+        "display": "麻婆豆腐"
+      }
+    ]
+  },
+  {
+    "id": "fd043",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "えびちり",
+        "display": "エビチリ"
+      }
+    ]
+  },
+  {
+    "id": "fd044",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちんじゃおろーす",
+        "display": "青椒肉絲"
+      }
+    ]
+  },
+  {
+    "id": "fd045",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ほいこーろー",
+        "display": "回鍋肉"
+      }
+    ]
+  },
+  {
+    "id": "fd046",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すぶた",
+        "display": "酢豚"
+      }
+    ]
+  },
+  {
+    "id": "fd047",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はるまき",
+        "display": "春巻き"
+      }
+    ]
+  },
+  {
+    "id": "fd048",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しょうろんぽう",
+        "display": "小籠包"
+      }
+    ]
+  },
+  {
+    "id": "fd049",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あんかけやきそば",
+        "display": "あんかけ焼きそば"
+      }
+    ]
+  },
+  {
+    "id": "fd050",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たんたんめん",
+        "display": "担々麺"
+      }
+    ]
+  },
+  {
+    "id": "fd051",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かれーらいす",
+        "display": "カレーライス"
+      }
+    ]
+  },
+  {
+    "id": "fd052",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はやしらいす",
+        "display": "ハヤシライス"
+      }
+    ]
+  },
+  {
+    "id": "fd053",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おむらいす",
+        "display": "オムライス"
+      }
+    ]
+  },
+  {
+    "id": "fd054",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はんばーぐ",
+        "display": "ハンバーグ"
+      }
+    ]
+  },
+  {
+    "id": "fd055",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すてーき",
+        "display": "ステーキ"
+      }
+    ]
+  },
+  {
+    "id": "fd056",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ろーすとびーふ",
+        "display": "ローストビーフ"
+      }
+    ]
+  },
+  {
+    "id": "fd057",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しちゅー",
+        "display": "シチュー"
+      }
+    ]
+  },
+  {
+    "id": "fd058",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぐらたん",
+        "display": "グラタン"
+      }
+    ]
+  },
+  {
+    "id": "fd059",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "どりあ",
+        "display": "ドリア"
+      }
+    ]
+  },
+  {
+    "id": "fd060",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ころっけ",
+        "display": "コロッケ"
+      }
+    ]
+  },
+  {
+    "id": "fd061",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "めんちかつ",
+        "display": "メンチカツ"
+      }
+    ]
+  },
+  {
+    "id": "fd062",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "えびふらい",
+        "display": "エビフライ"
+      }
+    ]
+  },
+  {
+    "id": "fd063",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぱすた",
+        "display": "パスタ"
+      }
+    ]
+  },
+  {
+    "id": "fd064",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すぱげてぃ",
+        "display": "スパゲティ"
+      }
+    ]
+  },
+  {
+    "id": "fd065",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かるぼなーら",
+        "display": "カルボナーラ"
+      }
+    ]
+  },
+  {
+    "id": "fd066",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぺぺろんちーの",
+        "display": "ペペロンチーノ"
+      }
+    ]
+  },
+  {
+    "id": "fd067",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "なぽりたん",
+        "display": "ナポリタン"
+      }
+    ]
+  },
+  {
+    "id": "fd068",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぼろねーぜ",
+        "display": "ボロネーゼ"
+      }
+    ]
+  },
+  {
+    "id": "fd069",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぴざ",
+        "display": "ピザ"
+      }
+    ]
+  },
+  {
+    "id": "fd070",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "りぞっと",
+        "display": "リゾット"
+      }
+    ]
+  },
+  {
+    "id": "fd071",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "らざにあ",
+        "display": "ラザニア"
+      }
+    ]
+  },
+  {
+    "id": "fd072",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぱえりあ",
+        "display": "パエリア"
+      }
+    ]
+  },
+  {
+    "id": "fd073",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はんばーがー",
+        "display": "ハンバーガー"
+      }
+    ]
+  },
+  {
+    "id": "fd074",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さんどいっち",
+        "display": "サンドイッチ"
+      }
+    ]
+  },
+  {
+    "id": "fd075",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ほっとどっぐ",
+        "display": "ホットドッグ"
+      }
+    ]
+  },
+  {
+    "id": "fd076",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "とーすと",
+        "display": "トースト"
+      }
+    ]
+  },
+  {
+    "id": "fd077",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "くろわっさん",
+        "display": "クロワッサン"
+      }
+    ]
+  },
+  {
+    "id": "fd078",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "めろんぱん",
+        "display": "メロンパン"
+      }
+    ]
+  },
+  {
+    "id": "fd079",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あんぱん",
+        "display": "あんパン"
+      }
+    ]
+  },
+  {
+    "id": "fd080",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かれーぱん",
+        "display": "カレーパン"
+      }
+    ]
+  },
+  {
+    "id": "fd081",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しょくぱん",
+        "display": "食パン"
+      }
+    ]
+  },
+  {
+    "id": "fd082",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ふらんすぱん",
+        "display": "フランスパン"
+      }
+    ]
+  },
+  {
+    "id": "fd083",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "べーぐる",
+        "display": "ベーグル"
+      }
+    ]
+  },
+  {
+    "id": "fd084",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぱんけーき",
+        "display": "パンケーキ"
+      }
+    ]
+  },
+  {
+    "id": "fd085",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ふれんちとーすと",
+        "display": "フレンチトースト"
+      }
+    ]
+  },
+  {
+    "id": "fd086",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "わっふる",
+        "display": "ワッフル"
+      }
+    ]
+  },
+  {
+    "id": "fd087",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "くれーぷ",
+        "display": "クレープ"
+      }
+    ]
+  },
+  {
+    "id": "fd088",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "どーなつ",
+        "display": "ドーナツ"
+      }
+    ]
+  },
+  {
+    "id": "fd089",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しょーとけーき",
+        "display": "ショートケーキ"
+      }
+    ]
+  },
+  {
+    "id": "fd090",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちーずけーき",
+        "display": "チーズケーキ"
+      }
+    ]
+  },
+  {
+    "id": "fd091",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "もんぶらん",
+        "display": "モンブラン"
+      }
+    ]
+  },
+  {
+    "id": "fd092",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "てぃらみす",
+        "display": "ティラミス"
+      }
+    ]
+  },
+  {
+    "id": "fd093",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぷりん",
+        "display": "プリン"
+      }
+    ]
+  },
+  {
+    "id": "fd094",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しゅーくりーむ",
+        "display": "シュークリーム"
+      }
+    ]
+  },
+  {
+    "id": "fd095",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "えくれあ",
+        "display": "エクレア"
+      }
+    ]
+  },
+  {
+    "id": "fd096",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まかろん",
+        "display": "マカロン"
+      }
+    ]
+  },
+  {
+    "id": "fd097",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たると",
+        "display": "タルト"
+      }
+    ]
+  },
+  {
+    "id": "fd098",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "みるふぃーゆ",
+        "display": "ミルフィーユ"
+      }
+    ]
+  },
+  {
+    "id": "fd099",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ばうむくーへん",
+        "display": "バウムクーヘン"
+      }
+    ]
+  },
+  {
+    "id": "fd100",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かすてら",
+        "display": "カステラ"
+      }
+    ]
+  },
+  {
+    "id": "fd101",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あいすくりーむ",
+        "display": "アイスクリーム"
+      }
+    ]
+  },
+  {
+    "id": "fd102",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "そふとくりーむ",
+        "display": "ソフトクリーム"
+      }
+    ]
+  },
+  {
+    "id": "fd103",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぱふぇ",
+        "display": "パフェ"
+      }
+    ]
+  },
+  {
+    "id": "fd104",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かきごおり",
+        "display": "かき氷"
+      }
+    ]
+  },
+  {
+    "id": "fd105",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "じぇらーと",
+        "display": "ジェラート"
+      }
+    ]
+  },
+  {
+    "id": "fd106",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しゃーべっと",
+        "display": "シャーベット"
+      }
+    ]
+  },
+  {
+    "id": "fd107",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぜりー",
+        "display": "ゼリー"
+      }
+    ]
+  },
+  {
+    "id": "fd108",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あんみつ",
+        "display": "あんみつ"
+      }
+    ]
+  },
+  {
+    "id": "fd109",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぜんざい",
+        "display": "ぜんざい"
+      }
+    ]
+  },
+  {
+    "id": "fd110",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おしるこ",
+        "display": "お汁粉"
+      }
+    ]
+  },
+  {
+    "id": "fd111",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "だいふく",
+        "display": "大福"
+      }
+    ]
+  },
+  {
+    "id": "fd112",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "いちごだいふく",
+        "display": "いちご大福"
+      }
+    ]
+  },
+  {
+    "id": "fd113",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "だんご",
+        "display": "団子"
+      }
+    ]
+  },
+  {
+    "id": "fd114",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "どらやき",
+        "display": "どら焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd115",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たいやき",
+        "display": "たい焼き"
+      }
+    ]
+  },
+  {
+    "id": "fd116",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ようかん",
+        "display": "羊羹"
+      }
+    ]
+  },
+  {
+    "id": "fd117",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "もなか",
+        "display": "最中"
+      }
+    ]
+  },
+  {
+    "id": "fd118",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まんじゅう",
+        "display": "饅頭"
+      }
+    ]
+  },
+  {
+    "id": "fd119",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "わらびもち",
+        "display": "わらび餅"
+      }
+    ]
+  },
+  {
+    "id": "fd120",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "くずもち",
+        "display": "くず餅"
+      }
+    ]
+  },
+  {
+    "id": "fd121",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "せんべい",
+        "display": "煎餅"
+      }
+    ]
+  },
+  {
+    "id": "fd122",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あられ",
+        "display": "あられ"
+      }
+    ]
+  },
+  {
+    "id": "fd123",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かりんとう",
+        "display": "かりんとう"
+      }
+    ]
+  },
+  {
+    "id": "fd124",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "くっきー",
+        "display": "クッキー"
+      }
+    ]
+  },
+  {
+    "id": "fd125",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "びすけっと",
+        "display": "ビスケット"
+      }
+    ]
+  },
+  {
+    "id": "fd126",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちょこれーと",
+        "display": "チョコレート"
+      }
+    ]
+  },
+  {
+    "id": "fd127",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "きゃらめる",
+        "display": "キャラメル"
+      }
+    ]
+  },
+  {
+    "id": "fd128",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぐみ",
+        "display": "グミ"
+      }
+    ]
+  },
+  {
+    "id": "fd129",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぽてとちっぷす",
+        "display": "ポテトチップス"
+      }
+    ]
+  },
+  {
+    "id": "fd130",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぽっぷこーん",
+        "display": "ポップコーン"
+      }
+    ]
+  },
+  {
+    "id": "fd131",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "なっつ",
+        "display": "ナッツ"
+      }
+    ]
+  },
+  {
+    "id": "fd132",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "あーもんど",
+        "display": "アーモンド"
+      }
+    ]
+  },
+  {
+    "id": "fd133",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "りんご",
+        "display": "りんご"
+      }
+    ]
+  },
+  {
+    "id": "fd134",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "みかん",
+        "display": "みかん"
+      }
+    ]
+  },
+  {
+    "id": "fd135",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "いちご",
+        "display": "いちご"
+      }
+    ]
+  },
+  {
+    "id": "fd136",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぶどう",
+        "display": "ぶどう"
+      }
+    ]
+  },
+  {
+    "id": "fd137",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "もも",
+        "display": "もも"
+      }
+    ]
+  },
+  {
+    "id": "fd138",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "なし",
+        "display": "なし"
+      }
+    ]
+  },
+  {
+    "id": "fd139",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かき",
+        "display": "柿"
+      }
+    ]
+  },
+  {
+    "id": "fd140",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "くり",
+        "display": "栗"
+      }
+    ]
+  },
+  {
+    "id": "fd141",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すいか",
+        "display": "すいか"
+      }
+    ]
+  },
+  {
+    "id": "fd142",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "めろん",
+        "display": "メロン"
+      }
+    ]
+  },
+  {
+    "id": "fd143",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ばなな",
+        "display": "バナナ"
+      }
+    ]
+  },
+  {
+    "id": "fd144",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぱいなっぷる",
+        "display": "パイナップル"
+      }
+    ]
+  },
+  {
+    "id": "fd145",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まんごー",
+        "display": "マンゴー"
+      }
+    ]
+  },
+  {
+    "id": "fd146",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "きうい",
+        "display": "キウイ"
+      }
+    ]
+  },
+  {
+    "id": "fd147",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さくらんぼ",
+        "display": "さくらんぼ"
+      }
+    ]
+  },
+  {
+    "id": "fd148",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぶるーべりー",
+        "display": "ブルーベリー"
+      }
+    ]
+  },
+  {
+    "id": "fd149",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "とまと",
+        "display": "トマト"
+      }
+    ]
+  },
+  {
+    "id": "fd150",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "きゅうり",
+        "display": "きゅうり"
+      }
+    ]
+  },
+  {
+    "id": "fd151",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "きゃべつ",
+        "display": "キャベツ"
+      }
+    ]
+  },
+  {
+    "id": "fd152",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "れたす",
+        "display": "レタス"
+      }
+    ]
+  },
+  {
+    "id": "fd153",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たまねぎ",
+        "display": "玉ねぎ"
+      }
+    ]
+  },
+  {
+    "id": "fd154",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "にんじん",
+        "display": "にんじん"
+      }
+    ]
+  },
+  {
+    "id": "fd155",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "じゃがいも",
+        "display": "じゃがいも"
+      }
+    ]
+  },
+  {
+    "id": "fd156",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さつまいも",
+        "display": "さつまいも"
+      }
+    ]
+  },
+  {
+    "id": "fd157",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "だいこん",
+        "display": "大根"
+      }
+    ]
+  },
+  {
+    "id": "fd158",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はくさい",
+        "display": "白菜"
+      }
+    ]
+  },
+  {
+    "id": "fd159",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ほうれんそう",
+        "display": "ほうれん草"
+      }
+    ]
+  },
+  {
+    "id": "fd160",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぶろっこりー",
+        "display": "ブロッコリー"
+      }
+    ]
+  },
+  {
+    "id": "fd161",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "なす",
+        "display": "なす"
+      }
+    ]
+  },
+  {
+    "id": "fd162",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぴーまん",
+        "display": "ピーマン"
+      }
+    ]
+  },
+  {
+    "id": "fd163",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かぼちゃ",
+        "display": "かぼちゃ"
+      }
+    ]
+  },
+  {
+    "id": "fd164",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "れんこん",
+        "display": "れんこん"
+      }
+    ]
+  },
+  {
+    "id": "fd165",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ごぼう",
+        "display": "ごぼう"
+      }
+    ]
+  },
+  {
+    "id": "fd166",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "しいたけ",
+        "display": "しいたけ"
+      }
+    ]
+  },
+  {
+    "id": "fd167",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "えのき",
+        "display": "えのき"
+      }
+    ]
+  },
+  {
+    "id": "fd168",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まいたけ",
+        "display": "まいたけ"
+      }
+    ]
+  },
+  {
+    "id": "fd169",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "とうふ",
+        "display": "豆腐"
+      }
+    ]
+  },
+  {
+    "id": "fd170",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "なっとう",
+        "display": "納豆"
+      }
+    ]
+  },
+  {
+    "id": "fd171",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "こんにゃく",
+        "display": "こんにゃく"
+      }
+    ]
+  },
+  {
+    "id": "fd172",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちくわ",
+        "display": "ちくわ"
+      }
+    ]
+  },
+  {
+    "id": "fd173",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かまぼこ",
+        "display": "かまぼこ"
+      }
+    ]
+  },
+  {
+    "id": "fd174",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "うめぼし",
+        "display": "梅干し"
+      }
+    ]
+  },
+  {
+    "id": "fd175",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "つけもの",
+        "display": "漬物"
+      }
+    ]
+  },
+  {
+    "id": "fd176",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "きむち",
+        "display": "キムチ"
+      }
+    ]
+  },
+  {
+    "id": "fd177",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "さらだ",
+        "display": "サラダ"
+      }
+    ]
+  },
+  {
+    "id": "fd178",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ぽてとさらだ",
+        "display": "ポテトサラダ"
+      }
+    ]
+  },
+  {
+    "id": "fd179",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "こーんすーぷ",
+        "display": "コーンスープ"
+      }
+    ]
+  },
+  {
+    "id": "fd180",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "みねすとろーね",
+        "display": "ミネストローネ"
+      }
+    ]
+  },
+  {
+    "id": "fd181",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "こーひー",
+        "display": "コーヒー"
+      }
+    ]
+  },
+  {
+    "id": "fd182",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "こうちゃ",
+        "display": "紅茶"
+      }
+    ]
+  },
+  {
+    "id": "fd183",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "りょくちゃ",
+        "display": "緑茶"
+      }
+    ]
+  },
+  {
+    "id": "fd184",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "まっちゃ",
+        "display": "抹茶"
+      }
+    ]
+  },
+  {
+    "id": "fd185",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ほうじちゃ",
+        "display": "ほうじ茶"
+      }
+    ]
+  },
+  {
+    "id": "fd186",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "うーろんちゃ",
+        "display": "ウーロン茶"
+      }
+    ]
+  },
+  {
+    "id": "fd187",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "むぎちゃ",
+        "display": "麦茶"
+      }
+    ]
+  },
+  {
+    "id": "fd188",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ここあ",
+        "display": "ココア"
+      }
+    ]
+  },
+  {
+    "id": "fd189",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "かふぇらて",
+        "display": "カフェラテ"
+      }
+    ]
+  },
+  {
+    "id": "fd190",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "おれんじじゅーす",
+        "display": "オレンジジュース"
+      }
+    ]
+  },
+  {
+    "id": "fd191",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "りんごじゅーす",
+        "display": "りんごジュース"
+      }
+    ]
+  },
+  {
+    "id": "fd192",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "すむーじー",
+        "display": "スムージー"
+      }
+    ]
+  },
+  {
+    "id": "fd193",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "びーる",
+        "display": "ビール"
+      }
+    ]
+  },
+  {
+    "id": "fd194",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "にほんしゅ",
+        "display": "日本酒"
+      }
+    ]
+  },
+  {
+    "id": "fd195",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "わいん",
+        "display": "ワイン"
+      }
+    ]
+  },
+  {
+    "id": "fd196",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "はいぼーる",
+        "display": "ハイボール"
+      }
+    ]
+  },
+  {
+    "id": "fd197",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "やきにく",
+        "display": "焼肉"
+      }
+    ]
+  },
+  {
+    "id": "fd198",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "びびんば",
+        "display": "ビビンバ"
+      }
+    ]
+  },
+  {
+    "id": "fd199",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "ちぢみ",
+        "display": "チヂミ"
+      }
+    ]
+  },
+  {
+    "id": "fd200",
+    "difficulty": "word",
+    "category": "食べ物グルメ",
+    "chunks": [
+      {
+        "kana": "たこらいす",
+        "display": "タコライス"
+      }
+    ]
+  }
+]

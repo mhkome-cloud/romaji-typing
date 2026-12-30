@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "pc001",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぱそこん",
+        "display": "パソコン"
+      }
+    ]
+  },
+  {
+    "id": "pc002",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "きーぼーど",
+        "display": "キーボード"
+      }
+    ]
+  },
+  {
+    "id": "pc003",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "まうす",
+        "display": "マウス"
+      }
+    ]
+  },
+  {
+    "id": "pc004",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "くりっく",
+        "display": "クリック"
+      }
+    ]
+  },
+  {
+    "id": "pc005",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "だぶるくりっく",
+        "display": "ダブルクリック"
+      }
+    ]
+  },
+  {
+    "id": "pc006",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "みぎくりっく",
+        "display": "右クリック"
+      }
+    ]
+  },
+  {
+    "id": "pc007",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "どらっぐ",
+        "display": "ドラッグ"
+      }
+    ]
+  },
+  {
+    "id": "pc008",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "どろっぷ",
+        "display": "ドロップ"
+      }
+    ]
+  },
+  {
+    "id": "pc009",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すくろーる",
+        "display": "スクロール"
+      }
+    ]
+  },
+  {
+    "id": "pc010",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "でぃすぷれい",
+        "display": "ディスプレイ"
+      }
+    ]
+  },
+  {
+    "id": "pc011",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もにたー",
+        "display": "モニター"
+      }
+    ]
+  },
+  {
+    "id": "pc012",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "がめん",
+        "display": "画面"
+      }
+    ]
+  },
+  {
+    "id": "pc013",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ですくとっぷ",
+        "display": "デスクトップ"
+      }
+    ]
+  },
+  {
+    "id": "pc014",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "のーとぱそこん",
+        "display": "ノートパソコン"
+      }
+    ]
+  },
+  {
+    "id": "pc015",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "たぶれっと",
+        "display": "タブレット"
+      }
+    ]
+  },
+  {
+    "id": "pc016",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すまーとふぉん",
+        "display": "スマートフォン"
+      }
+    ]
+  },
+  {
+    "id": "pc017",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "でんげん",
+        "display": "電源"
+      }
+    ]
+  },
+  {
+    "id": "pc018",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "さいきどう",
+        "display": "再起動"
+      }
+    ]
+  },
+  {
+    "id": "pc019",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しゃっとだうん",
+        "display": "シャットダウン"
+      }
+    ]
+  },
+  {
+    "id": "pc020",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すりーぷ",
+        "display": "スリープ"
+      }
+    ]
+  },
+  {
+    "id": "pc021",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ろぐいん",
+        "display": "ログイン"
+      }
+    ]
+  },
+  {
+    "id": "pc022",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ろぐあうと",
+        "display": "ログアウト"
+      }
+    ]
+  },
+  {
+    "id": "pc023",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぱすわーど",
+        "display": "パスワード"
+      }
+    ]
+  },
+  {
+    "id": "pc024",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あかうんと",
+        "display": "アカウント"
+      }
+    ]
+  },
+  {
+    "id": "pc025",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ゆーざーめい",
+        "display": "ユーザー名"
+      }
+    ]
+  },
+  {
+    "id": "pc026",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "にんしょう",
+        "display": "認証"
+      }
+    ]
+  },
+  {
+    "id": "pc027",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "せきゅりてぃ",
+        "display": "セキュリティ"
+      }
+    ]
+  },
+  {
+    "id": "pc028",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ういるすたいさく",
+        "display": "ウイルス対策"
+      }
+    ]
+  },
+  {
+    "id": "pc029",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あっぷでーと",
+        "display": "アップデート"
+      }
+    ]
+  },
+  {
+    "id": "pc030",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "こうしん",
+        "display": "更新"
+      }
+    ]
+  },
+  {
+    "id": "pc031",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんすとーる",
+        "display": "インストール"
+      }
+    ]
+  },
+  {
+    "id": "pc032",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あんいんすとーる",
+        "display": "アンインストール"
+      }
+    ]
+  },
+  {
+    "id": "pc033",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あぷり",
+        "display": "アプリ"
+      }
+    ]
+  },
+  {
+    "id": "pc034",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "そふとうぇあ",
+        "display": "ソフトウェア"
+      }
+    ]
+  },
+  {
+    "id": "pc035",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はーどうぇあ",
+        "display": "ハードウェア"
+      }
+    ]
+  },
+  {
+    "id": "pc036",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おーえす",
+        "display": "OS"
+      }
+    ]
+  },
+  {
+    "id": "pc037",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "うぃんどうず",
+        "display": "Windows"
+      }
+    ]
+  },
+  {
+    "id": "pc038",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "うぃんどう",
+        "display": "ウィンドウ"
+      }
+    ]
+  },
+  {
+    "id": "pc039",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "たすくばー",
+        "display": "タスクバー"
+      }
+    ]
+  },
+  {
+    "id": "pc040",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すたーとめにゅー",
+        "display": "スタートメニュー"
+      }
+    ]
+  },
+  {
+    "id": "pc041",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あいこん",
+        "display": "アイコン"
+      }
+    ]
+  },
+  {
+    "id": "pc042",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しょーとかっと",
+        "display": "ショートカット"
+      }
+    ]
+  },
+  {
+    "id": "pc043",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふぁいる",
+        "display": "ファイル"
+      }
+    ]
+  },
+  {
+    "id": "pc044",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふぉるだ",
+        "display": "フォルダ"
+      }
+    ]
+  },
+  {
+    "id": "pc045",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かくちょうし",
+        "display": "拡張子"
+      }
+    ]
+  },
+  {
+    "id": "pc046",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ほぞん",
+        "display": "保存"
+      }
+    ]
+  },
+  {
+    "id": "pc047",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "うわがきほぞん",
+        "display": "上書き保存"
+      }
+    ]
+  },
+  {
+    "id": "pc048",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "なまえをつけてほぞん",
+        "display": "名前を付けて保存"
+      }
+    ]
+  },
+  {
+    "id": "pc049",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんさつ",
+        "display": "印刷"
+      }
+    ]
+  },
+  {
+    "id": "pc050",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぷりんたー",
+        "display": "プリンター"
+      }
+    ]
+  },
+  {
+    "id": "pc051",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すきゃなー",
+        "display": "スキャナー"
+      }
+    ]
+  },
+  {
+    "id": "pc052",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "こぴー",
+        "display": "コピー"
+      }
+    ]
+  },
+  {
+    "id": "pc053",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "きりとり",
+        "display": "切り取り"
+      }
+    ]
+  },
+  {
+    "id": "pc054",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はりつけ",
+        "display": "貼り付け"
+      }
+    ]
+  },
+  {
+    "id": "pc055",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もとにもどす",
+        "display": "元に戻す"
+      }
+    ]
+  },
+  {
+    "id": "pc056",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "やりなおし",
+        "display": "やり直し"
+      }
+    ]
+  },
+  {
+    "id": "pc057",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぜんせんたく",
+        "display": "全選択"
+      }
+    ]
+  },
+  {
+    "id": "pc058",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "けんさく",
+        "display": "検索"
+      }
+    ]
+  },
+  {
+    "id": "pc059",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ちかん",
+        "display": "置換"
+      }
+    ]
+  },
+  {
+    "id": "pc060",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "さくじょ",
+        "display": "削除"
+      }
+    ]
+  },
+  {
+    "id": "pc061",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ごみばこ",
+        "display": "ごみ箱"
+      }
+    ]
+  },
+  {
+    "id": "pc062",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふくげん",
+        "display": "復元"
+      }
+    ]
+  },
+  {
+    "id": "pc063",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あっしゅく",
+        "display": "圧縮"
+      }
+    ]
+  },
+  {
+    "id": "pc064",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かいとう",
+        "display": "解凍"
+      }
+    ]
+  },
+  {
+    "id": "pc065",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ばっくあっぷ",
+        "display": "バックアップ"
+      }
+    ]
+  },
+  {
+    "id": "pc066",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "くらうど",
+        "display": "クラウド"
+      }
+    ]
+  },
+  {
+    "id": "pc067",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すとれーじ",
+        "display": "ストレージ"
+      }
+    ]
+  },
+  {
+    "id": "pc068",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "めもり",
+        "display": "メモリ"
+      }
+    ]
+  },
+  {
+    "id": "pc069",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はーどでぃすく",
+        "display": "ハードディスク"
+      }
+    ]
+  },
+  {
+    "id": "pc070",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "えすえすでぃー",
+        "display": "SSD"
+      }
+    ]
+  },
+  {
+    "id": "pc071",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ゆーえすびー",
+        "display": "USB"
+      }
+    ]
+  },
+  {
+    "id": "pc072",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶるーとぅーす",
+        "display": "Bluetooth"
+      }
+    ]
+  },
+  {
+    "id": "pc073",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "わいふぁい",
+        "display": "Wi-Fi"
+      }
+    ]
+  },
+  {
+    "id": "pc074",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんたーねっと",
+        "display": "インターネット"
+      }
+    ]
+  },
+  {
+    "id": "pc075",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶらうざ",
+        "display": "ブラウザ"
+      }
+    ]
+  },
+  {
+    "id": "pc076",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ほーむぺーじ",
+        "display": "ホームページ"
+      }
+    ]
+  },
+  {
+    "id": "pc077",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶっくまーく",
+        "display": "ブックマーク"
+      }
+    ]
+  },
+  {
+    "id": "pc078",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おきにいり",
+        "display": "お気に入り"
+      }
+    ]
+  },
+  {
+    "id": "pc079",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "りれき",
+        "display": "履歴"
+      }
+    ]
+  },
+  {
+    "id": "pc080",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "たぶ",
+        "display": "タブ"
+      }
+    ]
+  },
+  {
+    "id": "pc081",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "だうんろーど",
+        "display": "ダウンロード"
+      }
+    ]
+  },
+  {
+    "id": "pc082",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あっぷろーど",
+        "display": "アップロード"
+      }
+    ]
+  },
+  {
+    "id": "pc083",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "りんく",
+        "display": "リンク"
+      }
+    ]
+  },
+  {
+    "id": "pc084",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ゆーあーるえる",
+        "display": "URL"
+      }
+    ]
+  },
+  {
+    "id": "pc085",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "めーる",
+        "display": "メール"
+      }
+    ]
+  },
+  {
+    "id": "pc086",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "めーるあどれす",
+        "display": "メールアドレス"
+      }
+    ]
+  },
+  {
+    "id": "pc087",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "じゅしん",
+        "display": "受信"
+      }
+    ]
+  },
+  {
+    "id": "pc088",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "そうしん",
+        "display": "送信"
+      }
+    ]
+  },
+  {
+    "id": "pc089",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "へんしん",
+        "display": "返信"
+      }
+    ]
+  },
+  {
+    "id": "pc090",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "てんそう",
+        "display": "転送"
+      }
+    ]
+  },
+  {
+    "id": "pc091",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "てんぷふぁいる",
+        "display": "添付ファイル"
+      }
+    ]
+  },
+  {
+    "id": "pc092",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "めいわくめーる",
+        "display": "迷惑メール"
+      }
+    ]
+  },
+  {
+    "id": "pc093",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あどれすちょう",
+        "display": "アドレス帳"
+      }
+    ]
+  },
+  {
+    "id": "pc094",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しょめい",
+        "display": "署名"
+      }
+    ]
+  },
+  {
+    "id": "pc095",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おんらいん",
+        "display": "オンライン"
+      }
+    ]
+  },
+  {
+    "id": "pc096",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おふらいん",
+        "display": "オフライン"
+      }
+    ]
+  },
+  {
+    "id": "pc097",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ちゃっと",
+        "display": "チャット"
+      }
+    ]
+  },
+  {
+    "id": "pc098",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "びでおつうわ",
+        "display": "ビデオ通話"
+      }
+    ]
+  },
+  {
+    "id": "pc099",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "がめんきょうゆう",
+        "display": "画面共有"
+      }
+    ]
+  },
+  {
+    "id": "pc100",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "みゅーと",
+        "display": "ミュート"
+      }
+    ]
+  },
+  {
+    "id": "pc101",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "わーど",
+        "display": "Word"
+      }
+    ]
+  },
+  {
+    "id": "pc102",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶんしょさくせい",
+        "display": "文書作成"
+      }
+    ]
+  },
+  {
+    "id": "pc103",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふぉんと",
+        "display": "フォント"
+      }
+    ]
+  },
+  {
+    "id": "pc104",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もじさいず",
+        "display": "文字サイズ"
+      }
+    ]
+  },
+  {
+    "id": "pc105",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふとじ",
+        "display": "太字"
+      }
+    ]
+  },
+  {
+    "id": "pc106",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しゃたい",
+        "display": "斜体"
+      }
+    ]
+  },
+  {
+    "id": "pc107",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かせん",
+        "display": "下線"
+      }
+    ]
+  },
+  {
+    "id": "pc108",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もじいろ",
+        "display": "文字色"
+      }
+    ]
+  },
+  {
+    "id": "pc109",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "けいこうぺん",
+        "display": "蛍光ペン"
+      }
+    ]
+  },
+  {
+    "id": "pc110",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ひだりぞろえ",
+        "display": "左揃え"
+      }
+    ]
+  },
+  {
+    "id": "pc111",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ちゅうおうぞろえ",
+        "display": "中央揃え"
+      }
+    ]
+  },
+  {
+    "id": "pc112",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "みぎぞろえ",
+        "display": "右揃え"
+      }
+    ]
+  },
+  {
+    "id": "pc113",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "りょうたんぞろえ",
+        "display": "両端揃え"
+      }
+    ]
+  },
+  {
+    "id": "pc114",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぎょうかん",
+        "display": "行間"
+      }
+    ]
+  },
+  {
+    "id": "pc115",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "だんらく",
+        "display": "段落"
+      }
+    ]
+  },
+  {
+    "id": "pc116",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんでんと",
+        "display": "インデント"
+      }
+    ]
+  },
+  {
+    "id": "pc117",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かじょうがき",
+        "display": "箇条書き"
+      }
+    ]
+  },
+  {
+    "id": "pc118",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "だんらくばんごう",
+        "display": "段落番号"
+      }
+    ]
+  },
+  {
+    "id": "pc119",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "よはく",
+        "display": "余白"
+      }
+    ]
+  },
+  {
+    "id": "pc120",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ようしさいず",
+        "display": "用紙サイズ"
+      }
+    ]
+  },
+  {
+    "id": "pc121",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんさつむき",
+        "display": "印刷の向き"
+      }
+    ]
+  },
+  {
+    "id": "pc122",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かいぺーじ",
+        "display": "改ページ"
+      }
+    ]
+  },
+  {
+    "id": "pc123",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "へっだー",
+        "display": "ヘッダー"
+      }
+    ]
+  },
+  {
+    "id": "pc124",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふったー",
+        "display": "フッター"
+      }
+    ]
+  },
+  {
+    "id": "pc125",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぺーじばんごう",
+        "display": "ページ番号"
+      }
+    ]
+  },
+  {
+    "id": "pc126",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ひょうのそうにゅう",
+        "display": "表の挿入"
+      }
+    ]
+  },
+  {
+    "id": "pc127",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "せるのけつごう",
+        "display": "セルの結合"
+      }
+    ]
+  },
+  {
+    "id": "pc128",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "せるのぶんかつ",
+        "display": "セルの分割"
+      }
+    ]
+  },
+  {
+    "id": "pc129",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "けいせん",
+        "display": "罫線"
+      }
+    ]
+  },
+  {
+    "id": "pc130",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あみかけ",
+        "display": "網掛け"
+      }
+    ]
+  },
+  {
+    "id": "pc131",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ずけい",
+        "display": "図形"
+      }
+    ]
+  },
+  {
+    "id": "pc132",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "てきすとぼっくす",
+        "display": "テキストボックス"
+      }
+    ]
+  },
+  {
+    "id": "pc133",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "わーどあーと",
+        "display": "ワードアート"
+      }
+    ]
+  },
+  {
+    "id": "pc134",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "がぞうそうにゅう",
+        "display": "画像挿入"
+      }
+    ]
+  },
+  {
+    "id": "pc135",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もじのおりかえし",
+        "display": "文字列の折り返し"
+      }
+    ]
+  },
+  {
+    "id": "pc136",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんさつぷれびゅー",
+        "display": "印刷プレビュー"
+      }
+    ]
+  },
+  {
+    "id": "pc137",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぴーでぃーえふ",
+        "display": "PDF"
+      }
+    ]
+  },
+  {
+    "id": "pc138",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "へんこうりれき",
+        "display": "変更履歴"
+      }
+    ]
+  },
+  {
+    "id": "pc139",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "こめんと",
+        "display": "コメント"
+      }
+    ]
+  },
+  {
+    "id": "pc140",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "もじすうかうんと",
+        "display": "文字数カウント"
+      }
+    ]
+  },
+  {
+    "id": "pc141",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "えくせる",
+        "display": "Excel"
+      }
+    ]
+  },
+  {
+    "id": "pc142",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶっく",
+        "display": "ブック"
+      }
+    ]
+  },
+  {
+    "id": "pc143",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "わーくしーと",
+        "display": "ワークシート"
+      }
+    ]
+  },
+  {
+    "id": "pc144",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しーと",
+        "display": "シート"
+      }
+    ]
+  },
+  {
+    "id": "pc145",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "せる",
+        "display": "セル"
+      }
+    ]
+  },
+  {
+    "id": "pc146",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぎょう",
+        "display": "行"
+      }
+    ]
+  },
+  {
+    "id": "pc147",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "れつ",
+        "display": "列"
+      }
+    ]
+  },
+  {
+    "id": "pc148",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はんいせんたく",
+        "display": "範囲選択"
+      }
+    ]
+  },
+  {
+    "id": "pc149",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すうしき",
+        "display": "数式"
+      }
+    ]
+  },
+  {
+    "id": "pc150",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すうしきばー",
+        "display": "数式バー"
+      }
+    ]
+  },
+  {
+    "id": "pc151",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かんすう",
+        "display": "関数"
+      }
+    ]
+  },
+  {
+    "id": "pc152",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "さむかんすう",
+        "display": "SUM関数"
+      }
+    ]
+  },
+  {
+    "id": "pc153",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あべれーじ",
+        "display": "AVERAGE"
+      }
+    ]
+  },
+  {
+    "id": "pc154",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いふかんすう",
+        "display": "IF関数"
+      }
+    ]
+  },
+  {
+    "id": "pc155",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぶいるっくあっぷ",
+        "display": "VLOOKUP"
+      }
+    ]
+  },
+  {
+    "id": "pc156",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "えっくするっくあっぷ",
+        "display": "XLOOKUP"
+      }
+    ]
+  },
+  {
+    "id": "pc157",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かうんといふ",
+        "display": "COUNTIF"
+      }
+    ]
+  },
+  {
+    "id": "pc158",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おーとさむ",
+        "display": "オートサム"
+      }
+    ]
+  },
+  {
+    "id": "pc159",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おーとふぃる",
+        "display": "オートフィル"
+      }
+    ]
+  },
+  {
+    "id": "pc160",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "そうたいさんしょう",
+        "display": "相対参照"
+      }
+    ]
+  },
+  {
+    "id": "pc161",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぜったいさんしょう",
+        "display": "絶対参照"
+      }
+    ]
+  },
+  {
+    "id": "pc162",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "しょしきせってい",
+        "display": "書式設定"
+      }
+    ]
+  },
+  {
+    "id": "pc163",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "つうかひょうじ",
+        "display": "通貨表示"
+      }
+    ]
+  },
+  {
+    "id": "pc164",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぱーせんと",
+        "display": "パーセント"
+      }
+    ]
+  },
+  {
+    "id": "pc165",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "けたくぎり",
+        "display": "桁区切り"
+      }
+    ]
+  },
+  {
+    "id": "pc166",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "じょうけんつきしょしき",
+        "display": "条件付き書式"
+      }
+    ]
+  },
+  {
+    "id": "pc167",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ふぃるたー",
+        "display": "フィルター"
+      }
+    ]
+  },
+  {
+    "id": "pc168",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ならびかえ",
+        "display": "並び替え"
+      }
+    ]
+  },
+  {
+    "id": "pc169",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "じゅうふくのさくじょ",
+        "display": "重複の削除"
+      }
+    ]
+  },
+  {
+    "id": "pc170",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぴぼっとてーぶる",
+        "display": "ピボットテーブル"
+      }
+    ]
+  },
+  {
+    "id": "pc171",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぐらふ",
+        "display": "グラフ"
+      }
+    ]
+  },
+  {
+    "id": "pc172",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぼうぐらふ",
+        "display": "棒グラフ"
+      }
+    ]
+  },
+  {
+    "id": "pc173",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "おれせんぐらふ",
+        "display": "折れ線グラフ"
+      }
+    ]
+  },
+  {
+    "id": "pc174",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "えんぐらふ",
+        "display": "円グラフ"
+      }
+    ]
+  },
+  {
+    "id": "pc175",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "うぃんどうわくのこてい",
+        "display": "ウィンドウ枠の固定"
+      }
+    ]
+  },
+  {
+    "id": "pc176",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "いんさつはんい",
+        "display": "印刷範囲"
+      }
+    ]
+  },
+  {
+    "id": "pc177",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "かいてん",
+        "display": "回転"
+      }
+    ]
+  },
+  {
+    "id": "pc178",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "まくろ",
+        "display": "マクロ"
+      }
+    ]
+  },
+  {
+    "id": "pc179",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぱわーぽいんと",
+        "display": "PowerPoint"
+      }
+    ]
+  },
+  {
+    "id": "pc180",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すらいど",
+        "display": "スライド"
+      }
+    ]
+  },
+  {
+    "id": "pc181",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すらいどしょー",
+        "display": "スライドショー"
+      }
+    ]
+  },
+  {
+    "id": "pc182",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぷれぜんてーしょん",
+        "display": "プレゼンテーション"
+      }
+    ]
+  },
+  {
+    "id": "pc183",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "れいあうと",
+        "display": "レイアウト"
+      }
+    ]
+  },
+  {
+    "id": "pc184",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "てーま",
+        "display": "テーマ"
+      }
+    ]
+  },
+  {
+    "id": "pc185",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すらいどますたー",
+        "display": "スライドマスター"
+      }
+    ]
+  },
+  {
+    "id": "pc186",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あにめーしょん",
+        "display": "アニメーション"
+      }
+    ]
+  },
+  {
+    "id": "pc187",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "がめんきりかえ",
+        "display": "画面切り替え"
+      }
+    ]
+  },
+  {
+    "id": "pc188",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はっぴょうしゃつーる",
+        "display": "発表者ツール"
+      }
+    ]
+  },
+  {
+    "id": "pc189",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "のーとぺいん",
+        "display": "ノートペイン"
+      }
+    ]
+  },
+  {
+    "id": "pc190",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はいふしりょう",
+        "display": "配布資料"
+      }
+    ]
+  },
+  {
+    "id": "pc191",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すまーとあーと",
+        "display": "SmartArt"
+      }
+    ]
+  },
+  {
+    "id": "pc192",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "ぐるーぷか",
+        "display": "グループ化"
+      }
+    ]
+  },
+  {
+    "id": "pc193",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "はいれつ",
+        "display": "配置"
+      }
+    ]
+  },
+  {
+    "id": "pc194",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "さいぜんめん",
+        "display": "最前面"
+      }
+    ]
+  },
+  {
+    "id": "pc195",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "さいはいめん",
+        "display": "最背面"
+      }
+    ]
+  },
+  {
+    "id": "pc196",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "あうとろっく",
+        "display": "Outlook"
+      }
+    ]
+  },
+  {
+    "id": "pc197",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "よていひょう",
+        "display": "予定表"
+      }
+    ]
+  },
+  {
+    "id": "pc198",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "たすく",
+        "display": "タスク"
+      }
+    ]
+  },
+  {
+    "id": "pc199",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "くりっぷぼーど",
+        "display": "クリップボード"
+      }
+    ]
+  },
+  {
+    "id": "pc200",
+    "difficulty": "word",
+    "category": "パソコン用語",
+    "chunks": [
+      {
+        "kana": "すくりーんしょっと",
+        "display": "スクリーンショット"
+      }
+    ]
+  }
+]
