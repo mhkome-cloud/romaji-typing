@@ -149,7 +149,15 @@ const SETTINGS_KEY = "romaji_typing_settings_v1";
 const TRAINER_HISTORY_KEY = "romaji_typing_trainer_history_v1";
 const TRAINER_SEASONS_KEY = "romaji_typing_trainer_seasons_v1";
 
-type Screen = "title" | "course" | "settings" | "editor" | "trainer" | "play" | "result";
+type Screen =
+  | "title"
+  | "course"
+  | "settings"
+  | "editor"
+  | "trainer"
+  | "growth-demo"
+  | "play"
+  | "result";
 
 const DEMO_SPEED_TIERS: readonly DemoSpeedTier[] = [1, 2, 3, 4, 5, 6] as const;
 
@@ -220,6 +228,7 @@ let gazePlayActive = false;
 let gazeSettingsTesting = false;
 let gazeSettingsStatus = "";
 let obGazeStatus = "";
+let cameraTempMuted = false;
 let gazeVideoDevices: MediaDeviceInfo[] = [];
 let gazeCalibEyeAvatar: Live2DEyeAvatar | null = null;
 let gazeCalibBlinkTimer: number | null = null;
@@ -277,6 +286,27 @@ let demoConsecutiveMissCount = 0;
 let demoPrevDifficulty: Difficulty = "easy";
 let demoReturnScreen: "title" | "settings" = "title";
 let savedSettingsScrollTop = 0;
+
+// 成長比較 DEMO（昔の自分 vs 今の自分）状態
+interface GrowthDemoLane {
+  label: string;
+  kpm: number;
+  missRatePct: number;
+  missedTotals: Record<string, number>;
+  maxMissedCount: number;
+  phraseIdx: number;
+  completed: number;
+  finished: boolean;
+  session: ImeSession | null;
+  wrongBuffer: string;
+  flash: "" | "miss" | "convert";
+  timerId: number | null;
+}
+
+let growthDemoPhrases: Phrase[] = [];
+let growthDemoPastLane: GrowthDemoLane | null = null;
+let growthDemoCurrentLane: GrowthDemoLane | null = null;
+let growthDemoEnded = false;
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
 let demoRuntimeSpeedTier: DemoSpeedTier = 3;
@@ -1316,11 +1346,15 @@ function proceedAfterGazeCalibration() {
   startCountdown();
 }
 
+function isEffectiveGazeEnabled(): boolean {
+  return settings.gazeCheckEnabled && !cameraTempMuted;
+}
+
 function beginPlayStartFlow() {
   stopCountdown();
   stopAllGaze();
 
-  if (settings.gazeCheckEnabled && !demoActive) {
+  if (isEffectiveGazeEnabled() && !demoActive) {
     const token = ++gazeCalibToken;
     gazeCalibPhase = "screen";
     gazePlayActive = false;
@@ -2314,7 +2348,7 @@ function syncAvatarScreenAppearance() {
   if (!stage) return;
   const isTitleScreen = screen === "title";
   const isPlayScreen = screen === "play";
-  const hideForSettings = screen === "settings";
+  const hideForSettings = screen === "settings" || screen === "growth-demo";
   const hideForTrainerDetail = screen === "trainer" && loadTrainerHistory().length > 0;
   const hideForTitle = settings.avatarMode === "no-title" && isTitleScreen;
   const hideForPlay = settings.avatarMode === "no-play";
@@ -2848,6 +2882,7 @@ async function exitApp() {
   if (exitingApp) return;
   exitingApp = true;
   stopAllGaze();
+  stopGrowthDemoTimers();
   stopAvatarIdleMotion();
   clearAvatarLightPassTimers();
 
@@ -3412,6 +3447,14 @@ function handleKeyDown(e: KeyboardEvent) {
   if (e.key === "F11" || e.code === "F11") {
     e.preventDefault();
     void toggleFullscreen();
+    return;
+  }
+
+  if (screen === "growth-demo") {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      stopGrowthDemoAndReturnToTrainer();
+    }
     return;
   }
 
@@ -4224,28 +4267,31 @@ function renderTitle() {
   const gearTooltip = hasPendingUpdate
     ? `更新可能です（v${availableUpdateVersion}）`
     : "設定";
-  const cameraTooltip = settings.gazeCheckEnabled
-    ? "カメラ：ON"
-    : "カメラ：OFF";
+  const camActive = isEffectiveGazeEnabled();
+  const cameraTooltip = camActive ? "カメラ：ON" : "カメラ：一時OFF";
 
   const cornerActionsHtml = `
       <div class="title-corner-actions">
-        <button
-          class="toggle-chip camera-toggle-btn ${settings.gazeCheckEnabled ? "camera-on" : "camera-off"}"
-          id="title-camera-toggle-btn"
-          data-tooltip="${escapeHtml(cameraTooltip)}"
-          aria-label="${escapeHtml(cameraTooltip)}"
-          aria-pressed="${settings.gazeCheckEnabled ? "true" : "false"}"
-        >
-          <span class="camera-btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 7l-7 5 7 5V7z"></path>
-              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-              ${settings.gazeCheckEnabled ? "" : `<line x1="2" y1="2" x2="22" y2="22" stroke-width="2.4"></line>`}
-            </svg>
-          </span>
-          <span class="camera-btn-text">カメラ</span>
-        </button>
+        ${
+          settings.gazeCheckEnabled
+            ? `<button
+                class="toggle-chip camera-toggle-btn ${camActive ? "camera-on" : "camera-off"}"
+                id="title-camera-toggle-btn"
+                data-tooltip="${escapeHtml(cameraTooltip)}"
+                aria-label="${escapeHtml(cameraTooltip)}"
+                aria-pressed="${camActive ? "true" : "false"}"
+              >
+                <span class="camera-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 7l-7 5 7 5V7z"></path>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    ${camActive ? "" : `<line x1="2" y1="2" x2="22" y2="22" stroke-width="2.4"></line>`}
+                  </svg>
+                </span>
+                <span class="camera-btn-text">カメラ</span>
+              </button>`
+            : ""
+        }
         <button
           class="toggle-chip gear-icon-btn ${hasPendingUpdate ? "has-update" : ""}"
           id="title-settings-btn"
@@ -4361,8 +4407,7 @@ function renderTitle() {
 
   bindMainModesGroupEvents();
   app.querySelector("#title-camera-toggle-btn")?.addEventListener("click", () => {
-    settings.gazeCheckEnabled = !settings.gazeCheckEnabled;
-    saveSettings();
+    cameraTempMuted = !cameraTempMuted;
     render();
   });
   app.querySelector("#title-settings-btn")?.addEventListener("click", () => {
@@ -5329,6 +5374,7 @@ function renderSettings() {
 
   app.querySelector<HTMLInputElement>("#toggle-gaze-check")?.addEventListener("change", (ev) => {
     settings.gazeCheckEnabled = (ev.target as HTMLInputElement).checked;
+    cameraTempMuted = false;
     gazeSettingsStatus = "";
     saveSettings();
   });
@@ -6615,6 +6661,376 @@ function renderTrainerHeatmap(
   `;
 }
 
+function stopGrowthDemoTimers() {
+  if (growthDemoPastLane?.timerId != null) {
+    window.clearTimeout(growthDemoPastLane.timerId);
+    growthDemoPastLane.timerId = null;
+  }
+  if (growthDemoCurrentLane?.timerId != null) {
+    window.clearTimeout(growthDemoCurrentLane.timerId);
+    growthDemoCurrentLane.timerId = null;
+  }
+}
+
+function stopGrowthDemoAndReturnToTrainer() {
+  stopGrowthDemoTimers();
+  growthDemoPastLane = null;
+  growthDemoCurrentLane = null;
+  growthDemoPhrases = [];
+  growthDemoEnded = false;
+  screen = "trainer";
+  render();
+}
+
+function buildGrowthDemoLaneProfile(
+  label: string,
+  kpm: number,
+  missedTotals: Record<string, number>,
+  missRatePct: number
+): GrowthDemoLane {
+  const maxMissedCount = Object.values(missedTotals).reduce((m, c) => (c > m ? c : m), 0);
+  return {
+    label,
+    kpm: Math.max(25, Math.round(kpm)),
+    missRatePct: Math.min(22, Math.max(0.5, missRatePct)),
+    missedTotals,
+    maxMissedCount,
+    phraseIdx: 0,
+    completed: 0,
+    finished: false,
+    session: null,
+    wrongBuffer: "",
+    flash: "",
+    timerId: null,
+  };
+}
+
+function setupGrowthLanePhrase(lane: GrowthDemoLane) {
+  if (lane.phraseIdx >= growthDemoPhrases.length) {
+    lane.finished = true;
+    lane.session = null;
+    lane.wrongBuffer = "";
+    return;
+  }
+  const phrase = growthDemoPhrases[lane.phraseIdx];
+  lane.session = new ImeSession(phrase.chunks, "space", 99);
+  lane.wrongBuffer = "";
+  lane.flash = "";
+}
+
+function getGrowthLaneTypoRate(lane: GrowthDemoLane, expectedChar: string): number {
+  if (lane.maxMissedCount <= 0 || lane.missRatePct <= 0) return lane.missRatePct;
+  const count = lane.missedTotals[expectedChar.toLowerCase()] ?? 0;
+  if (count <= 0) return Math.max(0.3, lane.missRatePct * 0.45);
+  const ratio = count / lane.maxMissedCount;
+  return Math.min(36, lane.missRatePct * (1.0 + ratio * 2.0));
+}
+
+function scheduleGrowthLaneStep(lane: GrowthDemoLane, delayMs: number, isCurrent: boolean) {
+  if (lane.timerId !== null) {
+    window.clearTimeout(lane.timerId);
+    lane.timerId = null;
+  }
+  if (screen !== "growth-demo" || growthDemoEnded || lane.finished) return;
+  lane.timerId = window.setTimeout(() => {
+    stepGrowthLane(lane, isCurrent);
+  }, Math.max(30, Math.round(delayMs)));
+}
+
+function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
+  if (screen !== "growth-demo" || growthDemoEnded || lane.finished || !lane.session) return;
+
+  const tier = kpmToSpeedTier(lane.kpm);
+  const base = Math.max(55, Math.round((60000 / lane.kpm) * 0.88));
+  const phrasePause = Math.max(220, Math.min(480, Math.round(base * 1.55)));
+
+  // 1) 誤入力の Backspace 修正
+  if (lane.wrongBuffer.length > 0) {
+    lane.wrongBuffer = "";
+    lane.flash = "";
+    if (isCurrent) sound.keyTap();
+    renderGrowthDemo();
+    scheduleGrowthLaneStep(lane, Math.max(75, base * 0.85), isCurrent);
+    return;
+  }
+
+  // 2) Space 変換
+  if (lane.session.canConvertNow()) {
+    lane.session.convertBuffer();
+    lane.flash = "convert";
+    if (isCurrent) sound.convert();
+    if (lane.session.isPhraseComplete) {
+      lane.completed += 1;
+      lane.phraseIdx += 1;
+      if (isCurrent) sound.phraseClear();
+      setupGrowthLanePhrase(lane);
+      checkGrowthDemoCompletion();
+      renderGrowthDemo();
+      scheduleGrowthLaneStep(lane, phrasePause, isCurrent);
+      return;
+    }
+    renderGrowthDemo();
+    scheduleGrowthLaneStep(lane, base * 1.25, isCurrent);
+    return;
+  }
+
+  // 3) 次の 1 文字入力
+  const nextChar = lane.session.getNextExpectedChar();
+  if (!nextChar) return;
+
+  const typoRate = getGrowthLaneTypoRate(lane, nextChar);
+  if (Math.random() * 100 < typoRate) {
+    lane.wrongBuffer = pickTypoChar(nextChar);
+    lane.flash = "miss";
+    if (isCurrent) sound.miss();
+    renderGrowthDemo();
+    scheduleGrowthLaneStep(lane, Math.max(320, base * 2.1), isCurrent);
+    return;
+  }
+
+  lane.session.inputChar(nextChar);
+  lane.flash = "";
+  if (isCurrent) sound.keyTap();
+
+  if (lane.session.isPhraseComplete) {
+    lane.completed += 1;
+    lane.phraseIdx += 1;
+    if (isCurrent) sound.phraseClear();
+    setupGrowthLanePhrase(lane);
+    checkGrowthDemoCompletion();
+    renderGrowthDemo();
+    scheduleGrowthLaneStep(lane, phrasePause, isCurrent);
+    return;
+  }
+
+  renderGrowthDemo();
+  scheduleGrowthLaneStep(lane, demoKeyDelay(tier, base), isCurrent);
+}
+
+function checkGrowthDemoCompletion() {
+  if (growthDemoEnded) return;
+  const pastDone = Boolean(growthDemoPastLane?.finished);
+  const curDone = Boolean(growthDemoCurrentLane?.finished);
+  if (pastDone || curDone) {
+    growthDemoEnded = true;
+    stopGrowthDemoTimers();
+  }
+}
+
+function startGrowthComparisonDemo() {
+  const history = loadTrainerHistory();
+  if (history.length < 2) return;
+  const seasonStore = loadTrainerSeasons(history);
+
+  stopDemoTimers();
+  stopCountdown();
+  stopAllGaze();
+  stopGrowthDemoTimers();
+  sound.enabled = settings.soundEnabled;
+  sound.preload();
+
+  // 昔の自分（一番古い保持シーズン。過去シーズンがない場合は履歴の前半）
+  let pastKpm = 60;
+  let pastMissed: Record<string, number> = {};
+  let pastMissRate = 6;
+  if (seasonStore.pastSeasons.length > 0) {
+    const oldest = seasonStore.pastSeasons[0];
+    pastKpm = oldest.avgKpm || 60;
+    pastMissed = { ...oldest.missedTotals };
+    const totalMiss = Object.values(pastMissed).reduce((s, n) => s + n, 0);
+    const estKeys = Math.max(100, oldest.sessionCount * 160);
+    pastMissRate = Math.min(18, Math.max(1.5, (totalMiss / estKeys) * 100));
+  } else {
+    const half = history.slice(0, Math.max(1, Math.floor(history.length / 2)));
+    pastKpm = Math.round(half.reduce((s, r) => s + r.kpm, 0) / half.length);
+    let totalK = 0;
+    let totalM = 0;
+    for (const r of half) {
+      totalK += r.totalKeys;
+      totalM += r.missKeys;
+      for (const [k, c] of Object.entries(r.missedCharCounts)) {
+        pastMissed[k.toLowerCase()] = (pastMissed[k.toLowerCase()] ?? 0) + c;
+      }
+    }
+    pastMissRate = totalK > 0 ? (totalM / totalK) * 100 : 5;
+  }
+
+  // 今の自分（今シーズンが3回以上あれば今シーズン、それ未満は直近5回）
+  let curKpm = 100;
+  let curMissed: Record<string, number> = {};
+  let curMissRate = 3;
+  if (seasonStore.currentSeason.sessionCount >= 3 && seasonStore.currentSeason.avgKpm > 0) {
+    const curS = seasonStore.currentSeason;
+    curKpm = curS.avgKpm;
+    curMissed = { ...curS.missedTotals };
+    const totalMiss = Object.values(curMissed).reduce((s, n) => s + n, 0);
+    const estKeys = Math.max(100, curS.sessionCount * 160);
+    curMissRate = Math.min(18, Math.max(0.5, (totalMiss / estKeys) * 100));
+  } else {
+    const recent = history.slice(-5);
+    curKpm = Math.round(recent.reduce((s, r) => s + r.kpm, 0) / recent.length);
+    let totalK = 0;
+    let totalM = 0;
+    for (const r of recent) {
+      totalK += r.totalKeys;
+      totalM += r.missKeys;
+      for (const [k, c] of Object.entries(r.missedCharCounts)) {
+        curMissed[k.toLowerCase()] = (curMissed[k.toLowerCase()] ?? 0) + c;
+      }
+    }
+    curMissRate = totalK > 0 ? (totalM / totalK) * 100 : 3;
+  }
+
+  // 短い文を固定順で取得し、約1分（55秒目安）で終わる問題数に自動調整
+  const normalPool = phrases.filter((p) => p.difficulty === "normal");
+  const refKpm = Math.max(pastKpm, curKpm, 60);
+  const targetKeys = Math.round(refKpm * 0.92);
+  const picked: Phrase[] = [];
+  let accumKeys = 0;
+  for (const p of normalPool) {
+    const kanaLen = p.chunks.reduce((s, c) => s + c.kana.length, 0);
+    const estRomaji = Math.max(14, Math.round(kanaLen * 1.95));
+    picked.push(p);
+    accumKeys += estRomaji;
+    if (picked.length >= 3 && (accumKeys >= targetKeys || picked.length >= 12)) {
+      break;
+    }
+  }
+
+  growthDemoPhrases = picked.length > 0 ? picked : normalPool.slice(0, 5);
+  growthDemoPastLane = buildGrowthDemoLaneProfile("昔の自分", pastKpm, pastMissed, pastMissRate);
+  growthDemoCurrentLane = buildGrowthDemoLaneProfile("今の自分", curKpm, curMissed, curMissRate);
+  setupGrowthLanePhrase(growthDemoPastLane);
+  setupGrowthLanePhrase(growthDemoCurrentLane);
+
+  growthDemoEnded = false;
+  screen = "growth-demo";
+  render();
+
+  // 少し間を置いて上下同時にスタート
+  scheduleGrowthLaneStep(growthDemoPastLane, 450, false);
+  scheduleGrowthLaneStep(growthDemoCurrentLane, 450, true);
+}
+
+function renderGrowthDemoLaneHtml(lane: GrowthDemoLane, variant: "past" | "current"): string {
+  const total = Math.max(1, growthDemoPhrases.length);
+  const pct = lane.finished
+    ? 100
+    : Math.min(
+        100,
+        Math.round(((lane.phraseIdx + (lane.session ? lane.session.getProgress() : 0)) / total) * 100)
+      );
+
+  let stageInnerHtml = "";
+  if (lane.finished || !lane.session) {
+    stageInnerHtml = `
+      <div class="growth-lane-done">
+        <strong>完走しました！</strong>
+        <span>${lane.completed} / ${total} 問完了</span>
+      </div>
+    `;
+  } else {
+    const phrase = growthDemoPhrases[lane.phraseIdx];
+    const fullSentence = phrase.chunks.map((c) => c.display).join("");
+    const segmentsHtml = lane.session.segments
+      .map((seg) => {
+        const punctClass = seg.isPunct ? " punct" : "";
+        switch (seg.state) {
+          case "committed":
+            return `<span class="chunk done${punctClass}">${escapeHtml(seg.display)}</span>`;
+          case "converted":
+            return `<span class="chunk active-await-enter${punctClass}">${escapeHtml(seg.display)}</span>`;
+          case "unconverted":
+            return `<span class="chunk unconverted${punctClass}">${escapeHtml(seg.kana)}</span>`;
+          case "typing": {
+            const typedKana = lane.session!.getTypedKana();
+            const restKana = lane.session!.getRemainingKana();
+            return `<span class="chunk active-typing${punctClass}"><span class="kana-typed">${escapeHtml(typedKana)}</span><span class="kana-rest">${escapeHtml(restKana)}</span></span>`;
+          }
+          default:
+            return `<span class="chunk pending${punctClass}">${escapeHtml(seg.display)}</span>`;
+        }
+      })
+      .join("");
+    const typed = lane.session.getTypedRomaji();
+    const rest = lane.session.getRemainingRomaji();
+
+    stageInnerHtml = `
+      <div class="original-sentence">${escapeHtml(fullSentence)}</div>
+      <div class="chunks-display">${segmentsHtml}</div>
+      <div class="romaji-line">
+        <span class="romaji-typed">${escapeHtml(typed)}</span>${
+          lane.wrongBuffer.length > 0
+            ? `<span class="romaji-wrong">${escapeHtml(lane.wrongBuffer)}</span>`
+            : ""
+        }${
+          lane.wrongBuffer.length === 0 && rest.length > 0
+            ? `<span class="romaji-next">${escapeHtml(rest[0])}</span><span class="romaji-rest">${escapeHtml(rest.slice(1))}</span>`
+            : `<span class="romaji-rest">${escapeHtml(rest)}</span>`
+        }
+      </div>
+    `;
+  }
+
+  return `
+    <div class="growth-lane growth-lane-${variant}">
+      <div class="growth-lane-head">
+        <div class="growth-lane-title">
+          <span class="badge ${variant === "current" ? "growth-badge-current" : "growth-badge-past"}">${escapeHtml(lane.label)}</span>
+          <span class="growth-lane-kpm">${lane.kpm} KPM</span>
+        </div>
+        <span class="pill">完了 <strong>${lane.completed} / ${total} 問</strong></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${variant === "current" ? "growth-fill-current" : "growth-fill-past"}" style="width: ${pct}%"></div>
+      </div>
+      <div class="stage growth-lane-stage ${lane.flash === "miss" ? "flash-miss" : lane.flash === "convert" ? "flash-convert" : ""}">
+        ${stageInnerHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderGrowthDemo() {
+  if (!growthDemoPastLane || !growthDemoCurrentLane) return;
+  const total = growthDemoPhrases.length;
+  const kpmDiff = growthDemoCurrentLane.kpm - growthDemoPastLane.kpm;
+  const diffLabel =
+    kpmDiff > 0 ? `+${kpmDiff} KPM アップ！` : kpmDiff < 0 ? `${kpmDiff} KPM` : "同じペース";
+
+  app.innerHTML = `
+    <div class="card play-card growth-demo-card">
+      <div class="play-topbar">
+        <div class="play-badges">
+          <span class="badge demo-badge">成長比較</span>
+          <span class="badge badge-opt">${escapeHtml(diffLabel)}</span>
+        </div>
+        <div class="stats-pills">
+          <span class="pill">出題数 <strong>${total} 問</strong></span>
+        </div>
+      </div>
+
+      <div class="growth-lanes-stack">
+        ${renderGrowthDemoLaneHtml(growthDemoPastLane, "past")}
+        ${renderGrowthDemoLaneHtml(growthDemoCurrentLane, "current")}
+      </div>
+
+      <div class="play-footer">
+        <span>${
+          growthDemoEnded
+            ? `完了：昔の自分 ${growthDemoPastLane.completed} / ${total} 問 ／ 今の自分 ${growthDemoCurrentLane.completed} / ${total} 問`
+            : "昔の自分と今の自分を見比べています ・ Esc で戻る"
+        }</span>
+        <button class="secondary-btn" id="growth-demo-back-btn">Esc で戻る</button>
+      </div>
+    </div>
+  `;
+
+  app.querySelector("#growth-demo-back-btn")?.addEventListener("click", () => {
+    stopGrowthDemoAndReturnToTrainer();
+  });
+}
+
 function renderTrainer() {
   destroyTrainerAvatars();
   const prevScrollTop = app.querySelector<HTMLElement>(".trainer-card")?.scrollTop ?? 0;
@@ -6690,7 +7106,6 @@ function renderTrainer() {
               ? `<button class="secondary-btn" id="trainer-dummy-btn" data-tooltip="過去5シーズン＋今シーズンの確認用ダミーデータを投入します">ダミーデータ</button>`
               : ""
           }
-          <button class="secondary-btn" id="trainer-editor-btn">お題エディタ</button>
           <button class="secondary-btn" id="trainer-back-btn">${trainerReturnScreen === "result" ? "結果へ戻る" : "タイトルへ戻る"}</button>
         </div>
       </div>
@@ -6795,6 +7210,17 @@ function renderTrainer() {
               })
               .join("")}
           </div>
+          ${
+            seasonStore.pastSeasons.length >= 1
+              ? `<div class="trainer-chart-footer">
+                  <button
+                    class="primary-btn trainer-growth-btn"
+                    id="trainer-growth-demo-btn"
+                    data-tooltip="昔の自分と今の自分を見比べます"
+                  >成長を見る</button>
+                </div>`
+              : ""
+          }
         </div>
       </div>
 
@@ -6831,6 +7257,7 @@ function renderTrainer() {
               <strong>${trainerPromptCount}問</strong>
             </button>
             <button class="secondary-btn trainer-local-json-btn" id="trainer-create-local-json-btn" data-tooltip="内蔵辞書から苦手キーと手元を見やすいキーを抽出して特訓セットを作成します">今すぐ作る</button>
+            <button class="secondary-btn" id="trainer-editor-btn">お題エディタ</button>
             <button class="primary-btn trainer-copy-btn" id="trainer-copy-prompt-btn">プロンプトをコピー</button>
           </div>
         </div>
@@ -6861,6 +7288,10 @@ function renderTrainer() {
   app.querySelector("#trainer-back-btn")?.addEventListener("click", () => {
     screen = trainerReturnScreen;
     render();
+  });
+
+  app.querySelector("#trainer-growth-demo-btn")?.addEventListener("click", () => {
+    startGrowthComparisonDemo();
   });
 
   app.querySelector("#trainer-editor-btn")?.addEventListener("click", () => {
@@ -6955,6 +7386,7 @@ function render() {
     else if (screen === "settings") renderSettings();
     else if (screen === "editor") renderEditor();
     else if (screen === "trainer") renderTrainer();
+    else if (screen === "growth-demo") renderGrowthDemo();
     else if (screen === "play") renderPlay();
     else renderResult();
   }

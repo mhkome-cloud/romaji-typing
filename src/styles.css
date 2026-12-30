@@ -4621,3 +4621,105 @@ body {
   background: var(--finger-thumb-bg);
   border-color: var(--finger-thumb-border);
 }
+
+/* ── 成長比較 DEMO（昔の自分 vs 今の自分） ── */
+.trainer-chart-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.trainer-growth-btn {
+  padding: 5px 12px;
+  font-size: 0.76rem;
+}
+
+.growth-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.growth-lanes-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.growth-lane {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.growth-lane-current {
+  border-color: var(--home-border);
+  background: var(--home-bg);
+}
+
+.growth-lane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.growth-lane-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.growth-badge-past {
+  background: var(--panel);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.growth-badge-current {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.growth-lane-kpm {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.growth-fill-past {
+  background: var(--text-muted);
+}
+
+.growth-fill-current {
+  background: linear-gradient(90deg, var(--accent), var(--success));
+}
+
+.growth-lane-stage {
+  margin-bottom: 0;
+  min-height: 112px;
+  padding: 12px 16px;
+}
+
+.growth-lane-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 82px;
+  color: var(--success);
+}
+
+.growth-lane-done strong {
+  font-size: 1.15rem;
+}
+
+.growth-lane-done span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
