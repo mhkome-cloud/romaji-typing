@@ -3310,7 +3310,7 @@ body {
 /* ヒートマップ用コンパクトキーボード */
 .hm-keyboard {
   position: relative;
-  padding: 22px 10px 12px;
+  padding: 12px 10px;
   gap: 5px;
   margin: 0;
   width: 100%;
@@ -3319,64 +3319,28 @@ body {
   isolation: isolate;
 }
 
-.hm-timeline-controls {
-  position: absolute;
-  top: 5px;
-  left: 7px;
-  z-index: 4;
-  display: inline-flex;
+.trainer-hm-footer {
+  display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .hm-timeline-play-btn {
-  width: 20px;
-  height: 20px;
-  padding: 0;
+  width: auto;
+  padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-  color: var(--text-muted);
-  font-size: 0.62rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding-left: 1px;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-}
-
-.hm-timeline-play-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--ime-bg);
-  transform: scale(1.06);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .hm-timeline-play-btn.playing {
   border-color: var(--accent);
   background: var(--accent);
   color: #ffffff;
-}
-
-.hm-timeline-badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 1px 8px;
-  opacity: 0;
-  transform: translateX(-4px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.hm-timeline-badge.visible {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .hm-keyboard .kb-row {
@@ -4820,7 +4784,7 @@ body {
 /* ── 成長比較 DEMO（昔の自分 vs 今の自分） ── */
 .trainer-chart-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   margin-top: 2px;
 }
 
