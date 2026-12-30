@@ -4757,3 +4757,135 @@ body {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+/* Classroom mode USB personal storage modal & result retry banner */
+#usb-prompt-backdrop.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.usb-prompt-modal {
+  width: min(460px, 100%);
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.usb-prompt-modal .modal-header h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.usb-prompt-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.usb-prompt-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.usb-drive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.usb-drive-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.usb-drive-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.usb-drive-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ime-bg);
+  color: var(--accent);
+}
+
+.usb-prompt-error {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--danger);
+}
+
+.usb-prompt-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.usb-prompt-footer .primary-btn,
+.usb-prompt-footer .secondary-btn {
+  width: auto;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
+.usb-retry-banner {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.usb-retry-banner.success {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--success);
+  font-size: 0.86rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.usb-retry-text {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text);
+  flex: 1 1 240px;
+}
+
+.usb-retry-btn {
+  width: auto;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}

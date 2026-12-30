@@ -239,3 +239,32 @@ export interface TrainerSeasonStore {
   /** 完了済みの過去シーズン（直近 5 シーズン分を保持） */
   pastSeasons: TrainerSeasonRecord[];
 }
+
+export interface UsbDriveInfo {
+  drive_letter: string;
+  root_path: string;
+  volume_name: string;
+  serial_number: string;
+  has_personal_data: boolean;
+}
+
+export interface UsbPersonalSettings {
+  level?: RegulationLevel;
+  questionCount?: number;
+  timeLimitMinutes?: GameSettings["timeLimitMinutes"];
+  wordSet?: WordSet;
+  showKeyboard?: boolean;
+  fingerColorKeyboard?: boolean;
+  requireFJStart?: boolean;
+  gazeCheckEnabled?: boolean;
+  gazeSensitivity?: GazeSensitivity;
+}
+
+export interface UsbPersonalDataFile {
+  schemaVersion: 1;
+  updatedAt: number;
+  history: TrainerSessionRecord[];
+  seasons: TrainerSeasonStore;
+  rabClearedLessons: number[];
+  personalSettings: UsbPersonalSettings;
+}

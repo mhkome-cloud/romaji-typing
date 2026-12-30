@@ -68,6 +68,9 @@ import type {
   ThemeId,
   TrainerSeasonStore,
   TrainerSessionRecord,
+  UsbDriveInfo,
+  UsbPersonalDataFile,
+  UsbPersonalSettings,
   WordSet,
 } from "./types";
 
@@ -442,9 +445,8 @@ function loadSettings(): GameSettings {
       }
 
       const classroomMode = Boolean(parsed.classroomMode);
-      const effectiveTrainerEnabled = classroomMode
-        ? false
-        : (parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled);
+      const effectiveTrainerEnabled =
+        parsed.personalTrainerEnabled ?? DEFAULT_SETTINGS.personalTrainerEnabled;
       const effectiveEndlessEnabled = classroomMode ? false : endlessOptionEnabled;
 
       const rawDemoSpeed = parsed.demoSpeed;
@@ -574,12 +576,527 @@ function loadSettings(): GameSettings {
   return { ...DEFAULT_SETTINGS };
 }
 
-function saveSettings() {
+function saveSettings(forceLocal = false) {
+  if (settings.classroomMode && !forceLocal) {
+    if (usbActiveDrive && usbPersonalData) {
+      usbPersonalData.personalSettings = extractUsbPersonalSettings(settings);
+      void persistUsbPersonalData();
+    }
+    return;
+  }
   try {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
     // ignore
   }
+}
+
+let usbActiveDrive: UsbDriveInfo | null = null;
+let usbPersonalData: UsbPersonalDataFile | null = null;
+let usbPendingSaveData: UsbPersonalDataFile | null = null;
+let usbPendingDriveSerial = "";
+let usbSavePendingRetry = false;
+let usbRetryFeedback = "";
+const usbDismissedSerials = new Set<string>();
+let usbPromptDrives: UsbDriveInfo[] = [];
+let usbPromptMode: "create" | "select" = "create";
+let usbPromptModalOpen = false;
+let usbPromptBusy = false;
+let usbPromptError = "";
+let usbPollTimer: number | null = null;
+let usbPollBusy = false;
+
+function isTrainerFeatureActive(): boolean {
+  if (settings.classroomMode) {
+    return (
+      settings.personalTrainerEnabled &&
+      usbActiveDrive !== null &&
+      usbPersonalData !== null
+    );
+  }
+  return settings.personalTrainerEnabled;
+}
+
+function extractUsbPersonalSettings(s: GameSettings): UsbPersonalSettings {
+  return {
+    level: s.level,
+    questionCount: s.questionCount,
+    timeLimitMinutes: s.timeLimitMinutes,
+    wordSet: s.wordSet,
+    showKeyboard: s.showKeyboard,
+    fingerColorKeyboard: s.fingerColorKeyboard,
+    requireFJStart: s.requireFJStart,
+    gazeCheckEnabled: s.gazeCheckEnabled,
+    gazeSensitivity: s.gazeSensitivity,
+  };
+}
+
+function applyUsbPersonalSettings(ps: UsbPersonalSettings) {
+  if (ps.level !== undefined && (ps.level === "custom" || isValidRegulationLevel(ps.level))) {
+    settings.level = ps.level;
+    if (ps.level !== "custom") {
+      const reg = getLevelRegulation(ps.level);
+      settings.convertMode = reg.convertMode;
+      settings.maxConvertSkip = reg.maxConvertSkip;
+      settings.backspaceMode = reg.backspaceMode;
+    }
+  }
+  if (typeof ps.questionCount === "number" && ps.questionCount > 0) {
+    settings.questionCount = ps.questionCount;
+  }
+  if (
+    ps.timeLimitMinutes === 0 ||
+    ps.timeLimitMinutes === 0.25 ||
+    ps.timeLimitMinutes === 3 ||
+    ps.timeLimitMinutes === 5 ||
+    ps.timeLimitMinutes === 8 ||
+    ps.timeLimitMinutes === 10
+  ) {
+    settings.timeLimitMinutes = ps.timeLimitMinutes;
+  }
+  if (typeof ps.wordSet === "string" && ps.wordSet.length > 0) {
+    settings.wordSet = ps.wordSet;
+  }
+  if (typeof ps.showKeyboard === "boolean") {
+    settings.showKeyboard = ps.showKeyboard;
+  }
+  if (typeof ps.fingerColorKeyboard === "boolean") {
+    settings.fingerColorKeyboard = ps.fingerColorKeyboard;
+  }
+  if (typeof ps.requireFJStart === "boolean") {
+    settings.requireFJStart = ps.requireFJStart;
+  }
+  if (typeof ps.gazeCheckEnabled === "boolean") {
+    settings.gazeCheckEnabled = ps.gazeCheckEnabled;
+  }
+  if (
+    ps.gazeSensitivity === "gentle" ||
+    ps.gazeSensitivity === "normal" ||
+    ps.gazeSensitivity === "strict"
+  ) {
+    settings.gazeSensitivity = ps.gazeSensitivity;
+  }
+}
+
+function resetClassroomPersonalSettings() {
+  settings.timeLimitMinutes = 5;
+  settings.questionCount = DEFAULT_SETTINGS.questionCount;
+  settings.wordSet = "basic";
+  settings.showKeyboard = DEFAULT_SETTINGS.showKeyboard;
+  settings.fingerColorKeyboard = DEFAULT_SETTINGS.fingerColorKeyboard;
+  settings.requireFJStart = true;
+  settings.gazeCheckEnabled = false;
+  settings.gazeSensitivity = DEFAULT_SETTINGS.gazeSensitivity;
+  const lv1 = getLevelRegulation(1);
+  settings.level = 1;
+  settings.convertMode = lv1.convertMode;
+  settings.maxConvertSkip = lv1.maxConvertSkip;
+  settings.backspaceMode = lv1.backspaceMode;
+}
+
+function createEmptyUsbPersonalData(): UsbPersonalDataFile {
+  return {
+    schemaVersion: 1,
+    updatedAt: Date.now(),
+    history: [],
+    seasons: buildSeasonStoreFromHistory([]),
+    rabClearedLessons: [],
+    personalSettings: extractUsbPersonalSettings(settings),
+  };
+}
+
+function normalizeUsbPersonalData(raw: unknown): UsbPersonalDataFile {
+  const obj = (raw && typeof raw === "object" ? raw : {}) as Partial<UsbPersonalDataFile>;
+  const history = Array.isArray(obj.history)
+    ? (obj.history as TrainerSessionRecord[]).slice(-100)
+    : [];
+  const seasons =
+    obj.seasons &&
+    obj.seasons.currentSeason &&
+    typeof obj.seasons.currentSeason.avgKpm === "number" &&
+    Array.isArray(obj.seasons.pastSeasons) &&
+    typeof obj.seasons.seasonSize === "number"
+      ? (obj.seasons as TrainerSeasonStore)
+      : buildSeasonStoreFromHistory(history);
+  const rabClearedLessons = Array.isArray(obj.rabClearedLessons)
+    ? Array.from(new Set(obj.rabClearedLessons.filter((n) => typeof n === "number"))).sort(
+        (a, b) => a - b
+      )
+    : [];
+  const personalSettings =
+    obj.personalSettings && typeof obj.personalSettings === "object"
+      ? (obj.personalSettings as UsbPersonalSettings)
+      : {};
+  return {
+    schemaVersion: 1,
+    updatedAt: typeof obj.updatedAt === "number" ? obj.updatedAt : Date.now(),
+    history,
+    seasons,
+    rabClearedLessons,
+    personalSettings,
+  };
+}
+
+async function persistUsbPersonalData(allowRetryPrompt = false): Promise<boolean> {
+  if (!settings.classroomMode || !usbActiveDrive || !usbPersonalData) return false;
+  usbPersonalData.updatedAt = Date.now();
+  const payload = JSON.stringify(usbPersonalData);
+  try {
+    await invoke<void>("save_usb_personal_data", {
+      driveRoot: usbActiveDrive.root_path,
+      content: payload,
+    });
+    usbSavePendingRetry = false;
+    usbPendingSaveData = null;
+    usbPendingDriveSerial = "";
+    usbRetryFeedback = "";
+    return true;
+  } catch {
+    if (allowRetryPrompt) {
+      usbPendingSaveData = JSON.parse(payload) as UsbPersonalDataFile;
+      usbPendingDriveSerial = usbActiveDrive.serial_number;
+      usbSavePendingRetry = true;
+      usbRetryFeedback = "";
+      if (screen === "result") render();
+    }
+    return false;
+  }
+}
+
+async function retryPendingUsbSave(): Promise<void> {
+  if (!usbPendingSaveData) {
+    usbSavePendingRetry = false;
+    render();
+    return;
+  }
+  try {
+    const drives = await invoke<UsbDriveInfo[]>("list_usb_drives");
+    const target =
+      drives.find((d) => usbPendingDriveSerial && d.serial_number === usbPendingDriveSerial) ??
+      drives.find((d) => d.has_personal_data) ??
+      (drives.length === 1 ? drives[0] : null);
+    if (!target) {
+      usbRetryFeedback = "USBメモリが見つかりませんでした。挿し直してからもう一度お試しください。";
+      render();
+      return;
+    }
+    usbPendingSaveData.updatedAt = Date.now();
+    await invoke<void>("save_usb_personal_data", {
+      driveRoot: target.root_path,
+      content: JSON.stringify(usbPendingSaveData),
+    });
+    usbActiveDrive = { ...target, has_personal_data: true };
+    usbPersonalData = usbPendingSaveData;
+    usbPendingSaveData = null;
+    usbPendingDriveSerial = "";
+    usbSavePendingRetry = false;
+    usbRetryFeedback = "USBに記録を保存しました！";
+    await tryLoadExternalWordSets();
+    render();
+  } catch {
+    usbRetryFeedback = "USBへの保存に失敗しました。USBの状態を確認してください。";
+    render();
+  }
+}
+
+function clearPendingUsbSave() {
+  usbSavePendingRetry = false;
+  usbPendingSaveData = null;
+  usbPendingDriveSerial = "";
+  usbRetryFeedback = "";
+}
+
+async function connectExistingUsbDrive(drive: UsbDriveInfo): Promise<boolean> {
+  try {
+    const rawText = await invoke<string>("load_usb_personal_data", {
+      driveRoot: drive.root_path,
+    });
+    const parsed = JSON.parse(rawText);
+    usbPersonalData = normalizeUsbPersonalData(parsed);
+    usbActiveDrive = { ...drive, has_personal_data: true };
+    usbPromptModalOpen = false;
+    usbPromptDrives = [];
+    usbPromptError = "";
+    applyUsbPersonalSettings(usbPersonalData.personalSettings);
+    await tryLoadExternalWordSets();
+    if (screen !== "play") render();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function createAndConnectUsbDrive(drive: UsbDriveInfo): Promise<boolean> {
+  try {
+    const initial = createEmptyUsbPersonalData();
+    await invoke<void>("init_usb_personal_storage", {
+      driveRoot: drive.root_path,
+      initialJson: JSON.stringify(initial),
+    });
+    usbPersonalData = initial;
+    usbActiveDrive = { ...drive, has_personal_data: true };
+    usbDismissedSerials.delete(drive.serial_number);
+    usbPromptModalOpen = false;
+    usbPromptDrives = [];
+    usbPromptError = "";
+    await tryLoadExternalWordSets();
+    if (screen !== "play") render();
+    return true;
+  } catch (err) {
+    usbPromptError =
+      err instanceof Error ? err.message : String(err || "USBへの作成に失敗しました");
+    return false;
+  }
+}
+
+async function handleUsbDisconnected() {
+  if (!usbActiveDrive && !usbPersonalData) return;
+  usbActiveDrive = null;
+  usbPersonalData = null;
+  resetClassroomPersonalSettings();
+  await tryLoadExternalWordSets();
+  if (screen === "trainer" || screen === "growth-demo") {
+    if (screen === "growth-demo") {
+      stopGrowthDemoTimers();
+    }
+    screen = "title";
+  }
+  if (screen !== "play") {
+    render();
+  }
+}
+
+async function pollUsbDrives(): Promise<void> {
+  if (
+    !settings.classroomMode ||
+    !settings.personalTrainerEnabled ||
+    usbPollBusy ||
+    launchedAsEditor
+  ) {
+    return;
+  }
+  if (screen === "play" || demoActive) return;
+  usbPollBusy = true;
+  try {
+    const drives = await invoke<UsbDriveInfo[]>("list_usb_drives");
+    const presentSerials = new Set(drives.map((d) => d.serial_number));
+
+    // 抜かれた USB の「使わない」記憶を解除（挿し直せば再案内される）
+    for (const s of Array.from(usbDismissedSerials)) {
+      if (!presentSerials.has(s)) {
+        usbDismissedSerials.delete(s);
+      }
+    }
+
+    // 接続中 USB の抜去チェック
+    if (usbActiveDrive) {
+      const stillConnected = drives.find(
+        (d) =>
+          d.root_path === usbActiveDrive!.root_path &&
+          d.serial_number === usbActiveDrive!.serial_number
+      );
+      if (!stillConnected) {
+        await handleUsbDisconnected();
+      }
+      return;
+    }
+
+    // 確認ポップアップ表示中の USB が抜かれたら自動で閉じる
+    if (usbPromptModalOpen) {
+      const remaining = usbPromptDrives.filter((d) => presentSerials.has(d.serial_number));
+      if (remaining.length === 0) {
+        usbPromptModalOpen = false;
+        usbPromptDrives = [];
+        usbPromptError = "";
+        render();
+      }
+      return;
+    }
+
+    if (drives.length === 0) return;
+
+    // 既に記録がある USB を優先接続
+    const withData = drives.filter((d) => d.has_personal_data);
+    if (withData.length === 1) {
+      await connectExistingUsbDrive(withData[0]);
+      return;
+    }
+    if (withData.length > 1) {
+      const selectable = withData.filter((d) => !usbDismissedSerials.has(d.serial_number));
+      if (selectable.length > 0 && canShowUsbPromptNow()) {
+        usbPromptMode = "select";
+        usbPromptDrives = selectable;
+        usbPromptError = "";
+        usbPromptModalOpen = true;
+        renderUsbPromptModal();
+      }
+      return;
+    }
+
+    // 未作成 USB のみある場合は確認ポップアップを表示
+    const uninitialized = drives.filter((d) => !usbDismissedSerials.has(d.serial_number));
+    if (uninitialized.length > 0 && canShowUsbPromptNow()) {
+      usbPromptMode = "create";
+      usbPromptDrives = uninitialized;
+      usbPromptError = "";
+      usbPromptModalOpen = true;
+      renderUsbPromptModal();
+    }
+  } catch {
+    // ブラウザ環境など Tauri 未接続時は無視
+  } finally {
+    usbPollBusy = false;
+  }
+}
+
+function canShowUsbPromptNow(): boolean {
+  if (!settings.initialSetupCompleted) return false;
+  return screen === "title" || screen === "course" || screen === "settings";
+}
+
+function syncUsbPolling() {
+  if (usbPollTimer !== null) {
+    window.clearInterval(usbPollTimer);
+    usbPollTimer = null;
+  }
+  if (settings.classroomMode && settings.personalTrainerEnabled && !launchedAsEditor) {
+    usbPollTimer = window.setInterval(() => {
+      void pollUsbDrives();
+    }, 2000);
+    void pollUsbDrives();
+  } else {
+    const wasConnected = usbActiveDrive !== null || usbPersonalData !== null;
+    usbActiveDrive = null;
+    usbPersonalData = null;
+    clearPendingUsbSave();
+    usbPromptModalOpen = false;
+    usbPromptDrives = [];
+    usbDismissedSerials.clear();
+    removeUsbPromptModal();
+    if (wasConnected && settings.classroomMode) {
+      resetClassroomPersonalSettings();
+    }
+  }
+}
+
+function removeUsbPromptModal() {
+  document.getElementById("usb-prompt-backdrop")?.remove();
+}
+
+function renderUsbPromptModal() {
+  removeUsbPromptModal();
+  if (!usbPromptModalOpen || usbPromptDrives.length === 0 || !settings.classroomMode) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "usb-prompt-backdrop";
+  backdrop.className = "modal-backdrop";
+
+  const isSelect = usbPromptMode === "select";
+  const singleDrive = usbPromptDrives.length === 1 ? usbPromptDrives[0] : null;
+  const titleText = isSelect
+    ? "使用する USB メモリを選択"
+    : "USB メモリが見つかりました";
+  const descText = isSelect
+    ? "記録データが入っている USB メモリが複数あります。使用する USB を選んでください。"
+    : singleDrive
+      ? `「${singleDrive.volume_name} (${singleDrive.drive_letter})」に個人の練習記録を保存しますか？`
+      : "個人の練習記録を保存する USB メモリを選んでください。";
+
+  backdrop.innerHTML = `
+    <div class="modal-card usb-prompt-modal" role="dialog" aria-modal="true" aria-labelledby="usb-prompt-title">
+      <div class="modal-header">
+        <h3 id="usb-prompt-title">${escapeHtml(titleText)}</h3>
+      </div>
+      <div class="modal-body">
+        <p class="usb-prompt-desc">${escapeHtml(descText)}</p>
+        ${
+          !isSelect
+            ? `<p class="usb-prompt-note">USB内の隠しフォルダ（.romaji-typing）に保存され、共有PCには残りません。</p>`
+            : ""
+        }
+        ${
+          !singleDrive || isSelect
+            ? `<div class="usb-drive-list">
+                ${usbPromptDrives
+                  .map(
+                    (d, idx) => `
+                  <button class="secondary-btn usb-drive-choice" data-usb-idx="${idx}" ${usbPromptBusy ? "disabled" : ""}>
+                    <span class="usb-drive-name">${escapeHtml(d.volume_name)} (${escapeHtml(d.drive_letter)})</span>
+                    <span class="usb-drive-badge">${d.has_personal_data ? "記録あり" : "新規作成"}</span>
+                  </button>`
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+        ${usbPromptError ? `<div class="usb-prompt-error">${escapeHtml(usbPromptError)}</div>` : ""}
+      </div>
+      <div class="modal-footer usb-prompt-footer">
+        ${
+          singleDrive && !isSelect
+            ? `<button class="primary-btn" id="usb-prompt-create-btn" ${usbPromptBusy ? "disabled" : ""}>このUSBに記録を作る</button>`
+            : ""
+        }
+        <button class="secondary-btn" id="usb-prompt-dismiss-btn" ${usbPromptBusy ? "disabled" : ""}>使わない</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  const dismiss = () => {
+    for (const d of usbPromptDrives) {
+      usbDismissedSerials.add(d.serial_number);
+    }
+    usbPromptModalOpen = false;
+    usbPromptDrives = [];
+    usbPromptError = "";
+    removeUsbPromptModal();
+  };
+
+  backdrop.querySelector("#usb-prompt-dismiss-btn")?.addEventListener("click", dismiss);
+
+  backdrop.querySelector("#usb-prompt-create-btn")?.addEventListener("click", () => {
+    if (!singleDrive || usbPromptBusy) return;
+    usbPromptBusy = true;
+    usbPromptError = "";
+    renderUsbPromptModal();
+    void (async () => {
+      const ok = await createAndConnectUsbDrive(singleDrive);
+      usbPromptBusy = false;
+      if (ok) {
+        removeUsbPromptModal();
+      } else {
+        renderUsbPromptModal();
+      }
+    })();
+  });
+
+  backdrop.querySelectorAll<HTMLButtonElement>("[data-usb-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (usbPromptBusy) return;
+      const idx = Number(btn.dataset.usbIdx);
+      const chosen = usbPromptDrives[idx];
+      if (!chosen) return;
+      usbPromptBusy = true;
+      usbPromptError = "";
+      renderUsbPromptModal();
+      void (async () => {
+        const ok = chosen.has_personal_data
+          ? await connectExistingUsbDrive(chosen)
+          : await createAndConnectUsbDrive(chosen);
+        usbPromptBusy = false;
+        if (ok) {
+          removeUsbPromptModal();
+        } else {
+          if (!usbPromptError) {
+            usbPromptError = "USBメモリの読み込みに失敗しました。";
+          }
+          renderUsbPromptModal();
+        }
+      })();
+    });
+  });
 }
 
 function loadHighScores(): HighScoreEntry[] {
@@ -604,6 +1121,9 @@ function saveHighScore(entry: HighScoreEntry) {
 }
 
 function loadTrainerHistory(): TrainerSessionRecord[] {
+  if (settings.classroomMode) {
+    return usbPersonalData ? [...usbPersonalData.history] : [];
+  }
   try {
     const saved = localStorage.getItem(TRAINER_HISTORY_KEY);
     if (saved) {
@@ -617,6 +1137,11 @@ function loadTrainerHistory(): TrainerSessionRecord[] {
 }
 
 function loadTrainerSeasons(fallbackHistory?: TrainerSessionRecord[]): TrainerSeasonStore {
+  if (settings.classroomMode) {
+    return usbPersonalData
+      ? usbPersonalData.seasons
+      : buildSeasonStoreFromHistory([]);
+  }
   try {
     const saved = localStorage.getItem(TRAINER_SEASONS_KEY);
     if (saved) {
@@ -643,6 +1168,13 @@ function loadTrainerSeasons(fallbackHistory?: TrainerSessionRecord[]): TrainerSe
 }
 
 function saveTrainerSeasons(store: TrainerSeasonStore) {
+  if (settings.classroomMode) {
+    if (usbPersonalData) {
+      usbPersonalData.seasons = store;
+      void persistUsbPersonalData();
+    }
+    return;
+  }
   try {
     localStorage.setItem(TRAINER_SEASONS_KEY, JSON.stringify(store));
   } catch {
@@ -651,6 +1183,13 @@ function saveTrainerSeasons(store: TrainerSeasonStore) {
 }
 
 function appendTrainerRecord(record: TrainerSessionRecord) {
+  if (settings.classroomMode) {
+    if (!usbActiveDrive || !usbPersonalData) return;
+    usbPersonalData.history = [...usbPersonalData.history, record].slice(-100);
+    usbPersonalData.seasons = appendRecordToSeasonStore(usbPersonalData.seasons, record);
+    void persistUsbPersonalData(true);
+    return;
+  }
   const history = loadTrainerHistory();
   const list = [...history, record].slice(-100);
   try {
@@ -664,6 +1203,14 @@ function appendTrainerRecord(record: TrainerSessionRecord) {
 }
 
 function clearTrainerHistory() {
+  if (settings.classroomMode) {
+    if (usbPersonalData) {
+      usbPersonalData.history = [];
+      usbPersonalData.seasons = buildSeasonStoreFromHistory([]);
+      void persistUsbPersonalData();
+    }
+    return;
+  }
   try {
     localStorage.removeItem(TRAINER_HISTORY_KEY);
     localStorage.removeItem(TRAINER_SEASONS_KEY);
@@ -1090,6 +1637,9 @@ function generateHomeLetters(diff: Difficulty, count: number): string[] {
 }
 
 function loadRabCleared(): number[] {
+  if (settings.classroomMode) {
+    return usbPersonalData ? [...usbPersonalData.rabClearedLessons] : [];
+  }
   try {
     const saved = localStorage.getItem(RAB_PROGRESS_KEY);
     if (saved) return JSON.parse(saved);
@@ -1100,6 +1650,14 @@ function loadRabCleared(): number[] {
 }
 
 function markRabCleared(lessonNumber: number) {
+  if (settings.classroomMode) {
+    if (!usbActiveDrive || !usbPersonalData) return;
+    const set = new Set(usbPersonalData.rabClearedLessons);
+    set.add(lessonNumber);
+    usbPersonalData.rabClearedLessons = Array.from(set).sort((a, b) => a - b);
+    void persistUsbPersonalData(true);
+    return;
+  }
   const set = new Set(loadRabCleared());
   set.add(lessonNumber);
   try {
@@ -1579,11 +2137,13 @@ function applyLevelRegulation(level: RegulationLevel) {
   saveSettings();
 }
 
-function applyClassroomMode(enabled: boolean) {
+function applyClassroomMode(enabled: boolean, preserveTrainerSetting = false) {
   settings.classroomMode = enabled;
   if (enabled) {
     settings.showCourseMenu = true;
-    settings.personalTrainerEnabled = false;
+    if (!preserveTrainerSetting) {
+      settings.personalTrainerEnabled = false;
+    }
     settings.endlessOptionEnabled = false;
     settings.soundEnabled = false;
     sound.enabled = false;
@@ -1596,16 +2156,12 @@ function applyClassroomMode(enabled: boolean) {
     settings.autoCheckUpdate = false;
     settings.requireFJStart = true;
     settings.gazeCheckEnabled = false;
-    settings.timeLimitMinutes = 5;
-    settings.questionCount = DEFAULT_SETTINGS.questionCount;
-    const lv1 = getLevelRegulation(1);
-    settings.level = 1;
-    settings.convertMode = lv1.convertMode;
-    settings.maxConvertSkip = lv1.maxConvertSkip;
-    settings.backspaceMode = lv1.backspaceMode;
+    resetClassroomPersonalSettings();
     syncAvatarStage();
   }
-  saveSettings();
+  saveSettings(true);
+  syncUsbPolling();
+  void tryLoadExternalWordSets();
 }
 
 function startRabLesson(lessonNumber: number) {
@@ -1869,7 +2425,7 @@ function markPhraseShown() {
 }
 
 function recordPhraseFirstKeyReaction() {
-  if (demoActive || !settings.personalTrainerEnabled) return;
+  if (demoActive || !isTrainerFeatureActive()) return;
   if (phraseFirstKeyRecorded || phraseShownAt <= 0) return;
   phraseFirstKeyRecorded = true;
   const delay = Math.round(performance.now() - phraseShownAt);
@@ -1985,7 +2541,7 @@ function finishGame() {
     sound.finish();
     avatarOnSessionComplete(accuracy, recScore);
 
-    if (settings.personalTrainerEnabled && !demoActive && stats.totalKeys > 0) {
+    if (isTrainerFeatureActive() && !demoActive && stats.totalKeys > 0) {
       const now = new Date();
       const dateLabel = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       appendTrainerRecord({
@@ -2037,7 +2593,7 @@ function finishGame() {
     date: new Date().toLocaleDateString("ja-JP"),
   });
 
-  if (settings.personalTrainerEnabled && !demoActive && stats.totalKeys > 0) {
+  if (isTrainerFeatureActive() && !demoActive && stats.totalKeys > 0) {
     const now = new Date();
     const dateLabel = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     const modeName = activeRabLesson
@@ -4347,7 +4903,7 @@ function renderTitle() {
         </button>
       </div>`;
 
-  const mainModesGroupHtml = buildMainModesGroupHtml(settings.personalTrainerEnabled);
+  const mainModesGroupHtml = buildMainModesGroupHtml(isTrainerFeatureActive());
 
   if (showCourse) {
     app.innerHTML = `
@@ -4430,8 +4986,10 @@ function renderTitle() {
   }
 }
 
+let onboardingClassroomFlow = false;
+
 function mountOnboardingModal() {
-  const totalSteps = 9;
+  const totalSteps = onboardingClassroomFlow ? 2 : 9;
   const canSkip = HAS_EXISTING_SAVED_SETTINGS;
 
   let stepTitle = "";
@@ -4459,6 +5017,23 @@ function mountOnboardingModal() {
     footerHtml = canSkip
       ? `<button class="secondary-btn" id="ob-skip-btn" type="button">スキップ</button>`
       : "";
+  } else if (onboardingClassroomFlow && onboardingStep === 2) {
+    stepTitle = "パーソナルトレーナーを使いますか？";
+    stepBodyHtml = `
+      <div class="settings-item settings-item-theme">
+        <div class="settings-item-info">
+          <div class="settings-item-title">パーソナルトレーナー</div>
+          <div class="settings-item-desc">教室モードでは USB メモリを認識して個人の練習記録を保存します（共有PCには残りません）</div>
+        </div>
+        <button class="toggle-chip theme-switch-btn" id="ob-trainer-cycle-btn" type="button">
+          <strong>${settings.personalTrainerEnabled ? "ON" : "OFF"}</strong>
+        </button>
+      </div>
+    `;
+    footerHtml = `
+      <button class="secondary-btn" id="ob-classroom-back-btn" type="button">戻る</button>
+      <button class="primary-btn" id="ob-classroom-finish-btn" type="button">完了</button>
+    `;
   } else if (onboardingStep === 2) {
     stepTitle = "カラーテーマを選んでください";
     const selectedTheme = THEME_META[settings.theme];
@@ -4678,14 +5253,29 @@ function mountOnboardingModal() {
   });
 
   app.querySelector("#ob-classroom-btn")?.addEventListener("click", () => {
-    applyClassroomMode(true);
+    onboardingClassroomFlow = true;
+    settings.classroomMode = true;
+    settings.personalTrainerEnabled = false;
+    onboardingStep = 2;
+    render();
+  });
+
+  app.querySelector("#ob-classroom-back-btn")?.addEventListener("click", () => {
+    onboardingClassroomFlow = false;
+    onboardingStep = 1;
+    render();
+  });
+
+  app.querySelector("#ob-classroom-finish-btn")?.addEventListener("click", () => {
+    onboardingClassroomFlow = false;
     settings.initialSetupCompleted = true;
-    saveSettings();
     onboardingOpen = false;
+    applyClassroomMode(true, true);
     render();
   });
 
   app.querySelector("#ob-personal-btn")?.addEventListener("click", () => {
+    onboardingClassroomFlow = false;
     settings.classroomMode = false;
     onboardingStep = 2;
     render();
@@ -5155,14 +5745,14 @@ function renderSettings() {
           </span>
         </label>
 
-        <div class="settings-item settings-item-update ${locked ? "settings-item-locked" : ""}">
+        <div class="settings-item settings-item-update">
           <div class="settings-item-info">
             <div class="settings-item-title">パーソナルトレーナーモード</div>
             <div class="settings-item-desc">
               ${
-                locked
-                  ? "教室モード中は OFF に固定されています"
-                  : `苦手キー分析・成長の記録・AI特訓プロンプト作成を利用できます`
+                settings.classroomMode
+                  ? "教室モードでは USB メモリを認識して個人の練習記録を保存します（共有PCには残りません）"
+                  : "苦手キー分析・成長の記録・AI特訓プロンプト作成を利用できます"
               }
             </div>
           </div>
@@ -5170,12 +5760,12 @@ function renderSettings() {
             <button
               class="secondary-btn exit-btn trainer-delete-btn"
               id="settings-clear-trainer-btn"
-              ${trainerHistoryCount === 0 || locked ? "disabled" : ""}
+              ${trainerHistoryCount === 0 || (settings.classroomMode && !usbActiveDrive) ? "disabled" : ""}
             >
               履歴を削除
             </button>
             <label class="switch" for="toggle-personal-trainer" title="パーソナルトレーナーの ON/OFF">
-              <input type="checkbox" id="toggle-personal-trainer" ${settings.personalTrainerEnabled ? "checked" : ""} ${locked ? "disabled" : ""} />
+              <input type="checkbox" id="toggle-personal-trainer" ${settings.personalTrainerEnabled ? "checked" : ""} />
               <span class="switch-slider"></span>
             </label>
           </div>
@@ -5345,22 +5935,24 @@ function renderSettings() {
       }
       saveSettings();
     });
-
-    app.querySelector<HTMLInputElement>("#toggle-personal-trainer")?.addEventListener("change", (ev) => {
-      settings.personalTrainerEnabled = (ev.target as HTMLInputElement).checked;
-      if (!settings.personalTrainerEnabled && settings.demoSpeed === "trainer") {
-        settings.demoSpeed = DEFAULT_SETTINGS.demoSpeed;
-      }
-      saveSettings();
-      render();
-    });
-
-    app.querySelector<HTMLButtonElement>("#settings-clear-trainer-btn")?.addEventListener("click", () => {
-      if (!window.confirm("パーソナルトレーナーの練習履歴をすべて削除しますか？")) return;
-      clearTrainerHistory();
-      render();
-    });
   }
+
+  app.querySelector<HTMLInputElement>("#toggle-personal-trainer")?.addEventListener("change", (ev) => {
+    settings.personalTrainerEnabled = (ev.target as HTMLInputElement).checked;
+    if (!settings.personalTrainerEnabled && settings.demoSpeed === "trainer") {
+      settings.demoSpeed = DEFAULT_SETTINGS.demoSpeed;
+    }
+    saveSettings(true);
+    syncUsbPolling();
+    void tryLoadExternalWordSets();
+    render();
+  });
+
+  app.querySelector<HTMLButtonElement>("#settings-clear-trainer-btn")?.addEventListener("click", () => {
+    if (!window.confirm("パーソナルトレーナーの練習履歴をすべて削除しますか？")) return;
+    clearTrainerHistory();
+    render();
+  });
 
   app.querySelector<HTMLInputElement>("#toggle-show-keyboard")?.addEventListener("change", (ev) => {
     settings.showKeyboard = (ev.target as HTMLInputElement).checked;
@@ -6332,12 +6924,28 @@ function renderResult() {
           </div>
         </div>
 
+        ${
+          usbSavePendingRetry
+            ? `<div class="usb-retry-banner">
+                <div class="usb-retry-text">
+                  ${escapeHtml(
+                    usbRetryFeedback ||
+                      "USBメモリが見つからないため、今回の記録は保存できませんでした。USBを挿し直すと再保存できます。"
+                  )}
+                </div>
+                <button class="secondary-btn usb-retry-btn" id="usb-retry-save-btn">USBへ再保存</button>
+              </div>`
+            : usbRetryFeedback
+              ? `<div class="usb-retry-banner success">${escapeHtml(usbRetryFeedback)}</div>`
+              : ""
+        }
+
         <div class="result-actions">
           <button class="primary-btn" id="cal-apply-start-btn">レベル${calibrationRecommendedLevel} で練習を始める</button>
           <button class="secondary-btn" id="cal-apply-title-btn">レベル${calibrationRecommendedLevel} に設定してタイトルへ</button>
           <button class="secondary-btn" id="cal-retry-btn">もう一度計測する</button>
           ${
-            settings.personalTrainerEnabled
+            isTrainerFeatureActive()
               ? `<button class="secondary-btn trainer-action-btn" id="result-trainer-btn">トレーナー分析</button>`
               : ""
           }
@@ -6345,21 +6953,28 @@ function renderResult() {
       </div>
     `;
 
+    app.querySelector("#usb-retry-save-btn")?.addEventListener("click", () => {
+      void retryPendingUsbSave();
+    });
     app.querySelector("#cal-apply-start-btn")?.addEventListener("click", () => {
+      clearPendingUsbSave();
       applyLevelRegulation(calibrationRecommendedLevel);
       calibrationActive = false;
       startGame(calibrationRecommendedLevel <= 3 ? "easy" : "normal");
     });
     app.querySelector("#cal-apply-title-btn")?.addEventListener("click", () => {
+      clearPendingUsbSave();
       applyLevelRegulation(calibrationRecommendedLevel);
       calibrationActive = false;
       screen = "title";
       render();
     });
     app.querySelector("#cal-retry-btn")?.addEventListener("click", () => {
+      clearPendingUsbSave();
       startCalibration();
     });
     app.querySelector("#result-trainer-btn")?.addEventListener("click", () => {
+      clearPendingUsbSave();
       applyLevelRegulation(calibrationRecommendedLevel);
       calibrationActive = false;
       openTrainerScreen("title");
@@ -6573,10 +7188,26 @@ function renderResult() {
           : `<div class="result-stepup-note">${escapeHtml(gradeInfo.msg)}</div>`
       }
 
+      ${
+        usbSavePendingRetry
+          ? `<div class="usb-retry-banner">
+              <div class="usb-retry-text">
+                ${escapeHtml(
+                  usbRetryFeedback ||
+                    "USBメモリが見つからないため、今回の記録は保存できませんでした。USBを挿し直すと再保存できます。"
+                )}
+              </div>
+              <button class="secondary-btn usb-retry-btn" id="usb-retry-save-btn">USBへ再保存</button>
+            </div>`
+          : usbRetryFeedback
+            ? `<div class="usb-retry-banner success">${escapeHtml(usbRetryFeedback)}</div>`
+            : ""
+      }
+
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
         ${
-          settings.personalTrainerEnabled
+          isTrainerFeatureActive()
             ? `<button class="secondary-btn trainer-action-btn" id="result-trainer-btn">トレーナー分析</button>`
             : ""
         }
@@ -6586,14 +7217,20 @@ function renderResult() {
     </div>
   `;
 
+  app.querySelector("#usb-retry-save-btn")?.addEventListener("click", () => {
+    void retryPendingUsbSave();
+  });
   app.querySelector("#retry-btn")?.addEventListener("click", () => {
+    clearPendingUsbSave();
     if (activeRabLesson) startRabLesson(activeRabLesson.number);
     else startGame();
   });
   app.querySelector("#result-trainer-btn")?.addEventListener("click", () => {
+    clearPendingUsbSave();
     openTrainerScreen("result");
   });
   app.querySelector("#back-btn")?.addEventListener("click", () => {
+    clearPendingUsbSave();
     screen = "title";
     render();
   });
@@ -7338,10 +7975,18 @@ function renderTrainer() {
     const generated = buildLocalTrainingJson(analysis, allBuiltInWords, trainerPromptCount);
     void (async () => {
       try {
-        await invoke<string>("save_external_wordset_json", {
-          name: generated.setName,
-          content: generated.jsonText,
-        });
+        if (settings.classroomMode && usbActiveDrive) {
+          await invoke<string>("save_usb_wordset_json", {
+            driveRoot: usbActiveDrive.root_path,
+            name: generated.setName,
+            content: generated.jsonText,
+          });
+        } else {
+          await invoke<string>("save_external_wordset_json", {
+            name: generated.setName,
+            content: generated.jsonText,
+          });
+        }
         await tryLoadExternalWordSets();
         const keyInfo =
           generated.targetKeys.length > 0
@@ -7417,6 +8062,7 @@ function render() {
     else renderResult();
   }
   syncAvatarScreenAppearance();
+  renderUsbPromptModal();
 }
 
 function parseExternalWordSetFile(file: ExternalWordSetFile): Phrase[] {
@@ -7476,9 +8122,28 @@ async function tryLoadExternalWordSets() {
   try {
     wordsetsDirPath = await invoke<string>("get_wordsets_dir");
     const files = await invoke<ExternalWordSetFile[]>("load_external_wordsets");
-    externalWordSets = files
-      .map((f) => ({ name: f.name, phrases: parseExternalWordSetFile(f) }))
-      .filter((s) => s.phrases.length > 0);
+    const map = new Map<string, Phrase[]>();
+    for (const f of files) {
+      const parsed = parseExternalWordSetFile(f);
+      if (parsed.length > 0) map.set(f.name, parsed);
+    }
+    if (settings.classroomMode && usbActiveDrive) {
+      try {
+        const usbFiles = await invoke<ExternalWordSetFile[]>("load_usb_wordsets", {
+          driveRoot: usbActiveDrive.root_path,
+        });
+        for (const f of usbFiles) {
+          const parsed = parseExternalWordSetFile(f);
+          if (parsed.length > 0) map.set(f.name, parsed);
+        }
+      } catch {
+        // USB 読み込み失敗時は無視
+      }
+    }
+    externalWordSets = Array.from(map.entries()).map(([name, phrases]) => ({
+      name,
+      phrases,
+    }));
     if (
       settings.wordSet.startsWith("ext:") &&
       !externalWordSets.some((s) => `ext:${s.name}` === settings.wordSet)
@@ -7605,6 +8270,10 @@ async function initApp() {
     document.title = EDITOR_WINDOW_TITLE;
     openEditorScreen();
   } else {
+    if (settings.classroomMode) {
+      await pollUsbDrives();
+      syncUsbPolling();
+    }
     render();
     if (settings.autoCheckUpdate) {
       void checkForAppUpdate(false);
