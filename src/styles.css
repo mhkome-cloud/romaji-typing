@@ -3309,23 +3309,24 @@ body {
 
 /* ヒートマップ用コンパクトキーボード */
 .hm-keyboard {
-  padding: 8px 4px;
-  gap: 4px;
+  padding: 12px 10px;
+  gap: 5px;
   margin: 0;
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .hm-keyboard .kb-row {
-  gap: 2px;
+  gap: 3px;
   width: 100%;
   justify-content: center;
 }
 
 .hm-key {
   min-width: 0;
-  width: clamp(20px, calc((100% - 22px) / 11), 26px);
+  width: clamp(19px, calc((100% - 30px) / 11), 25px);
   height: 28px;
   font-size: 0.68rem;
   position: relative;
@@ -3337,13 +3338,27 @@ body {
   padding: 2px 1px;
   box-sizing: border-box;
   flex-shrink: 1;
+  z-index: 1;
+  transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hm-key-label {
+  position: relative;
+  z-index: 1;
 }
 
 .hm-count {
+  position: relative;
+  z-index: 1;
   font-size: 0.56rem;
   font-weight: 800;
   opacity: 0.92;
   margin-top: 1px;
+}
+
+.hm-count-gaze {
+  display: none;
+  color: #0284c7;
 }
 
 .hm-key.heat-low {
@@ -3365,33 +3380,146 @@ body {
   font-weight: 800;
 }
 
-.hm-key.hm-gaze-prone {
-  box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.85);
+/* 視線（チラ見・下見）の周囲温度分布サーモグラフィ風ハロー */
+.hm-key.gaze-low::before,
+.hm-key.gaze-mid::before,
+.hm-key.gaze-high::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.hm-gaze-dot {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #0284c7;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
-  pointer-events: none;
+.hm-key.gaze-low::before {
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.44) 0%,
+    rgba(56, 189, 248, 0.18) 52%,
+    rgba(56, 189, 248, 0) 76%
+  );
+}
+
+.hm-key.gaze-mid::before {
+  inset: -13px;
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.62) 0%,
+    rgba(56, 189, 248, 0.32) 48%,
+    rgba(56, 189, 248, 0) 78%
+  );
+}
+
+.hm-key.gaze-high::before {
+  inset: -15px;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.78) 0%,
+    rgba(14, 165, 233, 0.46) 44%,
+    rgba(56, 189, 248, 0.18) 68%,
+    rgba(56, 189, 248, 0) 86%
+  );
+}
+
+.hm-key.gaze-low {
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.hm-key.gaze-mid {
+  box-shadow: 0 0 9px rgba(14, 165, 233, 0.55);
+}
+
+.hm-key.gaze-high {
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.7), 0 0 4px rgba(56, 189, 248, 0.65);
+}
+
+/* 凡例ホバー時のレイヤー分離表示 */
+.hm-keyboard[data-layer^="miss-"] .hm-key::before {
+  opacity: 0;
+}
+
+.hm-keyboard[data-layer^="miss-"] .hm-key.gaze-low,
+.hm-keyboard[data-layer^="miss-"] .hm-key.gaze-mid,
+.hm-keyboard[data-layer^="miss-"] .hm-key.gaze-high {
+  box-shadow: none;
+}
+
+.hm-keyboard[data-layer="miss-low"] .hm-key:not(.heat-low),
+.hm-keyboard[data-layer="miss-mid"] .hm-key:not(.heat-mid),
+.hm-keyboard[data-layer="miss-high"] .hm-key:not(.heat-high) {
+  background: var(--kb-key-bg, var(--card-bg));
+  border-color: var(--border);
+  opacity: 0.4;
+}
+
+.hm-keyboard[data-layer="miss-low"] .hm-key:not(.heat-low) .hm-count-miss,
+.hm-keyboard[data-layer="miss-mid"] .hm-key:not(.heat-mid) .hm-count-miss,
+.hm-keyboard[data-layer="miss-high"] .hm-key:not(.heat-high) .hm-count-miss {
+  opacity: 0;
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-key {
+  background: var(--kb-key-bg, var(--card-bg));
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-key:not(.gaze-low):not(.gaze-mid):not(.gaze-high) {
+  opacity: 0.42;
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-key.gaze-low {
+  border-color: rgba(56, 189, 248, 0.75);
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-key.gaze-mid {
+  border-color: rgba(14, 165, 233, 0.9);
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-key.gaze-high {
+  border-color: rgba(37, 99, 235, 0.95);
+  font-weight: 800;
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-count-miss {
+  display: none;
+}
+
+.hm-keyboard[data-layer="gaze"] .hm-count-gaze {
+  display: inline;
 }
 
 .hm-dot.gaze {
-  background: #0284c7;
-  border-color: rgba(2, 132, 199, 0.9);
+  border-radius: 50%;
+  background: radial-gradient(circle, #2563eb 0%, #38bdf8 65%, rgba(56, 189, 248, 0.15) 100%);
+  box-shadow: 0 0 5px rgba(14, 165, 233, 0.65);
 }
 
 .trainer-hm-legend {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 6px;
   font-size: 0.7rem;
   color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.hm-legend-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.hm-legend-item:hover,
+.hm-legend-item.active {
+  background: var(--ime-bg);
+  color: var(--text);
 }
 
 .hm-dot {

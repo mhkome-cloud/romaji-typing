@@ -7592,12 +7592,19 @@ function renderTrainerHeatmap(
     ["z", "x", "c", "v", "b", "n", "m", ",", ".", "/"],
   ];
 
+  let maxGaze = 1;
+  for (const row of rows) {
+    for (const ch of row) {
+      const g = (gazeKeyboardTotals[ch] ?? 0) + (gazePeekedTotals[ch] ?? 0);
+      if (g > maxGaze) maxGaze = g;
+    }
+  }
+
   const renderKey = (ch: string) => {
     const count = missedTotals[ch] ?? 0;
     const kbCount = gazeKeyboardTotals[ch] ?? 0;
     const peekCount = gazePeekedTotals[ch] ?? 0;
     const totalGaze = kbCount + peekCount;
-    const isGazeProne = totalGaze >= 2;
     const ratio = count > 0 ? count / maxCount : 0;
     let heatClass = "";
     if (count === 1) {
@@ -7608,20 +7615,31 @@ function renderTrainerHeatmap(
     } else if (count >= 3) {
       heatClass = ratio >= 0.65 ? "heat-high" : ratio >= 0.3 ? "heat-mid" : "heat-low";
     }
+
+    const gazeRatio = totalGaze > 0 ? totalGaze / maxGaze : 0;
+    let gazeClass = "";
+    if (totalGaze === 1) {
+      gazeClass = "gaze-low";
+    } else if (totalGaze === 2) {
+      gazeClass = gazeRatio >= 0.45 ? "gaze-mid" : "gaze-low";
+    } else if (totalGaze >= 3) {
+      gazeClass = gazeRatio >= 0.65 ? "gaze-high" : gazeRatio >= 0.3 ? "gaze-mid" : "gaze-low";
+    }
+
     const label = ch === "-" ? "ー" : ch.toUpperCase();
     const titleParts = [`${label}: ミス ${count} 回`];
     if (peekCount > 0) titleParts.push(`押す前に確認 ${peekCount} 回`);
     if (kbCount > 0) titleParts.push(`下を見ながら ${kbCount} 回`);
     const titleText = titleParts.join(" ／ ");
-    return `<span class="kb-key hm-key ${heatClass} ${isGazeProne ? "hm-gaze-prone" : ""}" title="${escapeHtml(titleText)}">
-      ${isGazeProne ? `<i class="hm-gaze-dot" aria-hidden="true"></i>` : ""}
-      <span>${escapeHtml(label)}</span>
-      ${count > 0 ? `<small class="hm-count">${count}</small>` : ""}
+    return `<span class="kb-key hm-key ${heatClass} ${gazeClass}" title="${escapeHtml(titleText)}">
+      <span class="hm-key-label">${escapeHtml(label)}</span>
+      ${count > 0 ? `<small class="hm-count hm-count-miss">${count}</small>` : ""}
+      ${totalGaze > 0 ? `<small class="hm-count hm-count-gaze">${totalGaze}</small>` : ""}
     </span>`;
   };
 
   return `
-    <div class="keyboard hm-keyboard">
+    <div class="keyboard hm-keyboard" id="trainer-hm-keyboard">
       ${rows
         .map(
           (row) => `<div class="kb-row">${row.map((c) => renderKey(c)).join("")}</div>`
@@ -8170,15 +8188,15 @@ function renderTrainer() {
             }
           </div>
           ${renderTrainerHeatmap(analysis.missedTotals, analysis.gazeKeyboardTotals, analysis.gazePeekedTotals)}
-          <div class="trainer-hm-legend">
-            <span><i class="hm-dot low"></i>少し</span>
-            <span><i class="hm-dot mid"></i>やや多い</span>
-            <span><i class="hm-dot high"></i>要注意</span>
+          <div class="trainer-hm-legend" id="trainer-hm-legend">
+            <span class="hm-legend-item" data-hm-layer="miss-low"><i class="hm-dot low"></i>少し</span>
+            <span class="hm-legend-item" data-hm-layer="miss-mid"><i class="hm-dot mid"></i>やや多い</span>
+            <span class="hm-legend-item" data-hm-layer="miss-high"><i class="hm-dot high"></i>要注意</span>
             ${
-              Object.values(analysis.gazeKeyboardTotals).some((v) => v >= 2) ||
-              Object.values(analysis.gazePeekedTotals).some((v) => v >= 2) ||
-              analysis.topGazeKeyboardKeys.some(([, v]) => v >= 2)
-                ? `<span><i class="hm-dot gaze"></i>手元見がち</span>`
+              Object.values(analysis.gazeKeyboardTotals).some((v) => v >= 1) ||
+              Object.values(analysis.gazePeekedTotals).some((v) => v >= 1) ||
+              analysis.topGazeKeyboardKeys.some(([, v]) => v >= 1)
+                ? `<span class="hm-legend-item" data-hm-layer="gaze"><i class="hm-dot gaze"></i>手元見がち</span>`
                 : ""
             }
           </div>
@@ -8342,6 +8360,20 @@ function renderTrainer() {
       }
       render();
     })();
+  });
+
+  const hmBoardEl = app.querySelector<HTMLElement>("#trainer-hm-keyboard");
+  app.querySelectorAll<HTMLElement>("#trainer-hm-legend .hm-legend-item").forEach((item) => {
+    item.addEventListener("mouseenter", () => {
+      if (!hmBoardEl) return;
+      const layer = item.dataset.hmLayer ?? "";
+      if (layer) hmBoardEl.dataset.layer = layer;
+      item.classList.add("active");
+    });
+    item.addEventListener("mouseleave", () => {
+      if (hmBoardEl) delete hmBoardEl.dataset.layer;
+      item.classList.remove("active");
+    });
   });
 
   bindCycleControl(app.querySelector("#trainer-prompt-topic-chip"), (delta) => {
