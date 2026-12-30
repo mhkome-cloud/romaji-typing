@@ -214,6 +214,67 @@ function formatKeyDisplay(key: string): string {
   return key === "-" ? "ー（長音）" : key.toUpperCase();
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+function toLocalDayIndex(ts: number): number {
+  const d = new Date(ts);
+  const localMidnightUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.floor(localMidnightUtc / DAY_MS);
+}
+
+function toLocalWeekIndex(ts: number): number {
+  const d = new Date(ts);
+  // 月曜始まり（月=0, 火=1, ..., 日=6）
+  const dow = (d.getDay() + 6) % 7;
+  const mondayUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - dow);
+  return Math.floor(mondayUtc / (7 * DAY_MS));
+}
+
+function computePracticeStreaks(records: TrainerSessionRecord[], nowTs = Date.now()) {
+  if (records.length === 0) {
+    return { dailyStreak: 0, weeklyStreak: 0, daysSinceLatest: 0, gapBeforeLatest: 0 };
+  }
+  const daySet = new Set<number>();
+  const weekSet = new Set<number>();
+  for (const r of records) {
+    if (typeof r.timestamp === "number" && Number.isFinite(r.timestamp)) {
+      daySet.add(toLocalDayIndex(r.timestamp));
+      weekSet.add(toLocalWeekIndex(r.timestamp));
+    }
+  }
+  const todayIdx = toLocalDayIndex(nowTs);
+  const thisWeekIdx = toLocalWeekIndex(nowTs);
+
+  // 毎日連続：今日または昨日からさかのぼって連続している日数
+  let dailyStreak = 0;
+  let dayCursor = daySet.has(todayIdx) ? todayIdx : daySet.has(todayIdx - 1) ? todayIdx - 1 : null;
+  while (dayCursor !== null && daySet.has(dayCursor)) {
+    dailyStreak += 1;
+    dayCursor -= 1;
+  }
+
+  // 毎週連続：今週または先週からさかのぼって連続している週数
+  let weeklyStreak = 0;
+  let weekCursor = weekSet.has(thisWeekIdx)
+    ? thisWeekIdx
+    : weekSet.has(thisWeekIdx - 1)
+      ? thisWeekIdx - 1
+      : null;
+  while (weekCursor !== null && weekSet.has(weekCursor)) {
+    weeklyStreak += 1;
+    weekCursor -= 1;
+  }
+
+  const latestTs = records[records.length - 1].timestamp;
+  const daysSinceLatest = Math.max(0, todayIdx - toLocalDayIndex(latestTs));
+  const gapBeforeLatest =
+    records.length >= 2
+      ? Math.max(0, toLocalDayIndex(latestTs) - toLocalDayIndex(records[records.length - 2].timestamp))
+      : 0;
+
+  return { dailyStreak, weeklyStreak, daysSinceLatest, gapBeforeLatest };
+}
+
 export function analyzeTrainerHistory(
   records: TrainerSessionRecord[],
   seasonStore?: TrainerSeasonStore | null
@@ -333,6 +394,15 @@ export function analyzeTrainerHistory(
 
   // ── ほめコメント生成 ──
   const praises: string[] = [];
+  const { dailyStreak, weeklyStreak, daysSinceLatest, gapBeforeLatest } =
+    computePracticeStreaks(records);
+
+  if (dailyStreak >= 2) {
+    praises.push(`毎日 ${dailyStreak} 日連続で練習できています！コツコツ続ける習慣が素晴らしいですね！`);
+  }
+  if (weeklyStreak >= 2) {
+    praises.push(`毎週 ${weeklyStreak} 週連続で練習を続けられています！安定したペースで力がついていますね！`);
+  }
 
   if (clearStreak >= 3) {
     praises.push(`85点以上を ${clearStreak} 回連続で達成中！次のレベルへ挑戦する準備ができています。`);
@@ -636,6 +706,21 @@ export function analyzeTrainerHistory(
     } else if (avgGazeScreenRate !== null && avgGazeScreenRate < 75) {
       advices.push(
         `平均の画面注視率が ${avgGazeScreenRate}% と、入力時にキーボードを見下ろす場面が多めです。ホームポジション練習で指の位置を覚えるとぐっと楽になります。`
+      );
+    }
+  }
+
+  // 久々の練習の場合は継続練習を促すアドバイスを追加（高レベル帯は非表示）
+  const isHighLevel =
+    recommendedLevel >= 6 || (currentLevelNum !== null && currentLevelNum >= 6);
+  if (!isHighLevel) {
+    if (daysSinceLatest >= 7) {
+      advices.push(
+        `前回の練習から ${daysSinceLatest} 日ほど期間が空いています。1日5分でも週に数回続けると、指の感覚がぐっと定着しやすくなります。`
+      );
+    } else if (gapBeforeLatest >= 7) {
+      advices.push(
+        "しばらく期間が空いていましたが、また練習を再開できて素晴らしいです。1日5分でも週に数回続けると、指の感覚が定着しやすくなります。"
       );
     }
   }

@@ -237,9 +237,65 @@ let gazeCalibEyeAvatar: Live2DEyeAvatar | null = null;
 let gazeCalibBlinkTimer: number | null = null;
 let lastGazeKeySampleAt = 0;
 
+const DAILY_THEME_STORAGE_KEY = "romaji_typing_daily_theme_v1";
+const CONCRETE_THEMES = [
+  "natural",
+  "dark",
+  "pastel",
+  "sakura",
+  "summer",
+  "autumn",
+  "snow",
+  "matcha",
+  "lavender",
+  "ocean",
+] as const;
+type ConcreteThemeId = (typeof CONCRETE_THEMES)[number];
+
+function getTodayLocalDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function resolveDailyTheme(): ConcreteThemeId {
+  const today = getTodayLocalDateKey();
+  let lastTheme: ConcreteThemeId | null = null;
+  try {
+    const raw = localStorage.getItem(DAILY_THEME_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { date?: string; theme?: string };
+      if (parsed.theme && (CONCRETE_THEMES as readonly string[]).includes(parsed.theme)) {
+        lastTheme = parsed.theme as ConcreteThemeId;
+        if (parsed.date === today) {
+          return lastTheme;
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+  const candidates = lastTheme
+    ? CONCRETE_THEMES.filter((t) => t !== lastTheme)
+    : [...CONCRETE_THEMES];
+  const picked = candidates[Math.floor(Math.random() * candidates.length)] ?? "natural";
+  try {
+    localStorage.setItem(
+      DAILY_THEME_STORAGE_KEY,
+      JSON.stringify({ date: today, theme: picked })
+    );
+  } catch {
+    // ignore
+  }
+  return picked;
+}
+
 function applyThemeImmediately(theme: ThemeId) {
   activeTheme = theme;
-  document.documentElement.dataset.theme = theme;
+  const resolved: ConcreteThemeId = theme === "daily" ? resolveDailyTheme() : theme;
+  document.documentElement.dataset.theme = resolved;
 }
 
 // ゲーム進行状態
@@ -548,6 +604,7 @@ function loadSettings(): GameSettings {
                     "matcha",
                     "lavender",
                     "ocean",
+                    "daily",
                   ] as const
                 ).includes(parsed.theme)
               ? parsed.theme
@@ -2259,7 +2316,6 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">Esc でスキップ</div>
         </div>
       </div>
     `;
@@ -2278,7 +2334,7 @@ function buildFJStartOverlayHtml(): string {
               <span class="fj-key-plus">＋</span>
               <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
             </div>
-            <div class="countdown-sub">F と J を押してください ・ Esc でスキップ</div>
+            <div class="countdown-sub">F と J を押してください</div>
           </div>
         </div>
       `;
@@ -2288,7 +2344,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">F と J を確認しましょう</div>
-          <div class="countdown-sub">手元を確認してください ・ Esc でスキップ</div>
+          <div class="countdown-sub">手元を確認してください</div>
         </div>
       </div>
     `;
@@ -2299,7 +2355,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">画面を向くと自動で開始します ・ Esc でスキップ</div>
+          <div class="countdown-sub">画面を向くと自動で開始します</div>
         </div>
       </div>
     `;
@@ -5526,6 +5582,7 @@ function mountOnboardingModal() {
       "matcha",
       "lavender",
       "ocean",
+      "daily",
     ];
     settings.theme = cycleValue(order, settings.theme, delta);
     applyThemeImmediately(settings.theme);
@@ -5716,6 +5773,10 @@ const THEME_META: Record<ThemeId, { label: string; swatches: [string, string, st
   ocean: {
     label: "オーシャン",
     swatches: ["#0c1f36", "#163354", "#38bdf8", "#2dd4bf", "#e0f2fe"],
+  },
+  daily: {
+    label: "日替わり",
+    swatches: ["#38bdf8", "#f472b6", "#fbbf24", "#4d7c4f", "#8b5cf6"],
   },
 };
 
@@ -6140,6 +6201,7 @@ function renderSettings() {
             "matcha",
             "lavender",
             "ocean",
+            "daily",
           ] as const,
           settings.theme,
           delta
@@ -6832,12 +6894,22 @@ function renderHomePlay() {
 
       <div class="play-footer">
         <span>ミス: ${(timeUpFrozenStats ?? stats).missKeys} 回</span>
-        <button class="secondary-btn" id="quit-btn">${timeUpActive ? "Esc でリザルトへ" : "Esc でタイトルへ"}</button>
+        <button class="secondary-btn" id="quit-btn">${
+          gazeCalibPhase !== "none"
+            ? "Esc でスキップ"
+            : timeUpActive
+              ? "Esc でリザルトへ"
+              : "Esc でタイトルへ"
+        }</button>
       </div>
     </div>
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    if (gazeCalibPhase !== "none") {
+      skipGazeCalibrationToPlay();
+      return;
+    }
     if (timeUpActive) {
       finishGame();
       return;
@@ -6999,17 +7071,23 @@ function renderPlay() {
             ? demoReturnScreen === "settings"
               ? "設定へ戻る"
               : "タイトルへ戻る"
-            : timeUpActive
-              ? "Esc でリザルトへ"
-              : isEndlessMode()
-                ? "Esc で結果を見る"
-                : "Esc でタイトルへ"
+            : gazeCalibPhase !== "none"
+              ? "Esc でスキップ"
+              : timeUpActive
+                ? "Esc でリザルトへ"
+                : isEndlessMode()
+                  ? "Esc で結果を見る"
+                  : "Esc でタイトルへ"
         }</button>
       </div>
     </div>
   `;
 
   app.querySelector("#quit-btn")?.addEventListener("click", () => {
+    if (gazeCalibPhase !== "none") {
+      skipGazeCalibrationToPlay();
+      return;
+    }
     if (timeUpActive) {
       finishGame();
       return;

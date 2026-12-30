@@ -73,7 +73,8 @@ export type ThemeId =
   | "snow"
   | "matcha"
   | "lavender"
-  | "ocean";
+  | "ocean"
+  | "daily";
 
 export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
 
