@@ -12,6 +12,7 @@ export type Difficulty =
   | "home-all";
 
 export type WordSet =
+  | "random"
   | "aiueo"
   | "dakuon"
   | "youon"

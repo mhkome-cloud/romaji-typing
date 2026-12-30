@@ -450,6 +450,7 @@ function loadSettings(): GameSettings {
         wordSet:
           (
             [
+              "random",
               "aiueo",
               "dakuon",
               "youon",
@@ -837,6 +838,7 @@ function modeLabel(mode: ConvertMode): string {
 function getAvailableWordSets(): WordSet[] {
   return [
     "basic",
+    "random",
     "aiueo",
     "dakuon",
     "youon",
@@ -858,6 +860,8 @@ function getAvailableWordSets(): WordSet[] {
 
 function wordSetLabel(set: WordSet): string {
   switch (set) {
+    case "random":
+      return "ランダム";
     case "aiueo":
       return "あいうえお";
     case "dakuon":
@@ -922,6 +926,35 @@ function difficultyLabel(diff: Difficulty): string {
   }
 }
 
+function getAllBuiltInWordPoolUnique(): Phrase[] {
+  const combined: Phrase[] = [
+    ...phrases.filter((p) => p.difficulty === "word"),
+    ...joyoWords,
+    ...nandokuWords,
+    ...pcOfficeWords,
+    ...businessWords,
+    ...lifeWords,
+    ...foodWords,
+    ...proverbWords,
+    ...katakanaHardWords,
+    ...seasonFlowerWords,
+    ...kigoWords,
+    ...dakuonWords,
+    ...youonWords,
+    ...sokuonPhrases,
+    ...katakanaChoonPhrases,
+  ];
+  const seen = new Set<string>();
+  const unique: Phrase[] = [];
+  for (const p of combined) {
+    const key = p.chunks.map((c) => c.kana).join("").trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(p);
+  }
+  return unique;
+}
+
 function getPoolForDifficulty(diff: Difficulty): Phrase[] {
   if (diff === "aiueo") {
     return AIUEO_PHRASES;
@@ -933,6 +966,9 @@ function getPoolForDifficulty(diff: Difficulty): Phrase[] {
     return katakanaChoonPhrases;
   }
   if (diff === "word") {
+    if (settings.wordSet === "random") {
+      return getAllBuiltInWordPoolUnique();
+    }
     if (settings.wordSet === "aiueo") {
       return AIUEO_PHRASES;
     }
@@ -6709,23 +6745,7 @@ function renderTrainer() {
   });
 
   app.querySelector("#trainer-create-local-json-btn")?.addEventListener("click", () => {
-    const allBuiltInWords: Phrase[] = [
-      ...phrases.filter((p) => p.difficulty === "word"),
-      ...joyoWords,
-      ...nandokuWords,
-      ...pcOfficeWords,
-      ...businessWords,
-      ...lifeWords,
-      ...foodWords,
-      ...proverbWords,
-      ...katakanaHardWords,
-      ...seasonFlowerWords,
-      ...kigoWords,
-      ...dakuonWords,
-      ...youonWords,
-      ...sokuonPhrases,
-      ...katakanaChoonPhrases,
-    ];
+    const allBuiltInWords = getAllBuiltInWordPoolUnique();
     const generated = buildLocalTrainingJson(analysis, allBuiltInWords, trainerPromptCount);
     void (async () => {
       try {
