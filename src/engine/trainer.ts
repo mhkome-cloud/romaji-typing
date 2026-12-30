@@ -476,9 +476,9 @@ export function analyzeTrainerHistory(
     computePracticeStreaks(records);
 
   if (dailyStreak >= 2) {
-    praises.push(`毎日 ${dailyStreak} 日連続で練習できています！コツコツ続ける習慣が素晴らしいですね！`);
+    praises.push(`${dailyStreak} 日連続で練習できています！コツコツ続ける習慣が素晴らしいですね！`);
   } else if (weeklyStreak >= 2) {
-    praises.push(`毎週 ${weeklyStreak} 週連続で練習を続けられています！安定したペースで力がついていますね！`);
+    praises.push(`${weeklyStreak} 週連続で練習を続けられています！安定したペースで力がついていますね！`);
   }
 
   if (clearStreak >= 3) {

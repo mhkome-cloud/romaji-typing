@@ -123,4 +123,23 @@ describe("trainer analysis & season store", () => {
     expect(typeof parsed[0].kana).toBe("string");
     expect(typeof parsed[0].display).toBe("string");
   });
+
+  it("formats daily and weekly streak praises naturally without redundant 毎日/毎週", () => {
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+
+    const dailyAnalysis = analyzeTrainerHistory([
+      makeRecord({ timestamp: now - dayMs }),
+      makeRecord({ timestamp: now }),
+    ]);
+    expect(dailyAnalysis.praises[0]).toContain("2 日連続で練習できています");
+    expect(dailyAnalysis.praises[0]).not.toContain("毎日");
+
+    const weeklyAnalysis = analyzeTrainerHistory([
+      makeRecord({ timestamp: now - 7 * dayMs }),
+      makeRecord({ timestamp: now }),
+    ]);
+    expect(weeklyAnalysis.praises[0]).toContain("2 週連続で練習を続けられています");
+    expect(weeklyAnalysis.praises[0]).not.toContain("毎週");
+  });
 });
