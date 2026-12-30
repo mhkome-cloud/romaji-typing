@@ -7938,8 +7938,51 @@ function checkGrowthDemoCompletion() {
 
 let growthDemoTarget: "oldest" | "middle" = "oldest";
 let growthDemoCanToggleMiddle = false;
+let growthDemoOldestPeriodText = "昔";
+let growthDemoMiddlePeriodText = "中間";
 
-function startGrowthComparisonDemo(target: "oldest" | "middle" = "oldest") {
+function calcMonthsDiff(curMonthKey?: string, refMonthKey?: string, fallbackMonths = 1): number {
+  if (
+    curMonthKey &&
+    refMonthKey &&
+    /^\d{4}-\d{2}$/.test(curMonthKey) &&
+    /^\d{4}-\d{2}$/.test(refMonthKey)
+  ) {
+    const [cy, cm] = curMonthKey.split("-").map(Number);
+    const [ry, rm] = refMonthKey.split("-").map(Number);
+    return Math.max(1, (cy - ry) * 12 + (cm - rm));
+  }
+  return Math.max(1, fallbackMonths);
+}
+
+function getGrowthTargetLabels(seasonStore: TrainerSeasonStore) {
+  const past = seasonStore.pastSeasons;
+  const curKey = seasonStore.currentSeason.monthKey;
+  const hasFullYear =
+    past.length >= 11 ||
+    (past.length > 0 && calcMonthsDiff(curKey, past[0]?.monthKey, past.length) >= 11);
+
+  const formatPeriod = (target: "oldest" | "middle"): string => {
+    if (past.length === 0) return "昔";
+    if (hasFullYear) {
+      return target === "oldest" ? "1年間" : "半年間";
+    }
+    const idx = target === "middle" ? Math.floor(past.length / 2) : 0;
+    const ref = past[idx];
+    const diff = calcMonthsDiff(curKey, ref?.monthKey, past.length - idx);
+    if (diff >= 11) return "1年間";
+    if (diff === 6) return "半年間";
+    return `${diff}ヶ月間`;
+  };
+
+  return {
+    canToggle: past.length >= 2,
+    oldestText: formatPeriod("oldest"),
+    middleText: formatPeriod("middle"),
+  };
+}
+
+function startGrowthComparisonDemo(target: "oldest" | "middle" = growthDemoTarget) {
   const history = loadTrainerHistory();
   if (history.length < 2) return;
   const seasonStore = loadTrainerSeasons(history);
@@ -7951,7 +7994,10 @@ function startGrowthComparisonDemo(target: "oldest" | "middle" = "oldest") {
   sound.enabled = settings.soundEnabled;
   sound.preload();
 
-  growthDemoCanToggleMiddle = seasonStore.pastSeasons.length >= 2;
+  const labels = getGrowthTargetLabels(seasonStore);
+  growthDemoCanToggleMiddle = labels.canToggle;
+  growthDemoOldestPeriodText = labels.oldestText;
+  growthDemoMiddlePeriodText = labels.middleText;
   growthDemoTarget = growthDemoCanToggleMiddle ? target : "oldest";
 
   // 比較対象（一番古い保持シーズン または 中間シーズン。過去シーズンがない場合は履歴の前半）
@@ -8141,7 +8187,9 @@ function renderGrowthDemo() {
           ${
             growthDemoCanToggleMiddle
               ? `<button class="secondary-btn growth-target-toggle-btn" id="growth-demo-toggle-target-btn" type="button">${
-                  growthDemoTarget === "oldest" ? "中間の記録に切替" : "一番古い記録に戻す"
+                  growthDemoTarget === "oldest"
+                    ? `${escapeHtml(growthDemoMiddlePeriodText)}の比較に切替`
+                    : `${escapeHtml(growthDemoOldestPeriodText)}の比較に切替`
                 }</button>`
               : ""
           }
@@ -8389,17 +8437,40 @@ function renderTrainer() {
               })
               .join("")}
           </div>
-          ${
-            seasonStore.pastSeasons.length >= 1
-              ? `<div class="trainer-chart-footer">
+          ${(() => {
+            if (seasonStore.pastSeasons.length < 1) return "";
+            const gLabels = getGrowthTargetLabels(seasonStore);
+            if (!gLabels.canToggle) {
+              growthDemoTarget = "oldest";
+              return `<div class="trainer-chart-footer">
                   <button
                     class="primary-btn trainer-growth-btn"
                     id="trainer-growth-demo-btn"
                     data-tooltip="昔の自分と今の自分を見比べます"
                   >成長を見る</button>
-                </div>`
-              : ""
-          }
+                </div>`;
+            }
+            const activePeriodText =
+              growthDemoTarget === "middle" ? gLabels.middleText : gLabels.oldestText;
+            const nextPeriodText =
+              growthDemoTarget === "middle" ? gLabels.oldestText : gLabels.middleText;
+            return `<div class="trainer-chart-footer">
+                <div class="trainer-growth-split">
+                  <button
+                    class="secondary-btn trainer-growth-period-btn"
+                    id="trainer-growth-period-btn"
+                    type="button"
+                    data-tooltip="クリックで「${escapeHtml(nextPeriodText)}」に切り替え"
+                  >${escapeHtml(activePeriodText)}の</button>
+                  <button
+                    class="primary-btn trainer-growth-btn trainer-growth-split-main"
+                    id="trainer-growth-demo-btn"
+                    type="button"
+                    data-tooltip="${escapeHtml(activePeriodText)}の成長を見比べます"
+                  >成長を見る</button>
+                </div>
+              </div>`;
+          })()}
         </div>
       </div>
 
@@ -8469,8 +8540,13 @@ function renderTrainer() {
     render();
   });
 
+  app.querySelector("#trainer-growth-period-btn")?.addEventListener("click", () => {
+    growthDemoTarget = growthDemoTarget === "oldest" ? "middle" : "oldest";
+    render();
+  });
+
   app.querySelector("#trainer-growth-demo-btn")?.addEventListener("click", () => {
-    startGrowthComparisonDemo();
+    startGrowthComparisonDemo(growthDemoTarget);
   });
 
   app.querySelector("#trainer-editor-btn")?.addEventListener("click", () => {

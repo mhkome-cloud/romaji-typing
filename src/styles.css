@@ -4829,6 +4829,28 @@ body {
   font-size: 0.76rem;
 }
 
+.trainer-growth-split {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 9px;
+}
+
+.trainer-growth-period-btn {
+  width: auto;
+  padding: 5px 9px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 9px 0 0 9px;
+  border-right: none;
+  white-space: nowrap;
+}
+
+.trainer-growth-split-main {
+  width: auto;
+  border-radius: 0 9px 9px 0;
+  white-space: nowrap;
+}
+
 .growth-demo-card {
   display: flex;
   flex-direction: column;
