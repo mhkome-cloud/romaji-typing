@@ -6761,9 +6761,14 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
     if (isCurrent) sound.convert();
     if (lane.session.isPhraseComplete) {
       lane.completed += 1;
-      lane.phraseIdx += 1;
       if (isCurrent) sound.phraseClear();
-      setupGrowthLanePhrase(lane);
+      if (lane.phraseIdx + 1 >= growthDemoPhrases.length) {
+        // 最終問題は確定色（committed）に変わったまま残して終了する
+        lane.finished = true;
+      } else {
+        lane.phraseIdx += 1;
+        setupGrowthLanePhrase(lane);
+      }
       checkGrowthDemoCompletion();
       renderGrowthDemo();
       scheduleGrowthLaneStep(lane, phrasePause, isCurrent);
@@ -6794,9 +6799,14 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
 
   if (lane.session.isPhraseComplete) {
     lane.completed += 1;
-    lane.phraseIdx += 1;
     if (isCurrent) sound.phraseClear();
-    setupGrowthLanePhrase(lane);
+    if (lane.phraseIdx + 1 >= growthDemoPhrases.length) {
+      // 最終問題は確定色（committed）に変わったまま残して終了する
+      lane.finished = true;
+    } else {
+      lane.phraseIdx += 1;
+      setupGrowthLanePhrase(lane);
+    }
     checkGrowthDemoCompletion();
     renderGrowthDemo();
     scheduleGrowthLaneStep(lane, phrasePause, isCurrent);
@@ -6922,15 +6932,14 @@ function renderGrowthDemoLaneHtml(lane: GrowthDemoLane, variant: "past" | "curre
       );
 
   let stageInnerHtml = "";
-  if (lane.finished || !lane.session) {
+  if (!lane.session) {
     stageInnerHtml = `
       <div class="growth-lane-done">
         <strong>完走しました！</strong>
-        <span>${lane.completed} / ${total} 問完了</span>
       </div>
     `;
   } else {
-    const phrase = growthDemoPhrases[lane.phraseIdx];
+    const phrase = growthDemoPhrases[Math.min(lane.phraseIdx, growthDemoPhrases.length - 1)];
     const fullSentence = phrase.chunks.map((c) => c.display).join("");
     const segmentsHtml = lane.session.segments
       .map((seg) => {
@@ -6952,32 +6961,20 @@ function renderGrowthDemoLaneHtml(lane: GrowthDemoLane, variant: "past" | "curre
         }
       })
       .join("");
-    const typed = lane.session.getTypedRomaji();
-    const rest = lane.session.getRemainingRomaji();
 
     stageInnerHtml = `
-      <div class="original-sentence">${escapeHtml(fullSentence)}</div>
-      <div class="chunks-display">${segmentsHtml}</div>
-      <div class="romaji-line">
-        <span class="romaji-typed">${escapeHtml(typed)}</span>${
-          lane.wrongBuffer.length > 0
-            ? `<span class="romaji-wrong">${escapeHtml(lane.wrongBuffer)}</span>`
-            : ""
-        }${
-          lane.wrongBuffer.length === 0 && rest.length > 0
-            ? `<span class="romaji-next">${escapeHtml(rest[0])}</span><span class="romaji-rest">${escapeHtml(rest.slice(1))}</span>`
-            : `<span class="romaji-rest">${escapeHtml(rest)}</span>`
-        }
-      </div>
+      <div class="original-sentence growth-fixed-line">${escapeHtml(fullSentence)}</div>
+      <div class="chunks-display growth-fixed-chunks">${segmentsHtml}</div>
     `;
   }
 
   return `
-    <div class="growth-lane growth-lane-${variant}">
+    <div class="growth-lane growth-lane-${variant} ${lane.finished ? "growth-lane-finished" : ""}">
       <div class="growth-lane-head">
         <div class="growth-lane-title">
           <span class="badge ${variant === "current" ? "growth-badge-current" : "growth-badge-past"}">${escapeHtml(lane.label)}</span>
           <span class="growth-lane-kpm">${lane.kpm} KPM</span>
+          ${lane.finished ? `<span class="badge growth-badge-done">完走！</span>` : ""}
         </div>
         <span class="pill">完了 <strong>${lane.completed} / ${total} 問</strong></span>
       </div>
@@ -7040,12 +7037,27 @@ function renderTrainer() {
   const promptText = buildAiTrainingPrompt(analysis, trainerPromptCount, trainerPromptTopic);
 
   if (analysis.sessionCount === 0) {
+    const backLabel = trainerReturnScreen === "result" ? "結果へ戻る" : "タイトルへ戻る";
     app.innerHTML = `
       <div class="card trainer-card">
-        <div class="header">
-          <div class="title-wrap">
-            <h1>パーソナルトレーナー</h1>
-            <p>まだ練習記録がありません</p>
+        <div class="header trainer-header settings-sticky-header">
+          <div class="settings-title-left">
+            <button
+              class="settings-back-icon-btn"
+              id="trainer-back-btn"
+              type="button"
+              title="${backLabel}"
+              aria-label="${backLabel}"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"></path>
+                <path d="M12 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <div class="title-wrap">
+              <h1>パーソナルトレーナー</h1>
+              <p>まだ練習記録がありません</p>
+            </div>
           </div>
           <div class="trainer-header-actions">
             ${
@@ -7053,7 +7065,6 @@ function renderTrainer() {
                 ? `<button class="secondary-btn" id="trainer-dummy-btn" data-tooltip="過去5シーズン＋今シーズンの確認用ダミーデータを投入します">ダミーデータ</button>`
                 : ""
             }
-            <button class="secondary-btn" id="trainer-back-btn">戻る</button>
           </div>
         </div>
 
@@ -7094,11 +7105,27 @@ function renderTrainer() {
   const leftPct = totalHandMisses > 0 ? Math.round((analysis.handMisses.left / totalHandMisses) * 100) : 50;
   const rightPct = totalHandMisses > 0 ? 100 - leftPct : 50;
 
+  const backLabel = trainerReturnScreen === "result" ? "結果へ戻る" : "タイトルへ戻る";
+
   app.innerHTML = `
     <div class="card trainer-card">
-      <div class="header trainer-header">
-        <div class="title-wrap">
-          <h1>パーソナルトレーナー</h1>
+      <div class="header trainer-header settings-sticky-header">
+        <div class="settings-title-left">
+          <button
+            class="settings-back-icon-btn"
+            id="trainer-back-btn"
+            type="button"
+            title="${backLabel}"
+            aria-label="${backLabel}"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"></path>
+              <path d="M12 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+          <div class="title-wrap">
+            <h1>パーソナルトレーナー</h1>
+          </div>
         </div>
         <div class="trainer-header-actions">
           ${
@@ -7106,7 +7133,6 @@ function renderTrainer() {
               ? `<button class="secondary-btn" id="trainer-dummy-btn" data-tooltip="過去5シーズン＋今シーズンの確認用ダミーデータを投入します">ダミーデータ</button>`
               : ""
           }
-          <button class="secondary-btn" id="trainer-back-btn">${trainerReturnScreen === "result" ? "結果へ戻る" : "タイトルへ戻る"}</button>
         </div>
       </div>
 
