@@ -1862,6 +1862,18 @@ body {
   transform: translateY(0);
 }
 
+[data-tooltip].tooltip-bottom::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+[data-tooltip].tooltip-bottom:hover::after {
+  transform: translateX(-50%) translateY(0);
+}
+
 [data-tooltip].tooltip-right::after {
   left: auto;
   right: 0;
@@ -4551,6 +4563,14 @@ body {
 .keyboard-finger-colored .kb-key.finger-thumb:not(.active):not(.active-space):not(.active-enter):not(.active-bksp) {
   background: var(--finger-thumb-bg);
   border-color: var(--finger-thumb-border);
+}
+
+.keyboard.keyboard-hidden-mode {
+  min-height: 96px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  justify-content: center;
 }
 
 .kb-finger-legend {

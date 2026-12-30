@@ -135,6 +135,8 @@ export interface GameSettings {
   gazeDeviceId: string;
   /** 視線チェックの判定感度 */
   gazeSensitivity: GazeSensitivity;
+  /** プレイ画面にキーボードUIを表示するか */
+  showKeyboard: boolean;
   /** キーボードUIを担当指ごとに色分け表示するか */
   fingerColorKeyboard: boolean;
   /** 初回セットアップモーダルを完了済みか */

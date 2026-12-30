@@ -189,6 +189,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   gazeCheckEnabled: false,
   gazeDeviceId: "",
   gazeSensitivity: "normal",
+  showKeyboard: true,
   fingerColorKeyboard: true,
   initialSetupCompleted: false,
 };
@@ -532,6 +533,7 @@ function loadSettings(): GameSettings {
         gazeSensitivity: (["gentle", "normal", "strict"] as const).includes(parsed.gazeSensitivity)
           ? parsed.gazeSensitivity
           : DEFAULT_SETTINGS.gazeSensitivity,
+        showKeyboard: parsed.showKeyboard ?? DEFAULT_SETTINGS.showKeyboard,
         fingerColorKeyboard: parsed.fingerColorKeyboard ?? DEFAULT_SETTINGS.fingerColorKeyboard,
         initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
@@ -843,7 +845,6 @@ function modeLabel(mode: ConvertMode): string {
 function getAvailableWordSets(): WordSet[] {
   return [
     "basic",
-    "random",
     "aiueo",
     "dakuon",
     "youon",
@@ -860,6 +861,7 @@ function getAvailableWordSets(): WordSet[] {
     "season-flower",
     "kigo",
     ...externalWordSets.map((s) => `ext:${s.name}` as WordSet),
+    "random",
   ];
 }
 
@@ -3387,6 +3389,24 @@ function handleKeyDown(e: KeyboardEvent) {
 
   if (screen === "title") {
     resetIdleTimer();
+    if (!onboardingOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      const delta: 1 | -1 = e.key === "ArrowRight" ? 1 : -1;
+      if (document.querySelector('#title-wordset-stepper:hover, [data-quick="word"]:hover')) {
+        e.preventDefault();
+        settings.wordSet = cycleValue(getAvailableWordSets(), settings.wordSet, delta);
+        saveSettings();
+        render();
+        return;
+      }
+      if (document.querySelector("#title-level-stepper:hover")) {
+        e.preventDefault();
+        const curNum = settings.level === "custom" ? 1 : settings.level;
+        const nextLevel = cycleValue(LEVEL_NUMBERS, curNum, delta);
+        applyLevelRegulation(nextLevel);
+        render();
+        return;
+      }
+    }
   }
 
   if (e.key === "F11" || e.code === "F11") {
@@ -3911,14 +3931,14 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
               <div
                 class="word-stepper"
                 id="title-wordset-stepper"
-                data-tooltip="右クリックとスクロールで切り替えできます"
+                data-tooltip="右クリック・スクロール・左右キーで切り替えできます"
               >
                 <button class="stepper-arrow" id="wordset-prev" type="button" aria-label="前の単語セット">◀</button>
                 <span class="stepper-label" id="wordset-label">${escapeHtml(wordSetLabel(settings.wordSet))}</span>
                 <button class="stepper-arrow" id="wordset-next" type="button" aria-label="次の単語セット">▶</button>
               </div>
               <button
-                class="course-item title-quick-btn word-main-btn"
+                class="course-item title-quick-btn word-main-btn tooltip-bottom"
                 data-quick="word"
                 data-tooltip="選んだ単語セットを練習"
               >
@@ -3926,21 +3946,21 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
               </button>
             </div>
             <button
-              class="course-item title-quick-btn"
+              class="course-item title-quick-btn tooltip-bottom"
               data-quick="easy"
               data-tooltip="短いあいさつ文"
             >
               <div class="course-title">あいさつ文</div>
             </button>
             <button
-              class="course-item title-quick-btn"
+              class="course-item title-quick-btn tooltip-bottom"
               data-quick="normal"
               data-tooltip="ふだんの日常会話"
             >
               <div class="course-title">短い文</div>
             </button>
             <button
-              class="course-item title-quick-btn"
+              class="course-item title-quick-btn tooltip-bottom"
               data-quick="hard"
               data-tooltip="丁寧な文章・敬語"
             >
@@ -3951,7 +3971,7 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
             <div
               class="course-item level-stepper"
               id="title-level-stepper"
-              data-tooltip="右クリックとスクロールで切り替えできます"
+              data-tooltip="右クリック・スクロール・左右キーで切り替えできます"
             >
               <button class="stepper-arrow level-stepper-arrow" id="level-prev" type="button" aria-label="前のレベル">◀</button>
               <span class="level-stepper-body" id="level-label">
@@ -4953,6 +4973,19 @@ function renderSettings() {
 
         <div class="settings-section-title">練習メニュー・トレーナー</div>
 
+        <label class="settings-item" for="toggle-show-keyboard">
+          <div class="settings-item-info">
+            <div class="settings-item-title">キーボード表示</div>
+            <div class="settings-item-desc">
+              OFF にするとプレイ画面のキーボードガイドを非表示にします
+            </div>
+          </div>
+          <span class="switch">
+            <input type="checkbox" id="toggle-show-keyboard" ${settings.showKeyboard ? "checked" : ""} />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
         <label class="settings-item" for="toggle-finger-color-kb">
           <div class="settings-item-info">
             <div class="settings-item-title">キーボードの指ごと色分け</div>
@@ -5283,6 +5316,11 @@ function renderSettings() {
       render();
     });
   }
+
+  app.querySelector<HTMLInputElement>("#toggle-show-keyboard")?.addEventListener("change", (ev) => {
+    settings.showKeyboard = (ev.target as HTMLInputElement).checked;
+    saveSettings();
+  });
 
   app.querySelector<HTMLInputElement>("#toggle-finger-color-kb")?.addEventListener("change", (ev) => {
     settings.fingerColorKeyboard = (ev.target as HTMLInputElement).checked;
@@ -5771,6 +5809,12 @@ function renderKeyboard(
   activeKeys: string[],
   special: { space?: boolean; enter?: boolean; backspace?: boolean } = {}
 ): string {
+  if (!settings.showKeyboard) {
+    const overlay = buildCountdownOverlayHtml();
+    return overlay
+      ? `<div class="keyboard keyboard-hidden-mode">${overlay}</div>`
+      : "";
+  }
   const effectiveActiveKeys = waitingForFJ
     ? (["f", "j"] as const).filter((k) => !heldFJKeys.has(k))
     : activeKeys;
