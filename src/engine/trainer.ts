@@ -337,7 +337,7 @@ export function analyzeTrainerHistory(
   if (clearStreak >= 3) {
     praises.push(`85点以上を ${clearStreak} 回連続で達成中！次のレベルへ挑戦する準備ができています。`);
   } else if (latest.score === 100) {
-    praises.push("直近の練習で 100点満点（PERFECT）を達成！正確さも速さも完璧です！");
+    praises.push("直近の練習で 100点満点を達成！正確さも速さも完璧です！");
   }
 
   if (prevRecords.length >= 1) {
@@ -349,7 +349,7 @@ export function analyzeTrainerHistory(
     if (latest.kpm > prevBestKpm && latest.kpm >= 40) {
       praises.push(`最新の入力速度が ${latest.kpm} KPM で自己ベストを更新しました！指の動きがどんどん滑らかになっています。`);
     } else if (latest.kpm - prevAvgKpm >= 8) {
-      praises.push(`最新の入力速度（${latest.kpm} KPM）が、これまでの平均より +${Math.round(latest.kpm - prevAvgKpm)} KPM アップしています！`);
+      praises.push(`最新の入力速度 ${latest.kpm} KPM が、これまでの平均より +${Math.round(latest.kpm - prevAvgKpm)} KPM アップしています！`);
     }
 
     if (latest.score - prevAvgScore >= 5) {
@@ -367,7 +367,7 @@ export function analyzeTrainerHistory(
       const oldestSeason = seasonStore.pastSeasons[0];
       if (prevSeason.avgKpm > 0 && curSeason.avgKpm - prevSeason.avgKpm >= 5) {
         praises.push(
-          `最近の平均スピード（${curSeason.avgKpm} KPM）が、以前より +${curSeason.avgKpm - prevSeason.avgKpm} KPM 伸びています！着実に地力がついていますね！`
+          `最近の平均スピードが ${curSeason.avgKpm} KPM へ伸びています！着実に地力がついていますね！`
         );
       } else if (
         oldestSeason.seasonNumber !== prevSeason.seasonNumber &&
@@ -375,7 +375,7 @@ export function analyzeTrainerHistory(
         curSeason.avgKpm - oldestSeason.avgKpm >= 10
       ) {
         praises.push(
-          `以前と比べて平均スピードが +${curSeason.avgKpm - oldestSeason.avgKpm} KPM（${oldestSeason.avgKpm} → ${curSeason.avgKpm} KPM）アップしています！継続の成果ですね！`
+          `以前と比べて平均スピードが ${oldestSeason.avgKpm} から ${curSeason.avgKpm} KPM へアップしています！継続の成果ですね！`
         );
       }
     }
@@ -410,7 +410,7 @@ export function analyzeTrainerHistory(
             );
           } else {
             praises.push(
-              `以前ミスが多かった「${displayKey}」キーのミスが大きく減っています（1回あたり ${bestImproved.prevRate.toFixed(2)} → ${bestImproved.curRate.toFixed(2)}回）！着実に上達しています！`
+              `以前ミスが多かった「${displayKey}」キーのミスが大きく減っています！着実に上達しています！`
             );
           }
           praisedMissReduction = true;
@@ -484,7 +484,7 @@ export function analyzeTrainerHistory(
   }
 
   if (sessionCount >= 5) {
-    praises.push(`これまで合計 ${sessionCount} 回（累計 ${totalKeys.toLocaleString()} キー）練習を積み上げています。継続は力なりです！`);
+    praises.push(`これまで合計 ${sessionCount} 回練習を積み上げています。継続は力なりです！`);
   }
 
   // ── 視線チェック（画面注視率アップ・タッチタイピング成長）のほめコメント ──
@@ -504,12 +504,12 @@ export function analyzeTrainerHistory(
 
         if (curScreen - prevScreen >= 5) {
           praises.unshift(
-            `画面を見て打てる割合が、以前より +${curScreen - prevScreen}% 増えています（画面注視率 ${prevScreen}% → ${curScreen}%）！タッチタイピングが着実に身についていますね！`
+            `画面注視率が ${prevScreen}% から ${curScreen}% へアップしています！タッチタイピングが着実に身についていますね！`
           );
           praisedGaze = true;
         } else if (oldestS.seasonNumber !== prevS.seasonNumber && curScreen - oldestScreen >= 10) {
           praises.unshift(
-            `以前と比べて画面を見て打てる割合が +${curScreen - oldestScreen}% もアップしています（画面注視率 ${oldestScreen}% → ${curScreen}%）！継続の成果が出ていますね！`
+            `以前と比べて画面注視率が ${oldestScreen}% から ${curScreen}% へ大きく伸びています！継続の成果ですね！`
           );
           praisedGaze = true;
         }
@@ -548,10 +548,10 @@ export function analyzeTrainerHistory(
 
     // 指の傾向
     const fingerEntries: [keyof typeof fingerMisses, number, string][] = [
-      ["pinky", fingerMisses.pinky, "小指（A・Q・Z・P・ー など）のミスが多めです。手首を固定しすぎず、小指を軽く伸ばす意識で打ってみましょう。"],
-      ["ring", fingerMisses.ring, "薬指（S・W・X・L・O など）のミスが目立ちます。中指につられやすいので、1音ずつはっきり押すのがコツです。"],
-      ["middle", fingerMisses.middle, "中指（D・E・C・K・I など）のミスが少し多めです。上下に動かしたあと中段へ戻すリズムを意識してみましょう。"],
-      ["index", fingerMisses.index, "人差し指（F・G・R・T・J・H・Y・U など）の担当範囲で迷いやすい傾向です。F と J の突起を指先で確かめながら打つと安定します。"],
+      ["pinky", fingerMisses.pinky, "小指のミスが多めです。手首を固定しすぎず、小指を軽く伸ばす意識で打ってみましょう。"],
+      ["ring", fingerMisses.ring, "薬指のミスが目立ちます。中指につられやすいので、1音ずつはっきり押すのがコツです。"],
+      ["middle", fingerMisses.middle, "中指のミスが少し多めです。上下に動かしたあと中段へ戻すリズムを意識してみましょう。"],
+      ["index", fingerMisses.index, "人差し指の担当範囲で迷いやすい傾向です。F と J の突起を指先で確かめながら打つと安定します。"],
     ];
     const worstFinger = fingerEntries.sort((a, b) => b[1] - a[1])[0];
     if (
@@ -565,11 +565,11 @@ export function analyzeTrainerHistory(
 
     // 段の傾向
     if (rowMisses.upper >= 4 && rowMisses.upper > rowMisses.home && rowMisses.upper > rowMisses.lower) {
-      advices.push("上段キー（Q〜P）のミスが多めです。上段を打った直後にホームポジション（F・J）へ指を戻す癖をつけると正確性が上がります。");
+      advices.push("上段キーのミスが多めです。打った直後にホームポジションへ指を戻す癖をつけると正確性が上がります。");
     } else if (rowMisses.lower >= 4 && rowMisses.lower > rowMisses.home && rowMisses.lower > rowMisses.upper) {
-      advices.push("下段キー（Z〜M）のミスが多めです。指先を少し丸めて斜め下に下ろすイメージで打つと隣キーの誤打が減ります。");
+      advices.push("下段キーのミスが多めです。指先を少し丸めて斜め下に下ろすイメージで打つと誤打が減ります。");
     } else if (rowMisses.number >= 3 && (missedTotals["-"] ?? 0) >= 3) {
-      advices.push("長音「ー」キー（右上）のミスが多めです。右手小指で右上へ伸ばす感覚を「カタカナ長音」モードで掴みましょう。");
+      advices.push("長音「ー」キーのミスが多めです。右手小指で右上へ伸ばす感覚を「カタカナ長音」モードで掴みましょう。");
     }
 
     // 左右バランス
@@ -578,7 +578,7 @@ export function analyzeTrainerHistory(
       if (leftRatio >= 0.68) {
         advices.push(`ミスの約 ${Math.round(leftRatio * 100)}% が左手に集中しています。左手側のキーを意識して少しゆっくり打ってみましょう。`);
       } else if (leftRatio <= 0.32) {
-        advices.push(`ミスの約 ${Math.round((1 - leftRatio) * 100)}% が右手に集中しています。右手側（母音 U・I・O や N・M など）の位置を丁寧に確認しましょう。`);
+        advices.push(`ミスの約 ${Math.round((1 - leftRatio) * 100)}% が右手に集中しています。右手側のキー位置を丁寧に確認してみましょう。`);
       }
     }
 
@@ -598,7 +598,7 @@ export function analyzeTrainerHistory(
 
   // 変換・確定ミス傾向
   if (totalConvertMisses >= Math.max(3, sessionCount * 2)) {
-    advices.push("変換（Space）や確定（Enter）のミスがやや多めです。文節の区切りで一拍置いて Space を押すリズムを意識してみましょう。");
+    advices.push("Space の変換や Enter の確定ミスがやや多めです。文節の区切りで一拍置いて押すリズムを意識してみましょう。");
   }
 
   // 推奨適正レベルの案内
@@ -631,7 +631,7 @@ export function analyzeTrainerHistory(
         .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
         .join("・");
       advices.push(
-        `「${gazeKeyLabels}」キーを打つときに手元（キーボード）を見やすい傾向があります。画面を見たまま打つ意識を持つとさらに安定します。`
+        `「${gazeKeyLabels}」キーを打つときに手元を見やすい傾向があります。画面を見たまま打つ意識を持つとさらに安定します。`
       );
     } else if (avgGazeScreenRate !== null && avgGazeScreenRate < 75) {
       advices.push(

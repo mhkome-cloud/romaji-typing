@@ -646,7 +646,7 @@ export function buildGazeResultAdvice(
     badgeLabel: "手元を見がち",
     badgeTone: "warn",
     message: keyLabels
-      ? `入力時に手元を見る回数が多めでした（特に「${keyLabels}」）。FとJの突起を頼りに、まずは画面を見たまま打つ練習をしてみましょう。`
+      ? `「${keyLabels}」などで手元を見る回数が多めでした。まずは画面を見たまま打つ練習をしてみましょう。`
       : "入力時に手元を見る回数が多めでした。まずは「ホームポジション練習」で指の位置を覚えると、画面を見たまま打てるようになります。",
   };
 }

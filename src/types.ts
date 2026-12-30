@@ -88,7 +88,7 @@ export type DemoSpeedTier = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type DemoSpeed = DemoSpeedTier | "random" | "trainer";
 
-export type DemoTypoRate = 2 | 6 | 10 | 16 | 20 | "random";
+export type DemoTypoRate = 0 | 2 | 6 | 10 | 16 | 20 | "random";
 
 export interface GameSettings {
   difficulty: Difficulty;
@@ -215,6 +215,8 @@ export interface TrainerSessionRecord {
   gazePeekedCharCounts?: Record<string, number>;
   /** キー別の「下を見ながら押した」回数 */
   gazeKeyboardCharCounts?: Record<string, number>;
+  /** お題表示から最初の1キー入力までの代表反応時間(ms・離席/外れ値除外・DEMO用内部データ) */
+  avgReactionMs?: number;
 }
 
 export interface TrainerSeasonRecord {

@@ -162,7 +162,7 @@ const DEMO_SPEED_PRESETS: Record<DemoSpeedTier, { kpm: number; label: string }> 
   6: { kpm: 300, label: "超越者" },
 };
 
-const DEMO_TYPO_RATES: readonly (2 | 6 | 10 | 16 | 20)[] = [2, 6, 10, 16, 20] as const;
+const DEMO_TYPO_RATES: readonly (0 | 2 | 6 | 10 | 16 | 20)[] = [0, 2, 6, 10, 16, 20] as const;
 
 const DEFAULT_SETTINGS: GameSettings = {
   difficulty: "easy",
@@ -233,6 +233,10 @@ function applyThemeImmediately(theme: ThemeId) {
 let queue: Phrase[] = [];
 let phraseIdx = 0;
 let session: ImeSession | null = null;
+// お題表示から最初の1キー入力までの反応時間計測（トレーナーON時・DEMO「あなたの実力」用内部データ）
+let phraseShownAt = 0;
+let phraseFirstKeyRecorded = false;
+let phraseReactionSamples: number[] = [];
 // 文章入力中の誤入力バッファ（Backspace で消すまで次へ進めない）
 let wrongBuffer = "";
 // Backspace 不要モードで同一文字の連続ミスを1回だけ数えるフラグ
@@ -432,7 +436,7 @@ function loadSettings(): GameSettings {
           ? "random"
           : (DEMO_TYPO_RATES as readonly number[]).includes(rawDemoTypoRate)
             ? (rawDemoTypoRate as DemoTypoRate)
-            : rawDemoTypoRate === 0 || rawDemoTypoRate === 1
+            : rawDemoTypoRate === 1
               ? 2
               : DEFAULT_SETTINGS.demoTypoRate;
 
@@ -1201,7 +1205,7 @@ function updateGazeMiniIndicatorDom(state: GazeState) {
     el.title = "視線チェック：画面を見ています";
   } else if (state === "keyboard") {
     el.classList.add("gaze-keyboard");
-    el.title = "視線チェック：手元（キーボード）を見ています";
+    el.title = "視線チェック：手元を見ています";
   } else {
     el.classList.add("gaze-away");
     el.title = "視線チェック：顔を検出中...";
@@ -1217,7 +1221,7 @@ function buildGazeMiniIndicatorHtml(): string {
     state === "screen"
       ? "視線チェック：画面を見ています"
       : state === "keyboard"
-        ? "視線チェック：手元（キーボード）を見ています"
+        ? "視線チェック：手元を見ています"
         : "視線チェック：顔を検出中...";
   return `<span class="gaze-mini-indicator ${cls}" id="gaze-mini-indicator" title="${title}" aria-label="${title}">
     <svg viewBox="0 0 24 16" width="16" height="11" aria-hidden="true">
@@ -1409,6 +1413,7 @@ function startCountdown() {
     if (step.isStart) {
       sound.countdownStart();
       avatarOnCountdownStart();
+      markPhraseShown();
     } else {
       sound.countdownTick();
     }
@@ -1428,7 +1433,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">画面を見るときの視線をあわせています...（Esc でスキップ）</div>
+          <div class="countdown-sub">Esc でスキップ</div>
         </div>
       </div>
     `;
@@ -1447,7 +1452,7 @@ function buildFJStartOverlayHtml(): string {
               <span class="fj-key-plus">＋</span>
               <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
             </div>
-            <div class="countdown-sub">キーボードを見て F と J を押してください（Esc でスキップ）</div>
+            <div class="countdown-sub">F と J を押してください ・ Esc でスキップ</div>
           </div>
         </div>
       `;
@@ -1457,7 +1462,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">F と J を確認しましょう</div>
-          <div class="countdown-sub">手元のホームポジションを確認してください（Esc でスキップ）</div>
+          <div class="countdown-sub">手元を確認してください ・ Esc でスキップ</div>
         </div>
       </div>
     `;
@@ -1468,7 +1473,7 @@ function buildFJStartOverlayHtml(): string {
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">正面を向いてください</div>
-          <div class="countdown-sub">画面を向くと自動でカウントダウンが始まります（Esc でスキップ）</div>
+          <div class="countdown-sub">画面を向くと自動で開始します ・ Esc でスキップ</div>
         </div>
       </div>
     `;
@@ -1577,6 +1582,7 @@ function startRabLesson(lessonNumber: number) {
   halfwayTriggered = false;
   activeRabLesson = lesson;
   stats = createEmptyStats();
+  phraseReactionSamples = [];
   feedbackMessage = "";
   stageFlash = "";
   sound.enabled = settings.soundEnabled;
@@ -1665,6 +1671,7 @@ function startCalibration() {
   calibrationActive = true;
   calibrationRecommendedLevel = 1;
   stats = createEmptyStats();
+  phraseReactionSamples = [];
   feedbackMessage = "";
   stageFlash = "";
   sound.enabled = settings.soundEnabled;
@@ -1709,6 +1716,7 @@ function startGame(overrideDiff?: Difficulty) {
     saveSettings();
   }
   stats = createEmptyStats();
+  phraseReactionSamples = [];
   feedbackMessage = "";
   stageFlash = "";
   sound.enabled = settings.soundEnabled;
@@ -1818,12 +1826,44 @@ function getActiveMaxConvertSkip(): number {
   return usesUserSettings() ? settings.maxConvertSkip : 99;
 }
 
+function markPhraseShown() {
+  phraseShownAt = performance.now();
+  phraseFirstKeyRecorded = false;
+}
+
+function recordPhraseFirstKeyReaction() {
+  if (demoActive || !settings.personalTrainerEnabled) return;
+  if (phraseFirstKeyRecorded || phraseShownAt <= 0) return;
+  phraseFirstKeyRecorded = true;
+  const delay = Math.round(performance.now() - phraseShownAt);
+  // 80ms未満の誤連打や 5000ms超の離席・中断は外れ値として記録しない
+  if (delay >= 80 && delay <= 5000) {
+    phraseReactionSamples.push(delay);
+  }
+}
+
+function computeCleanReactionMs(samples: number[]): number | undefined {
+  if (samples.length === 0) return undefined;
+  const sorted = [...samples].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const med =
+    sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+  if (sorted.length < 4) {
+    return Math.round(med);
+  }
+  // 中央値から大きく離れた外れ値をさらに除外して平均を算出
+  const inliers = sorted.filter((v) => v <= med * 2.4 && v >= med * 0.35);
+  const target = inliers.length > 0 ? inliers : sorted;
+  return Math.round(target.reduce((sum, v) => sum + v, 0) / target.length);
+}
+
 function setupCurrentPhrase() {
   const phrase = queue[phraseIdx];
   session = new ImeSession(phrase.chunks, getActiveConvertMode(), getActiveMaxConvertSkip());
   wrongBuffer = "";
   missCountedAtPos = false;
   feedbackMessage = "";
+  markPhraseShown();
 }
 
 function advancePhrase() {
@@ -1880,6 +1920,9 @@ function finishGame() {
   }
   screen = "result";
 
+  const avgReactionMs = computeCleanReactionMs(phraseReactionSamples);
+  phraseReactionSamples = [];
+
   const gazeRecordFields =
     stats.gazeCheckedKeys >= 5
       ? {
@@ -1926,6 +1969,7 @@ function finishGame() {
         phrasesCompleted: stats.phrasesCompleted,
         elapsedMs: stats.elapsedMs,
         missedCharCounts: { ...stats.missedCharCounts },
+        ...(avgReactionMs !== undefined ? { avgReactionMs } : {}),
         ...gazeRecordFields,
       });
     }
@@ -1982,6 +2026,7 @@ function finishGame() {
       phrasesCompleted: stats.phrasesCompleted,
       elapsedMs: stats.elapsedMs,
       missedCharCounts: { ...stats.missedCharCounts },
+      ...(avgReactionMs !== undefined ? { avgReactionMs } : {}),
       ...gazeRecordFields,
     });
   }
@@ -2969,6 +3014,7 @@ function getTrainerDemoProfile(): {
   missRatePct: number;
   missedTotals: Record<string, number>;
   maxMissedCount: number;
+  reactionMs: number | null;
 } {
   const history = loadTrainerHistory();
   if (history.length === 0) {
@@ -2979,6 +3025,7 @@ function getTrainerDemoProfile(): {
         settings.demoTypoRate === "random" ? demoRuntimeTypoRate : settings.demoTypoRate,
       missedTotals: {},
       maxMissedCount: 0,
+      reactionMs: null,
     };
   }
   const analysis = analyzeTrainerHistory(history);
@@ -2989,12 +3036,17 @@ function getTrainerDemoProfile(): {
     (max, c) => (c > max ? c : max),
     0
   );
+  const reactionList = history
+    .map((r) => r.avgReactionMs)
+    .filter((v): v is number => typeof v === "number" && v >= 80 && v <= 5000);
+  const reactionMs = computeCleanReactionMs(reactionList) ?? null;
   return {
     hasData: true,
     kpm: Math.max(20, analysis.avgKpm),
     missRatePct,
     missedTotals: analysis.missedTotals,
     maxMissedCount,
+    reactionMs,
   };
 }
 
@@ -3041,19 +3093,19 @@ function kpmToSpeedTier(kpm: number): 1 | 2 | 3 | 4 | 5 {
 }
 
 function demoKeyDelay(tier: 1 | 2 | 3 | 4 | 5, base: number): number {
-  // 速度が低いほど打鍵間隔のばらつきを大きくする（初心者らしい迷い・間を再現）
+  // 速度が低いほど打鍵間隔のばらつきを大きくしつつ、平均が 1.0 倍になるよう調整
   const ranges: Record<1 | 2 | 3 | 4 | 5, [number, number]> = {
-    1: [0.55, 1.75],
-    2: [0.65, 1.55],
-    3: [0.75, 1.35],
-    4: [0.84, 1.22],
-    5: [0.9, 1.12],
+    1: [0.72, 1.28],
+    2: [0.78, 1.22],
+    3: [0.84, 1.16],
+    4: [0.88, 1.12],
+    5: [0.92, 1.08],
   };
-  const [minMul, maxMul] = ranges[tier] ?? [0.75, 1.35];
+  const [minMul, maxMul] = ranges[tier] ?? [0.84, 1.16];
   let delay = base * (minMul + Math.random() * (maxMul - minMul));
   // 低速時はときどきキーを探すような小さな間を入れる
-  if (tier <= 2 && Math.random() < 0.12) {
-    delay += base * (0.25 + Math.random() * 0.3);
+  if (tier === 1 && Math.random() < 0.08) {
+    delay += base * (0.18 + Math.random() * 0.2);
   }
   return delay;
 }
@@ -3114,7 +3166,16 @@ function stepDemo() {
   if (!demoActive || screen !== "play" || !session) return;
   const kpm = getEffectiveDemoKpm();
   const tier = kpmToSpeedTier(kpm);
-  const base = Math.max(90, Math.round(60000 / kpm));
+  // 単語間の休止を含めた実測値が設定 KPM に近づくよう基本間隔を調整
+  const base = Math.max(60, Math.round((60000 / kpm) * 0.88));
+  const trainerReactionMs =
+    settings.demoSpeed === "trainer" && settings.personalTrainerEnabled
+      ? getTrainerDemoProfile().reactionMs
+      : null;
+  const phrasePause =
+    trainerReactionMs !== null
+      ? Math.max(180, Math.min(2200, Math.round(trainerReactionMs * (0.82 + Math.random() * 0.36))))
+      : Math.max(200, Math.min(460, Math.round(base * 1.55)));
   const jitter = () => demoKeyDelay(tier, base);
 
   // 1) 誤入力バッファがある場合
@@ -3164,7 +3225,7 @@ function stepDemo() {
     sound.convert();
     if (session.isPhraseComplete) {
       advanceDemoPhrase();
-      scheduleDemoStep(Math.max(420, base * 3.2));
+      scheduleDemoStep(phrasePause);
       return;
     }
     feedbackMessage = activeMode === "space-enter" ? "変換完了！ Enter で確定" : "";
@@ -3182,7 +3243,7 @@ function stepDemo() {
     sound.confirm();
     if (session.isPhraseComplete) {
       advanceDemoPhrase();
-      scheduleDemoStep(Math.max(420, base * 3.2));
+      scheduleDemoStep(phrasePause);
       return;
     }
     feedbackMessage = "";
@@ -3243,7 +3304,7 @@ function stepDemo() {
 
   if (session.isPhraseComplete) {
     advanceDemoPhrase();
-    scheduleDemoStep(Math.max(420, base * 3.2));
+    scheduleDemoStep(phrasePause);
     return;
   }
 
@@ -3271,6 +3332,7 @@ function startDemo(fromSettingsButton = false) {
   demoLastMouseY = null;
 
   stats = createEmptyStats();
+  phraseReactionSamples = [];
   feedbackMessage = "";
   stageFlash = "";
   sound.enabled = settings.soundEnabled;
@@ -3725,6 +3787,7 @@ function handleKeyDown(e: KeyboardEvent) {
   }
 
   const expected = session.getNextExpectedChar();
+  recordPhraseFirstKeyReaction();
   const result = session.inputChar(e.key);
   stats.totalKeys += 1;
   recordGazeSample(expected);
@@ -4141,8 +4204,8 @@ function renderTitle() {
     ? `更新可能です（v${availableUpdateVersion}）`
     : "設定";
   const cameraTooltip = settings.gazeCheckEnabled
-    ? "視線チェック（カメラ）：ON（クリックで一時OFF）"
-    : "視線チェック（カメラ）：OFF（クリックでON）";
+    ? "カメラ：ON"
+    : "カメラ：OFF";
 
   const cornerActionsHtml = `
       <div class="title-corner-actions">
@@ -4467,7 +4530,7 @@ function mountOnboardingModal() {
     stepBodyHtml = `
       <div class="settings-item settings-item-theme">
         <div class="settings-item-info">
-          <div class="settings-item-title">視線チェック（Webカメラ）</div>
+          <div class="settings-item-title">Webカメラ視線チェック</div>
           <div class="settings-item-desc">入力中に画面を見ているかをチェックします。映像は保存・送信されません</div>
         </div>
         <button class="toggle-chip theme-switch-btn" id="ob-gaze-cycle-btn" type="button">
@@ -4916,9 +4979,9 @@ function renderSettings() {
         <div class="settings-item settings-item-demo">
           <div class="demo-settings-header">
             <div class="settings-item-info">
-              <div class="settings-item-title">視線チェック（Webカメラ）</div>
+              <div class="settings-item-title">Webカメラ視線チェック</div>
               <div class="settings-item-desc">
-                プレイ中のキー入力時に画面を見ているかチェックします。映像は端末内でのみ解析され、保存・外部送信はされません
+                プレイ中の視線をチェックします。映像は端末内でのみ解析され、保存・送信されません
               </div>
             </div>
             <div class="demo-settings-header-actions">
@@ -6051,16 +6114,25 @@ function renderResult() {
       ? 1
       : settings.level;
   const gazeAdvice = buildGazeResultAdvice(stats, activeLevelForGaze);
-  const gazeAdviceHtml = gazeAdvice
-    ? `<div class="result-gaze-advice tone-${gazeAdvice.badgeTone}">
-        <div class="result-gaze-head">
-          <span class="result-gaze-title">視線チェック・ワンポイント</span>
-          <span class="result-gaze-rate">画面注視率 <strong>${gazeAdvice.screenRate}%</strong></span>
-          <span class="result-gaze-breakdown">押す前に確認 <strong>${gazeAdvice.peekedKeys}回</strong> ／ 下を見ながら <strong>${gazeAdvice.keyboardKeys}回</strong></span>
-          <span class="result-gaze-badge">${escapeHtml(gazeAdvice.badgeLabel)}</span>
-        </div>
-        <div class="result-gaze-msg">${escapeHtml(gazeAdvice.message)}</div>
-      </div>`
+  const gazeDetailPillsHtml = gazeAdvice
+    ? `<span class="pill pill-gaze">画面注視率 <strong>${gazeAdvice.screenRate}%</strong></span>
+       <span class="pill pill-gaze-sub">押す前に確認 <strong>${gazeAdvice.peekedKeys} 回</strong></span>
+       <span class="pill pill-gaze-sub">下を見ながら <strong>${gazeAdvice.keyboardKeys} 回</strong></span>`
+    : "";
+  const gazeWeakKeysHtml = gazeAdvice
+    ? `${
+        gazeAdvice.topKeyboardKeys.length > 0
+          ? `<div class="missed-keys result-gaze-keys">
+              ${gazeAdvice.topKeyboardKeys
+                .map(
+                  ([ch, count]) =>
+                    `<span class="missed-badge gaze-key-badge" title="手元確認・下を見ながら押した回数">手元 ${escapeHtml(ch === "-" ? "ー" : ch.toUpperCase())} : ${count}</span>`
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+      <div class="result-gaze-inline-msg">${escapeHtml(gazeAdvice.message)}</div>`
     : "";
 
   const now = new Date();
@@ -6132,6 +6204,7 @@ function renderResult() {
               <span class="pill">完了 <strong>${stats.phrasesCompleted} 問</strong></span>
               <span class="pill">通常ミス <strong>${stats.missKeys} 回</strong></span>
               <span class="pill">変換・確定ミス <strong>${stats.convertMisses + stats.enterMisses} 回</strong></span>
+              ${gazeDetailPillsHtml}
             </div>
           </div>
 
@@ -6149,10 +6222,9 @@ function renderResult() {
                   </div>`
                 : `<span class="nomiss-text">タイプミスはありませんでした！すばらしい！</span>`
             }
+            ${gazeWeakKeysHtml}
           </div>
         </div>
-
-        ${gazeAdviceHtml}
 
         <div class="result-actions">
           <button class="primary-btn" id="cal-apply-start-btn">レベル${calibrationRecommendedLevel} で練習を始める</button>
@@ -6365,6 +6437,7 @@ function renderResult() {
             <span class="pill">速さ <strong>${kpm} KPM</strong></span>
             <span class="pill">通常ミス <strong>${stats.missKeys} 回</strong></span>
             <span class="pill">変換・確定ミス <strong>${stats.convertMisses + stats.enterMisses} 回</strong></span>
+            ${gazeDetailPillsHtml}
           </div>
         </div>
 
@@ -6382,6 +6455,7 @@ function renderResult() {
                 </div>`
               : `<span class="nomiss-text">タイプミスはありませんでした！すばらしい！</span>`
           }
+          ${gazeWeakKeysHtml}
         </div>
       </div>
 
@@ -6392,8 +6466,6 @@ function renderResult() {
       </div>`
           : `<div class="result-stepup-note">${escapeHtml(gradeInfo.msg)}</div>`
       }
-
-      ${gazeAdviceHtml}
 
       <div class="result-actions">
         <button class="primary-btn" id="retry-btn">もう一度チャレンジ</button>
@@ -6686,7 +6758,7 @@ function renderTrainer() {
           <div>
             <h3>🤖 AI特訓単語集の作成プロンプト</h3>
             <p class="trainer-prompt-desc">
-              下のプロンプトをコピーして ChatGPT や Gemini に貼り付けると、苦手キー特訓用のファイル（.csv / .txt）を作ってくれます。できたファイルは「お題エディタ」へドラッグ＆ドロップするとすぐ追加できます。
+              「今すぐ作る」で内蔵辞書から特訓セットを作成するか、プロンプトを AI に貼ってファイルを作成できます。
             </p>
           </div>
           <div class="trainer-prompt-controls">
@@ -6698,7 +6770,7 @@ function renderTrainer() {
               <span class="chip-label">問題数</span>
               <strong>${trainerPromptCount}問</strong>
             </button>
-            <button class="secondary-btn trainer-local-json-btn" id="trainer-create-local-json-btn" data-tooltip="内蔵辞書から苦手キー・手元を見やすいキーを含む単語を抽出し、特訓用JSONを作成してすぐ追加します">内蔵辞書で特訓JSON作成</button>
+            <button class="secondary-btn trainer-local-json-btn" id="trainer-create-local-json-btn" data-tooltip="内蔵辞書から苦手キーと手元を見やすいキーを抽出して特訓セットを作成します">今すぐ作る</button>
             <button class="primary-btn trainer-copy-btn" id="trainer-copy-prompt-btn">プロンプトをコピー</button>
           </div>
         </div>
@@ -6756,12 +6828,12 @@ function renderTrainer() {
         await tryLoadExternalWordSets();
         const keyInfo =
           generated.targetKeys.length > 0
-            ? `（対象キー：${generated.targetKeys
+            ? ` 対象：${generated.targetKeys
                 .slice(0, 5)
                 .map((k) => (k === "-" ? "ー" : k.toUpperCase()))
-                .join("・")}）`
+                .join("・")}`
             : "";
-        trainerCopyFeedback = `「${generated.fileName}」（${generated.pickedCount}問）を作成して追加しました！${keyInfo} 単語モードやお題エディタからすぐ練習できます。`;
+        trainerCopyFeedback = `「${generated.fileName}」を作成しました！${keyInfo}`;
       } catch {
         // ブラウザ環境フォールバック：JSON ファイルとしてダウンロード
         const blob = new Blob([generated.jsonText], { type: "application/json;charset=utf-8" });
@@ -6771,7 +6843,7 @@ function renderTrainer() {
         a.download = generated.fileName;
         a.click();
         URL.revokeObjectURL(url);
-        trainerCopyFeedback = `「${generated.fileName}」（${generated.pickedCount}問）をダウンロードしました！`;
+        trainerCopyFeedback = `「${generated.fileName}」をダウンロードしました！`;
       }
       render();
     })();

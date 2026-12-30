@@ -4413,6 +4413,33 @@ body {
   color: var(--text);
 }
 
+/* リザルト画面「入力詳細」「苦手キー」内へ統合した視線チェック表示 */
+.pill.pill-gaze {
+  border-color: rgba(2, 132, 199, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.pill.pill-gaze-sub {
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+.result-gaze-keys {
+  margin-top: 6px;
+}
+
+.missed-badge.gaze-key-badge {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(2, 132, 199, 0.5);
+  color: var(--text);
+}
+
+.result-gaze-inline-msg {
+  margin-top: 6px;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
 /* タイトル→プレイ画面遷移時の柔らかい暗転オーバーレイ */
 .screen-fade-overlay {
   position: fixed;
