@@ -203,6 +203,7 @@ let gazeSettingsStatus = "";
 let gazeVideoDevices: MediaDeviceInfo[] = [];
 let gazeCalibEyeAvatar: Live2DEyeAvatar | null = null;
 let gazeCalibBlinkTimer: number | null = null;
+let lastGazeKeySampleAt = 0;
 
 function applyThemeImmediately(theme: ThemeId) {
   activeTheme = theme;
@@ -334,7 +335,9 @@ function createEmptyStats(): GameStats {
     missedCharCounts: {},
     gazeCheckedKeys: 0,
     gazeScreenKeys: 0,
+    gazePeekedKeys: 0,
     gazeKeyboardKeys: 0,
+    gazePeekedCharCounts: {},
     gazeKeyboardCharCounts: {},
   };
 }
@@ -627,18 +630,23 @@ function injectDummyTrainerSeasonData() {
       }
     }
 
+    const screenRate = Math.min(88, 58 + s * 5 + randInt(-2, 2));
     pastSeasons.push({
       seasonNumber: s,
       sessionCount: 20,
       kpmSum: kpmCursor * 20,
       avgKpm: kpmCursor,
       missedTotals,
+      gazeRateSum: screenRate * 20,
+      gazeSessionCount: 20,
+      avgGazeScreenRate: screenRate,
     });
   }
 
-  // 今シーズン（進行中 6〜12 回）：平均KPMアップ＆前シーズンの苦手キーが大幅改善
+  // 今シーズン（進行中 6〜12 回）：平均KPMアップ＆前シーズンの苦手キーが大幅改善＆画面注視率もアップ
   const curSessions = randInt(6, 12);
   const curAvgKpm = kpmCursor + randInt(6, 15);
+  const curScreenRate = Math.min(97, (pastSeasons[pastSeasons.length - 1]?.avgGazeScreenRate ?? 80) + randInt(7, 13));
   const curMissedTotals: Record<string, number> = {};
 
   for (let i = 0; i < improvedKeys.length; i++) {
@@ -670,6 +678,9 @@ function injectDummyTrainerSeasonData() {
       kpmSum: curAvgKpm * curSessions,
       avgKpm: curAvgKpm,
       missedTotals: curMissedTotals,
+      gazeRateSum: curScreenRate * curSessions,
+      gazeSessionCount: curSessions,
+      avgGazeScreenRate: curScreenRate,
     },
   };
 
@@ -705,6 +716,21 @@ function injectDummyTrainerSeasonData() {
     const d = new Date(ts);
     const dateLabel = `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     const missKeys = Object.values(missed).reduce((s, n) => s + n, 0);
+    const gazePeekedCounts: Record<string, number> = {};
+    const gazeKeyboardCounts: Record<string, number> = {};
+    for (const k of ongoingWeakKeys) {
+      if (Math.random() < 0.35) gazeKeyboardCounts[k] = (gazeKeyboardCounts[k] ?? 0) + 1;
+      if (Math.random() < 0.3) gazePeekedCounts[k] = (gazePeekedCounts[k] ?? 0) + 1;
+    }
+    const extraGazeKey = occasionalKeys[0];
+    if (extraGazeKey && Math.random() < 0.35) {
+      gazePeekedCounts[extraGazeKey] = (gazePeekedCounts[extraGazeKey] ?? 0) + 1;
+    }
+    const sessionScreenRate = Math.min(
+      100,
+      Math.max(55, Math.round((isPrevTail ? (pastSeasons[4]?.avgGazeScreenRate ?? 80) : curScreenRate) + randInt(-4, 4)))
+    );
+
     dummyHistory.push({
       id: `dummy-${ts}-${i}`,
       timestamp: ts,
@@ -723,6 +749,12 @@ function injectDummyTrainerSeasonData() {
       phrasesCompleted: 10,
       elapsedMs: randInt(75000, 105000),
       missedCharCounts: missed,
+      gazeScreenRate: sessionScreenRate,
+      gazeCheckedKeys: randInt(80, 140),
+      gazePeekedKeys: Object.values(gazePeekedCounts).reduce((s, n) => s + n, 0),
+      gazeKeyboardKeys: Object.values(gazeKeyboardCounts).reduce((s, n) => s + n, 0),
+      gazePeekedCharCounts: gazePeekedCounts,
+      gazeKeyboardCharCounts: gazeKeyboardCounts,
     });
   }
 
@@ -923,6 +955,7 @@ function triggerTimeUp() {
     ...stats,
     elapsedMs: limitMs,
     missedCharCounts: { ...stats.missedCharCounts },
+    gazePeekedCharCounts: { ...stats.gazePeekedCharCounts },
     gazeKeyboardCharCounts: { ...stats.gazeKeyboardCharCounts },
   };
   elapsedMs = limitMs;
@@ -981,6 +1014,7 @@ function stopAllGaze() {
   gazeCalibPhase = "none";
   gazePlayActive = false;
   gazeSettingsTesting = false;
+  lastGazeKeySampleAt = 0;
   destroyGazeCalibEyeAvatar();
   gazeTracker.stop();
 }
@@ -1024,16 +1058,29 @@ function recordGazeSample(expectedKey?: string) {
   if (!gazePlayActive || demoActive || !gazeTracker.isRunning()) return;
   const state = gazeTracker.getState();
   if (state !== "screen" && state !== "keyboard") return;
+  const now = performance.now();
+  const lastKbAt = gazeTracker.getLastKeyboardSeenAt();
+
   stats.gazeCheckedKeys += 1;
-  if (state === "screen") {
-    stats.gazeScreenKeys += 1;
-  } else {
+  if (state === "keyboard") {
+    // パターン1：下（手元）を見ながら押した
     stats.gazeKeyboardKeys += 1;
     if (expectedKey && expectedKey.length === 1) {
       const k = expectedKey.toLowerCase();
       stats.gazeKeyboardCharCounts[k] = (stats.gazeKeyboardCharCounts[k] ?? 0) + 1;
     }
+  } else if (lastKbAt > lastGazeKeySampleAt && now - lastKbAt <= 1200) {
+    // パターン2：押す直前（1.2秒以内）に手元を確認してから画面に戻して押した
+    stats.gazePeekedKeys += 1;
+    if (expectedKey && expectedKey.length === 1) {
+      const k = expectedKey.toLowerCase();
+      stats.gazePeekedCharCounts[k] = (stats.gazePeekedCharCounts[k] ?? 0) + 1;
+    }
+  } else {
+    // 完全に画面だけを見て押した
+    stats.gazeScreenKeys += 1;
   }
+  lastGazeKeySampleAt = now;
 }
 
 gazeTracker.onUpdate((snap) => {
@@ -1122,10 +1169,23 @@ function beginPlayStartFlow() {
       }
       // ステップ2：手元を見て F と J を確認＆手元基準をサンプリング
       gazeCalibPhase = "fj-keyboard";
-      waitingForFJ = true;
-      heldFJKeys.clear();
       gazeTracker.beginKeyboardSampling();
-      render();
+      if (shouldWaitForFJStart()) {
+        waitingForFJ = true;
+        heldFJKeys.clear();
+        render();
+      } else {
+        // F・J スタート設定が OFF のときはキー押下を求めず、確認表示中に自動で手元サンプリングを試す
+        waitingForFJ = false;
+        heldFJKeys.clear();
+        render();
+        await new Promise<void>((resolve) => window.setTimeout(resolve, 1800));
+        if (token !== gazeCalibToken || screen !== "play" || demoActive) {
+          gazeTracker.stop();
+          return;
+        }
+        finishGazeFJAndWaitForFront();
+      }
     })();
     return;
   }
@@ -1201,19 +1261,30 @@ function buildFJStartOverlayHtml(): string {
     `;
   }
   if (gazeCalibPhase === "fj-keyboard") {
-    const fPressed = heldFJKeys.has("f");
-    const jPressed = heldFJKeys.has("j");
+    if (waitingForFJ) {
+      const fPressed = heldFJKeys.has("f");
+      const jPressed = heldFJKeys.has("j");
+      return `
+        <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
+          <div class="countdown-box gaze-calib-box">
+            <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
+            <div class="gaze-calib-title">F と J を確認しましょう</div>
+            <div class="countdown-fj-keys gaze-calib-fj-keys">
+              <span class="fj-key-badge ${fPressed ? "pressed" : ""}">F</span>
+              <span class="fj-key-plus">＋</span>
+              <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
+            </div>
+            <div class="countdown-sub">キーボードを見て F と J を押してください</div>
+          </div>
+        </div>
+      `;
+    }
     return `
       <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
         <div class="countdown-box gaze-calib-box">
           <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
           <div class="gaze-calib-title">F と J を確認しましょう</div>
-          <div class="countdown-fj-keys gaze-calib-fj-keys">
-            <span class="fj-key-badge ${fPressed ? "pressed" : ""}">F</span>
-            <span class="fj-key-plus">＋</span>
-            <span class="fj-key-badge ${jPressed ? "pressed" : ""}">J</span>
-          </div>
-          <div class="countdown-sub">キーボードを見て F と J を押してください</div>
+          <div class="countdown-sub">手元のホームポジションを確認してください</div>
         </div>
       </div>
     `;
@@ -1626,6 +1697,7 @@ function finishGame() {
       ...frozenStats,
       elapsedMs: frozenElapsedMs,
       missedCharCounts: { ...frozenStats.missedCharCounts },
+      gazePeekedCharCounts: { ...frozenStats.gazePeekedCharCounts },
       gazeKeyboardCharCounts: { ...frozenStats.gazeKeyboardCharCounts },
     };
     elapsedMs = frozenElapsedMs;
@@ -1640,6 +1712,9 @@ function finishGame() {
       ? {
           gazeScreenRate: Math.round((stats.gazeScreenKeys / stats.gazeCheckedKeys) * 100),
           gazeCheckedKeys: stats.gazeCheckedKeys,
+          gazePeekedKeys: stats.gazePeekedKeys,
+          gazeKeyboardKeys: stats.gazeKeyboardKeys,
+          gazePeekedCharCounts: { ...stats.gazePeekedCharCounts },
           gazeKeyboardCharCounts: { ...stats.gazeKeyboardCharCounts },
         }
       : {};
@@ -3118,8 +3193,12 @@ function handleKeyDown(e: KeyboardEvent) {
     return;
   }
 
-  // 視線キャリブレーションの正面待機中は Esc 以外のキー入力を無効化
-  if (gazeCalibPhase === "screen" || gazeCalibPhase === "return-screen") {
+  // 視線キャリブレーションの待機中（F・J押下待ち以外）は Esc 以外のキー入力を無効化
+  if (
+    gazeCalibPhase === "screen" ||
+    gazeCalibPhase === "return-screen" ||
+    (gazeCalibPhase === "fj-keyboard" && !waitingForFJ)
+  ) {
     e.preventDefault();
     return;
   }
@@ -5630,12 +5709,18 @@ function renderResult() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
 
-  const gazeAdvice = buildGazeResultAdvice(stats);
+  const activeLevelForGaze = calibrationActive
+    ? calibrationRecommendedLevel
+    : activeRabLesson || isHomeMode(settings.difficulty)
+      ? 1
+      : settings.level;
+  const gazeAdvice = buildGazeResultAdvice(stats, activeLevelForGaze);
   const gazeAdviceHtml = gazeAdvice
     ? `<div class="result-gaze-advice tone-${gazeAdvice.badgeTone}">
         <div class="result-gaze-head">
           <span class="result-gaze-title">視線チェック・ワンポイント</span>
           <span class="result-gaze-rate">画面注視率 <strong>${gazeAdvice.screenRate}%</strong></span>
+          <span class="result-gaze-breakdown">押す前に確認 <strong>${gazeAdvice.peekedKeys}回</strong> ／ 下を見ながら <strong>${gazeAdvice.keyboardKeys}回</strong></span>
           <span class="result-gaze-badge">${escapeHtml(gazeAdvice.badgeLabel)}</span>
         </div>
         <div class="result-gaze-msg">${escapeHtml(gazeAdvice.message)}</div>
@@ -6010,7 +6095,11 @@ function openTrainerScreen(from: "title" | "result") {
   render();
 }
 
-function renderTrainerHeatmap(missedTotals: Record<string, number>): string {
+function renderTrainerHeatmap(
+  missedTotals: Record<string, number>,
+  gazeKeyboardTotals: Record<string, number> = {},
+  gazePeekedTotals: Record<string, number> = {}
+): string {
   const maxCount = Math.max(1, ...Object.values(missedTotals));
   const rows = [
     ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-"],
@@ -6021,6 +6110,10 @@ function renderTrainerHeatmap(missedTotals: Record<string, number>): string {
 
   const renderKey = (ch: string) => {
     const count = missedTotals[ch] ?? 0;
+    const kbCount = gazeKeyboardTotals[ch] ?? 0;
+    const peekCount = gazePeekedTotals[ch] ?? 0;
+    const totalGaze = kbCount + peekCount;
+    const isGazeProne = totalGaze >= 2;
     const ratio = count > 0 ? count / maxCount : 0;
     let heatClass = "";
     if (count === 1) {
@@ -6032,7 +6125,12 @@ function renderTrainerHeatmap(missedTotals: Record<string, number>): string {
       heatClass = ratio >= 0.65 ? "heat-high" : ratio >= 0.3 ? "heat-mid" : "heat-low";
     }
     const label = ch === "-" ? "ー" : ch.toUpperCase();
-    return `<span class="kb-key hm-key ${heatClass}" title="${escapeHtml(label)}: ミス ${count} 回">
+    const titleParts = [`${label}: ミス ${count} 回`];
+    if (peekCount > 0) titleParts.push(`押す前に確認 ${peekCount} 回`);
+    if (kbCount > 0) titleParts.push(`下を見ながら ${kbCount} 回`);
+    const titleText = titleParts.join(" ／ ");
+    return `<span class="kb-key hm-key ${heatClass} ${isGazeProne ? "hm-gaze-prone" : ""}" title="${escapeHtml(titleText)}">
+      ${isGazeProne ? `<i class="hm-gaze-dot" aria-hidden="true"></i>` : ""}
       <span>${escapeHtml(label)}</span>
       ${count > 0 ? `<small class="hm-count">${count}</small>` : ""}
     </span>`;
@@ -6192,11 +6290,18 @@ function renderTrainer() {
                 : `<span class="trainer-mini-meta">ミスなし！</span>`
             }
           </div>
-          ${renderTrainerHeatmap(analysis.missedTotals)}
+          ${renderTrainerHeatmap(analysis.missedTotals, analysis.gazeKeyboardTotals, analysis.gazePeekedTotals)}
           <div class="trainer-hm-legend">
             <span><i class="hm-dot low"></i>少し</span>
             <span><i class="hm-dot mid"></i>やや多い</span>
             <span><i class="hm-dot high"></i>要注意</span>
+            ${
+              Object.values(analysis.gazeKeyboardTotals).some((v) => v >= 2) ||
+              Object.values(analysis.gazePeekedTotals).some((v) => v >= 2) ||
+              analysis.topGazeKeyboardKeys.some(([, v]) => v >= 2)
+                ? `<span><i class="hm-dot gaze"></i>手元見がち</span>`
+                : ""
+            }
           </div>
         </div>
 

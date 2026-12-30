@@ -5,6 +5,7 @@ import type {
   TrainerSessionRecord,
   WordSet,
 } from "../types";
+import { levelLabel, recommendLevelFromCalibration } from "./levels";
 
 export const TRAINER_SEASON_SIZE = 20;
 export const TRAINER_MAX_PAST_SEASONS = 5;
@@ -152,6 +153,8 @@ export interface TrainerAnalysis {
   totalConvertMisses: number;
   gazeSessionCount: number;
   avgGazeScreenRate: number | null;
+  gazePeekedTotals: Record<string, number>;
+  gazeKeyboardTotals: Record<string, number>;
   topGazeKeyboardKeys: [string, number][];
   praises: string[];
   advices: string[];
@@ -233,6 +236,8 @@ export function analyzeTrainerHistory(
       totalConvertMisses: 0,
       gazeSessionCount: 0,
       avgGazeScreenRate: null,
+      gazePeekedTotals: {},
+      gazeKeyboardTotals: {},
       topGazeKeyboardKeys: [],
       praises: [],
       advices: [],
@@ -252,7 +257,9 @@ export function analyzeTrainerHistory(
   let gazeRateSum = 0;
 
   const missedTotals: Record<string, number> = {};
+  const gazePeekedTotals: Record<string, number> = {};
   const gazeKeyboardTotals: Record<string, number> = {};
+  const gazeCombinedTotals: Record<string, number> = {};
   const handMisses = { left: 0, right: 0 };
   const rowMisses = { number: 0, upper: 0, home: 0, lower: 0 };
   const fingerMisses = { pinky: 0, ring: 0, middle: 0, index: 0 };
@@ -270,11 +277,20 @@ export function analyzeTrainerHistory(
       gazeSessionCount += 1;
       gazeRateSum += r.gazeScreenRate;
     }
+    if (r.gazePeekedCharCounts) {
+      for (const [rawKey, count] of Object.entries(r.gazePeekedCharCounts)) {
+        if (count <= 0) continue;
+        const k = rawKey.toLowerCase();
+        gazePeekedTotals[k] = (gazePeekedTotals[k] ?? 0) + count;
+        gazeCombinedTotals[k] = (gazeCombinedTotals[k] ?? 0) + count;
+      }
+    }
     if (r.gazeKeyboardCharCounts) {
       for (const [rawKey, count] of Object.entries(r.gazeKeyboardCharCounts)) {
         if (count <= 0) continue;
         const k = rawKey.toLowerCase();
         gazeKeyboardTotals[k] = (gazeKeyboardTotals[k] ?? 0) + count;
+        gazeCombinedTotals[k] = (gazeCombinedTotals[k] ?? 0) + count;
       }
     }
 
@@ -305,7 +321,7 @@ export function analyzeTrainerHistory(
   const topMissedKeys = Object.entries(missedTotals)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 8);
-  const topGazeKeyboardKeys = Object.entries(gazeKeyboardTotals)
+  const topGazeKeyboardKeys = Object.entries(gazeCombinedTotals)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6);
 
@@ -469,22 +485,33 @@ export function analyzeTrainerHistory(
     praises.push(`これまで合計 ${sessionCount} 回（累計 ${totalKeys.toLocaleString()} キー）練習を積み上げています。継続は力なりです！`);
   }
 
-  // ── 視線チェック（画面注視率）のほめコメント ──
+  // ── 視線チェック（画面注視率アップ・タッチタイピング成長）のほめコメント ──
   let praisedGaze = false;
   if (seasonStore && seasonStore.pastSeasons.length > 0) {
     const curS = seasonStore.currentSeason;
-    const prevS = seasonStore.pastSeasons[seasonStore.pastSeasons.length - 1];
-    if (
-      typeof curS.avgGazeScreenRate === "number" &&
-      (curS.gazeSessionCount ?? 0) >= 3 &&
-      typeof prevS.avgGazeScreenRate === "number" &&
-      (prevS.gazeSessionCount ?? 0) >= 3 &&
-      curS.avgGazeScreenRate - prevS.avgGazeScreenRate >= 8
-    ) {
-      praises.unshift(
-        `キーボードを見ずに画面を見て打てる割合（画面注視率 ${curS.avgGazeScreenRate}%）が、以前より +${curS.avgGazeScreenRate - prevS.avgGazeScreenRate}% 伸びています！`
+    const curScreen = typeof curS.avgGazeScreenRate === "number" ? curS.avgGazeScreenRate : null;
+    if (curScreen !== null && (curS.gazeSessionCount ?? 0) >= 3) {
+      const validPast = seasonStore.pastSeasons.filter(
+        (s) => (s.gazeSessionCount ?? 0) >= 3 && typeof s.avgGazeScreenRate === "number"
       );
-      praisedGaze = true;
+      if (validPast.length > 0) {
+        const prevS = validPast[validPast.length - 1];
+        const prevScreen = prevS.avgGazeScreenRate!;
+        const oldestS = validPast[0];
+        const oldestScreen = oldestS.avgGazeScreenRate!;
+
+        if (curScreen - prevScreen >= 5) {
+          praises.unshift(
+            `画面を見て打てる割合が、以前より +${curScreen - prevScreen}% 増えています（画面注視率 ${prevScreen}% → ${curScreen}%）！タッチタイピングが着実に身についていますね！`
+          );
+          praisedGaze = true;
+        } else if (oldestS.seasonNumber !== prevS.seasonNumber && curScreen - oldestScreen >= 10) {
+          praises.unshift(
+            `以前と比べて画面を見て打てる割合が +${curScreen - oldestScreen}% もアップしています（画面注視率 ${oldestScreen}% → ${curScreen}%）！継続の成果が出ていますね！`
+          );
+          praisedGaze = true;
+        }
+      }
     }
   }
   if (
@@ -572,20 +599,43 @@ export function analyzeTrainerHistory(
     advices.push("変換（Space）や確定（Enter）のミスがやや多めです。文節の区切りで一拍置いて Space を押すリズムを意識してみましょう。");
   }
 
-  // 視線チェック（手元見下ろし）傾向
-  const notableGazeKeys = topGazeKeyboardKeys.filter(([, count]) => count >= 3);
-  if (notableGazeKeys.length > 0) {
-    const gazeKeyLabels = notableGazeKeys
-      .slice(0, 3)
-      .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
-      .join("・");
-    advices.push(
-      `「${gazeKeyLabels}」キーを打つときに手元（キーボード）を見やすい傾向があります。画面を見たまま打つ意識を持つとさらに安定します。`
-    );
-  } else if (avgGazeScreenRate !== null && avgGazeScreenRate < 75) {
-    advices.push(
-      `平均の画面注視率が ${avgGazeScreenRate}% と、入力時にキーボードを見下ろす場面が多めです。ホームポジション練習で指の位置を覚えるとぐっと楽になります。`
-    );
+  // 推奨適正レベルの案内
+  const recommendedLevel = recommendLevelFromCalibration(avgKpm, avgAccuracy);
+  const currentLevelNum = typeof latest.level === "number" ? latest.level : null;
+  if (sessionCount >= 2) {
+    if (currentLevelNum !== null && currentLevelNum >= recommendedLevel + 2) {
+      advices.unshift(
+        `現在の実力には「${levelLabel(recommendedLevel)}」が推奨適正レベルです。まずは${levelLabel(recommendedLevel)}で正確に打つ練習をすると効率よく上達します。`
+      );
+    } else if (currentLevelNum !== null && currentLevelNum <= recommendedLevel - 2) {
+      advices.unshift(
+        `現在の実力なら「${levelLabel(recommendedLevel)}」が推奨適正レベルです！レベルを上げて練習すると、さらにスピードと変換力が伸びます。`
+      );
+    } else if (advices.length < 3) {
+      advices.push(
+        `現在の実力に合った推奨適正レベルは「${levelLabel(recommendedLevel)}」です。このレベルを中心にコツコツ練習を続けてみましょう。`
+      );
+    }
+  }
+
+  // 視線チェック（手元見下ろし）傾向：ある程度レベルが上がってきたあたり（レベル3以上）から指摘を入れる
+  const shouldAdviseGaze =
+    recommendedLevel >= 3 || (currentLevelNum !== null && currentLevelNum >= 3);
+  if (shouldAdviseGaze) {
+    const notableGazeKeys = topGazeKeyboardKeys.filter(([, count]) => count >= 3);
+    if (notableGazeKeys.length > 0) {
+      const gazeKeyLabels = notableGazeKeys
+        .slice(0, 3)
+        .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
+        .join("・");
+      advices.push(
+        `「${gazeKeyLabels}」キーを打つときに手元（キーボード）を見やすい傾向があります。画面を見たまま打つ意識を持つとさらに安定します。`
+      );
+    } else if (avgGazeScreenRate !== null && avgGazeScreenRate < 75) {
+      advices.push(
+        `平均の画面注視率が ${avgGazeScreenRate}% と、入力時にキーボードを見下ろす場面が多めです。ホームポジション練習で指の位置を覚えるとぐっと楽になります。`
+      );
+    }
   }
 
   // ── おすすめ練習メニュー ──
@@ -668,6 +718,8 @@ export function analyzeTrainerHistory(
     totalConvertMisses,
     gazeSessionCount,
     avgGazeScreenRate,
+    gazePeekedTotals,
+    gazeKeyboardTotals,
     topGazeKeyboardKeys,
     praises: praises.slice(0, 3),
     advices: advices.slice(0, 3),

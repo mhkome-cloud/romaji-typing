@@ -139,11 +139,15 @@ export interface GameStats {
   missedCharCounts: Record<string, number>;
   /** 視線判定できた有効キー入力総数 */
   gazeCheckedKeys: number;
-  /** 画面を見て打ったキー数 */
+  /** 完全に画面だけを見て打ったキー数 */
   gazeScreenKeys: number;
-  /** 手元（キーボード）を見て打ったキー数 */
+  /** 押す前に手元を一瞬確認してから打ったキー数 */
+  gazePeekedKeys: number;
+  /** 下（手元）を見ながら押したキー数 */
   gazeKeyboardKeys: number;
-  /** キー別の手元見下ろし回数 */
+  /** キー別の「押す前に手元を確認した」回数 */
+  gazePeekedCharCounts: Record<string, number>;
+  /** キー別の「下を見ながら押した」回数 */
   gazeKeyboardCharCounts: Record<string, number>;
 }
 
@@ -189,7 +193,13 @@ export interface TrainerSessionRecord {
   gazeScreenRate?: number;
   /** 視線判定できた入力キー数 */
   gazeCheckedKeys?: number;
-  /** キー別の手元見下ろし回数 */
+  /** 押す前に手元を確認した回数 */
+  gazePeekedKeys?: number;
+  /** 下を見ながら押した回数 */
+  gazeKeyboardKeys?: number;
+  /** キー別の「押す前に手元を確認した」回数 */
+  gazePeekedCharCounts?: Record<string, number>;
+  /** キー別の「下を見ながら押した」回数 */
   gazeKeyboardCharCounts?: Record<string, number>;
 }
 
@@ -199,7 +209,7 @@ export interface TrainerSeasonRecord {
   kpmSum: number;
   avgKpm: number;
   missedTotals: Record<string, number>;
-  /** シーズン内の画面注視率合計・記録回数・平均（視線チェック有効プレイ分） */
+  /** シーズン内の平均画面注視率の集計（視線チェック有効プレイ分） */
   gazeRateSum?: number;
   gazeSessionCount?: number;
   avgGazeScreenRate?: number;

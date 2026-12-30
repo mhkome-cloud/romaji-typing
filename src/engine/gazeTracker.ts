@@ -19,6 +19,7 @@ export interface GazeSnapshot {
 export interface GazeResultAdvice {
   screenRate: number;
   checkedKeys: number;
+  peekedKeys: number;
   keyboardKeys: number;
   topKeyboardKeys: [string, number][];
   badgeLabel: string;
@@ -72,6 +73,7 @@ export class GazeTracker {
   private running = false;
   private lastVideoTime = -1;
   private lastFaceSeenAt = 0;
+  private lastKeyboardSeenAt = 0;
 
   private sensitivity: GazeSensitivity = "normal";
   private baseline: GazeCalibrationBaseline = {
@@ -106,6 +108,14 @@ export class GazeTracker {
 
   public getState(): GazeState {
     return this.latestSnapshot.state;
+  }
+
+  /**
+   * 最後に手元（keyboard）を向いていた時刻（performance.now()）を返す。
+   * 「押す前に手元を確認した」判定に利用する。
+   */
+  public getLastKeyboardSeenAt(): number {
+    return this.lastKeyboardSeenAt;
   }
 
   public isRunning(): boolean {
@@ -331,6 +341,7 @@ export class GazeTracker {
       this.running = true;
       this.lastVideoTime = -1;
       this.lastFaceSeenAt = performance.now();
+      this.lastKeyboardSeenAt = 0;
       this.recentDownScores = [];
       this.latestSnapshot = {
         state: "unknown",
@@ -518,6 +529,10 @@ export class GazeTracker {
     const isKeyboard =
       prevState === "keyboard" ? smoothedDown > threshold * 0.78 : smoothedDown > threshold;
 
+    if (isKeyboard) {
+      this.lastKeyboardSeenAt = now;
+    }
+
     this.latestSnapshot = {
       state: isKeyboard ? "keyboard" : "screen",
       faceDetected: true,
@@ -552,11 +567,21 @@ export class GazeTracker {
 /**
  * 単発プレイのリザルト画面向け・視線チェックのワンポイントアドバイスを生成する。
  */
-export function buildGazeResultAdvice(stats: GameStats): GazeResultAdvice | null {
+export function buildGazeResultAdvice(
+  stats: GameStats,
+  currentLevel?: number | "custom"
+): GazeResultAdvice | null {
   if (stats.gazeCheckedKeys < 5) return null;
 
   const screenRate = Math.round((stats.gazeScreenKeys / stats.gazeCheckedKeys) * 100);
-  const topKeyboardKeys = Object.entries(stats.gazeKeyboardCharCounts)
+  const combinedCounts: Record<string, number> = {};
+  for (const [k, c] of Object.entries(stats.gazeKeyboardCharCounts)) {
+    combinedCounts[k] = (combinedCounts[k] ?? 0) + c;
+  }
+  for (const [k, c] of Object.entries(stats.gazePeekedCharCounts)) {
+    combinedCounts[k] = (combinedCounts[k] ?? 0) + c;
+  }
+  const topKeyboardKeys = Object.entries(combinedCounts)
     .filter(([, count]) => count >= 2)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3);
@@ -565,10 +590,13 @@ export function buildGazeResultAdvice(stats: GameStats): GazeResultAdvice | null
     .map(([k]) => (k === "-" ? "ー" : k.toUpperCase()))
     .join("・");
 
+  const isBeginnerLevel = typeof currentLevel === "number" && currentLevel <= 2;
+
   if (screenRate >= 90) {
     return {
       screenRate,
       checkedKeys: stats.gazeCheckedKeys,
+      peekedKeys: stats.gazePeekedKeys,
       keyboardKeys: stats.gazeKeyboardKeys,
       topKeyboardKeys,
       badgeLabel: "バッチリ！",
@@ -578,16 +606,33 @@ export function buildGazeResultAdvice(stats: GameStats): GazeResultAdvice | null
     };
   }
 
+  if (isBeginnerLevel) {
+    return {
+      screenRate,
+      checkedKeys: stats.gazeCheckedKeys,
+      peekedKeys: stats.gazePeekedKeys,
+      keyboardKeys: stats.gazeKeyboardKeys,
+      topKeyboardKeys,
+      badgeLabel: screenRate >= 72 ? "いい調子" : "練習中",
+      badgeTone: "mid",
+      message:
+        screenRate >= 72
+          ? "とても順調です！今のペースで少しずつ画面を見て打つ感覚を育てていきましょう。"
+          : "今はキーの位置を覚えながらで大丈夫です！慣れてきたら少しずつ画面を見て打つ割合を増やしてみましょう。",
+    };
+  }
+
   if (screenRate >= 72) {
     return {
       screenRate,
       checkedKeys: stats.gazeCheckedKeys,
+      peekedKeys: stats.gazePeekedKeys,
       keyboardKeys: stats.gazeKeyboardKeys,
       topKeyboardKeys,
       badgeLabel: "いい調子",
       badgeTone: "mid",
       message: keyLabels
-        ? `おおむね画面を見て打てています！「${keyLabels}」を打つときに手元を見やすいので、そこを意識するとさらに安定します。`
+        ? `おおむね画面を見て打てています！「${keyLabels}」を打つときに手元を確認しやすいので、そこを意識するとさらに安定します。`
         : "おおむね画面を見て打てています！ときどき手元を見る場面を減らすと、スピードもさらに伸びていきます。",
     };
   }
@@ -595,6 +640,7 @@ export function buildGazeResultAdvice(stats: GameStats): GazeResultAdvice | null
   return {
     screenRate,
     checkedKeys: stats.gazeCheckedKeys,
+    peekedKeys: stats.gazePeekedKeys,
     keyboardKeys: stats.gazeKeyboardKeys,
     topKeyboardKeys,
     badgeLabel: "手元を見がち",
