@@ -275,6 +275,7 @@ let demoOverrunChars = "";
 let demoConsecutiveMissCount = 0;
 let demoPrevDifficulty: Difficulty = "easy";
 let demoReturnScreen: "title" | "settings" = "title";
+let savedSettingsScrollTop = 0;
 let demoLastMouseX: number | null = null;
 let demoLastMouseY: number | null = null;
 let demoRuntimeSpeedTier: DemoSpeedTier = 3;
@@ -4839,6 +4840,8 @@ function updateViewportScale() {
 
 function renderSettings() {
   const prevScrollTop = app.querySelector<HTMLElement>(".settings-card")?.scrollTop ?? 0;
+  const targetScrollTop = prevScrollTop > 0 ? prevScrollTop : savedSettingsScrollTop;
+  savedSettingsScrollTop = 0;
   const selectedTheme = THEME_META[settings.theme];
   const trainerHistoryCount = loadTrainerHistory().length;
   const locked = settings.classroomMode;
@@ -5180,8 +5183,8 @@ function renderSettings() {
   `;
 
   const nextSettingsCard = app.querySelector<HTMLElement>(".settings-card");
-  if (nextSettingsCard && prevScrollTop > 0) {
-    nextSettingsCard.scrollTop = prevScrollTop;
+  if (nextSettingsCard && targetScrollTop > 0) {
+    nextSettingsCard.scrollTop = targetScrollTop;
   }
 
   const avatarRow = app.querySelector<HTMLElement>("#settings-avatar-row");
@@ -5393,6 +5396,7 @@ function renderSettings() {
   });
 
   app.querySelector<HTMLButtonElement>("#demo-play-now-btn")?.addEventListener("click", () => {
+    savedSettingsScrollTop = app.querySelector<HTMLElement>(".settings-card")?.scrollTop ?? 0;
     startDemo(true);
   });
 
@@ -5445,6 +5449,7 @@ function renderSettings() {
   app.querySelector("#settings-back-btn")?.addEventListener("click", () => {
     stopAllGaze();
     gazeSettingsStatus = "";
+    savedSettingsScrollTop = 0;
     screen = "title";
     render();
   });
@@ -6119,21 +6124,32 @@ function renderResult() {
        <span class="pill pill-gaze-sub">押す前に確認 <strong>${gazeAdvice.peekedKeys} 回</strong></span>
        <span class="pill pill-gaze-sub">下を見ながら <strong>${gazeAdvice.keyboardKeys} 回</strong></span>`
     : "";
-  const gazeWeakKeysHtml = gazeAdvice
-    ? `${
-        gazeAdvice.topKeyboardKeys.length > 0
-          ? `<div class="missed-keys result-gaze-keys">
-              ${gazeAdvice.topKeyboardKeys
-                .map(
-                  ([ch, count]) =>
-                    `<span class="missed-badge gaze-key-badge" title="手元確認・下を見ながら押した回数">手元 ${escapeHtml(ch === "-" ? "ー" : ch.toUpperCase())} : ${count}</span>`
-                )
-                .join("")}
-            </div>`
-          : ""
-      }
-      <div class="result-gaze-inline-msg">${escapeHtml(gazeAdvice.message)}</div>`
-    : "";
+  const topPeekedKeys = Object.entries(stats.gazePeekedCharCounts)
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+  const topLookDownKeys = Object.entries(stats.gazeKeyboardCharCounts)
+    .filter(([, count]) => count > 0)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const gazeWeakKeysHtml =
+    gazeAdvice && (topPeekedKeys.length > 0 || topLookDownKeys.length > 0)
+      ? `<div class="missed-keys result-gaze-keys">
+          ${topPeekedKeys
+            .map(
+              ([ch, count]) =>
+                `<span class="missed-badge peek-key-badge" title="押す前に手元をチラ見した回数">チラ見 ${escapeHtml(ch === "-" ? "ー" : ch.toUpperCase())} : ${count}</span>`
+            )
+            .join("")}
+          ${topLookDownKeys
+            .map(
+              ([ch, count]) =>
+                `<span class="missed-badge lookdown-key-badge" title="下を見ながら押した回数">下見 ${escapeHtml(ch === "-" ? "ー" : ch.toUpperCase())} : ${count}</span>`
+            )
+            .join("")}
+        </div>`
+      : "";
 
   const now = new Date();
   const todayStr = `${now.getMonth() + 1}月${now.getDate()}日`;
