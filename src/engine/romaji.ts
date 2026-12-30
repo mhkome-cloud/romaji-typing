@@ -346,6 +346,28 @@ export class RomajiMatcher {
   }
 
   /**
+   * 末尾トークンが「ん」で、1文字目の "n" だけ入力済み（2文字目待ち）の状態かどうか。
+   * 変換モード ON のときに n → Space でそのまま変換へ進める判定に使う。
+   */
+  isPendingTrailingSingleN(): boolean {
+    if (this.isComplete) return false;
+    if (this.tokenIndex !== this.tokens.length - 1) return false;
+    const t = this.tokens[this.tokenIndex];
+    if (t.kana !== "ん" || t.typedLen !== 1) return false;
+    const prefix = t.patterns[t.activeIndex].slice(0, t.typedLen);
+    return prefix === "n";
+  }
+
+  /** 末尾の未確定 "n"（ん）を 1 文字で完了扱いにする */
+  commitPendingTrailingSingleN(): boolean {
+    if (!this.isPendingTrailingSingleN()) return false;
+    const t = this.tokens[this.tokenIndex];
+    t.typedLen = t.patterns[t.activeIndex].length;
+    this.tokenIndex = this.tokens.length;
+    return true;
+  }
+
+  /**
    * 1文字のキー入力を判定する
    * @returns "hit" | "miss"
    */

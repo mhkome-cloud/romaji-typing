@@ -177,15 +177,29 @@ export class ImeSession {
     return this.hasUnconverted() && !this.bufferNeedsConversion();
   }
 
+  /**
+   * 変換モード ON のとき、現在文節の末尾「ん」が 1 文字目の "n" まで入力済みで
+   * そのまま Space 変換できる状態かどうか。
+   */
+  private hasPendingTrailingNForConvert(): boolean {
+    if (this.convertMode === "none" || this.allTyped || !this.matcher) return false;
+    if (!this.matcher.isPendingTrailingSingleN()) return false;
+    const curSeg = this.segments[this.typingIndex];
+    return Boolean(curSeg && (curSeg.needsConvert || this.bufferNeedsConversion()));
+  }
+
   /** 今 Space キーで変換できる状態か */
   canConvertNow(): boolean {
     if (this.convertMode === "none") return false;
     if (this.hasConverted()) return false;
+    if (this.hasPendingTrailingNForConvert()) return true;
     return this.isAtBoundary() && this.bufferNeedsConversion();
   }
 
   /** 未変換の文節数（句読点除く）が飛ばし上限に達しており、次へ進む前に変換が必須か */
   mustConvertBeforeNext(): boolean {
+    // 末尾 "n" 1文字入力済みのときは、2文字目の "n"（nn）入力も許可するためブロックしない
+    if (this.hasPendingTrailingNForConvert()) return false;
     if (!this.canConvertNow()) return false;
     if (this.maxConvertSkip >= 99) return false;
     const unconvertedClauses = this.segments.filter(
@@ -295,6 +309,19 @@ export class ImeSession {
   /** 未変換バッファをまとめて変換する */
   convertBuffer(): boolean {
     if (!this.canConvertNow()) return false;
+    if (this.hasPendingTrailingNForConvert() && this.matcher) {
+      // 末尾の "n"（ん）を確定して文節を完了させてから変換する（実 IME と同じ挙動）
+      this.matcher.commitPendingTrailingSingleN();
+      const finishedSeg = this.segments[this.typingIndex];
+      finishedSeg.state = "unconverted";
+      const nextIndex = this.typingIndex + 1;
+      if (nextIndex < this.segments.length) {
+        this.activateSegment(nextIndex);
+      } else {
+        this.typingIndex = nextIndex;
+        this.matcher = null;
+      }
+    }
     const nextState: SegmentState =
       this.convertMode === "space-enter" ? "converted" : "committed";
     for (const seg of this.segments) {
