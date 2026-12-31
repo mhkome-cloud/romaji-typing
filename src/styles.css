@@ -5347,7 +5347,7 @@ body {
   position: fixed;
   right: 18px;
   bottom: 18px;
-  z-index: 80;
+  z-index: 950;
   pointer-events: none;
   background: var(--card);
   border: 1px solid var(--border);

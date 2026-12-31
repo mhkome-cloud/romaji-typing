@@ -833,14 +833,14 @@ export function analyzeTrainerHistory(
   } else if (clearStreak >= 3) {
     if (latest.difficulty === "word" || latest.difficulty === "home-mid" || latest.difficulty === "home-upper" || latest.difficulty === "home-lower" || latest.difficulty === "home-all") {
       recommendation = {
-        title: "あいさつ文",
-        reason: "3回連続85点以上クリア！文章入力の「あいさつ文」へステップアップしましょう。",
+        title: "ひとこと",
+        reason: "3回連続85点以上クリア！文章入力の「ひとこと」へステップアップしましょう。",
         difficulty: "easy",
       };
     } else if (latest.difficulty === "easy") {
       recommendation = {
         title: "短い文",
-        reason: "あいさつ文が安定しています！「短い文」の日常会話にチャレンジしてみましょう。",
+        reason: "「ひとこと」が安定しています！「短い文」にもチャレンジしてみましょう。",
         difficulty: "normal",
       };
     } else if (latest.difficulty === "normal") {
@@ -858,7 +858,7 @@ export function analyzeTrainerHistory(
     }
   } else {
     recommendation = {
-      title: "あいさつ文",
+      title: "ひとこと",
       reason: "無理のないペースで正確性と速さのバランスを伸ばせます。",
       difficulty: "easy",
     };

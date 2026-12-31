@@ -1901,7 +1901,7 @@ function difficultyLabel(diff: Difficulty): string {
     case "katakana-choon":
       return "カタカナ長音";
     case "easy":
-      return "あいさつ文";
+      return "ひとこと";
     case "normal":
       return "短い文";
     case "hard":
@@ -3450,7 +3450,9 @@ function buildSettingsKeycapPreviewInnerHtml(): string {
 }
 
 function showSettingsKeycapPreview() {
-  if (screen !== "settings") return;
+  const inOnboardingThemeStep =
+    onboardingOpen && !onboardingClassroomFlow && onboardingStep === 2;
+  if (screen !== "settings" && !inOnboardingThemeStep) return;
   let container = document.getElementById("settings-keycap-preview");
   if (!container) {
     container = document.createElement("div");
@@ -5042,21 +5044,21 @@ function buildMainModesGroupHtml(includeTrainerChip: boolean): string {
             <button
               class="course-item title-quick-btn tooltip-bottom"
               data-quick="easy"
-              data-tooltip="短いあいさつ文"
+              data-tooltip="10〜15文字ほどの短いひとこと"
             >
-              <div class="course-title">あいさつ文</div>
+              <div class="course-title">ひとこと</div>
             </button>
             <button
               class="course-item title-quick-btn tooltip-bottom"
               data-quick="normal"
-              data-tooltip="ふだんの日常会話"
+              data-tooltip="20文字前後の1文"
             >
               <div class="course-title">短い文</div>
             </button>
             <button
               class="course-item title-quick-btn tooltip-bottom"
               data-quick="hard"
-              data-tooltip="丁寧な文章・敬語"
+              data-tooltip="30〜45文字ほどの長い文章"
             >
               <div class="course-title">長い文</div>
             </button>
@@ -5530,7 +5532,7 @@ function mountOnboardingModal() {
       <button class="primary-btn" id="ob-classroom-finish-btn" type="button">完了</button>
     `;
   } else if (onboardingStep === 2) {
-    stepTitle = "カラーテーマを選んでください";
+    stepTitle = "カラーテーマとキートップを選んでください";
     const selectedTheme = THEME_META[settings.theme];
     stepBodyHtml = `
       <div class="settings-item settings-item-theme">
@@ -5548,6 +5550,15 @@ function mountOnboardingModal() {
             <strong>${escapeHtml(selectedTheme.label)}</strong>
           </button>
         </div>
+      </div>
+      <div class="settings-item settings-item-theme" id="ob-keycap-row">
+        <div class="settings-item-info">
+          <div class="settings-item-title">キートップデザイン</div>
+          <div class="settings-item-desc">テーマの色を活かしながら、キーの立体感や質感を着せ替えます</div>
+        </div>
+        <button class="toggle-chip theme-switch-btn" id="ob-keycap-style-cycle-btn" type="button">
+          <strong>${escapeHtml(keycapStyleLabel(settings.keycapStyle))}</strong>
+        </button>
       </div>
     `;
     footerHtml = `
@@ -5742,6 +5753,7 @@ function mountOnboardingModal() {
   };
 
   app.querySelector("#ob-skip-btn")?.addEventListener("click", () => {
+    destroySettingsKeycapPreview();
     settings.initialSetupCompleted = true;
     saveSettings();
     onboardingOpen = false;
@@ -5796,6 +5808,26 @@ function mountOnboardingModal() {
     applyThemeImmediately(settings.theme);
     saveSettings();
     render();
+  });
+
+  const obKeycapRow = app.querySelector<HTMLElement>("#ob-keycap-row");
+  if (obKeycapRow) {
+    obKeycapRow.addEventListener("mouseenter", () => {
+      showSettingsKeycapPreview();
+    });
+    obKeycapRow.addEventListener("mouseleave", () => {
+      destroySettingsKeycapPreview();
+    });
+  } else {
+    destroySettingsKeycapPreview();
+  }
+
+  bindCycleControl(app.querySelector("#ob-keycap-style-cycle-btn"), (delta) => {
+    settings.keycapStyle = cycleValue(KEYCAP_STYLES, settings.keycapStyle, delta);
+    saveSettings();
+    const labelEl = app.querySelector("#ob-keycap-style-cycle-btn strong");
+    if (labelEl) labelEl.textContent = keycapStyleLabel(settings.keycapStyle);
+    showSettingsKeycapPreview();
   });
 
   bindCycleControl(app.querySelector("#ob-course-cycle-btn"), () => {
@@ -5866,6 +5898,7 @@ function mountOnboardingModal() {
   });
 
   app.querySelector("#ob-prev-btn")?.addEventListener("click", () => {
+    destroySettingsKeycapPreview();
     if (onboardingStep > 1) {
       onboardingStep = (onboardingStep - 1) as typeof onboardingStep;
       render();
@@ -5873,6 +5906,7 @@ function mountOnboardingModal() {
   });
 
   app.querySelector("#ob-next-btn")?.addEventListener("click", () => {
+    destroySettingsKeycapPreview();
     if (onboardingStep < totalSteps) {
       onboardingStep = (onboardingStep + 1) as typeof onboardingStep;
       render();
@@ -6387,6 +6421,18 @@ function renderSettings() {
               <span class="switch-slider"></span>
             </span>
           </label>
+          ${
+            IS_DEV_BUILD
+              ? `<div class="settings-sub-row">
+                  <span class="settings-sub-label">
+                    設定とローカルデータを初期化（次回起動時に初期設定ポップアップを表示）
+                  </span>
+                  <button class="secondary-btn update-check-btn" id="dev-reset-init-btn" type="button">
+                    初期化
+                  </button>
+                </div>`
+              : ""
+          }
         </div>
       </div>
     </div>
@@ -6692,6 +6738,25 @@ function renderSettings() {
   app.querySelector<HTMLButtonElement>("#check-update-btn")?.addEventListener("click", () => {
     void checkForAppUpdate(true);
   });
+
+  if (IS_DEV_BUILD) {
+    app.querySelector<HTMLButtonElement>("#dev-reset-init-btn")?.addEventListener("click", () => {
+      if (
+        !window.confirm(
+          "設定とローカルデータを初期化しますか？\n次回起動時に初期設定ポップアップが表示されます。"
+        )
+      ) {
+        return;
+      }
+      try {
+        localStorage.clear();
+      } catch {
+        // ignore
+      }
+      updateStatus = "初期化しました（次回起動時に初期設定が表示されます）";
+      render();
+    });
+  }
 
   app.querySelector("#settings-back-btn")?.addEventListener("click", () => {
     stopAllGaze();
