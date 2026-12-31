@@ -17,7 +17,7 @@ export interface LevelRegulation {
 }
 
 export const LEVEL_NUMBERS: readonly RegulationLevelNumber[] = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
 ] as const;
 
 export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
@@ -59,15 +59,24 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
   },
   {
     level: 5,
+    targetKpm: 120,
+    minAccuracy: 88,
+    convertMode: "space",
+    maxConvertSkip: 2,
+    backspaceMode: "once",
+    summary: "120 KPM 挑戦・2文節飛ばし解放",
+  },
+  {
+    level: 6,
     targetKpm: 140,
     minAccuracy: 90,
     convertMode: "space",
     maxConvertSkip: 2,
     backspaceMode: "once",
-    summary: "実用速度・2文節飛ばし解放",
+    summary: "実用速度 140 KPM 到達",
   },
   {
-    level: 6,
+    level: 7,
     targetKpm: 140,
     minAccuracy: 90,
     convertMode: "space-enter",
@@ -76,18 +85,9 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
     summary: "操作追加：Space + Enter 確定",
   },
   {
-    level: 7,
-    targetKpm: 140,
-    minAccuracy: 92,
-    convertMode: "space-enter",
-    maxConvertSkip: 2,
-    backspaceMode: "once",
-    summary: "正確率UP・Enter確定の定着",
-  },
-  {
     level: 8,
     targetKpm: 140,
-    minAccuracy: 92,
+    minAccuracy: 90,
     convertMode: "space-enter",
     maxConvertSkip: 2,
     backspaceMode: "all",
@@ -95,33 +95,69 @@ export const LEVEL_REGULATIONS: readonly LevelRegulation[] = [
   },
   {
     level: 9,
+    targetKpm: 160,
+    minAccuracy: 92,
+    convertMode: "space-enter",
+    maxConvertSkip: 2,
+    backspaceMode: "all",
+    summary: "160 KPM 挑戦・Enter確定の定着",
+  },
+  {
+    level: 10,
+    targetKpm: 180,
+    minAccuracy: 93,
+    convertMode: "space-enter",
+    maxConvertSkip: 3,
+    backspaceMode: "all",
+    summary: "180 KPM 挑戦・3文節飛ばし解放",
+  },
+  {
+    level: 11,
     targetKpm: 200,
     minAccuracy: 94,
     convertMode: "space-enter",
     maxConvertSkip: 3,
     backspaceMode: "all",
-    summary: "200 KPM 挑戦・3文節飛ばし解放",
+    summary: "200 KPM 到達・高速タイピング入門",
   },
   {
-    level: 10,
-    targetKpm: 200,
-    minAccuracy: 96,
+    level: 12,
+    targetKpm: 220,
+    minAccuracy: 95,
     convertMode: "space-enter",
     maxConvertSkip: 3,
     backspaceMode: "all",
-    summary: "200 KPM での精度引き上げ",
+    summary: "220 KPM・高速帯での精度向上",
   },
   {
-    level: 11,
-    targetKpm: 300,
+    level: 13,
+    targetKpm: 240,
     minAccuracy: 96,
     convertMode: "space-enter",
     maxConvertSkip: 99,
     backspaceMode: "all",
-    summary: "300 KPM 挑戦・文節飛ばし無制限",
+    summary: "240 KPM・文節飛ばし無制限解放",
   },
   {
-    level: 12,
+    level: 14,
+    targetKpm: 260,
+    minAccuracy: 96,
+    convertMode: "space-enter",
+    maxConvertSkip: 99,
+    backspaceMode: "all",
+    summary: "260 KPM・さらなるスピードアップ",
+  },
+  {
+    level: 15,
+    targetKpm: 280,
+    minAccuracy: 97,
+    convertMode: "space-enter",
+    maxConvertSkip: 99,
+    backspaceMode: "all",
+    summary: "280 KPM・300 KPM 目前の仕上げ",
+  },
+  {
+    level: 16,
     targetKpm: 300,
     minAccuracy: 98,
     convertMode: "space-enter",
@@ -158,7 +194,7 @@ export function levelLabel(level: RegulationLevel): string {
 export function isValidRegulationLevel(v: unknown): v is RegulationLevel {
   return (
     v === "custom" ||
-    (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 12)
+    (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 16)
   );
 }
 

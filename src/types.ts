@@ -90,11 +90,27 @@ export type KeycapStyle =
 export type GazeSensitivity = "gentle" | "normal" | "strict";
 export type GazeState = "screen" | "keyboard" | "away" | "unknown";
 
-export type RegulationLevelNumber = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type RegulationLevelNumber =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15
+  | 16;
 
 export type RegulationLevel = RegulationLevelNumber | "custom";
 
-export type DemoSpeedTier = 1 | 2 | 3 | 4 | 5 | 6;
+export type DemoSpeedTier = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 
 export type DemoSpeed = DemoSpeedTier | "random" | "trainer";
 

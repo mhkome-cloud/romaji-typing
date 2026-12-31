@@ -165,15 +165,24 @@ type Screen =
   | "play"
   | "result";
 
-const DEMO_SPEED_TIERS: readonly DemoSpeedTier[] = [1, 2, 3, 4, 5, 6] as const;
+const DEMO_SPEED_TIERS: readonly DemoSpeedTier[] = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+] as const;
 
 const DEMO_SPEED_PRESETS: Record<DemoSpeedTier, { kpm: number; label: string }> = {
   1: { kpm: 60, label: "初心者" },
   2: { kpm: 80, label: "脱初心者" },
   3: { kpm: 100, label: "一人前" },
-  4: { kpm: 140, label: "熟練者" },
-  5: { kpm: 200, label: "達人" },
-  6: { kpm: 300, label: "超越者" },
+  4: { kpm: 120, label: "成長株" },
+  5: { kpm: 140, label: "熟練者" },
+  6: { kpm: 160, label: "猛者" },
+  7: { kpm: 180, label: "玄人" },
+  8: { kpm: 200, label: "達人" },
+  9: { kpm: 220, label: "名人" },
+  10: { kpm: 240, label: "鉄人" },
+  11: { kpm: 260, label: "師範" },
+  12: { kpm: 280, label: "超越者" },
+  13: { kpm: 300, label: "韋駄天" },
 };
 
 const DEMO_TYPO_RATES: readonly (0 | 2 | 6 | 10 | 16 | 20)[] = [0, 2, 6, 10, 16, 20] as const;
@@ -592,11 +601,9 @@ function loadSettings(): GameSettings {
             : typeof rawDemoSpeed === "number" &&
                 Number.isInteger(rawDemoSpeed) &&
                 rawDemoSpeed >= 1 &&
-                rawDemoSpeed <= 6
+                rawDemoSpeed <= 13
               ? (rawDemoSpeed as DemoSpeedTier)
-              : typeof rawDemoSpeed === "number" && rawDemoSpeed >= 7 && rawDemoSpeed <= 12
-                ? (rawDemoSpeed <= 8 ? 4 : rawDemoSpeed <= 10 ? 5 : 6)
-                : DEFAULT_SETTINGS.demoSpeed;
+              : DEFAULT_SETTINGS.demoSpeed;
 
       const rawDemoTypoRate = parsed.demoTypoRate;
       const validDemoTypoRate: DemoTypoRate =
@@ -4181,11 +4188,10 @@ function demoKeyDelay(tier: 1 | 2 | 3 | 4 | 5, base: number): number {
 }
 
 function getKpmRankTitle(kpm: number): string {
-  if (kpm >= 300) return DEMO_SPEED_PRESETS[6].label;
-  if (kpm >= 200) return DEMO_SPEED_PRESETS[5].label;
-  if (kpm >= 140) return DEMO_SPEED_PRESETS[4].label;
-  if (kpm >= 100) return DEMO_SPEED_PRESETS[3].label;
-  if (kpm >= 80) return DEMO_SPEED_PRESETS[2].label;
+  for (let i = DEMO_SPEED_TIERS.length - 1; i >= 0; i--) {
+    const preset = DEMO_SPEED_PRESETS[DEMO_SPEED_TIERS[i]];
+    if (kpm >= preset.kpm) return preset.label;
+  }
   return DEMO_SPEED_PRESETS[1].label;
 }
 
@@ -7558,7 +7564,10 @@ function renderResult() {
             <div class="breakdown-item">
               <div class="breakdown-head">
                 <span class="breakdown-label">入力速度</span>
-                <span class="breakdown-val accent"><strong>${kpm} KPM</strong></span>
+                <span class="breakdown-val accent">
+                  <span class="speed-rank-badge">${escapeHtml(speedRankTitle)}</span>
+                  <strong>${kpm} KPM</strong>
+                </span>
               </div>
               <div class="breakdown-track">
                 <div class="breakdown-fill fill-spd" style="width: ${kpmPct}%"></div>
@@ -7784,8 +7793,8 @@ function renderResult() {
     if (settings.level === "custom") {
       return "✨ カスタムを85点以上でクリア！すばらしい実力です！";
     }
-    if (settings.level >= 12) {
-      return "✨ 最高レベル レベル12 を85点以上でクリア！達人級のタイピングです！";
+    if (settings.level >= 16) {
+      return "✨ 最高レベル レベル16 を85点以上でクリア！達人級のタイピングです！";
     }
     return `✨ 85点以上クリア！ 3回連続で85点以上達成なら レベル${settings.level + 1} に挑戦しましょう`;
   })();
@@ -8138,7 +8147,6 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
   if (lane.wrongBuffer.length > 0) {
     lane.wrongBuffer = "";
     lane.flash = "";
-    if (isCurrent) sound.keyTap();
     renderGrowthDemo();
     scheduleGrowthLaneStep(lane, Math.max(75, base * 0.85), isCurrent);
     return;
@@ -8148,10 +8156,9 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
   if (lane.session.canCommitNow()) {
     lane.session.commitBuffer();
     lane.flash = "convert";
-    if (isCurrent) sound.convert();
     if (lane.session.isPhraseComplete) {
       lane.completed += 1;
-      if (isCurrent) sound.phraseClear();
+      if (isCurrent) sound.confirm();
       if (lane.phraseIdx + 1 >= growthDemoPhrases.length) {
         // 最終問題は確定色（committed）に変わったまま残して終了する
         lane.finished = true;
@@ -8175,10 +8182,9 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
   if (lane.session.canConvertNow()) {
     lane.session.convertBuffer();
     lane.flash = "convert";
-    if (isCurrent) sound.convert();
     if (lane.session.isPhraseComplete) {
       lane.completed += 1;
-      if (isCurrent) sound.phraseClear();
+      if (isCurrent) sound.convert();
       if (lane.phraseIdx + 1 >= growthDemoPhrases.length) {
         // 最終問題は確定色（committed）に変わったまま残して終了する
         lane.finished = true;
@@ -8198,7 +8204,7 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
     return;
   }
 
-  // 3) 次の 1 文字入力
+  // 4) 次の 1 文字入力
   const nextChar = lane.session.getNextExpectedChar();
   if (!nextChar) return;
 
@@ -8206,7 +8212,6 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
   if (Math.random() * 100 < typoRate) {
     lane.wrongBuffer = pickTypoChar(nextChar);
     lane.flash = "miss";
-    if (isCurrent) sound.miss();
     renderGrowthDemo();
     scheduleGrowthLaneStep(lane, Math.max(320, base * 2.1), isCurrent);
     return;
@@ -8214,11 +8219,10 @@ function stepGrowthLane(lane: GrowthDemoLane, isCurrent: boolean) {
 
   lane.session.inputChar(nextChar);
   lane.flash = "";
-  if (isCurrent) sound.keyTap();
 
   if (lane.session.isPhraseComplete) {
     lane.completed += 1;
-    if (isCurrent) sound.phraseClear();
+    if (isCurrent) sound.confirm();
     if (lane.phraseIdx + 1 >= growthDemoPhrases.length) {
       // 最終問題は確定色（committed）に変わったまま残して終了する
       lane.finished = true;
@@ -8426,19 +8430,26 @@ function startGrowthComparisonDemo(target: "oldest" | "middle" = growthDemoTarge
     }
   }
 
-  const formatMonthSuffix = (monthKey?: string, compareYear?: string): string => {
-    if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return "";
-    const [y, m] = monthKey.split("-");
-    const monthNum = Number(m);
-    if (compareYear && y !== compareYear) {
-      return `（${y}年${monthNum}月）`;
+  const pastLabel = (() => {
+    const past = seasonStore.pastSeasons;
+    if (past.length === 0) return "昔のあなた";
+    const curKey = seasonStore.currentSeason.monthKey;
+    const hasFullYear =
+      past.length >= 11 ||
+      calcMonthsDiff(curKey, past[0]?.monthKey, past.length) >= 11;
+    if (hasFullYear) {
+      return growthDemoTarget === "middle" ? "半年前のあなた" : "1年前のあなた";
     }
-    return `（${monthNum}月）`;
-  };
-  const curYear = seasonStore.currentSeason.monthKey?.slice(0, 4);
-  const pastBaseTitle = growthDemoTarget === "middle" ? "中間の自分" : "昔の自分";
-  const pastLabel = `${pastBaseTitle}${formatMonthSuffix(refSeasonMonthKey, curYear)}`;
-  const curLabel = `今の自分${formatMonthSuffix(seasonStore.currentSeason.monthKey, curYear)}`;
+    const idx =
+      growthDemoTarget === "middle" && growthDemoCanToggleMiddle
+        ? Math.floor(past.length / 2)
+        : 0;
+    const diff = calcMonthsDiff(curKey, refSeasonMonthKey, past.length - idx);
+    if (diff >= 11) return "1年前のあなた";
+    if (diff === 6) return "半年前のあなた";
+    return `${diff}ヶ月前のあなた`;
+  })();
+  const curLabel = "今のあなた";
 
   growthDemoPhrases = picked.length > 0 ? picked : normalPool.slice(0, 5);
   growthDemoPastLane = buildGrowthDemoLaneProfile(pastLabel, pastKpm, pastMissed, pastMissRate);
@@ -8515,7 +8526,7 @@ function renderGrowthDemo() {
   `;
   const footerText = growthDemoEnded
     ? `完了：${growthDemoPastLane.label} ${growthDemoPastLane.completed} / ${total} 問 ／ ${growthDemoCurrentLane.label} ${growthDemoCurrentLane.completed} / ${total} 問`
-    : `${growthDemoTarget === "middle" ? "中間の自分" : "昔の自分"}と今の自分を見比べています ・ Esc で戻る`;
+    : "";
 
   // 既に成長比較カードが描画済みならレーンとフッターのみ差分更新し、上部「成長比較」バッジの明滅を途切れさせない
   const existingStack = app.querySelector<HTMLElement>("#growth-lanes-stack");
@@ -8669,9 +8680,9 @@ function renderTrainer() {
           <span class="trainer-stat-sub">最高 ${analysis.bestScore}点</span>
         </div>
         <div class="trainer-stat-card">
-          <span class="trainer-stat-label">平均スピード</span>
+          <span class="trainer-stat-label">平均スピード <span class="speed-rank-badge">${escapeHtml(getKpmRankTitle(analysis.avgKpm))}</span></span>
           <strong class="trainer-stat-val accent">${analysis.avgKpm}<small> KPM</small></strong>
-          <span class="trainer-stat-sub">最高 ${analysis.bestKpm} KPM</span>
+          <span class="trainer-stat-sub">最高 ${analysis.bestKpm} KPM（${escapeHtml(getKpmRankTitle(analysis.bestKpm))}）</span>
         </div>
         <div class="trainer-stat-card">
           <span class="trainer-stat-label">平均正確率</span>
