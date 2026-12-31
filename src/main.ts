@@ -21,6 +21,7 @@ import rawKigoWords from "./data/kigoWords.json";
 import rawDakuonWords from "./data/dakuonWords.json";
 import rawYouonWords from "./data/youonWords.json";
 import { ImeSession } from "./engine/imeSession";
+import { RomajiMatcher } from "./engine/romaji";
 import { sound } from "./engine/sound";
 import { Live2DAvatar as FemaleAvatar } from "./engine/live2dAvatar";
 import { Live2DAvatar as MaleAvatar } from "./engine/live2dAvatar2";
@@ -33,6 +34,7 @@ import {
   buildLocalTrainingJson,
   buildSeasonStoreFromHistory,
   promptTopicLabel,
+  toLocalMonthKey,
   type PromptTopic,
 } from "./engine/trainer";
 import {
@@ -61,6 +63,7 @@ import type {
   GazeSensitivity,
   GazeState,
   HighScoreEntry,
+  KeycapStyle,
   Phrase,
   RabLesson,
   RegulationLevel,
@@ -202,8 +205,83 @@ const DEFAULT_SETTINGS: GameSettings = {
   gazeSensitivity: "normal",
   showKeyboard: true,
   fingerColorKeyboard: true,
+  keycapStyle: "standard",
   initialSetupCompleted: false,
 };
+
+const DAILY_KEYCAP_STORAGE_KEY = "romaji_typing_daily_keycap_v1";
+const CONCRETE_KEYCAP_STYLES = [
+  "standard",
+  "mechanical",
+  "retro",
+  "crystal",
+  "soft",
+  "gaming",
+] as const;
+type ConcreteKeycapStyle = (typeof CONCRETE_KEYCAP_STYLES)[number];
+
+const KEYCAP_STYLES: readonly KeycapStyle[] = [
+  ...CONCRETE_KEYCAP_STYLES,
+  "daily",
+] as const;
+
+function resolveDailyKeycapStyle(): ConcreteKeycapStyle {
+  const today = getTodayLocalDateKey();
+  let lastStyle: ConcreteKeycapStyle | null = null;
+  try {
+    const raw = localStorage.getItem(DAILY_KEYCAP_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { date?: string; style?: string };
+      if (
+        parsed.style &&
+        (CONCRETE_KEYCAP_STYLES as readonly string[]).includes(parsed.style)
+      ) {
+        lastStyle = parsed.style as ConcreteKeycapStyle;
+        if (parsed.date === today) {
+          return lastStyle;
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+  const candidates = lastStyle
+    ? CONCRETE_KEYCAP_STYLES.filter((s) => s !== lastStyle)
+    : [...CONCRETE_KEYCAP_STYLES];
+  const picked = candidates[Math.floor(Math.random() * candidates.length)] ?? "standard";
+  try {
+    localStorage.setItem(
+      DAILY_KEYCAP_STORAGE_KEY,
+      JSON.stringify({ date: today, style: picked })
+    );
+  } catch {
+    // ignore
+  }
+  return picked;
+}
+
+function resolveKeycapStyle(style: KeycapStyle): ConcreteKeycapStyle {
+  return style === "daily" ? resolveDailyKeycapStyle() : style;
+}
+
+function keycapStyleLabel(style: KeycapStyle): string {
+  switch (style) {
+    case "standard":
+      return "スタンダード";
+    case "mechanical":
+      return "メカニカル";
+    case "retro":
+      return "レトロ";
+    case "crystal":
+      return "クリスタル";
+    case "soft":
+      return "もちもち";
+    case "gaming":
+      return "ゲーミング";
+    case "daily":
+      return "日替わり";
+  }
+}
 
 const HAS_EXISTING_SAVED_SETTINGS: boolean = (() => {
   try {
@@ -624,6 +702,9 @@ function loadSettings(): GameSettings {
           : DEFAULT_SETTINGS.gazeSensitivity,
         showKeyboard: parsed.showKeyboard ?? DEFAULT_SETTINGS.showKeyboard,
         fingerColorKeyboard: parsed.fingerColorKeyboard ?? DEFAULT_SETTINGS.fingerColorKeyboard,
+        keycapStyle: (KEYCAP_STYLES as readonly string[]).includes(parsed.keycapStyle)
+          ? (parsed.keycapStyle as KeycapStyle)
+          : DEFAULT_SETTINGS.keycapStyle,
         initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
     }
@@ -815,6 +896,7 @@ function extractUsbPersonalSettings(s: GameSettings): UsbPersonalSettings {
     wordSet: s.wordSet,
     showKeyboard: s.showKeyboard,
     fingerColorKeyboard: s.fingerColorKeyboard,
+    keycapStyle: s.keycapStyle,
     requireFJStart: s.requireFJStart,
     gazeCheckEnabled: s.gazeCheckEnabled,
     gazeSensitivity: s.gazeSensitivity,
@@ -853,6 +935,9 @@ function applyUsbPersonalSettings(ps: UsbPersonalSettings) {
   if (typeof ps.fingerColorKeyboard === "boolean") {
     settings.fingerColorKeyboard = ps.fingerColorKeyboard;
   }
+  if (ps.keycapStyle && (KEYCAP_STYLES as readonly string[]).includes(ps.keycapStyle)) {
+    settings.keycapStyle = ps.keycapStyle;
+  }
   if (typeof ps.requireFJStart === "boolean") {
     settings.requireFJStart = ps.requireFJStart;
   }
@@ -874,6 +959,7 @@ function resetClassroomPersonalSettings() {
   settings.wordSet = "basic";
   settings.showKeyboard = DEFAULT_SETTINGS.showKeyboard;
   settings.fingerColorKeyboard = DEFAULT_SETTINGS.fingerColorKeyboard;
+  settings.keycapStyle = DEFAULT_SETTINGS.keycapStyle;
   settings.requireFJStart = true;
   settings.gazeCheckEnabled = false;
   settings.gazeSensitivity = DEFAULT_SETTINGS.gazeSensitivity;
@@ -2012,6 +2098,10 @@ function destroyGazeCalibEyeAvatar() {
 function mountGazeCalibEyeAvatar() {
   destroyGazeCalibEyeAvatar();
   if (gazeCalibPhase === "none" || screen !== "play") return;
+  app.querySelector("#gaze-calib-camera-off-btn")?.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    disableCameraDuringCalibration();
+  });
   const slot = document.getElementById("gaze-calib-eye-slot");
   if (!slot) return;
   try {
@@ -2062,6 +2152,23 @@ async function handleOpenWindowsCameraSettings(target: "settings" | "onboarding"
     if (target === "settings") gazeSettingsStatus = msg;
     else obGazeStatus = msg;
     render();
+  }
+}
+
+function disableCameraDuringCalibration() {
+  cameraTempMuted = true;
+  waitingForFJ = false;
+  heldFJKeys.clear();
+  stopAllGaze();
+  const needsFJ =
+    settings.requireFJStart &&
+    !activeRabLesson &&
+    !isHomeMode(settings.difficulty);
+  if (needsFJ) {
+    waitingForFJ = true;
+    render();
+  } else {
+    startCountdown();
   }
 }
 
@@ -2329,9 +2436,14 @@ function buildFJStartOverlayHtml(): string {
   if (gazeCalibPhase === "screen") {
     return `
       <div class="countdown-overlay fj-stage-overlay gaze-calib-overlay" aria-live="polite">
-        <div class="countdown-box gaze-calib-box">
-          <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
-          <div class="gaze-calib-title">正面を向いてください</div>
+        <div class="gaze-calib-stack">
+          <div class="countdown-box gaze-calib-box">
+            <div class="gaze-calib-eye-slot" id="gaze-calib-eye-slot" aria-hidden="true"></div>
+            <div class="gaze-calib-title">正面を向いてください</div>
+          </div>
+          <button class="secondary-btn gaze-calib-off-btn" id="gaze-calib-camera-off-btn" type="button">
+            カメラをオフにする
+          </button>
         </div>
       </div>
     `;
@@ -2753,12 +2865,17 @@ function computeCleanReactionMs(samples: number[]): number | undefined {
   return Math.round(target.reduce((sum, v) => sum + v, 0) / target.length);
 }
 
+let lastPlayScrollX = 0;
+let lastOrigScrollX = 0;
+
 function setupCurrentPhrase() {
   const phrase = queue[phraseIdx];
   session = new ImeSession(phrase.chunks, getActiveConvertMode(), getActiveMaxConvertSkip());
   wrongBuffer = "";
   missCountedAtPos = false;
   feedbackMessage = "";
+  lastPlayScrollX = 0;
+  lastOrigScrollX = 0;
   markPhraseShown();
 }
 
@@ -3268,6 +3385,62 @@ function destroySettingsAvatarPreview() {
     settingsPreviewAvatar = null;
   }
   document.getElementById("settings-avatar-preview")?.remove();
+}
+
+function destroySettingsKeycapPreview() {
+  document.getElementById("settings-keycap-preview")?.remove();
+}
+
+function buildSettingsKeycapPreviewInnerHtml(): string {
+  const useFingerColors = settings.fingerColorKeyboard;
+  const miniKey = (ch: string, isHit = false) => {
+    const lower = ch.toLowerCase();
+    const fingerCls = useFingerColors ? (FINGER_CLASS_BY_KEY[lower] ?? "") : "";
+    const isHome = lower === "f" || lower === "j";
+    const cls = ["kb-key", fingerCls, isHit ? "active" : "", isHome ? "home-anchor" : ""]
+      .filter(Boolean)
+      .join(" ");
+    return `<span class="${cls}">${ch.toUpperCase()}</span>`;
+  };
+  const spaceCls = [
+    "kb-key",
+    "kb-space",
+    useFingerColors ? "finger-thumb" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const resolvedStyle = resolveKeycapStyle(settings.keycapStyle);
+  const previewLabel =
+    settings.keycapStyle === "daily"
+      ? `日替わり（${keycapStyleLabel(resolvedStyle)}）`
+      : keycapStyleLabel(resolvedStyle);
+
+  return `
+    <div class="settings-keycap-preview-head">
+      <span>キートップ見本</span>
+      <strong>${escapeHtml(previewLabel)}</strong>
+    </div>
+    <div class="keyboard settings-mini-kb ${useFingerColors ? "keyboard-finger-colored" : ""} kb-style-${resolvedStyle}">
+      <div class="kb-row">${["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"].map((c) => miniKey(c)).join("")}</div>
+      <div class="kb-row">${["a", "s", "d", "f", "g", "h", "j", "k", "l"].map((c) => miniKey(c, c === "f")).join("")}</div>
+      <div class="kb-row">${["z", "x", "c", "v", "b", "n", "m"].map((c) => miniKey(c)).join("")}</div>
+      <div class="kb-row"><span class="${spaceCls}">Space</span></div>
+    </div>
+  `;
+}
+
+function showSettingsKeycapPreview() {
+  if (screen !== "settings") return;
+  let container = document.getElementById("settings-keycap-preview");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "settings-keycap-preview";
+    container.className = "settings-keycap-preview";
+    container.setAttribute("aria-hidden", "true");
+    document.body.appendChild(container);
+  }
+  container.innerHTML = buildSettingsKeycapPreviewInnerHtml();
 }
 
 function showSettingsAvatarPreview() {
@@ -4375,7 +4548,7 @@ function handleKeyDown(e: KeyboardEvent) {
       const target = isF ? "f" : "j";
       if (!heldFJKeys.has(target)) {
         heldFJKeys.add(target);
-        sound.keyTap();
+        sound.fjPress(target);
         // 左キャラが見ている F、右キャラが見ている J が押されたらそれぞれ笑顔にする
         if (target === "f") {
           leftAvatar?.setExpression("happy", 1200);
@@ -4384,6 +4557,7 @@ function handleKeyDown(e: KeyboardEvent) {
         }
       }
       if (heldFJKeys.has("f") && heldFJKeys.has("j")) {
+        sound.fjReady();
         waitingForFJ = false;
         heldFJKeys.clear();
         if (gazeCalibPhase === "fj-keyboard") {
@@ -5944,6 +6118,18 @@ function renderSettings() {
           </span>
         </label>
 
+        <div class="settings-item settings-item-theme" id="settings-keycap-row">
+          <div class="settings-item-info">
+            <div class="settings-item-title">キートップデザイン</div>
+            <div class="settings-item-desc">
+              テーマの色を活かしながら、キーの立体感や質感を着せ替えます
+            </div>
+          </div>
+          <button class="toggle-chip theme-switch-btn" id="keycap-style-cycle-btn" type="button">
+            <strong>${escapeHtml(keycapStyleLabel(settings.keycapStyle))}</strong>
+          </button>
+        </div>
+
         <label class="settings-item" for="toggle-fj-start">
           <div class="settings-item-info">
             <div class="settings-item-title">F・J キーでスタート</div>
@@ -6189,6 +6375,14 @@ function renderSettings() {
     destroySettingsAvatarPreview();
   });
 
+  const keycapRow = app.querySelector<HTMLElement>("#settings-keycap-row");
+  keycapRow?.addEventListener("mouseenter", () => {
+    showSettingsKeycapPreview();
+  });
+  keycapRow?.addEventListener("mouseleave", () => {
+    destroySettingsKeycapPreview();
+  });
+
   app.querySelector<HTMLInputElement>("#toggle-classroom-mode")?.addEventListener("change", (ev) => {
     const enabled = (ev.target as HTMLInputElement).checked;
     applyClassroomMode(enabled);
@@ -6295,6 +6489,17 @@ function renderSettings() {
   app.querySelector<HTMLInputElement>("#toggle-finger-color-kb")?.addEventListener("change", (ev) => {
     settings.fingerColorKeyboard = (ev.target as HTMLInputElement).checked;
     saveSettings();
+    if (document.getElementById("settings-keycap-preview")) {
+      showSettingsKeycapPreview();
+    }
+  });
+
+  bindCycleControl(app.querySelector("#keycap-style-cycle-btn"), (delta) => {
+    settings.keycapStyle = cycleValue(KEYCAP_STYLES, settings.keycapStyle, delta);
+    saveSettings();
+    const labelEl = app.querySelector("#keycap-style-cycle-btn strong");
+    if (labelEl) labelEl.textContent = keycapStyleLabel(settings.keycapStyle);
+    showSettingsKeycapPreview();
   });
 
   app.querySelector<HTMLInputElement>("#toggle-gaze-check")?.addEventListener("change", (ev) => {
@@ -6705,53 +6910,69 @@ function renderEditor() {
 }
 
 function buildActionHint(s: ImeSession): string {
+  void feedbackMessage;
   if (wrongBuffer.length > 0) {
-    return `<span class="keycap bksp">Backspace</span><span class="hint-text-danger">${escapeHtml(feedbackMessage || "誤入力を消して修正してください")}</span>`;
+    return "";
   }
 
   if (s.hasConverted()) {
-    const defaultMsg = s.allTyped
-      ? "最後に Enter キーで確定しましょう！"
-      : "Enter で確定できます。そのまま続けて入力しても大丈夫です。";
-    return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || defaultMsg)}</span>`;
+    return `<span class="keycap enter">Enter</span>`;
   }
 
   if (s.allTyped) {
     if (s.bufferNeedsConversion()) {
-      return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || "最後に Space でまとめて変換しましょう！")}</span>`;
+      return `<span class="keycap space">Space</span>`;
     }
     if (s.bufferIsAllHiragana()) {
-      return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || "ひらがなのままなので Enter で確定しましょう！")}</span>`;
+      return `<span class="keycap enter">Enter</span>`;
     }
   }
 
-  if (s.mustConvertBeforeNext()) {
-    return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || "ここで Space を押して変換してください！")}</span>`;
-  }
-
-  if (s.canConvertNow()) {
-    const suffix = s.isBeforePunctuation()
-      ? "句読点の前で変換できます。そのまま続けて入力しても大丈夫です。"
-      : "今 Space で変換できます。そのまま続けて入力しても大丈夫です。";
-    return `<span class="keycap space">Space</span><span class="hint-text-warning">${escapeHtml(feedbackMessage || suffix)}</span>`;
+  if (s.mustConvertBeforeNext() || s.canConvertNow()) {
+    return `<span class="keycap space">Space</span>`;
   }
 
   if (s.canCommitNow()) {
-    const suffix = s.isBeforePunctuation()
-      ? "ひらがなのままなので句読点の前で Enter で確定できます。続けて入力しても大丈夫です。"
-      : "ひらがなのままなので Enter で確定できます。続けて入力しても大丈夫です。";
-    return `<span class="keycap enter">Enter</span><span class="hint-text-success">${escapeHtml(feedbackMessage || suffix)}</span>`;
+    return `<span class="keycap enter">Enter</span>`;
   }
 
-  if (feedbackMessage) {
-    return `<span class="hint-text-warning">${escapeHtml(feedbackMessage)}</span>`;
-  }
+  return "";
+}
 
-  return `<span class="hint-text-muted">${
-    getActiveConvertMode() === "none"
-      ? "日本語入力をオフにして、そのままローマ字で入力してください。"
-      : "そのまま続けて打つか、好きな区切りや句読点の前で Space 変換できます。"
-  }</span>`;
+function renderSessionSegmentsHtml(s: ImeSession): string {
+  const renderOne = (seg: ImeSession["segments"][number]) => {
+    const punctClass = seg.isPunct ? " punct" : "";
+    switch (seg.state) {
+      case "committed":
+        return `<span class="chunk done${punctClass}">${escapeHtml(seg.display)}</span>`;
+      case "converted":
+        return `<span class="chunk active-await-enter${punctClass}">${escapeHtml(seg.display)}</span>`;
+      case "unconverted":
+        return `<span class="chunk unconverted${punctClass}">${escapeHtml(seg.kana)}</span>`;
+      case "typing": {
+        const typedKana = s.getTypedKana();
+        const restKana = s.getRemainingKana();
+        return `<span class="chunk active-typing${punctClass}"><span class="kana-typed">${escapeHtml(typedKana)}</span><span class="kana-rest">${escapeHtml(restKana)}</span></span>`;
+      }
+      default:
+        return `<span class="chunk pending${punctClass}">${escapeHtml(seg.display)}</span>`;
+    }
+  };
+
+  // 直後の句読点セグメント（。、！？）を直前の語と1ユニットにまとめ、行末での単独折り返しや分離を防ぐ
+  const out: string[] = [];
+  const segs = s.segments;
+  for (let i = 0; i < segs.length; i++) {
+    const seg = segs[i];
+    const next = segs[i + 1];
+    if (!seg.isPunct && next && next.isPunct) {
+      out.push(`<span class="chunk-unit">${renderOne(seg)}${renderOne(next)}</span>`);
+      i += 1;
+    } else {
+      out.push(renderOne(seg));
+    }
+  }
+  return out.join("");
 }
 
 const FINGER_CLASS_BY_KEY: Record<string, string> = {
@@ -6775,6 +6996,20 @@ const FINGER_CLASS_BY_KEY: Record<string, string> = {
   h: "finger-index-r", j: "finger-index-r",
   n: "finger-index-r", m: "finger-index-r",
 };
+
+function buildFingerColorLegendHtml(): string {
+  if (!settings.showKeyboard || !settings.fingerColorKeyboard) {
+    return `<span></span>`;
+  }
+  return `<div class="kb-finger-legend" aria-hidden="true">
+    <span><i class="fl-dot fl-pinky"></i>小指</span>
+    <span><i class="fl-dot fl-ring"></i>薬指</span>
+    <span><i class="fl-dot fl-middle"></i>中指</span>
+    <span><i class="fl-dot fl-index-l"></i>左人差し指</span>
+    <span><i class="fl-dot fl-index-r"></i>右人差し指</span>
+    <span><i class="fl-dot fl-thumb"></i>親指</span>
+  </div>`;
+}
 
 function renderKeyboard(
   activeKeys: string[],
@@ -6828,8 +7063,9 @@ function renderKeyboard(
     .filter(Boolean)
     .join(" ");
 
+  const resolvedKeycapStyle = resolveKeycapStyle(settings.keycapStyle);
   return `
-    <div class="keyboard ${useFingerColors ? "keyboard-finger-colored" : ""}">
+    <div class="keyboard ${useFingerColors ? "keyboard-finger-colored" : ""} kb-style-${resolvedKeycapStyle} ${gazeCalibPhase !== "none" ? "kb-calib-blurred" : ""}">
       ${buildCountdownOverlayHtml()}
       <div class="kb-row">
         ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-"].map((c) => key(c)).join("")}
@@ -6848,18 +7084,6 @@ function renderKeyboard(
       <div class="kb-row">
         <span class="${spaceCls}" data-key="space">Space</span>
       </div>
-      ${
-        useFingerColors
-          ? `<div class="kb-finger-legend" aria-hidden="true">
-              <span><i class="fl-dot fl-pinky"></i>小指</span>
-              <span><i class="fl-dot fl-ring"></i>薬指</span>
-              <span><i class="fl-dot fl-middle"></i>中指</span>
-              <span><i class="fl-dot fl-index-l"></i>左人差し指</span>
-              <span><i class="fl-dot fl-index-r"></i>右人差し指</span>
-              <span><i class="fl-dot fl-thumb"></i>親指</span>
-            </div>`
-          : ""
-      }
     </div>
   `;
 }
@@ -6901,15 +7125,13 @@ function renderHomePlay() {
           <span class="home-letter-current">${escapeHtml(current.toUpperCase())}</span>
           <span class="home-letter-next">${nextLetters.map((c) => escapeHtml(c.toUpperCase())).join(" ")}</span>
         </div>
-        <div class="action-hint">
-          <span class="hint-text-muted">表示されたアルファベットキーをそのまま押してください</span>
-        </div>
+        <div class="action-hint"></div>
       </div>
 
       ${renderKeyboard(current ? [current] : [])}
 
       <div class="play-footer">
-        <span>ミス: ${(timeUpFrozenStats ?? stats).missKeys} 回</span>
+        ${buildFingerColorLegendHtml()}
         <button class="secondary-btn" id="quit-btn">${
           gazeCalibPhase !== "none"
             ? "Esc でスキップ"
@@ -6982,30 +7204,51 @@ function renderPlay() {
       : Math.round(((phraseIdx + session.getProgress()) / queue.length) * 100);
   const { accuracy } = computeMetrics();
 
-  const segmentsHtml = session.segments
-    .map((seg) => {
-      const punctClass = seg.isPunct ? " punct" : "";
-      switch (seg.state) {
-        case "committed":
-          return `<span class="chunk done${punctClass}">${escapeHtml(seg.display)}</span>`;
-        case "converted":
-          return `<span class="chunk active-await-enter${punctClass}">${escapeHtml(seg.display)}</span>`;
-        case "unconverted":
-          return `<span class="chunk unconverted${punctClass}">${escapeHtml(seg.kana)}</span>`;
-        case "typing": {
-          const typedKana = session!.getTypedKana();
-          const restKana = session!.getRemainingKana();
-          return `<span class="chunk active-typing${punctClass}"><span class="kana-typed">${escapeHtml(typedKana)}</span><span class="kana-rest">${escapeHtml(restKana)}</span></span>`;
-        }
-        default:
-          return `<span class="chunk pending${punctClass}">${escapeHtml(seg.display)}</span>`;
-      }
-    })
-    .join("");
+  const segmentsHtml = renderSessionSegmentsHtml(session);
 
-  const typed = session.getTypedRomaji();
-  const rest = session.getRemainingRomaji();
+  const typed = session.getPrecedingTypedRomajiForPunct() + session.getTypedRomaji();
+  const baseRest = session.getRemainingRomaji();
+  const curSeg = session.segments[session.typingIndex];
+  const nextSeg = session.segments[session.typingIndex + 1];
+  const trailingPunctRomaji =
+    !session.allTyped && curSeg && !curSeg.isPunct && nextSeg && nextSeg.isPunct
+      ? new RomajiMatcher(nextSeg.kana).getRemainingRomaji()
+      : "";
+  const rest = baseRest + trailingPunctRomaji;
   const hintHtml = buildActionHint(session);
+  const isWordPreviewMode =
+    !activeRabLesson &&
+    !calibrationActive &&
+    (settings.difficulty === "word" ||
+      settings.difficulty === "sokuon" ||
+      settings.difficulty === "katakana-choon") &&
+    !isAiueoMode(settings.difficulty);
+  if (isWordPreviewMode && (isTimedMode() || isEndlessMode()) && phraseIdx >= queue.length - 1) {
+    appendMorePhrasesIfNeeded();
+  }
+  const nextWordPhrase = isWordPreviewMode ? queue[phraseIdx + 1] : undefined;
+  const nextWordDisplay = nextWordPhrase
+    ? nextWordPhrase.chunks.map((c) => c.display).join("")
+    : "";
+  const nextWordKana = nextWordPhrase
+    ? nextWordPhrase.chunks.map((c) => c.kana).join("")
+    : "";
+  const nextWordKanaChars =
+    nextWordKana && nextWordKana !== nextWordDisplay ? Array.from(nextWordKana) : [];
+  const nextWordKanaCharsHtml = nextWordKanaChars
+    .map((ch) => `<span>${escapeHtml(ch)}</span>`)
+    .join("");
+  const nextWordPreviewHtml = nextWordPhrase
+    ? `<div class="next-word-preview" aria-hidden="true">
+        <div class="next-word-display">${escapeHtml(nextWordDisplay)}</div>
+        ${
+          nextWordKanaCharsHtml
+            ? `<div class="next-word-kana${nextWordKanaChars.length <= 1 ? " single-char" : ""}">${nextWordKanaCharsHtml}</div>`
+            : ""
+        }
+      </div>`
+    : "";
+
   const fullSentence = phrase.chunks.map((c) => c.display).join("");
 
   app.innerHTML = `
@@ -7047,8 +7290,15 @@ function renderPlay() {
 
       <div class="stage ${stageFlash === "miss" ? "flash-miss" : stageFlash === "convert" ? "flash-convert" : ""}">
         ${buildFJStartOverlayHtml()}
-        <div class="original-sentence">${escapeHtml(fullSentence)}</div>
-        <div class="chunks-display">${segmentsHtml}</div>
+        <div class="original-sentence original-sentence-viewport" id="play-orig-viewport">
+          <span class="original-sentence-track" id="play-orig-track">${escapeHtml(fullSentence)}</span>
+        </div>
+        <div class="chunks-display">
+          <div class="chunks-scroll-viewport" id="play-chunks-viewport">
+            <div class="chunks-scroll-track" id="play-chunks-track">${segmentsHtml}</div>
+          </div>
+          ${nextWordPreviewHtml}
+        </div>
         <div class="romaji-line">
           <span class="romaji-typed">${escapeHtml(typed)}</span>${
             wrongBuffer.length > 0
@@ -7077,11 +7327,11 @@ function renderPlay() {
       )}
 
       <div class="play-footer">
-        <span>${
+        ${
           demoActive
-            ? `デモ再生中：マウス操作 または いずれかのキーで${demoReturnScreen === "settings" ? "設定" : "タイトル"}へ戻ります`
-            : `変換回数: ${(timeUpFrozenStats ?? stats).convertCount} 回 / 変換・確定ミス: ${(timeUpFrozenStats ?? stats).convertMisses + (timeUpFrozenStats ?? stats).enterMisses} 回 / 通常ミス: ${(timeUpFrozenStats ?? stats).missKeys} 回`
-        }</span>
+            ? `<span>デモ再生中：マウス操作 または いずれかのキーで${demoReturnScreen === "settings" ? "設定" : "タイトル"}へ戻ります</span>`
+            : buildFingerColorLegendHtml()
+        }
         <button class="secondary-btn" id="quit-btn">${
           demoActive
             ? demoReturnScreen === "settings"
@@ -7127,7 +7377,94 @@ function renderPlay() {
     render();
   });
 
+  syncPlaySentenceScroll();
   mountGazeCalibEyeAvatar();
+}
+
+function syncPlaySentenceScroll() {
+  const viewport = app.querySelector<HTMLElement>("#play-chunks-viewport");
+  const track = app.querySelector<HTMLElement>("#play-chunks-track");
+  if (!viewport || !track) return;
+
+  const viewW = viewport.clientWidth;
+  const trackW = track.scrollWidth;
+  const maxScroll = Math.max(0, trackW - viewW);
+
+  let targetX = 0;
+  if (maxScroll > 2) {
+    viewport.classList.add("is-overflowing");
+    const trackRect = track.getBoundingClientRect();
+    let caretX = 0;
+
+    const restEl = track.querySelector<HTMLElement>(".active-typing .kana-rest");
+    const typedEl = track.querySelector<HTMLElement>(".active-typing .kana-typed");
+    const typingEl = track.querySelector<HTMLElement>(".active-typing");
+
+    if (restEl && restEl.textContent && restEl.textContent.length > 0) {
+      caretX = restEl.getBoundingClientRect().left - trackRect.left;
+    } else if (typedEl) {
+      caretX = typedEl.getBoundingClientRect().right - trackRect.left;
+    } else if (typingEl) {
+      caretX = typingEl.getBoundingClientRect().left - trackRect.left;
+    } else {
+      const convertedEls = track.querySelectorAll<HTMLElement>(".active-await-enter");
+      const unconvertedEls = track.querySelectorAll<HTMLElement>(".unconverted");
+      const doneEls = track.querySelectorAll<HTMLElement>(".done");
+      const anchor =
+        convertedEls[convertedEls.length - 1] ??
+        unconvertedEls[unconvertedEls.length - 1] ??
+        doneEls[doneEls.length - 1];
+      if (anchor) {
+        caretX = anchor.getBoundingClientRect().right - trackRect.left;
+      }
+    }
+
+    targetX = Math.max(0, Math.min(maxScroll, Math.round(caretX - viewW / 2)));
+
+    // 直前の位置から滑らかにスライドさせる
+    const startX = Math.max(0, Math.min(maxScroll, lastPlayScrollX));
+    track.style.transition = "none";
+    track.style.transform = `translateX(${-startX}px)`;
+    if (Math.abs(targetX - startX) >= 1) {
+      void track.offsetWidth;
+      track.style.transition = "transform 0.18s ease-out";
+      track.style.transform = `translateX(${-targetX}px)`;
+    }
+    lastPlayScrollX = targetX;
+  } else {
+    viewport.classList.remove("is-overflowing");
+    track.style.transition = "none";
+    track.style.transform = "translateX(0px)";
+    lastPlayScrollX = 0;
+  }
+
+  // 上の見本文も長文ではみ出す場合は1行のまま同じ進捗比率で連動スライド
+  const origViewport = app.querySelector<HTMLElement>("#play-orig-viewport");
+  const origTrack = app.querySelector<HTMLElement>("#play-orig-track");
+  if (origViewport && origTrack) {
+    const origViewW = origViewport.clientWidth;
+    const origTrackW = origTrack.scrollWidth;
+    const origMaxScroll = Math.max(0, origTrackW - origViewW);
+    if (origMaxScroll > 2) {
+      origViewport.classList.add("is-overflowing");
+      const ratio = maxScroll > 0 ? targetX / maxScroll : 0;
+      const origTargetX = Math.round(origMaxScroll * ratio);
+      const origStartX = Math.max(0, Math.min(origMaxScroll, lastOrigScrollX));
+      origTrack.style.transition = "none";
+      origTrack.style.transform = `translateX(${-origStartX}px)`;
+      if (Math.abs(origTargetX - origStartX) >= 1) {
+        void origTrack.offsetWidth;
+        origTrack.style.transition = "transform 0.18s ease-out";
+        origTrack.style.transform = `translateX(${-origTargetX}px)`;
+      }
+      lastOrigScrollX = origTargetX;
+    } else {
+      origViewport.classList.remove("is-overflowing");
+      origTrack.style.transition = "none";
+      origTrack.style.transform = "translateX(0px)";
+      lastOrigScrollX = 0;
+    }
+  }
 }
 
 function renderResult() {
@@ -8003,30 +8340,74 @@ function startGrowthComparisonDemo(target: "oldest" | "middle" = growthDemoTarge
     pastMissRate = totalK > 0 ? (totalM / totalK) * 100 : 5;
   }
 
-  // 今の自分（今シーズンが3回以上あれば今シーズン、それ未満は直近5回）
+  // 今の自分（今月のベストスコア回：最高スコア・同点時は最高KPMで再生）
   let curKpm = 100;
   let curMissed: Record<string, number> = {};
   let curMissRate = 3;
-  if (seasonStore.currentSeason.sessionCount >= 3 && seasonStore.currentSeason.avgKpm > 0) {
-    const curS = seasonStore.currentSeason;
-    curKpm = curS.avgKpm;
-    curMissed = { ...curS.missedTotals };
-    const totalMiss = Object.values(curMissed).reduce((s, n) => s + n, 0);
-    const estKeys = Math.max(100, curS.sessionCount * 160);
-    curMissRate = Math.min(18, Math.max(0.5, (totalMiss / estKeys) * 100));
-  } else {
-    const recent = history.slice(-5);
-    curKpm = Math.round(recent.reduce((s, r) => s + r.kpm, 0) / recent.length);
-    let totalK = 0;
-    let totalM = 0;
-    for (const r of recent) {
-      totalK += r.totalKeys;
-      totalM += r.missKeys;
-      for (const [k, c] of Object.entries(r.missedCharCounts)) {
-        curMissed[k.toLowerCase()] = (curMissed[k.toLowerCase()] ?? 0) + c;
+  const curS = seasonStore.currentSeason;
+  const curMonthKey = curS.monthKey ?? toLocalMonthKey(Date.now());
+  const thisMonthRecords = history.filter((r) => toLocalMonthKey(r.timestamp) === curMonthKey);
+  const pickBestRecord = (list: TrainerSessionRecord[]): TrainerSessionRecord | null => {
+    let best: TrainerSessionRecord | null = null;
+    for (const r of list) {
+      if (
+        !best ||
+        r.score > best.score ||
+        (r.score === best.score && r.kpm > best.kpm)
+      ) {
+        best = r;
       }
     }
-    curMissRate = totalK > 0 ? (totalM / totalK) * 100 : 3;
+    return best;
+  };
+
+  // 今月シーズン内の dailyBest からも最高スコア（同点時は最高KPM）を確認
+  let seasonBestEntry: { score: number; kpm: number } | null = null;
+  if (curS.dailyBest) {
+    for (const d of Object.values(curS.dailyBest)) {
+      if (
+        !seasonBestEntry ||
+        d.score > seasonBestEntry.score ||
+        (d.score === seasonBestEntry.score && d.kpm > seasonBestEntry.kpm)
+      ) {
+        seasonBestEntry = d;
+      }
+    }
+  }
+
+  const bestMonthRecord = pickBestRecord(thisMonthRecords);
+  if (bestMonthRecord) {
+    const useSeasonEntry =
+      seasonBestEntry &&
+      (seasonBestEntry.score > bestMonthRecord.score ||
+        (seasonBestEntry.score === bestMonthRecord.score &&
+          seasonBestEntry.kpm > bestMonthRecord.kpm));
+    curKpm = useSeasonEntry ? seasonBestEntry!.kpm : bestMonthRecord.kpm;
+    for (const [k, c] of Object.entries(bestMonthRecord.missedCharCounts)) {
+      curMissed[k.toLowerCase()] = (curMissed[k.toLowerCase()] ?? 0) + c;
+    }
+    curMissRate =
+      bestMonthRecord.totalKeys > 0
+        ? (bestMonthRecord.missKeys / bestMonthRecord.totalKeys) * 100
+        : 0;
+  } else if (seasonBestEntry && seasonBestEntry.kpm > 0) {
+    curKpm = seasonBestEntry.kpm;
+    curMissed = { ...curS.missedTotals };
+    const totalMiss = Object.values(curMissed).reduce((s, n) => s + n, 0);
+    const estKeys = Math.max(100, Math.max(1, curS.sessionCount) * 160);
+    curMissRate = Math.min(18, Math.max(0.5, (totalMiss / estKeys) * 100));
+  } else {
+    const fallbackBest = pickBestRecord(history.slice(-5));
+    if (fallbackBest) {
+      curKpm = fallbackBest.kpm;
+      for (const [k, c] of Object.entries(fallbackBest.missedCharCounts)) {
+        curMissed[k.toLowerCase()] = (curMissed[k.toLowerCase()] ?? 0) + c;
+      }
+      curMissRate =
+        fallbackBest.totalKeys > 0
+          ? (fallbackBest.missKeys / fallbackBest.totalKeys) * 100
+          : 0;
+    }
   }
 
   // 短い文を固定順で取得し、約1分（55秒目安）で終わる問題数に自動調整
@@ -8093,26 +8474,7 @@ function renderGrowthDemoLaneHtml(lane: GrowthDemoLane, variant: "past" | "curre
   } else {
     const phrase = growthDemoPhrases[Math.min(lane.phraseIdx, growthDemoPhrases.length - 1)];
     const fullSentence = phrase.chunks.map((c) => c.display).join("");
-    const segmentsHtml = lane.session.segments
-      .map((seg) => {
-        const punctClass = seg.isPunct ? " punct" : "";
-        switch (seg.state) {
-          case "committed":
-            return `<span class="chunk done${punctClass}">${escapeHtml(seg.display)}</span>`;
-          case "converted":
-            return `<span class="chunk active-await-enter${punctClass}">${escapeHtml(seg.display)}</span>`;
-          case "unconverted":
-            return `<span class="chunk unconverted${punctClass}">${escapeHtml(seg.kana)}</span>`;
-          case "typing": {
-            const typedKana = lane.session!.getTypedKana();
-            const restKana = lane.session!.getRemainingKana();
-            return `<span class="chunk active-typing${punctClass}"><span class="kana-typed">${escapeHtml(typedKana)}</span><span class="kana-rest">${escapeHtml(restKana)}</span></span>`;
-          }
-          default:
-            return `<span class="chunk pending${punctClass}">${escapeHtml(seg.display)}</span>`;
-        }
-      })
-      .join("");
+    const segmentsHtml = renderSessionSegmentsHtml(lane.session);
 
     stageInnerHtml = `
       <div class="original-sentence growth-fixed-line">${escapeHtml(fullSentence)}</div>
@@ -8617,6 +8979,7 @@ function renderTrainer() {
     hmTimelineActive = false;
     hmBoardEl?.classList.remove("hm-timeline-active");
     if (hmPlayBtn) {
+      hmPlayBtn.disabled = false;
       hmPlayBtn.classList.remove("playing");
       hmPlayBtn.dataset.tooltip = "記録を再生します";
     }
@@ -8649,14 +9012,28 @@ function renderTrainer() {
     };
 
     const startTimelinePlayback = () => {
-      if (frames.length === 0) return;
+      if (frames.length === 0 || hmTimelinePlaying) return;
       stopHeatmapTimeline();
       hmTimelineActive = true;
       hmTimelinePlaying = true;
       hmBoardEl.classList.add("hm-timeline-active");
       hmPlayBtn.classList.add("playing");
+      hmPlayBtn.disabled = true;
       delete hmPlayBtn.dataset.tooltip;
       let frameIdx = 0;
+
+      const finishPlayback = () => {
+        hmTimelineTimer = null;
+        hmTimelinePlaying = false;
+        if (screen !== "trainer") return;
+        hmPlayBtn.disabled = false;
+        hmPlayBtn.classList.remove("playing");
+        hmPlayBtn.dataset.tooltip = "記録を再生します";
+        // 再生終了時点で「見る」ボタンにマウスが乗ったままなら、すぐ一番古い記録へ表示を戻す
+        if (hmPlayBtn.matches(":hover")) {
+          previewOldestFrame();
+        }
+      };
 
       const step = () => {
         if (!hmTimelinePlaying || screen !== "trainer") {
@@ -8666,8 +9043,8 @@ function renderTrainer() {
         const f = frames[frameIdx];
         applyHeatmapFrameToDom(hmBoardEl, f.missed, f.gaze);
         if (frameIdx + 1 >= frames.length) {
-          // 最後の月まで再生したらループせずその状態で止まる（マウスが外れたら最新へ復帰）
-          hmTimelineTimer = null;
+          // 最後の月のグラデーション完了を待ってから再生終了処理を行う
+          hmTimelineTimer = window.setTimeout(finishPlayback, 760);
           return;
         }
         frameIdx += 1;
@@ -8678,6 +9055,12 @@ function renderTrainer() {
 
     hmPlayBtn.addEventListener("mouseenter", () => {
       previewOldestFrame();
+    });
+
+    hmPlayBtn.addEventListener("mouseleave", () => {
+      if (!hmTimelinePlaying) {
+        restoreLatestHeatmap();
+      }
     });
 
     hmPlayBtn.addEventListener("click", (ev) => {
@@ -8740,6 +9123,7 @@ function render() {
   }
   if (screen !== "settings") {
     destroySettingsAvatarPreview();
+    destroySettingsKeycapPreview();
   }
   if (screen === "title") {
     renderTitle();

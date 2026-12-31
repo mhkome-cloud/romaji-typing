@@ -122,6 +122,19 @@ class SoundEffects {
     this.playTone(680, 0.045, "triangle", 0.06, 420);
   }
 
+  /** F / J ホームポジション確認時の専用音（F と J で音程を変えた澄んだベル音） */
+  fjPress(key: "f" | "j") {
+    const freq = key === "f" ? 587.33 : 783.99; // D5 / G5
+    this.playTone(freq, 0.11, "sine", 0.085, freq * 1.03);
+  }
+
+  /** F と J の両方が揃ったときのホームポジション完了音 */
+  fjReady() {
+    setTimeout(() => {
+      this.playTone(1046.5, 0.14, "sine", 0.085); // C6
+    }, 55);
+  }
+
   miss() {
     if (this.playBuffer("miss", 0.55)) return;
     this.playTone(190, 0.11, "sawtooth", 0.055, 130);

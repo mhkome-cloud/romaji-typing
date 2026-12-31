@@ -78,6 +78,15 @@ export type ThemeId =
 
 export type AvatarDisplayMode = "both" | "no-title" | "no-play" | "off";
 
+export type KeycapStyle =
+  | "standard"
+  | "mechanical"
+  | "retro"
+  | "crystal"
+  | "soft"
+  | "gaming"
+  | "daily";
+
 export type GazeSensitivity = "gentle" | "normal" | "strict";
 export type GazeState = "screen" | "keyboard" | "away" | "unknown";
 
@@ -140,6 +149,8 @@ export interface GameSettings {
   showKeyboard: boolean;
   /** キーボードUIを担当指ごとに色分け表示するか */
   fingerColorKeyboard: boolean;
+  /** キーボードのキートップデザイン（質感） */
+  keycapStyle: KeycapStyle;
   /** 初回セットアップモーダルを完了済みか */
   initialSetupCompleted: boolean;
 }
@@ -271,6 +282,7 @@ export interface UsbPersonalSettings {
   wordSet?: WordSet;
   showKeyboard?: boolean;
   fingerColorKeyboard?: boolean;
+  keycapStyle?: KeycapStyle;
   requireFJStart?: boolean;
   gazeCheckEnabled?: boolean;
   gazeSensitivity?: GazeSensitivity;

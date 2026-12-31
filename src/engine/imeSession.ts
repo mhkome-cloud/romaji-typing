@@ -375,6 +375,19 @@ export class ImeSession {
     return this.matcher ? this.matcher.getTypedRomaji() : "";
   }
 
+  /** 現在セグメントが句読点で直前が未変換のとき、直前セグメントの入力済みローマ字を返す（表示途切れ防止） */
+  getPrecedingTypedRomajiForPunct(): string {
+    const cur = this.segments[this.typingIndex];
+    if (!cur || !cur.isPunct || this.typingIndex <= 0) return "";
+    const prev = this.segments[this.typingIndex - 1];
+    if (!prev || prev.state !== "unconverted") return "";
+    if (this.segmentDigitCompleted[this.typingIndex - 1]) {
+      return prev.display;
+    }
+    const prevMatcher = this.segmentMatchers[this.typingIndex - 1];
+    return prevMatcher ? prevMatcher.getTypedRomaji() : "";
+  }
+
   getRemainingRomaji(): string {
     if (this.digitTyped.length > 0) {
       const seg = this.segments[this.typingIndex];

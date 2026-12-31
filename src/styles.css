@@ -2203,6 +2203,70 @@ body {
   margin-bottom: -8px;
 }
 
+.original-sentence-viewport {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.original-sentence-viewport.is-overflowing {
+  justify-content: flex-start;
+}
+
+.original-sentence-track {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.next-word-preview {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  max-width: 30%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.32;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.next-word-display {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  padding: 2px 6px;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.next-word-kana {
+  width: 100%;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.next-word-kana.single-char {
+  justify-content: center;
+}
+
 .home-letter-row {
   display: flex;
   align-items: center;
@@ -2246,14 +2310,34 @@ body {
 }
 
 .chunks-display {
+  position: relative;
+  width: 100%;
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.5;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
+}
+
+.chunks-scroll-viewport {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.chunks-scroll-viewport.is-overflowing {
+  justify-content: flex-start;
+}
+
+.chunks-scroll-track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  white-space: nowrap;
   gap: 4px;
+  will-change: transform;
 }
 
 .chunk {
@@ -2292,9 +2376,16 @@ body {
   border-bottom: 3px dashed var(--warning);
 }
 
+.chunk-unit {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
 .chunk.punct {
-  padding-left: 1px;
-  padding-right: 2px;
+  margin-left: 2px;
+  padding-left: 4px;
+  padding-right: 0;
 }
 
 .chunk.active-await-space {
@@ -3337,10 +3428,13 @@ body {
   white-space: nowrap;
 }
 
-.hm-timeline-play-btn.playing {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #ffffff;
+.hm-timeline-play-btn.playing,
+.hm-timeline-play-btn:disabled {
+  border-color: var(--border);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  opacity: 0.55;
+  cursor: default;
 }
 
 .hm-keyboard .kb-row {
@@ -3363,7 +3457,6 @@ body {
   padding: 2px 1px;
   box-sizing: border-box;
   flex-shrink: 1;
-  z-index: 1;
   transition: background-color 0.22s ease, border-color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -3378,12 +3471,12 @@ body {
 
 .hm-key-label {
   position: relative;
-  z-index: 1;
+  z-index: 4;
 }
 
 .hm-count {
   position: relative;
-  z-index: 1;
+  z-index: 4;
   font-size: 0.56rem;
   font-weight: 800;
   opacity: 0.92;
@@ -3419,21 +3512,21 @@ body {
   font-weight: 800;
 }
 
-/* 視線（チラ見・下見）の周囲温度分布サーモグラフィ風ハロー（常に常駐させてopacity/scaleで滑らかにグラデーション補間） */
+/* 視線（チラ見・下見）の周囲温度分布サーモグラフィ風ハロー（キー本体の上側レイヤーで隣のキーへも滑らかに重なる） */
 .hm-key::before {
   content: "";
   position: absolute;
   inset: -14px;
   border-radius: 50%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 3;
   opacity: 0;
   transform: scale(0.65);
   background: radial-gradient(
     circle,
-    rgba(37, 99, 235, 0.76) 0%,
-    rgba(14, 165, 233, 0.46) 44%,
-    rgba(56, 189, 248, 0.18) 68%,
+    rgba(37, 99, 235, 0.46) 0%,
+    rgba(14, 165, 233, 0.28) 44%,
+    rgba(56, 189, 248, 0.12) 68%,
     rgba(56, 189, 248, 0) 86%
   );
   transition: opacity 0.22s ease, transform 0.22s ease;
@@ -4735,10 +4828,11 @@ body {
 .kb-finger-legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: center;
   gap: 10px;
-  margin-top: 4px;
-  font-size: 0.68rem;
+  margin-top: 0;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
@@ -5091,4 +5185,227 @@ body {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);
+}
+
+/* 視線キャリブレーション中のキーボードぼかし＆正面時カメラオフボタン */
+.keyboard .kb-row {
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.keyboard.kb-calib-blurred .kb-row {
+  filter: blur(8px);
+  opacity: 0.42;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gaze-calib-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gaze-calib-off-btn {
+  width: auto;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  opacity: 0.92;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ── キーボード キートップデザイン（6パターン・テーマ＆指色分け連動） ── */
+
+/* 2) メカニカル（PBT立体キーキャップ） */
+.keyboard.kb-style-mechanical .kb-key {
+  border-radius: 6px;
+  border-width: 1px 2px 4px 2px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.14),
+    0 3px 0 rgba(0, 0, 0, 0.22);
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 4px 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.keyboard.kb-style-mechanical .kb-key.kb-space,
+.keyboard.kb-style-mechanical .kb-key.kb-enter,
+.keyboard.kb-style-mechanical .kb-key.kb-bksp {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.keyboard.kb-style-mechanical .kb-key.active,
+.keyboard.kb-style-mechanical .kb-key.active-space,
+.keyboard.kb-style-mechanical .kb-key.active-enter,
+.keyboard.kb-style-mechanical .kb-key.active-bksp {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.2),
+    0 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* 3) レトロ（丸型タイプライター） */
+.keyboard.kb-style-retro .kb-key {
+  border-radius: 999px;
+  width: 38px;
+  min-width: 38px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  border-width: 2px;
+  box-shadow:
+    0 0 0 2px rgba(148, 163, 184, 0.52),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.keyboard.kb-style-retro .kb-key.kb-space {
+  width: 220px;
+  border-radius: 999px;
+}
+
+.keyboard.kb-style-retro .kb-key.kb-enter,
+.keyboard.kb-style-retro .kb-key.kb-bksp {
+  width: auto;
+  min-width: 58px;
+  padding: 0 12px;
+  border-radius: 999px;
+}
+
+/* 4) クリスタル（半透明クリアキャップ） */
+.keyboard.kb-style-crystal .kb-key {
+  border-radius: 10px;
+  backdrop-filter: blur(4px);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 46%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* 5) もちもち（丸みソフトキャップ） */
+.keyboard.kb-style-soft .kb-key {
+  border-radius: 14px;
+  border-width: 1.5px;
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.09);
+}
+
+/* 6) ゲーミング（RGBアンダーグロー） */
+.keyboard.kb-style-gaming .kb-key {
+  --key-glow: var(--accent);
+  border-radius: 7px;
+  border-width: 1.5px;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--key-glow) 65%, transparent),
+    0 2px 10px -1px color-mix(in srgb, var(--key-glow) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-pinky {
+  --key-glow: var(--finger-pinky-border);
+}
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-ring {
+  --key-glow: var(--finger-ring-border);
+}
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-middle {
+  --key-glow: var(--finger-middle-border);
+}
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-index-l {
+  --key-glow: var(--finger-index-l-border);
+}
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-index-r {
+  --key-glow: var(--finger-index-r-border);
+}
+.keyboard.kb-style-gaming.keyboard-finger-colored .kb-key.finger-thumb {
+  --key-glow: var(--finger-thumb-border);
+}
+
+/* 設定画面 右下ホバーミニプレビュー（キャラクター表示と同スタイル） */
+.settings-keycap-preview {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 80;
+  pointer-events: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: settingsPreviewFadeIn 0.2s ease-out;
+}
+
+.settings-keycap-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.settings-keycap-preview-head strong {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.settings-mini-kb {
+  padding: 8px;
+  gap: 4px;
+  margin: 0;
+}
+
+.settings-mini-kb .kb-row {
+  gap: 4px;
+}
+
+.settings-mini-kb .kb-key {
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  font-size: 0.62rem;
+  padding: 0;
+}
+
+.settings-mini-kb.kb-style-mechanical .kb-key {
+  padding: 2px 0 0 3px;
+  font-size: 0.56rem;
+}
+
+.settings-mini-kb.kb-style-retro .kb-key {
+  width: 24px;
+  min-width: 24px;
+}
+
+.settings-mini-kb .kb-key.kb-space,
+.settings-mini-kb.kb-style-retro .kb-key.kb-space {
+  width: 112px;
+  min-width: 112px;
+  height: 20px;
+  font-size: 0.58rem;
 }

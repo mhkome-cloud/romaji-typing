@@ -742,7 +742,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "えいきょう",
+        "kana": "えいきょうりょく",
         "display": "影響力"
       }
     ]
@@ -808,7 +808,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "かいけつ",
+        "kana": "かいけつさく",
         "display": "解決策"
       }
     ]
@@ -863,7 +863,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "かいぜん",
+        "kana": "かいぜんてん",
         "display": "改善点"
       }
     ]
@@ -1017,7 +1017,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "かんきょう",
+        "kana": "かんきょうほご",
         "display": "環境保護"
       }
     ]
@@ -1028,7 +1028,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "かんけい",
+        "kana": "かんけいしゃ",
         "display": "関係者"
       }
     ]
@@ -1226,7 +1226,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "きょういく",
+        "kana": "きょういくげんば",
         "display": "教育現場"
       }
     ]
@@ -1402,7 +1402,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "けいけん",
+        "kana": "けいけんち",
         "display": "経験値"
       }
     ]
@@ -2161,7 +2161,7 @@
     "category": "常用漢字",
     "chunks": [
       {
-        "kana": "せきにん",
+        "kana": "せきにんかん",
         "display": "責任感"
       }
     ]
