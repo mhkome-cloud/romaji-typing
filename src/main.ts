@@ -707,11 +707,17 @@ function loadSettings(): GameSettings {
         gazeSensitivity: (["gentle", "normal", "strict"] as const).includes(parsed.gazeSensitivity)
           ? parsed.gazeSensitivity
           : DEFAULT_SETTINGS.gazeSensitivity,
-        showKeyboard: parsed.showKeyboard ?? DEFAULT_SETTINGS.showKeyboard,
-        fingerColorKeyboard: parsed.fingerColorKeyboard ?? DEFAULT_SETTINGS.fingerColorKeyboard,
-        keycapStyle: (KEYCAP_STYLES as readonly string[]).includes(parsed.keycapStyle)
-          ? (parsed.keycapStyle as KeycapStyle)
-          : DEFAULT_SETTINGS.keycapStyle,
+        showKeyboard: classroomMode
+          ? true
+          : (parsed.showKeyboard ?? DEFAULT_SETTINGS.showKeyboard),
+        fingerColorKeyboard: classroomMode
+          ? true
+          : (parsed.fingerColorKeyboard ?? DEFAULT_SETTINGS.fingerColorKeyboard),
+        keycapStyle: classroomMode
+          ? "standard"
+          : (KEYCAP_STYLES as readonly string[]).includes(parsed.keycapStyle)
+            ? (parsed.keycapStyle as KeycapStyle)
+            : DEFAULT_SETTINGS.keycapStyle,
         initialSetupCompleted: Boolean(parsed.initialSetupCompleted),
       };
     }
@@ -936,14 +942,20 @@ function applyUsbPersonalSettings(ps: UsbPersonalSettings) {
   if (typeof ps.wordSet === "string" && ps.wordSet.length > 0) {
     settings.wordSet = ps.wordSet;
   }
-  if (typeof ps.showKeyboard === "boolean") {
-    settings.showKeyboard = ps.showKeyboard;
-  }
-  if (typeof ps.fingerColorKeyboard === "boolean") {
-    settings.fingerColorKeyboard = ps.fingerColorKeyboard;
-  }
-  if (ps.keycapStyle && (KEYCAP_STYLES as readonly string[]).includes(ps.keycapStyle)) {
-    settings.keycapStyle = ps.keycapStyle;
+  if (settings.classroomMode) {
+    settings.showKeyboard = true;
+    settings.fingerColorKeyboard = true;
+    settings.keycapStyle = "standard";
+  } else {
+    if (typeof ps.showKeyboard === "boolean") {
+      settings.showKeyboard = ps.showKeyboard;
+    }
+    if (typeof ps.fingerColorKeyboard === "boolean") {
+      settings.fingerColorKeyboard = ps.fingerColorKeyboard;
+    }
+    if (ps.keycapStyle && (KEYCAP_STYLES as readonly string[]).includes(ps.keycapStyle)) {
+      settings.keycapStyle = ps.keycapStyle;
+    }
   }
   if (typeof ps.requireFJStart === "boolean") {
     settings.requireFJStart = ps.requireFJStart;
@@ -964,9 +976,9 @@ function resetClassroomPersonalSettings() {
   settings.timeLimitMinutes = 5;
   settings.questionCount = DEFAULT_SETTINGS.questionCount;
   settings.wordSet = "basic";
-  settings.showKeyboard = DEFAULT_SETTINGS.showKeyboard;
-  settings.fingerColorKeyboard = DEFAULT_SETTINGS.fingerColorKeyboard;
-  settings.keycapStyle = DEFAULT_SETTINGS.keycapStyle;
+  settings.showKeyboard = true;
+  settings.fingerColorKeyboard = true;
+  settings.keycapStyle = "standard";
   settings.requireFJStart = true;
   settings.gazeCheckEnabled = false;
   settings.gazeSensitivity = DEFAULT_SETTINGS.gazeSensitivity;
@@ -6098,40 +6110,52 @@ function renderSettings() {
 
         <div class="settings-section-title">練習メニュー・トレーナー</div>
 
-        <label class="settings-item" for="toggle-show-keyboard">
+        <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-show-keyboard">
           <div class="settings-item-info">
             <div class="settings-item-title">キーボード表示</div>
             <div class="settings-item-desc">
-              OFF にするとプレイ画面のキーボードガイドを非表示にします
+              ${
+                locked
+                  ? "教室モード中は「ON」に固定されています"
+                  : "OFF にするとプレイ画面のキーボードガイドを非表示にします"
+              }
             </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggle-show-keyboard" ${settings.showKeyboard ? "checked" : ""} />
+            <input type="checkbox" id="toggle-show-keyboard" ${settings.showKeyboard ? "checked" : ""} ${locked ? "disabled" : ""} />
             <span class="switch-slider"></span>
           </span>
         </label>
 
-        <label class="settings-item" for="toggle-finger-color-kb">
+        <label class="settings-item ${locked ? "settings-item-locked" : ""}" for="toggle-finger-color-kb">
           <div class="settings-item-info">
             <div class="settings-item-title">キーボードの指ごと色分け</div>
             <div class="settings-item-desc">
-              プレイ画面のキーボードを担当する指ごとに色分けして表示します
+              ${
+                locked
+                  ? "教室モード中は「ON」に固定されています"
+                  : "プレイ画面のキーボードを担当する指ごとに色分けして表示します"
+              }
             </div>
           </div>
           <span class="switch">
-            <input type="checkbox" id="toggle-finger-color-kb" ${settings.fingerColorKeyboard ? "checked" : ""} />
+            <input type="checkbox" id="toggle-finger-color-kb" ${settings.fingerColorKeyboard ? "checked" : ""} ${locked ? "disabled" : ""} />
             <span class="switch-slider"></span>
           </span>
         </label>
 
-        <div class="settings-item settings-item-theme" id="settings-keycap-row">
+        <div class="settings-item settings-item-theme ${locked ? "settings-item-locked" : ""}" id="settings-keycap-row">
           <div class="settings-item-info">
             <div class="settings-item-title">キートップデザイン</div>
             <div class="settings-item-desc">
-              テーマの色を活かしながら、キーの立体感や質感を着せ替えます
+              ${
+                locked
+                  ? "教室モード中は「スタンダード」に固定されています"
+                  : "テーマの色を活かしながら、キーの立体感や質感を着せ替えます"
+              }
             </div>
           </div>
-          <button class="toggle-chip theme-switch-btn" id="keycap-style-cycle-btn" type="button">
+          <button class="toggle-chip theme-switch-btn" id="keycap-style-cycle-btn" type="button" ${locked ? "disabled" : ""}>
             <strong>${escapeHtml(keycapStyleLabel(settings.keycapStyle))}</strong>
           </button>
         </div>
@@ -6488,11 +6512,13 @@ function renderSettings() {
   });
 
   app.querySelector<HTMLInputElement>("#toggle-show-keyboard")?.addEventListener("change", (ev) => {
+    if (settings.classroomMode) return;
     settings.showKeyboard = (ev.target as HTMLInputElement).checked;
     saveSettings();
   });
 
   app.querySelector<HTMLInputElement>("#toggle-finger-color-kb")?.addEventListener("change", (ev) => {
+    if (settings.classroomMode) return;
     settings.fingerColorKeyboard = (ev.target as HTMLInputElement).checked;
     saveSettings();
     if (document.getElementById("settings-keycap-preview")) {
@@ -6501,6 +6527,7 @@ function renderSettings() {
   });
 
   bindCycleControl(app.querySelector("#keycap-style-cycle-btn"), (delta) => {
+    if (settings.classroomMode) return;
     settings.keycapStyle = cycleValue(KEYCAP_STYLES, settings.keycapStyle, delta);
     saveSettings();
     const labelEl = app.querySelector("#keycap-style-cycle-btn strong");
